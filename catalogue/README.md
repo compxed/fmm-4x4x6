@@ -9,8 +9,6 @@ The [Lille catalogue](https://fmm.univ-lille.fr/) links to [sedoglavic/fmm_diges
 | [⟨4,4,6⟩](../schemes/4x4x6_72.txt) | 73 | 72 | 2.810916 |
 | [⟨4,4,16⟩](../schemes/4x4x16_187.txt) | 188 | 187 | 2.830085 |
 | [⟨4,4,26⟩](../schemes/4x4x26_302.txt) | 303 | 302 | 2.840686 |
-| [⟨4,6,20⟩](../schemes/4x6x20_348.txt) | 349 | 348 | 2.843734 |
-| [⟨4,16,29⟩](../schemes/4x16x29_1211.txt) | 1,212 | 1,211 | 2.829803 |
 
 For each format ⟨m,k,n⟩ and proposed bound r, the exponent is `3 log(r) / log(mkn)`, rounded to six decimal places. All other rows and release metadata are unchanged.
 
@@ -22,7 +20,7 @@ From the root of [compxed/fmm-4x4x6](https://github.com/compxed/fmm-4x4x6), run 
 python3 verify.py
 ```
 
-Expect five passing files and 3,922,944 exact equations. The [construction](../CONSTRUCTION.md) explains the 72-product scheme and the four derived bounds over ℤ[1/2].
+Expect six passing files, with 247,808 equations checked once per encoding (495,616 checks in total). The [construction](../CONSTRUCTION.md) explains the 72-product scheme and the two derived bounds over ℤ[1/2].
 
 ## Apply and inspect the patch
 
@@ -40,7 +38,7 @@ git diff --stat
 git diff -- fmm_sota.json
 ```
 
-Expect one changed file, five insertions and five deletions. Compare the changed ranks and exponents to the table above. For a newer digest, check the current bounds first and retain any stronger results already present.
+Expect one changed file, three insertions and three deletions. Compare the changed ranks and exponents to the table above. For a newer digest, check the current bounds first and retain any stronger results already present.
 
 To undo the local changes, run the following in the same shell and digest directory.
 

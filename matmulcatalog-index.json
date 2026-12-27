@@ -1,0 +1,60 @@
+{
+  "spec": "matmulcatalog-index/1",
+  "name": "A 72-product algorithm for 4 x 4 by 4 x 6 matrix multiplication",
+  "authors": ["Bartosz Paprzycki"],
+  "licence": "none",
+  "citation": "Bartosz Paprzycki, A 72-product algorithm for 4 x 4 by 4 x 6 matrix multiplication, 2026, https://github.com/compxed/fmm-4x4x6",
+  "layout": "dense-rows",
+  "c_order": "column-major",
+  "schemes": [
+    {
+      "path": "schemes/4x4x6_m72_Q.json",
+      "format": [4, 4, 6],
+      "rank": 72,
+      "class": "Q",
+      "sha256": "8ed6bed55dc7e265f9c28c6d08f95768a302c39f3e7a034e171bf0fd1ae697ab",
+      "construction": "48 triangle products and 12 two-product correction blocks at t = 1",
+      "note": "Exact over Z[1/2], with input order preserved.",
+      "contribution": {
+        "published": "2026-12-27",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/49e53b83493c3ffd8424a4236d8399a7ed3f7e5b/schemes/4x4x6_72.txt"
+      }
+    },
+    {
+      "path": "schemes/4x4x16_m187_Q.json",
+      "format": [4, 4, 16],
+      "rank": 187,
+      "class": "Q",
+      "sha256": "d2a21e58e3aa5426e5a78382c042005cf28a4878d3e2dc1a17b3093be21de1bb",
+      "construction": "Column concatenation of the 72-product base and Andrew Perminov's 115-product scheme",
+      "blocks_per_axis": [[4], [4], [6, 10]],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/49e53b83493c3ffd8424a4236d8399a7ed3f7e5b/schemes/4x4x6_72.txt",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/acc86862eef69fc63df4fdbf93be3dc3d5bf0b0c/schemes/results/ZT/4x4x10_m115_ZT.json"
+      ],
+      "note": "Exact over Z[1/2], with input order preserved. See SOURCES.md for Perminov's MIT notice.",
+      "contribution": {
+        "published": "2026-12-27",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/49e53b83493c3ffd8424a4236d8399a7ed3f7e5b/schemes/4x4x16_187.txt"
+      }
+    },
+    {
+      "path": "schemes/4x4x26_m302_Q.json",
+      "format": [4, 4, 26],
+      "rank": 302,
+      "class": "Q",
+      "sha256": "689f747a69c285d83b805a4b706fe8843ed02b65fdd4a3c4a3de129ca86494b6",
+      "construction": "Column concatenation of the 187-product scheme and Andrew Perminov's 115-product scheme",
+      "blocks_per_axis": [[4], [4], [16, 10]],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/49e53b83493c3ffd8424a4236d8399a7ed3f7e5b/schemes/4x4x16_187.txt",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/acc86862eef69fc63df4fdbf93be3dc3d5bf0b0c/schemes/results/ZT/4x4x10_m115_ZT.json"
+      ],
+      "note": "Exact over Z[1/2], with input order preserved. See SOURCES.md for Perminov's MIT notice.",
+      "contribution": {
+        "published": "2026-12-27",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/49e53b83493c3ffd8424a4236d8399a7ed3f7e5b/schemes/4x4x26_302.txt"
+      }
+    }
+  ]
+}

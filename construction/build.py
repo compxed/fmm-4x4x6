@@ -1,4 +1,4 @@
-"""Reproduce the five dense coefficient files by exact bilinear composition.
+"""Reproduce the three schemes in text and MMC dense JSON formats.
 
 Run from any directory. By default compare results to the distributed files.
 Use --out DIR to write files instead. Only --from-signs imports SymPy.
@@ -7,7 +7,7 @@ import argparse
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import lru_cache
-from itertools import product
+import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -26,12 +26,9 @@ class Scheme:
     def name(self):
         return f"{self.m}x{self.k}x{self.n}_{len(self.terms)}.txt"
 
-    def cyclic(self):
-        # Trace coordinates (U,V,W^T) rotate to (V,W^T,U).
-        # In output coordinates the new third factor is U^T.
-        rows = [(v, transpose(w, self.n), transpose(u, self.k))
-                for u, v, w in self.terms]
-        return Scheme(self.k, self.n, self.m, rows)
+    @property
+    def mmc_name(self):
+        return f"{self.m}x{self.k}x{self.n}_m{len(self.terms)}_Q.json"
 
     def append(self, other):
         """Split B and C by columns. The two products share A."""
@@ -49,23 +46,6 @@ class Scheme:
 
             terms.extend((u, embed(v), embed(w)) for u, v, w in part.terms)
         return Scheme(self.m, self.k, width, terms)
-
-    def square(self):
-        """Tensor square. Row and column indices are paired separately."""
-        rows = [(kron(u, x, self.m, self.k), kron(v, y, self.k, self.n),
-                 kron(w, z, self.m, self.n))
-                for (u, v, w), (x, y, z) in product(self.terms, repeat=2)]
-        return Scheme(self.m**2, self.k**2, self.n**2, rows)
-
-
-def transpose(vector, width):
-    return tuple(value for j in range(width) for value in vector[j::width])
-
-
-def kron(a, b, height, width):
-    return tuple(a[i*width + j] * b[p*width + q]
-                 for i in range(height) for p in range(height)
-                 for j in range(width) for q in range(width))
 
 
 @lru_cache(None)
@@ -102,20 +82,32 @@ def primary(from_signs):
 
 def schemes(from_signs):
     base = primary(from_signs)
-    left = read(SEEDS, 4, 4, 10, 115)
-    right = read(SEEDS, 4, 6, 16, 276)
-    small = read(SEEDS, 2, 4, 5, 32)
-    sixteen = base.append(left)
+    ten = read(SEEDS, 4, 4, 10, 115)
+    sixteen = base.append(ten)
     yield base
     yield sixteen
-    yield base.cyclic().append(right)
-    yield sixteen.append(left)
-    yield sixteen.cyclic().append(small.square())
+    yield sixteen.append(ten)
 
 
 def encode(s):
     return "".join(" ".join(map(str, u + v + w)) + "\n"
                    for u, v, w in s.terms).encode("ascii")
+
+
+def encode_mmc(s):
+    """Keep A and B row-major. MMC stores C in column-major order."""
+    def row(values):
+        entries = [int(x) if x.denominator == 1 else str(x) for x in values]
+        return json.dumps(entries, separators=(",", ":"))
+
+    def matrix(rows):
+        return "[\n    " + ",\n    ".join(map(row, rows)) + "\n  ]"
+
+    u, v, w = zip(*s.terms)
+    columns = ([x for j in range(s.n) for x in r[j::s.n]] for r in w)
+    fields = [f'"n": [{s.m}, {s.k}, {s.n}]', f'"m": {len(s.terms)}',
+              f'"u": {matrix(u)}', f'"v": {matrix(v)}', f'"w": {matrix(columns)}']
+    return ("{\n  " + ",\n  ".join(fields) + "\n}\n").encode("ascii")
 
 
 def main():
@@ -127,14 +119,14 @@ def main():
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)
     for s in schemes(args.from_signs):
-        data = encode(s)
-        if args.out:
-            (args.out / s.name).write_bytes(data)
-            print("Wrote", s.name)
-        elif (SCHEMES / s.name).read_bytes() != data:
-            raise SystemExit(f"File differs: {s.name}")
-        else:
-            print("Identical:", s.name)
+        for name, data in [(s.name, encode(s)), (s.mmc_name, encode_mmc(s))]:
+            if args.out:
+                (args.out / name).write_bytes(data)
+                print("Wrote", name)
+            elif (SCHEMES / name).read_bytes() != data:
+                raise SystemExit(f"File differs: {name}")
+            else:
+                print("Identical:", name)
 
 
 if __name__ == "__main__":

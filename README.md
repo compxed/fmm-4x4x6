@@ -1,54 +1,47 @@
 # A 72-product algorithm for 4 × 4 by 4 × 6 matrix multiplication
 
-The product of a 4 × 4 matrix and a 4 × 6 matrix can be computed with **72 bilinear products**. The first 48 come from triangles in three sign matrices. Twelve correction blocks contribute two products each. This repository provides all coefficients for that algorithm and four larger products, together with a standalone exact checker.
+The product of a 4 × 4 matrix and a 4 × 6 matrix can be computed with **72 bilinear products**. The first 48 come from triangles in three sign matrices. Twelve correction blocks contribute two products each. This repository provides all coefficients for that algorithm and two larger products, together with a standalone exact checker.
 
-The five schemes work over any associative ring with identity in which 2 is invertible. Every product multiplies a linear form in the first input by a linear form in the second, in that order. This also works for matrix blocks. Additions and multiplication by fixed scalar coefficients are excluded from the count.
+All three schemes work over any associative ring with identity in which 2 is invertible. Every product multiplies a linear form in the first input by a linear form in the second, in that order. This also works for matrix blocks. Additions and multiplication by fixed scalar coefficients are excluded from the count.
 
-## Five upper bounds
+## Three upper bounds
 
-The format ⟨m,k,n⟩ means (m × k) by (k × n). The comparison column uses the [Lille catalogue snapshot of 16 December 2026](https://github.com/sedoglavic/fmm_digest/blob/292ac448da19ffbcaa4df8a9a425dc78834e2d5a/fmm_sota.json). Each link opens the complete coefficient file for that format.
+The format ⟨m,k,n⟩ means (m × k) by (k × n). The comparison uses the [Lille digest of 16 December 2026](https://github.com/sedoglavic/fmm_digest/blob/292ac448da19ffbcaa4df8a9a425dc78834e2d5a/fmm_sota.json) and the [Matrix Multiplication Catalog (MMC) of 27 December 2026](https://github.com/solven-eu/matmulcatalog/tree/0f5e72d713636ef5458793d61a0aa17676031566/docs/catalog) over ℚ. Each file contains a complete scheme.
 
-| Format | Lille | Products here | Construction | Equations verified |
-|---|---:|---:|---|---:|
-| [⟨4,4,6⟩](schemes/4x4x6_72.txt) | 73 | **72** | 48 + 12 × 2 | 9,216 |
-| [⟨4,4,16⟩](schemes/4x4x16_187.txt) | 188 | **187** | 72 + 115 | 65,536 |
-| [⟨4,6,20⟩](schemes/4x6x20_348.txt) | 349 | **348** | 72 + 276 | 230,400 |
-| [⟨4,4,26⟩](schemes/4x4x26_302.txt) | 303 | **302** | 72 + 115 + 115 | 173,056 |
-| [⟨4,16,29⟩](schemes/4x16x29_1211.txt) | 1,212 | **1,211** | 187 + 32² | 3,444,736 |
+| Format | Lille | MMC | Products here | Construction | Equations | Coefficients |
+|---|---:|---:|---:|---|---:|---|
+| ⟨4,4,6⟩ | 73 | 73 | **72** | 48 + 12 × 2 | 9,216 | [MMC JSON](schemes/4x4x6_m72_Q.json) · [Text](schemes/4x4x6_72.txt) |
+| ⟨4,4,16⟩ | 188 | 188 | **187** | 72 + 115 | 65,536 | [MMC JSON](schemes/4x4x16_m187_Q.json) · [Text](schemes/4x4x16_187.txt) |
+| ⟨4,4,26⟩ | 303 | 303 | **302** | 72 + 115 + 115 | 173,056 | [MMC JSON](schemes/4x4x26_m302_Q.json) · [Text](schemes/4x4x26_302.txt) |
 
-The bounds apply also to permutations of the three dimensions. The last four rows are consequences of the first combined with published schemes. The claims concern exact tensor rank **upper bounds**. Neither optimality nor historical priority is asserted.
+The two larger schemes append one or two copies of [Andrew Perminov's 115-product scheme](SOURCES.md) for ⟨4,4,10⟩. The bounds also apply to permutations of the three dimensions. These are exact tensor rank **upper bounds**. Neither optimality nor historical priority is asserted.
 
-For catalogue maintainers, the [proposed Lille digest patch](catalogue/fmm_digest.patch) updates these five rows. See the [application and review instructions](catalogue/README.md) to test it on a separate checkout.
+- **MMC** — [Repository index](matmulcatalog-index.json) with paths, SHA-256 hashes, coefficient class `Q`, construction and attribution.
+- **Lille** — [Proposed three-row patch](catalogue/fmm_digest.patch) and [instructions for testing the patch](catalogue/README.md).
 
 ## Verify the files
 
 Run from the repository root with Python 3.10 or later. No installation or network connection is needed.
 
 ```sh
+python3 verify.py schemes/*.json
 python3 verify.py
 ```
 
-[verify.py](verify.py) reads only the five text files. It checks every one of the **3,922,944** coefficient equations using integer arithmetic after clearing powers of two. It returns a nonzero exit status for a malformed file or a failed identity. It has no dependency on the construction code, SymPy, or the source schemes.
+The first command checks all **247,808 Brent equations** across the three MMC files. The second runs the same checks separately on both encodings, for 495,616 checks in six files. [verify.py](verify.py) clears powers of two and compares every coefficient using integer arithmetic. It reads no construction code, index, or auxiliary scheme by default. A malformed file or failed identity produces a nonzero exit status.
 
 ```sh
-python3 verify.py schemes/4x4x6_72.txt
+python3 verify.py schemes/4x4x6_m72_Q.json
 python3 verify.py --seeds
 python3 -m unittest discover -s tests -v
+sha256sum --check SHA256SUMS
 ```
 
-The second command includes the three auxiliary schemes, for 4,097,600 equations in total. Tests include a sign error, a truncated file and a direct example using noncommuting 2 × 2 blocks. [SHA256SUMS](SHA256SUMS) records the exact bytes of all eight data files.
+The second command includes the auxiliary scheme, for 521,216 checks. The tests compare the two encodings coefficient by coefficient, validate the index and exercise noncommuting 2 × 2 blocks. They also check that the verifier rejects incorrect signs, output order, ranks and malformed rows.
 
 ## Read the coefficients
 
-Each file has one product per line, no header, and no omitted zeroes. A row is the concatenation of three matrices flattened in **row-major order**.
-
-| Matrix | Shape | Meaning |
-|---|---|---|
-| U | m × k | Coefficients of the form in A |
-| V | k × n | Coefficients of the form in B |
-| W | m × n | Coefficients in the output C, in its original orientation |
-
-Entries are whitespace-separated integers or fractions such as `-1/4`. Start C at zero. For each row add the following contribution to each output entry.
+Each product adds the following contribution to a result initialized to zero.
 
 $$
 C_{i\ell} \mathrel{+}= W_{i\ell}
@@ -56,7 +49,15 @@ C_{i\ell} \mathrel{+}= W_{i\ell}
 \left(\sum_{c,d} V_{cd} B_{cd}\right).
 $$
 
-For example, the 72-row file has 16 + 24 + 24 = 64 numbers per line. The largest file has 1,211 lines of 64 + 464 + 116 = 644 numbers. All five files are fully expanded, including the tensor square in the last one.
+**[MMC JSON](https://github.com/solven-eu/matmulcatalog/blob/0f5e72d713636ef5458793d61a0aa17676031566/PUBLISHING_SCHEMES.md)** uses the dense row layout. The key `n` holds the dimension triple and `m` holds the number of products. Each array `u`, `v`, `w` has one full row per product. Integers are JSON integers and nonintegral rationals are strings such as `"-1/4"`. For zero-based indices, use the following offsets within a row.
+
+| Factor | Shape | MMC JSON | Text |
+|---|---|---|---|
+| U | m × k | `i*k+j` | `i*k+j` |
+| V | k × n | `j*n+l` | `j*n+l` |
+| W | m × n | `l*m+i` (column-major) | `i*n+l` (row-major) |
+
+**Text** files have no header. Each line contains U, V and W concatenated in that order, all row-major, with whitespace-separated integers or fractions and no omitted zeroes. For example, each of the 72 rows of the base file contains 16 + 24 + 24 = 64 numbers.
 
 ## Reproduce the construction
 
@@ -64,7 +65,7 @@ For example, the 72-row file has 16 + 24 + 24 = 64 numbers per line. The largest
 python3 construction/build.py
 ```
 
-This checks that the four derived files can be regenerated byte for byte from the base file and the three [auxiliary schemes](construction/seeds/). Add `--out DIR` to write the five files to a separate directory.
+This checks all six files byte for byte using the base text file and [Perminov's scheme](construction/seeds/4x4x10_115.txt). Add `--out DIR` to write the six files to a separate directory.
 
 The following optional commands require SymPy (tested with 1.14.0). Run without Python's `-O` flag.
 
@@ -73,10 +74,8 @@ python3 construction/build.py --from-signs
 python3 construction/tangent_446.py
 ```
 
-The first command reconstructs the base family from its sign matrices and block weights, verifies the identity symbolically for an invertible parameter, specializes to t = 1 and compares all five files. The second certifies the tangent-space dimension at t = 1 in characteristic zero. See [the construction and proof](CONSTRUCTION.md) for details.
+The first command reconstructs the base family from its sign matrices and block weights, verifies the identity symbolically for an invertible parameter, specializes to t = 1 and compares all six files. The second certifies the tangent-space dimension at t = 1 in characteristic zero. See the [construction and proof](CONSTRUCTION.md) for details.
 
 ## Credits and scope
 
-The base scheme and the one-parameter construction are published here by [@compxed](https://github.com/compxed). The implementation reconstructs the coefficients from the sign matrices and provides a separate file-based check.
-
-[Smirnov's 2023 algorithm](https://www.researchgate.net/publication/366989954_Bilinear_Algorithm_4_4_6_73_for_Matrix_Multiplication) uses 73 products for ⟨4,4,6⟩. The 48-product square algorithm studied by [Dumas, Pernet and Sedoglavic](https://arxiv.org/abs/2506.13242) motivated the construction. The larger formats use results from Andrew Perminov and Google DeepMind's AlphaEvolve. [Sources and notices](SOURCES.md) identifies every input, its orientation, attribution and applicable license.
+Bartosz Paprzycki ([@compxed](https://github.com/compxed)) publishes the base scheme and the one-parameter construction here. [Smirnov's 2023 algorithm](https://www.researchgate.net/publication/366989954_Bilinear_Algorithm_4_4_6_73_for_Matrix_Multiplication) uses 73 products for ⟨4,4,6⟩. The 48-product square algorithm studied by [Dumas, Pernet and Sedoglavic](https://arxiv.org/abs/2506.13242) motivated the construction. See [sources and notices](SOURCES.md) for the comparison data, the auxiliary scheme and its MIT licence.

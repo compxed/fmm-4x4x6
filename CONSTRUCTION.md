@@ -54,7 +54,7 @@ There are $48+12\cdot2=72$ products. The explicit weights are sufficient to chec
 
 **Symbolic check.** The coefficients of $U,V,4W$ have integer Laurent coefficients and powers in $\{-1,0,1\}$. The program accumulates all seven possible powers from $-3$ through $3$ in each coordinate of four times the resulting tensor. It checks that only the degree-zero part remains and equals four times the multiplication tensor. This proves the family identity. In a ring with invertible 2, the parameter can be any central unit. In particular, $t=1$ needs no further hypothesis.
 
-**Independent check of all five distributed files.** The standalone verifier parses each row of each file without using the sign matrices, weights, or block construction. If $D$ is the largest denominator in that file, all coefficients become integers after scaling each factor by $D$. It accumulates the left side below and subtracts the right side.
+**Independent check of both encodings.** The standalone verifier parses each row of each file without using the sign matrices, weights, or block construction. The output index for $W_{pq}$ is $pn+q$ in text and $qm+p$ in MMC JSON, with zero-based indices. If $D$ is the largest denominator in that file, all coefficients become integers after scaling each factor by $D$. It accumulates the left side below and subtracts the right side.
 
 $$
 \sum_h (D U_{h,ij})(D V_{h,kl})(D W_{h,pq})
@@ -71,19 +71,13 @@ The two rescalings per term and the $16+16+36$ infinitesimal basis changes give 
 
 Over the reals or complex numbers, choose 4,398 independent equation differentials at this point. Their equations define a smooth manifold of dimension 210 locally. The family with 209 independent group directions maps into that manifold with invertible differential. By the inverse function theorem, the image covers a neighborhood of the point in the manifold. Every point in the image satisfies the full system. This is a local statement and does not classify disconnected components or global parameter identifications.
 
-## The four derived schemes
+## The two derived schemes
 
-[build.py](construction/build.py) implements the following three operations on explicit coefficient matrices.
-
-1. **Column concatenation.** Split $B=[B_1\ B_2]$ and $C=[C_1\ C_2]$. Pad $V$ and $W$ with zeros in the other column range. Counts add.
-2. **Cyclic symmetry.** In trace coordinates rotate $(U,V,W^T)$ to $(V,W^T,U)$. The stored output convention therefore takes $(U,V,W)$ to $(V,W^T,U^T)$ and $(m,k,n)$ to $(k,n,m)$. This permutes the coefficient identity and requires no trace on the input ring.
-3. **Tensor square.** For every ordered pair of products, take the three corresponding Kronecker products $U_i\otimes U_j$, $V_i\otimes V_j$, $W_i\otimes W_j$. Row and column indices are paired separately. Counts multiply.
+[build.py](construction/build.py) splits $B=[B_1\ B_2]$ and $C=[C_1\ C_2]$ by columns. Both products share $A$. For each term, the coefficient matrices $V$ and $W$ are padded with zeros in the other column range. Thus each product contributes to exactly one block of $C$, and the product counts add.
 
 | Target | Column pieces | Ingredient counts |
 |---|---|---|
 | ⟨4,4,16⟩ | 6 + 10 | 72 + 115 |
-| ⟨4,6,20⟩ | 4 + 16 | 72 after rotation, plus 276 |
 | ⟨4,4,26⟩ | 16 + 10 | 187 + 115 |
-| ⟨4,16,29⟩ | 4 + 25 | 187 after rotation, plus the square of 32 for ⟨2,4,5⟩ |
 
-See [sources](SOURCES.md) for all auxiliary schemes.
+Both steps use [Perminov's scheme for ⟨4,4,10⟩](SOURCES.md). The [MMC index](matmulcatalog-index.json) gives the source of each block.
