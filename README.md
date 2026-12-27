@@ -18,6 +18,8 @@ The format ⟨m,k,n⟩ means (m × k) by (k × n). The comparison column uses th
 
 The bounds apply also to permutations of the three dimensions. The last four rows are consequences of the first combined with published schemes. The claims concern exact tensor rank **upper bounds**. Neither optimality nor historical priority is asserted.
 
+For catalogue maintainers, the [proposed Lille digest patch](catalogue/fmm_digest.patch) updates these five rows. See the [application and review instructions](catalogue/README.md) to test it on a separate checkout.
+
 ## Verify the files
 
 Run from the repository root with Python 3.10 or later. No installation or network connection is needed.

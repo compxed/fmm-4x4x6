@@ -3,3 +3,5 @@
 *.py text eol=lf
 *.md text eol=lf
 SHA256SUMS text eol=lf
+# A unified diff prefixes unchanged tab-indented JSON lines with a space.
+catalogue/fmm_digest.patch text eol=lf whitespace=-space-before-tab
