@@ -1,7 +1,8 @@
 """Verify every coefficient of a bilinear matrix product using only Python.
 
-    python3 verify.py                       # all three bounds, both encodings
+    python3 verify.py                       # all published coefficients
     python3 verify.py schemes/*.json        # only MMC dense rows
+    python3 verify.py --interpolation       # only the 15 interpolation and restriction schemes
     python3 verify.py --seeds               # also check the auxiliary scheme
     python3 verify.py schemes/4x4x6_72.txt  # one or more named files
 
@@ -12,24 +13,41 @@ import argparse
 from fractions import Fraction
 from functools import lru_cache
 import json
+from math import lcm, prod
 from pathlib import Path
 import re
 import sys
 
 ROOT = Path(__file__).resolve().parent
-BOUNDS = ((4, 4, 6, 72), (4, 4, 16, 187), (4, 4, 26, 302))
+TRIANGLES = ((4, 4, 6, 72), (4, 4, 16, 187), (4, 4, 26, 302))
+# Fixed specifications (m, k, n, products) and expected least common
+# denominators, independent of all file headers and of the MMC index.
+INTERPOLATION = {
+    (3, 4, 10, 90): 144,
+    (3, 5, 15, 165): 2160,
+    (3, 6, 20, 265): 43200,
+    (3, 6, 21, 273): 43200,
+    (3, 7, 25, 390): 1512000,
+    (3, 7, 26, 401): 1512000,
+    (3, 7, 27, 411): 1512000,
+    (3, 7, 28, 420): 1512000,
+    (3, 8, 31, 552): 21168000,
+    (3, 8, 32, 566): 21168000,
+    (4, 5, 32, 463): 259200,
+    (6, 6, 6, 151): 216,
+    (6, 10, 10, 395): 8640,
+    (6, 15, 15, 855): 1036800,
+    (10, 10, 20, 1220): 1036800,
+}
+BOUNDS = TRIANGLES + tuple(INTERPOLATION)
 SEEDS = ((4, 4, 10, 115),)
 
 
-@lru_cache(maxsize=256)
+@lru_cache(maxsize=16384)
 def coefficient(token):
     if not re.fullmatch(r"-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?", token):
         raise ValueError(f"invalid coefficient {token!r}")
-    value = Fraction(token)
-    d = value.denominator
-    if d & (d - 1):
-        raise ValueError(f"denominator is not a power of two: {token}")
-    return value
+    return Fraction(token)
 
 
 def text_rows(path, a, b, c):
@@ -60,67 +78,111 @@ def mmc_rows(path, m, k, n, rank):
     yield from zip(data["u"], data["v"], data["w"])
 
 
+def maple_rows(path, m, k, n, rank):
+    """Parse only the literal Maple export. Never evaluate Maple expressions."""
+    lines = path.read_text(encoding="ascii").splitlines()
+    shapes = [(m, k), (k, n), (n, m)]
+    if len(lines) != 5:
+        raise ValueError("unexpected Maple file structure")
+    for line, label, (a, b) in zip(lines[:3], "ABC", shapes):
+        rows = [",".join(f"{label}_{i+1}_{j+1}" for j in range(b)) for i in range(a)]
+        if line != f"{label}:=Matrix({a}, {b}, [[" + "],[".join(rows) + "]]):":
+            raise ValueError(f"invalid declaration of {label}")
+    check_line = (
+        "map(expand,A.B-add(LinearAlgebra:-Trace(LinearAlgebra:-Transpose(op([1,i,1,1],Tensor)).A)"
+        "*LinearAlgebra:-Trace(LinearAlgebra:-Transpose(op([1,i,1,2],Tensor)).B)"
+        f"*LinearAlgebra:-Transpose(op([1,i,1,3],Tensor)),i=1..{rank}));")
+    if lines[-1] != check_line:
+        raise ValueError("invalid Maple check line")
+    prefix, suffix = "Tensor:=TriadSet([Triad([Matrix(", "])]):"
+    expr = lines[3]
+    if not expr.startswith(prefix) or not expr.endswith(suffix):
+        raise ValueError("expected Maple tensor")
+    for item in expr[len(prefix):-len(suffix)].split("]), Triad([Matrix("):
+        factors = []
+        for matrix, (a, b) in zip(item.split(", Matrix("), shapes, strict=True):
+            start = f"{a}, {b}, [["
+            if not matrix.startswith(start) or not matrix.endswith("]])"):
+                raise ValueError("invalid Maple matrix")
+            rows = [row.split(",") for row in matrix[len(start):-3].split("],[")]
+            if len(rows) != a or any(len(row) != b for row in rows):
+                raise ValueError("wrong Maple matrix shape")
+            factors.append([token for row in rows for token in row])
+        # The third Maple matrix is W transposed. Its row order thus
+        # coincides with the MMC column-major encoding of W.
+        yield factors
+
+
 def parse(path, m, k, n, rank):
-    rows = (mmc_rows(path, m, k, n, rank) if path.suffix == ".json"
-            else text_rows(path, m*k, k*n, m*n))
+    if path.suffix == ".json":
+        rows = mmc_rows(path, m, k, n, rank)
+    elif path.suffix == ".mpl":
+        rows = maple_rows(path, m, k, n, rank)
+    else:
+        rows = text_rows(path, m*k, k*n, m*n)
     terms = []
-    scale = 1
+    scales = [1, 1, 1]
     for index, groups in enumerate(rows, 1):
         factors = []
-        for group in groups:
+        for h, group in enumerate(groups):
             entries = []
             for i, token in enumerate(group):
+                if token == 0 or token == "0":
+                    continue
                 v = coefficient(str(token))
                 if v:
                     entries.append((i, v))
-                    scale = max(scale, v.denominator)
+                    scales[h] = lcm(scales[h], v.denominator)
             if not entries:
                 raise ValueError(f"term {index}: zero factor")
             factors.append(entries)
         terms.append(factors)
     if len(terms) != rank:
         raise ValueError(f"expected {rank} terms, got {len(terms)}")
-    return terms, scale
+    spec = (m, k, n, rank)
+    expected = INTERPOLATION.get(spec, 4 if spec in TRIANGLES else 1)
+    if lcm(*scales) != expected:
+        raise ValueError(f"expected common denominator {expected}, got {lcm(*scales)}")
+    return terms, scales
 
 
 def check(path, m, k, n, rank):
-    terms, scale = parse(path, m, k, n, rank)
-    # All denominators divide the largest one. After multiplying each
-    # factor by scale, compare the accumulated tensor with scale^3 * MM.
-    def integers(entries):
+    terms, scales = parse(path, m, k, n, rank)
+
+    def integers(entries, scale):
         return [(index, x.numerator * (scale // x.denominator))
                 for index, x in entries]
 
+    # Slice at A = E_ij. The target map B -> C copies row j to row i,
+    # with zeroes in every other row. Work with arbitrary-precision integers.
     a_size, b_size, c_size = m*k, k*n, m*n
-    tensor = [0] * (a_size * b_size * c_size)
+    slices = [[] for _ in range(a_size)]
     for term in terms:
-        u, v, w = map(integers, term)
+        u, v, w = map(integers, term, scales)
         for a, x in u:
+            slices[a].append((x, v, w))
+
+    unit = prod(scales)
+    column_major = path.suffix in (".json", ".mpl")
+    for a, blocks in enumerate(slices):
+        tensor = [0] * (b_size * c_size)
+        i, j = divmod(a, k)
+        for x, v, w in blocks:
             for b, y in v:
-                start = (a*b_size + b)*c_size
+                start = b*c_size
                 xy = x*y
                 for c, z in w:
                     tensor[start+c] += xy*z
-
-    # A[i,j] B[j,l] contributes to C[i,l] with coefficient one.
-    # Subtract every such monomial once. All entries must now vanish,
-    # including those for incompatible inner indices and wrong outputs.
-    unit = scale**3
-    column_major = path.suffix == ".json"
-    for i in range(m):
-        for j in range(k):
-            for l in range(n):
-                a, b = i*k+j, j*n+l
-                c = l*m+i if column_major else i*n+l
-                tensor[(a*b_size + b)*c_size + c] -= unit
-    for offset, error in enumerate(tensor):
-        if error:
-            ab, c = divmod(offset, c_size)
-            a, b = divmod(ab, b_size)
+        for ell in range(n):
+            c = ell*m+i if column_major else i*n+ell
+            tensor[(j*n+ell)*c_size+c] -= unit
+        if any(tensor):
+            offset = next(t for t, val in enumerate(tensor) if val)
+            b, c = divmod(offset, c_size)
             ij = divmod(c, m)[::-1] if column_major else divmod(c, n)
-            raise ValueError(f"Brent residual {Fraction(error, unit)} for "
-                             f"A{divmod(a,k)} B{divmod(b,n)} in C{ij}")
-    return len(tensor)
+            raise ValueError(f"Brent residual {Fraction(tensor[offset], unit)} for "
+                             f"A{(i, j)} B{divmod(b,n)} in C{ij}")
+    return a_size*b_size*c_size
 
 
 def filename(m, k, n, r):
@@ -131,13 +193,27 @@ def mmc_filename(m, k, n, r):
     return f"{m}x{k}x{n}_m{r}_Q.json"
 
 
+def maple_filename(m, k, n, r):
+    return f"{m}x{k}x{n}_rank{r}_tensor.mpl"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("files", nargs="*", type=Path)
     parser.add_argument("--seeds", action="store_true", help="also check input schemes")
+    parser.add_argument("--interpolation", action="store_true",
+                        help="check the 15 interpolation and restriction schemes")
     args = parser.parse_args()
-    known = {name(*s): s for s in BOUNDS for name in (filename, mmc_filename)}
-    files = args.files or [ROOT / "schemes" / name for name in known]
+    if args.interpolation and (args.files or args.seeds):
+        parser.error("--interpolation selects its own files")
+    specs = INTERPOLATION if args.interpolation else BOUNDS
+    known = {name(*s): s for s in specs for name in (filename, mmc_filename)}
+    files = [ROOT / "schemes" / name for name in known]
+    for spec in INTERPOLATION:
+        name = maple_filename(*spec)
+        known[name] = spec
+        files.append(ROOT / "catalogue" / "maple" / name)
+    files = args.files or files
     known.update({filename(*s): s for s in SEEDS})
     if args.seeds:
         files += [ROOT / "construction" / "seeds" / filename(*s) for s in SEEDS]

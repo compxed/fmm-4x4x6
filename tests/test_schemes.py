@@ -1,5 +1,6 @@
 """Regression tests. Run with python3 -m unittest discover -s tests."""
 from fractions import Fraction
+from math import lcm
 import hashlib
 import json
 from pathlib import Path
@@ -37,7 +38,7 @@ class VerifierTests(unittest.TestCase):
         self.reject("expected 64 values")
 
     def test_invalid_coefficient(self):
-        for invalid in ("0.1", "1/0", "nan", "1/3"):
+        for invalid in ("0.1", "1/0", "nan", "1/03"):
             with self.subTest(token=invalid), self.assertRaises(ValueError):
                 verify.coefficient(invalid)
 
@@ -47,7 +48,7 @@ class VerifierTests(unittest.TestCase):
             for spec in verify.BOUNDS:
                 file = verify.ROOT / "schemes" / name(*spec)
                 total += verify.check(file, *spec)
-            self.assertEqual(total, 247808)
+            self.assertEqual(total, 9608407)
 
 
 class MMCTests(unittest.TestCase):
@@ -102,7 +103,54 @@ class MMCTests(unittest.TestCase):
         for x in (True, 1.0, None, "1/3"):
             with self.subTest(value=x):
                 self.data["u"][0][0] = x
-                self.reject("expected integer|power of two")
+                self.reject("expected integer|common denominator")
+
+
+class InterpolationTests(unittest.TestCase):
+    def test_maple_order_and_equations(self):
+        total = 0
+        for spec in verify.INTERPOLATION:
+            m, k, n, rank = spec
+            maple = verify.ROOT / "catalogue" / "maple" / verify.maple_filename(*spec)
+            mmc = verify.ROOT / "schemes" / verify.mmc_filename(*spec)
+            with self.subTest(format=spec):
+                total += verify.check(maple, *spec)
+                lines = verify.maple_rows(maple, *spec)
+                rows = verify.mmc_rows(mmc, *spec)
+                for factors, values in zip(lines, rows, strict=True):
+                    for factor, row in zip(factors, values, strict=True):
+                        self.assertEqual(factor, list(map(str, row)))
+        self.assertEqual(total, 9360599)
+
+    def test_denominators_666(self):
+        spec = (6, 6, 6, 151)
+        path = verify.ROOT / "schemes" / verify.filename(*spec)
+        terms, scales = verify.parse(path, *spec)
+        self.assertEqual(dict(terms[93][2])[2*6+1], Fraction(-1, 8))
+        self.assertEqual(lcm(*scales), 216)
+        self.assertEqual(max(x.denominator for t in terms for row in t for _, x in row), 108)
+
+    def test_corrupted_maple_and_json(self):
+        spec = (6, 6, 6, 151)
+        with TemporaryDirectory() as folder:
+            name = verify.mmc_filename(*spec)
+            data = json.loads((verify.ROOT / "schemes" / name).read_bytes())
+            dest = Path(folder) / name
+            self.assertEqual(data["w"][93][1*6+2], "-1/8")
+            data["w"][93][1*6+2] = "1/8"
+            dest.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "Brent residual"):
+                verify.check(dest, *spec)
+
+            name = verify.maple_filename(*spec)
+            src = verify.ROOT / "catalogue" / "maple" / name
+            dest = Path(folder) / name
+            dest.write_text(src.read_text().replace("-1/8", "1/8", 1))
+            with self.assertRaisesRegex(ValueError, "Brent residual"):
+                verify.check(dest, *spec)
+            dest.write_text(src.read_text().replace("1..151", "1..150"))
+            with self.assertRaisesRegex(ValueError, "check line"):
+                verify.check(dest, *spec)
 
 
 def mul(a, b):
@@ -118,7 +166,11 @@ def linear(weights, blocks):
 
 class BlockTest(unittest.TestCase):
     def test_noncommuting_entries(self):
-        m, k, n = 4, 4, 6
+        for spec in [(4, 4, 6, 72), (6, 6, 6, 151), (3, 6, 20, 265)]:
+            with self.subTest(format=spec):
+                self.evaluate(*spec)
+
+    def evaluate(self, m, k, n, rank):
         a = [(i, 1, i-2, 3) for i in range(m*k)]
         b = [(2, j-5, 1, -j) for j in range(k*n)]
         self.assertNotEqual(mul(a[0], b[0]), mul(b[0], a[0]))
@@ -130,10 +182,10 @@ class BlockTest(unittest.TestCase):
 
         # Direct evaluation, independent of verify.parse and the generator.
         out = [[0]*4 for _ in expected]
-        path = verify.ROOT / "schemes" / "4x4x6_72.txt"
+        path = verify.ROOT / "schemes" / verify.filename(m, k, n, rank)
         for line in path.read_text().splitlines():
             values = list(map(Fraction, line.split()))
-            u, v, w = values[:16], values[16:40], values[40:]
+            u, v, w = values[:m*k], values[m*k:m*k+k*n], values[m*k+k*n:]
             block = mul(linear(u, a), linear(v, b))
             for q, weight in enumerate(w):
                 for i in range(4):

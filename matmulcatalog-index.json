@@ -1,9 +1,9 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "A 72-product algorithm for 4 x 4 by 4 x 6 matrix multiplication",
+  "name": "Exact matrix multiplication schemes for 18 formats",
   "authors": ["Bartosz Paprzycki"],
   "licence": "none",
-  "citation": "Bartosz Paprzycki, A 72-product algorithm for 4 x 4 by 4 x 6 matrix multiplication, 2026, https://github.com/compxed/fmm-4x4x6",
+  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 18 formats, 2026, https://github.com/compxed/fmm-4x4x6",
   "layout": "dense-rows",
   "c_order": "column-major",
   "schemes": [
@@ -54,6 +54,201 @@
       "contribution": {
         "published": "2026-12-27",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/49e53b83493c3ffd8424a4236d8399a7ed3f7e5b/schemes/4x4x26_302.txt"
+      }
+    },
+    {
+      "path": "schemes/3x4x10_m90_Q.json",
+      "format": [3, 4, 10],
+      "rank": 90,
+      "class": "Q",
+      "sha256": "cc3c5d20eabaddbe5b1da63f9284801c2f0fdccff655c623327ff51f212edc09",
+      "construction": "Interpolation of type (1,2,3) with 60 + 30 products",
+      "note": "Exact over Z[1/6] with input order preserved. Least common denominator 144.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/eb74a9eac0029d9fd395c8821b28e8983b54ef50/schemes/3x4x10_m90_Q.json"
+      }
+    },
+    {
+      "path": "schemes/3x5x15_m165_Q.json",
+      "format": [3, 5, 15],
+      "rank": 165,
+      "class": "Q",
+      "sha256": "855a8de2d29a0a3bf929b12f89ec09d56868689ee7bd3b6ea199092c8c4dcbff",
+      "construction": "Interpolation of type (1,2,4) with 105 + 60 products",
+      "note": "Exact over Z[1/30] with input order preserved. Least common denominator 2160.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/eb74a9eac0029d9fd395c8821b28e8983b54ef50/schemes/3x5x15_m165_Q.json"
+      }
+    },
+    {
+      "path": "schemes/3x6x20_m265_Q.json",
+      "format": [3, 6, 20],
+      "rank": 265,
+      "class": "Q",
+      "sha256": "785372dfe88ac8118fe23397d7a49e78a95b9ecb98f1b251b5e46f4e9aed7cc8",
+      "construction": "Restriction of <3,6,21> from 273 products by removing 1 column",
+      "note": "Exact over Z[1/30] with input order preserved. Least common denominator 43200.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/eb74a9eac0029d9fd395c8821b28e8983b54ef50/schemes/3x6x20_m265_Q.json"
+      }
+    },
+    {
+      "path": "schemes/3x6x21_m273_Q.json",
+      "format": [3, 6, 21],
+      "rank": 273,
+      "class": "Q",
+      "sha256": "100c6356c3fa527749cbffec7491b1f002dcb9d9a11d68a34801d41ccd1577f0",
+      "construction": "Interpolation of type (1,2,5) with 168 + 105 products",
+      "note": "Exact over Z[1/30] with input order preserved. Least common denominator 43200.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/eb74a9eac0029d9fd395c8821b28e8983b54ef50/schemes/3x6x21_m273_Q.json"
+      }
+    },
+    {
+      "path": "schemes/3x7x25_m390_Q.json",
+      "format": [3, 7, 25],
+      "rank": 390,
+      "class": "Q",
+      "sha256": "c4833e4cdf4c03e06c2615c2b85f92c343665ad0995fb49b721dca25bb8297a9",
+      "construction": "Restriction of <3,7,28> from 420 products by removing 3 columns",
+      "note": "Exact over Z[1/210] with input order preserved. Least common denominator 1512000.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/eb74a9eac0029d9fd395c8821b28e8983b54ef50/schemes/3x7x25_m390_Q.json"
+      }
+    },
+    {
+      "path": "schemes/3x7x26_m401_Q.json",
+      "format": [3, 7, 26],
+      "rank": 401,
+      "class": "Q",
+      "sha256": "2983876c7cdcdc0a101c0d15ba2356a75557e6033576f8086f92ca5d83277339",
+      "construction": "Restriction of <3,7,28> from 420 products by removing 2 columns",
+      "note": "Exact over Z[1/210] with input order preserved. Least common denominator 1512000.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/eb74a9eac0029d9fd395c8821b28e8983b54ef50/schemes/3x7x26_m401_Q.json"
+      }
+    },
+    {
+      "path": "schemes/3x7x27_m411_Q.json",
+      "format": [3, 7, 27],
+      "rank": 411,
+      "class": "Q",
+      "sha256": "6ef368584b23becedc7a1843165a6a222f9c70d48da3ae16bc621a9827d79961",
+      "construction": "Restriction of <3,7,28> from 420 products by removing 1 column",
+      "note": "Exact over Z[1/210] with input order preserved. Least common denominator 1512000.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/eb74a9eac0029d9fd395c8821b28e8983b54ef50/schemes/3x7x27_m411_Q.json"
+      }
+    },
+    {
+      "path": "schemes/3x7x28_m420_Q.json",
+      "format": [3, 7, 28],
+      "rank": 420,
+      "class": "Q",
+      "sha256": "4dc95ba4fae65969d1c76e35bfe826d0c3b4f6d26b66632b3335bf382ddb49ca",
+      "construction": "Interpolation of type (1,2,6) with 252 + 168 products",
+      "note": "Exact over Z[1/210] with input order preserved. Least common denominator 1512000.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/eb74a9eac0029d9fd395c8821b28e8983b54ef50/schemes/3x7x28_m420_Q.json"
+      }
+    },
+    {
+      "path": "schemes/3x8x31_m552_Q.json",
+      "format": [3, 8, 31],
+      "rank": 552,
+      "class": "Q",
+      "sha256": "3e6ec35ee290f5736b1b6183a7fbf798dfb2d674a962f448001c22064336ac1e",
+      "construction": "Restriction of <3,8,36> from 612 products by removing 5 columns",
+      "note": "Exact over Z[1/210] with input order preserved. Least common denominator 21168000.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/eb74a9eac0029d9fd395c8821b28e8983b54ef50/schemes/3x8x31_m552_Q.json"
+      }
+    },
+    {
+      "path": "schemes/3x8x32_m566_Q.json",
+      "format": [3, 8, 32],
+      "rank": 566,
+      "class": "Q",
+      "sha256": "eaf9c58606f711510ea53a41c983695a61f812ef21ea693e4c9e412c1f04544b",
+      "construction": "Restriction of <3,8,36> from 612 products by removing 4 columns",
+      "note": "Exact over Z[1/210] with input order preserved. Least common denominator 21168000.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/eb74a9eac0029d9fd395c8821b28e8983b54ef50/schemes/3x8x32_m566_Q.json"
+      }
+    },
+    {
+      "path": "schemes/4x5x32_m463_Q.json",
+      "format": [4, 5, 32],
+      "rank": 463,
+      "class": "Q",
+      "sha256": "dbee00682a5f4d4d7a3e747a8da1b5414308a264471e7eb2c5b1597fad10a59b",
+      "construction": "Restriction of <4,5,35> from 490 products by removing 3 columns",
+      "note": "Exact over Z[1/30] with input order preserved. Least common denominator 259200.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/eb74a9eac0029d9fd395c8821b28e8983b54ef50/schemes/4x5x32_m463_Q.json"
+      }
+    },
+    {
+      "path": "schemes/6x6x6_m151_Q.json",
+      "format": [6, 6, 6],
+      "rank": 151,
+      "class": "Q",
+      "sha256": "f3d673b529d42c8e3033153a964a191d6967219e14ca636113482b85d8af8eee",
+      "construction": "Interpolation of type (2,2,2) with 90 + 60 + 1 products",
+      "note": "Exact over Z[1/6] with input order preserved. Least common denominator 216.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/eb74a9eac0029d9fd395c8821b28e8983b54ef50/schemes/6x6x6_m151_Q.json"
+      }
+    },
+    {
+      "path": "schemes/6x10x10_m395_Q.json",
+      "format": [6, 10, 10],
+      "rank": 395,
+      "class": "Q",
+      "sha256": "28de8d5d3c41bdde4ab04d7ddd87d2023db8e863d23116104f1f8492b30dc7d9",
+      "construction": "Interpolation of type (2,2,3) with 210 + 180 + 5 products",
+      "note": "Exact over Z[1/30] with input order preserved. Least common denominator 8640.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/eb74a9eac0029d9fd395c8821b28e8983b54ef50/schemes/6x10x10_m395_Q.json"
+      }
+    },
+    {
+      "path": "schemes/6x15x15_m855_Q.json",
+      "format": [6, 15, 15],
+      "rank": 855,
+      "class": "Q",
+      "sha256": "54fc5ae7fd3d28dca354a6c82fdb23af7d82da9f9a2157d7e8c4c597e0f062ef",
+      "construction": "Interpolation of type (2,2,4) with 420 + 420 + 15 products",
+      "note": "Exact over Z[1/30] with input order preserved. Least common denominator 1036800.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/eb74a9eac0029d9fd395c8821b28e8983b54ef50/schemes/6x15x15_m855_Q.json"
+      }
+    },
+    {
+      "path": "schemes/10x10x20_m1220_Q.json",
+      "format": [10, 10, 20],
+      "rank": 1220,
+      "class": "Q",
+      "sha256": "89880a717755620f0288abaff06d6ce4772ccfab61e061b48bc15a72552462b5",
+      "construction": "Interpolation of type (2,3,3) with 560 + 630 + 30 products",
+      "note": "Exact over Z[1/30] with input order preserved. Least common denominator 1036800.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/eb74a9eac0029d9fd395c8821b28e8983b54ef50/schemes/10x10x20_m1220_Q.json"
       }
     }
   ]

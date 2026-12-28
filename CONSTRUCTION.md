@@ -54,11 +54,11 @@ There are $48+12\cdot2=72$ products. The explicit weights are sufficient to chec
 
 **Symbolic check.** The coefficients of $U,V,4W$ have integer Laurent coefficients and powers in $\{-1,0,1\}$. The program accumulates all seven possible powers from $-3$ through $3$ in each coordinate of four times the resulting tensor. It checks that only the degree-zero part remains and equals four times the multiplication tensor. This proves the family identity. In a ring with invertible 2, the parameter can be any central unit. In particular, $t=1$ needs no further hypothesis.
 
-**Independent check of both encodings.** The standalone verifier parses each row of each file without using the sign matrices, weights, or block construction. The output index for $W_{pq}$ is $pn+q$ in text and $qm+p$ in MMC JSON, with zero-based indices. If $D$ is the largest denominator in that file, all coefficients become integers after scaling each factor by $D$. It accumulates the left side below and subtracts the right side.
+**Independent check of both encodings.** The standalone verifier parses each row of each file without using the sign matrices, weights, or block construction. The output index for $W_{pq}$ is $pn+q$ in text and $qm+p$ in MMC JSON, with zero-based indices. Let $D_U,D_V,D_W$ be the least common denominators of the U, V and W coefficients respectively. The verifier scales each factor by its own denominator, accumulates the left side below and subtracts the right side.
 
 $$
-\sum_h (D U_{h,ij})(D V_{h,kl})(D W_{h,pq})
-=D^3\delta_{jk}\delta_{ip}\delta_{lq}.
+\sum_h (D_U U_{h,ij})(D_V V_{h,kl})(D_W W_{h,pq})
+=D_U D_V D_W\delta_{jk}\delta_{ip}\delta_{lq}.
 $$
 
 It checks every residual, including all coordinates whose target is zero. This proves correctness for arbitrary inputs by bilinearity. No products of entries are commuted.
