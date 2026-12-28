@@ -1,7 +1,7 @@
-"""Reproduce the 17 cyclic schemes, six column restrictions and three sums.
+"""Reproduce the 24 cyclic schemes, six column restrictions and three sums.
 
 Run with Python 3.10+ and the standard library. The default compares all
-78 files with the release. Use --out DIR to write a separate copy.
+99 files with the release. Use --out DIR to write a separate copy.
 The definitions and coordinate convention are in CYCLIC.md.
 """
 import argparse
@@ -16,6 +16,9 @@ PARAMETERS = (
     (7, 14, 14), (8, 8, 8), (8, 16, 16), (9, 9, 9),
     (10, 10, 10), (11, 11, 11), (12, 12, 12), (14, 14, 14),
     (15, 15, 15),
+    # Seven rectangular products with 2K > 32.
+    (4, 7, 28), (5, 6, 30), (5, 7, 35), (5, 8, 40),
+    (6, 7, 42), (6, 8, 24), (7, 8, 56),
 )
 RESTRICT = {(4, 12, 12), (4, 16, 16), (6, 12, 12),
             (8, 8, 8), (12, 12, 12), (14, 14, 14)}

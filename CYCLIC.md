@@ -1,6 +1,6 @@
 # Cyclic schemes for rectangular matrix products
 
-The [generator](construction/cyclic.py) uses one formula for 17 parameter triples. The [verifier](verify.py) independently checks the finite coefficient identities for those triples, six restrictions and three sums. The verification establishes the listed upper bounds. A proof for arbitrary parameters remains open here.
+The [generator](construction/cyclic.py) uses one formula for 24 parameter triples, including [seven cases with 2K > 32](README.md#seven-larger-cyclic-schemes). The [verifier](verify.py) independently checks the finite coefficient identities for those triples, six restrictions and three sums. The verification establishes the listed upper bounds. The scope here is finite. A general proof for arbitrary parameters is outside this release.
 
 ## Coordinates
 
@@ -42,7 +42,9 @@ $$
 
 Use the coefficient matrix of $W(D)$ in the original coordinates of D as the output weight for the product $U(A)V(B)$. Eliminating a final row whose entries sum with the other rows to zero subtracts its coefficient vector from each retained row. This is the last operation of `prefix_form` in the generator.
 
-There are $K(NM-2)$ terms. For example, $(N,M,K)=(4,8,8)$ gives ⟨3,7,16⟩ in $8(32-2)=240$ products. With $(7,7,7)$ the same construction gives ⟨6,6,14⟩ in $7(49-2)=329$. The 17 exported schemes use only −1, 0 and 1.
+There are $K(NM-2)$ terms. For example, $(N,M,K)=(4,8,8)$ gives ⟨3,7,16⟩ in $8(32-2)=240$ products. With $(7,7,7)$ the same construction gives ⟨6,6,14⟩ in $7(49-2)=329$. For ⟨6,7,112⟩, the cycle has length lcm(7,8) = 56, giving 56 × (7 × 8 − 2) = 3024 products. All 24 direct cyclic schemes use only −1, 0 and 1.
+
+The earlier [generator](https://github.com/compxed/fmm-4x4x6/blob/4d4f0a020d78651b8e0ef7459f6dda7f65521470/construction/cyclic.py) already implements the formula. The seven larger instances now have explicit coefficients and independent checks of all 41,596,480 Brent equations per encoding. Run `python3 verify.py --large` from the repository root.
 
 ## Six restrictions
 

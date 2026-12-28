@@ -36,6 +36,43 @@ Copyright (c) 2025 Andrew Perminov. The [MIT licence and notice](construction/se
 
 The [coefficient commit](https://github.com/compxed/fmm-4x4x6/commit/beedd68b838be924248d0e2b0c7611bb7b0bd9f6) contains the 17 cyclic schemes, six column restrictions and three revised sums. The [generator](construction/cyclic.py) uses the rectangular construction for the equal and unequal parameter cases. The claims here cover the listed finite instances. See [construction details](CYCLIC.md).
 
+The construction was inspired by the common cyclic structure of Perminov's ⟨4,4,10⟩ and ⟨5,5,12⟩ schemes with 115 and 204 products. See [Perminov's table](https://github.com/dronperminov/FastMatrixMultiplication/blob/acc86862eef69fc63df4fdbf93be3dc3d5bf0b0c/docs/ranks.md) and his papers [2603.02398](https://arxiv.org/abs/2603.02398) and [2606.02480](https://arxiv.org/abs/2606.02480).
+
+## Seven larger formats
+
+The [previous generator](https://github.com/compxed/fmm-4x4x6/blob/4d4f0a020d78651b8e0ef7459f6dda7f65521470/construction/cyclic.py) already accepts all seven parameter triples. The [new coefficient files](https://github.com/compxed/fmm-4x4x6/commit/7033db4976a705979f76fdd7bc53fcfa87bd6f00) make these finite instances directly checkable. The MMC index records their discovery status as `unknown`.
+
+The search on 28 December 2026 found no independent publication giving an equal or smaller product count for any of the seven formats in the exact, order-preserving bilinear model over ℚ. It included permutations of the dimensions. The search was limited to the public sources examined and does not establish priority. A bound for commuting inputs, a border rank or an asymptotic exponent alone does not give such a scheme.
+
+The Lille digest and the [main MMC tables](https://github.com/solven-eu/matmulcatalog/tree/73860ff57aad086463310d25fcd7cefd36b3f1ff/docs/catalog) stop at dimension 32. Other checks included MMC's [cited bounds](https://github.com/solven-eu/matmulcatalog/blob/73860ff57aad086463310d25fcd7cefd36b3f1ff/docs/cited-bounds.json) and [upstream rank lists](https://github.com/solven-eu/matmulcatalog/blob/73860ff57aad086463310d25fcd7cefd36b3f1ff/references/catalogs/upstream-repo-ranks.json), [Orly](https://github.com/avivorly/matmul-explicit-schemes/tree/5409bc96ac7af970e59cacd66c7bc1a17c6e843f), [Sidebottom](https://github.com/gsidebottom/mat_mul/tree/a39a5b6cb900de9a6f461277a1b99b5418b37bcd) and Perminov. Literature searches used titles and available abstracts from arXiv, Crossref, DataCite and Semantic Scholar. Selected full texts included the two Perminov papers, the [MMC paper](https://arxiv.org/abs/2606.13408), [Vermeylen et al. on cyclic symmetry](https://doi.org/10.3390/math13193064) and [Kauers and Moosbauer on formats with a dimension of six](https://arxiv.org/abs/2306.00882).
+
+### Explicit comparisons
+
+These are examples of costs calculated from other constructions. Each sum splits the last dimension into the indicated widths. The totals are calculated here and have no status as previous published records.
+
+| Format | Comparison construction | Calculated products | Cyclic products |
+|---|---|---:|---:|
+| ⟨3,6,56⟩ | Twice the sum of widths [7](https://fmm.univ-lille.fr/3x6x7.html) and [21](schemes/3x6x21_273.txt) | 2 × (94 + 273) = 734 | 728 |
+| ⟨4,5,60⟩ | Widths [25](https://fmm.univ-lille.fr/4x5x25.html) and 35, interpolation type (1,3,4) for the latter | 365 + 490 = 855 | 840 |
+| ⟨4,6,70⟩ | Widths [14](https://fmm.univ-lille.fr/4x6x14.html) and 56, interpolation type (1,3,5) for the latter | 245 + 924 = 1169 | 1155 |
+| ⟨4,7,80⟩ | Restrict interpolation type (1,3,6) from 84 to 80 columns | 1596 − 46 = 1550 | 1520 |
+| ⟨5,6,84⟩ | Seven blocks of width [12](https://fmm.univ-lille.fr/5x6x12.html) | 7 × 250 = 1750 | 1680 |
+| ⟨5,7,48⟩ | Two blocks of width [24](https://github.com/solven-eu/matmulcatalog/blob/73860ff57aad086463310d25fcd7cefd36b3f1ff/docs/catalog/d24.json) | 2 × 582 = 1164 | 1104 |
+| ⟨6,7,112⟩ | Three blocks of width [24](https://github.com/gsidebottom/mat_mul/blob/a39a5b6cb900de9a6f461277a1b99b5418b37bcd/oblique/6x7x24_668_rational/6x7x24_m668_Q.json.gz), then [28](https://fmm.univ-lille.fr/6x7x28.html) and [12](https://fmm.univ-lille.fr/6x7x12.html) | 3 × 668 + 789 + 336 = 3129 | 3024 |
+
+To reproduce the three [interpolation](INTERPOLATION.md) counts in this table, run the following from the repository root.
+
+```sh
+PYTHONPATH=construction python3 - <<'PY'
+from interpolation import parent, restrict
+for t in (4, 5, 6):
+    s = parent(1, 3, t)
+    if t == 6:
+        s = restrict(s, 4)
+    print((s.m, s.k, s.n), len(s.terms))
+PY
+```
+
 ## Interpolation schemes
 
 The [earlier release](https://github.com/compxed/fmm-4x4x6/tree/a5a114fffe1da04ad22b81cd571095a23bf9050e) contained 15 interpolation schemes and restrictions. Three are superseded in the active index by the sums with 381, 397 and 550 products. The other [12](README.md#interpolation) retain their original files and [publication commit](https://github.com/compxed/fmm-4x4x6/commit/eb74a9eac0029d9fd395c8821b28e8983b54ef50). The [derivation](INTERPOLATION.md) explains the identity, the coefficient convention and the column restrictions.

@@ -4,6 +4,7 @@
     python3 verify.py schemes/*.json        # only MMC dense rows
     python3 verify.py --interpolation       # only the 12 interpolation and restriction schemes
     python3 verify.py --cyclic              # cyclic schemes, restrictions and revised sums
+    python3 verify.py --large               # seven cyclic schemes with n > 32
     python3 verify.py --seeds               # also check the five auxiliary schemes
     python3 verify.py schemes/4x4x6_72.txt  # one or more named files
 
@@ -37,13 +38,18 @@ INTERPOLATION = {
     (6, 15, 15, 855): 1036800,
     (10, 10, 20, 1220): 1036800,
 }
+LARGE = (
+    (3, 6, 56, 728), (4, 5, 60, 840), (4, 6, 70, 1155),
+    (4, 7, 80, 1520), (5, 6, 84, 1680), (5, 7, 48, 1104),
+    (6, 7, 112, 3024),
+)
 CYCLIC_BASE = (
     (3, 5, 24, 264), (3, 7, 16, 240), (3, 11, 24, 552), (3, 15, 32, 992),
     (4, 9, 20, 480), (4, 14, 30, 1095), (5, 11, 24, 840), (6, 6, 14, 329),
     (6, 13, 28, 1344), (7, 7, 16, 496), (7, 15, 32, 2016), (8, 8, 18, 711),
     (9, 9, 20, 980), (10, 10, 22, 1309), (11, 11, 24, 1704),
     (13, 13, 28, 2716), (14, 14, 30, 3345),
-)
+) + LARGE
 COLUMN_CUTS = (
     (3, 11, 23, 549), (3, 15, 31, 989), (5, 11, 23, 837),
     (7, 7, 15, 493), (11, 11, 23, 1701), (13, 13, 27, 2713),
@@ -230,14 +236,16 @@ def main():
     parser.add_argument("files", nargs="*", type=Path)
     parser.add_argument("--seeds", action="store_true", help="also check input schemes")
     group = parser.add_mutually_exclusive_group()
-    group.add_argument("--interpolation", action="store_true",
+    group.add_argument("--interpolation", dest="group", action="store_const", const=INTERPOLATION,
                        help="check the 12 interpolation and restriction schemes")
-    group.add_argument("--cyclic", action="store_true",
-                       help="check 17 cyclic schemes, 6 cuts and 3 sums")
+    group.add_argument("--cyclic", dest="group", action="store_const", const=CYCLIC,
+                       help="check 24 cyclic schemes, 6 cuts and 3 sums")
+    group.add_argument("--large", dest="group", action="store_const", const=LARGE,
+                       help="check the seven cyclic schemes with final dimension above 32")
     args = parser.parse_args()
-    if (args.interpolation or args.cyclic) and (args.files or args.seeds):
+    if args.group and (args.files or args.seeds):
         parser.error("group options select their own files")
-    specs = INTERPOLATION if args.interpolation else CYCLIC if args.cyclic else BOUNDS
+    specs = args.group or BOUNDS
     known = {}
     files = []
     for spec in specs:

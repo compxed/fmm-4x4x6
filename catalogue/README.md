@@ -1,12 +1,14 @@
 # Proposed Lille catalogue updates
 
-[All 41 Maple tensors](maple/) · [Coefficient tables](../README.md) · [Verification](../README.md#verification)
+[All 48 Maple tensors](maple/) · [Coefficient tables](../README.md) · [Verification](../README.md#verification)
+
+The [seven larger formats](../README.md#seven-larger-cyclic-schemes) have Maple files here. They fall outside the digest's dimension range. The patches cover the 41 formats that have existing entries.
 
 The patches update rank bounds and exponents in the [16 December 2026 digest](https://github.com/sedoglavic/fmm_digest/blob/292ac448da19ffbcaa4df8a9a425dc78834e2d5a/fmm_sota.json). Each patch applies to that original snapshot. Use [all.patch](all.patch) for the full set, or select a smaller patch to review a single group.
 
 | Patch | Formats |
 |---|---:|
-| [All current bounds](all.patch) | 41 |
+| [All bounds in the digest range](all.patch) | 41 |
 | [Cyclic schemes, restrictions and three revised sums](cyclic.patch) | 26 |
 | [Interpolation schemes and restrictions](interpolation.patch) | 12 |
 | [Triangle construction and its two sums](fmm_digest.patch) | 3 |

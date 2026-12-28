@@ -1,9 +1,9 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "Exact matrix multiplication schemes for 41 formats",
+  "name": "Exact matrix multiplication schemes for 48 formats",
   "authors": ["Bartosz Paprzycki"],
   "licence": "none",
-  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 41 formats, 2026, https://github.com/compxed/fmm-4x4x6",
+  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 48 formats, 2026, https://github.com/compxed/fmm-4x4x6",
   "layout": "dense-rows",
   "c_order": "column-major",
   "schemes": [
@@ -603,6 +603,104 @@
       "contribution": {
         "published": "2026-12-28",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/3x8x31_m550_Q.json"
+      }
+    },
+    {
+      "path": "schemes/3x6x56_m728_ZT.json",
+      "format": [3, 6, 56],
+      "rank": 728,
+      "class": "ZT",
+      "sha256": "85db7040dcb4cda1c32c40fa9591bf469c19e28b6ad0cabf0288cc181c9cb886",
+      "construction": "Cyclic scheme with N=4, M=7, K=28 and K(NM-2) products",
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/7033db4976a705979f76fdd7bc53fcfa87bd6f00/schemes/3x6x56_m728_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/4x5x60_m840_ZT.json",
+      "format": [4, 5, 60],
+      "rank": 840,
+      "class": "ZT",
+      "sha256": "8df7eab344f618d16c8db3298e67128b502c4c5c8558e31d3439d8396dfccf92",
+      "construction": "Cyclic scheme with N=5, M=6, K=30 and K(NM-2) products",
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/7033db4976a705979f76fdd7bc53fcfa87bd6f00/schemes/4x5x60_m840_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/4x6x70_m1155_ZT.json",
+      "format": [4, 6, 70],
+      "rank": 1155,
+      "class": "ZT",
+      "sha256": "ea1a409b20b6045241c863b1b198aec5a0d6c0094943d731a385f68ed6732e09",
+      "construction": "Cyclic scheme with N=5, M=7, K=35 and K(NM-2) products",
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/7033db4976a705979f76fdd7bc53fcfa87bd6f00/schemes/4x6x70_m1155_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/4x7x80_m1520_ZT.json",
+      "format": [4, 7, 80],
+      "rank": 1520,
+      "class": "ZT",
+      "sha256": "8381de4940473cb4dbb272de12f3e43fbe9d61b04c827752b7a1a40b8a378688",
+      "construction": "Cyclic scheme with N=5, M=8, K=40 and K(NM-2) products",
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/7033db4976a705979f76fdd7bc53fcfa87bd6f00/schemes/4x7x80_m1520_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/5x6x84_m1680_ZT.json",
+      "format": [5, 6, 84],
+      "rank": 1680,
+      "class": "ZT",
+      "sha256": "1d20ff2885ba299f5beebb26500b01d7e7f85d0bd09be54c784ab235583cd333",
+      "construction": "Cyclic scheme with N=6, M=7, K=42 and K(NM-2) products",
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/7033db4976a705979f76fdd7bc53fcfa87bd6f00/schemes/5x6x84_m1680_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/5x7x48_m1104_ZT.json",
+      "format": [5, 7, 48],
+      "rank": 1104,
+      "class": "ZT",
+      "sha256": "cfb9646b5726b87afa28cd0929275264e122c84a7c685ee94cdedf6f67c51012",
+      "construction": "Cyclic scheme with N=6, M=8, K=24 and K(NM-2) products",
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/7033db4976a705979f76fdd7bc53fcfa87bd6f00/schemes/5x7x48_m1104_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/6x7x112_m3024_ZT.json",
+      "format": [6, 7, 112],
+      "rank": 3024,
+      "class": "ZT",
+      "sha256": "d9463c181713ee83bfeca38a154993d40e03d9f0052a6746514ce7ef45d911b7",
+      "construction": "Cyclic scheme with N=7, M=8, K=56 and K(NM-2) products",
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/7033db4976a705979f76fdd7bc53fcfa87bd6f00/schemes/6x7x112_m3024_ZT.json"
       }
     }
   ]
