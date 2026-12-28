@@ -34,6 +34,17 @@ Copyright (c) 2025 Andrew Perminov. The [MIT licence and notice](construction/se
 
 The sum for ⟨3,8,31⟩ uses [Aviv Orly’s 250-product scheme for ⟨3,8,14⟩](https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r18/3x8x14-r250.json) from *matmul-explicit-schemes*, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([source licence](https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/LICENSE)). The [local copy](construction/seeds/3x8x14_250.txt) expands the sparse arrays, converts W to row-major order and preserves the order of the 250 terms. The combined scheme pads V and W with 17 leading zero columns for these terms and appends them after 298 terms for ⟨3,8,17⟩. The source JSON has SHA-256 `422acddbba348899693bbbb4d13c2370350d9a929d1ef2cd71cbdbff7ed3e0b9`.
 
+## The 82-product grid and its consequences
+
+The [Lille page for ⟨3,4,9⟩](https://fmm.univ-lille.fr/3x4x9.html) lists 83 products from 29 + 54. The [MMC comparison](https://github.com/solven-eu/matmulcatalog/blob/73860ff57aad086463310d25fcd7cefd36b3f1ff/docs/catalog/d09.json) and Perminov's papers [2511.20317](https://arxiv.org/abs/2511.20317) and [2603.02398](https://arxiv.org/abs/2603.02398) also give 83 over ℚ. The grid construction was inspired by the layout of [Smirnov's 104-product scheme for ⟨4,4,9⟩](https://fmm.univ-lille.fr/4x4x9.html). The 82-product scheme uses its own frames and mixed terms.
+
+The five consequences use permutations of index spaces, concatenation and tensor products. They reuse the [40-product scheme from Perminov's collection](construction/seeds/3x3x6_40.txt) described above, the [273-product interpolation scheme](schemes/3x6x21_273.txt) and the [480-product cyclic scheme](schemes/4x9x20_480.txt). For ⟨9,26,27⟩ the last two inner coordinates use [MMC's 360-product construction](https://github.com/solven-eu/matmulcatalog_schemes/blob/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/derived/section27/2x9x27-r360-derived-029cf8a.json). Its two inputs are from Aviv Orly, *matmul-explicit-schemes*, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([licence](https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/LICENSE)).
+
+- [⟨2,9,11⟩, 147 products](https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r12/2x9x11-r147.json) · [local text](construction/seeds/2x9x11_147.txt)
+- [⟨2,9,16⟩, 213 products](https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r12/2x9x16-r213.json) · [local text](construction/seeds/2x9x16_213.txt)
+
+The source JSON hashes match the two SHA-256 values in MMC's construction. The local copies expand the sparse rows and convert W to row-major order. The sum pads V and W to a common width of 27. The resulting ⟨2,9,27⟩ tensor is permuted to ⟨9,2,27⟩ and joined to ⟨9,24,27⟩ along the inner dimension. This gives 3280 + 147 + 213 = 3640.
+
 ## Cyclic schemes
 
 The [coefficient commit](https://github.com/compxed/fmm-4x4x6/commit/beedd68b838be924248d0e2b0c7611bb7b0bd9f6) contains the 17 cyclic schemes, six column restrictions and three revised sums. The [generator](construction/cyclic.py) uses the rectangular construction for the equal and unequal parameter cases. The claims here cover the listed finite instances. See [construction details](CYCLIC.md).
