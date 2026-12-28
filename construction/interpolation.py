@@ -1,7 +1,7 @@
-"""Reproduce the 15 interpolation and restriction schemes.
+"""Reproduce the 12 interpolation and restriction schemes.
 
 Run with Python 3.10+ and the standard library. The default compares all
-45 files with the repository. Use --out DIR to write a separate copy.
+36 files with the repository. Use --out DIR to write a separate copy.
 The notation follows INTERPOLATION.md. No stored factors are inputs.
 """
 import argparse
@@ -11,17 +11,16 @@ from itertools import combinations
 from math import comb, factorial, gcd, lcm, prod
 from pathlib import Path
 
-from build import Scheme, encode, encode_mmc
+from build import Scheme, export
 
-ROOT = Path(__file__).resolve().parents[1]
 # (r,s,t): {number of columns removed: number of surviving products}.
 # Zero indicates that the full parent is also part of the release.
 TARGETS = {
     (1, 2, 3): {0: 90},
     (1, 2, 4): {0: 165},
     (1, 2, 5): {0: 273, 1: 265},
-    (1, 2, 6): {0: 420, 1: 411, 2: 401, 3: 390},
-    (1, 2, 7): {4: 566, 5: 552},
+    (1, 2, 6): {0: 420, 1: 411},
+    (1, 2, 7): {4: 566},
     (1, 3, 4): {3: 463},
     (2, 2, 2): {0: 151},
     (2, 2, 3): {0: 395},
@@ -186,29 +185,6 @@ def restrict(scheme, d):
     return Scheme(scheme.m, scheme.k, width, terms)
 
 
-def maple(scheme):
-    m, k, n = scheme.m, scheme.k, scheme.n
-
-    def matrix(a, b, values):
-        rows = [",".join(map(str, values[i:i+b])) for i in range(0, len(values), b)]
-        return f"Matrix({a}, {b}, [[" + "],[".join(rows) + "]])"
-
-    lines = []
-    for label, a, b in (("A", m, k), ("B", k, n), ("C", n, m)):
-        symbols = [f"{label}_{i+1}_{j+1}" for i in range(a) for j in range(b)]
-        lines.append(label + ":=" + matrix(a, b, symbols) + ":")
-    terms = []
-    for u, v, w in scheme.terms:
-        wt = [w[i*n+j] for j in range(n) for i in range(m)]
-        factors = matrix(m, k, u), matrix(k, n, v), matrix(n, m, wt)
-        terms.append("Triad([" + ", ".join(factors) + "])")
-    lines.append("Tensor:=TriadSet([" + ", ".join(terms) + "]):")
-    lines.append("map(expand,A.B-add(LinearAlgebra:-Trace(LinearAlgebra:-Transpose(op([1,i,1,1],Tensor)).A)"
-                 "*LinearAlgebra:-Trace(LinearAlgebra:-Transpose(op([1,i,1,2],Tensor)).B)"
-                 f"*LinearAlgebra:-Transpose(op([1,i,1,3],Tensor)),i=1..{len(terms)}));")
-    return ("\n".join(lines)+"\n").encode("ascii")
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, help="write coefficients into this directory")
@@ -220,17 +196,7 @@ def main():
             s = restrict(full, d) if d else full
             if len(s.terms) != rank:
                 raise ValueError(f"{triple} with d={d} gave {len(s.terms)} products")
-            stem = f"{s.m}x{s.k}x{s.n}_rank{rank}_tensor.mpl"
-            for rel, data in [(Path("schemes") / s.name, encode(s)),
-                              (Path("schemes") / s.mmc_name, encode_mmc(s)),
-                              (Path("catalogue/maple") / stem, maple(s))]:
-                if args.out:
-                    path = args.out / rel
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    path.write_bytes(data)
-                elif (ROOT / rel).read_bytes() != data:
-                    raise SystemExit(f"File differs: {rel}")
-                count += 1
+            count += export(s, args.out)
             print(f"{s.m}x{s.k}x{s.n}  {rank} products  TXT JSON Maple", flush=True)
     print("Wrote" if args.out else "Reproduced byte for byte:", count, "files")
 

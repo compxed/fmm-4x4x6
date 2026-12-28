@@ -1,44 +1,65 @@
-# Exact matrix multiplication schemes for 18 formats
+# Exact matrix multiplication schemes for 41 formats
 
-This repository gives complete rational coefficients, reproducible constructions and an [independent verifier](verify.py). The format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Each product multiplies a linear form in the first input by one in the second, in that order. The counts exclude additions and multiplication by fixed scalars.
+This repository gives complete coefficients and an [independent verifier](verify.py) for 41 bilinear matrix multiplication schemes. Each scheme preserves the order of the two inputs, so it also works on matrix blocks. The format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Counts include products of input forms and exclude additions and scalar multiplications by constants.
 
-**15 interpolation schemes and restrictions** include 151 products for ⟨6,6,6⟩, 420 for ⟨3,7,28⟩ and 1220 for ⟨10,10,20⟩. The [earlier three schemes](#three-schemes-from-the-triangle-construction) start from 72 products for ⟨4,4,6⟩. All counts are tensor rank upper bounds. The comparisons below do not establish priority or optimality.
+[MMC index](matmulcatalog-index.json) · [JSON and text files](schemes/) · [Maple tensors and Lille patches](catalogue/) · [Verification](#verification) · [Sources](SOURCES.md)
 
-[MMC index](matmulcatalog-index.json) · [JSON and plain text](schemes/) · [Lille tensors](catalogue/maple/) · [Lille patches](catalogue/) · [Sources](SOURCES.md)
+**28 December 2026.** This update adds [17 cyclic schemes](#cyclic-schemes) and [six column restrictions](#column-restrictions), and lowers three earlier bounds. The [12 interpolation schemes](#interpolation) include 151 products for ⟨6,6,6⟩. The [three triangle schemes](#triangle-construction) start from 72 products for ⟨4,4,6⟩.
 
-## Verify the coefficients
+## Three revised bounds
 
-Run at the repository root with Python 3.10 or later. These commands use only the standard library and require no network access.
+The [earlier release](https://github.com/compxed/fmm-4x4x6/tree/a5a114fffe1da04ad22b81cd571095a23bf9050e) used interpolation for these three formats. Each new scheme combines a cyclic scheme with [published building blocks](SOURCES.md#auxiliary-schemes). See [how the blocks fit together](CYCLIC.md#three-sums).
 
-```sh
-python3 verify.py --interpolation
-python3 verify.py schemes/*.json
-python3 verify.py
-```
+| Format | Lille | MMC | Earlier here | Now | Products | Coefficients |
+|---|---:|---:|---:|---:|---|---|
+| ⟨3,7,25⟩ | 391 | 391 | 390 | **381** | 240 + 141 | [JSON](schemes/3x7x25_m381_ZT.json) · [TXT](schemes/3x7x25_381.txt) · [Maple](catalogue/maple/3x7x25_rank381_tensor.mpl) |
+| ⟨3,7,26⟩ | 406 | 406 | 401 | **397** | 240 + (40 + 54) + 63 | [JSON](schemes/3x7x26_m397_Q.json) · [TXT](schemes/3x7x26_397.txt) · [Maple](catalogue/maple/3x7x26_rank397_tensor.mpl) |
+| ⟨3,8,31⟩ | 554 | 553 | 552 | **550** | (4 × 40 + 264) + 2 × 63 | [JSON](schemes/3x8x31_m550_Q.json) · [TXT](schemes/3x8x31_550.txt) · [Maple](catalogue/maple/3x8x31_rank550_tensor.mpl) |
 
-| Selection | Files | Exact coefficient checks |
-|---|---:|---:|
-| 15 interpolation schemes and restrictions in TXT, MMC JSON and Maple | 45 | 28,081,797 |
-| All 18 MMC JSON files | 18 | 9,608,407 |
-| All published encodings of the 18 schemes | 51 | 28,577,413 |
+The 381-product scheme uses only −1, 0 and 1. The other two work over ℤ[1/2] and have least common denominator 8.
 
-The first selection checks **9,360,599 Brent equations per encoding**. For each basis matrix A = Eᵢⱼ, the verifier checks that the induced map from B to C copies row j of B into row i of C and sets all other rows to zero. It clears denominators separately in the three factors and compares every coefficient using arbitrary-precision integers. It imports no construction code and reads neither the index nor a second encoding as an oracle. A malformed file or failed identity gives a nonzero exit status.
+All comparisons use the [Lille website](https://fmm.univ-lille.fr/) read on 28 December 2026 and [MMC](https://github.com/solven-eu/matmulcatalog/tree/73860ff57aad086463310d25fcd7cefd36b3f1ff/docs/catalog) filtered to verified exact noncommutative schemes over ℚ. These values are upper bounds. The comparisons do not establish priority or optimality. See [the precise selection and dates](SOURCES.md#comparison-snapshots).
 
-```sh
-python3 verify.py schemes/6x6x6_m151_Q.json
-python3 verify.py schemes/4x4x6_72.txt
-python3 verify.py --seeds
-python3 -m unittest discover -s tests -v
-sha256sum --check SHA256SUMS
-```
+## Cyclic schemes
 
-The `--seeds` option includes the 115-product auxiliary scheme. The tests compare the encodings coefficient by coefficient, validate the index, exercise noncommuting 2 × 2 blocks and check rejection of corrupted inputs. Maple files are parsed as data. No Maple installation was used for these checks.
+For each listed triple (N,M,K), K is divisible by N and M. The [construction](CYCLIC.md) uses K cuts, each with NM − 2 products, for ⟨N−1,M−1,2K⟩. All 17 schemes have coefficients in {−1,0,1} and work over any associative ring.
 
-## Fifteen schemes from interpolation
+| Format | Lille | MMC | Here | (N,M,K) | Coefficients |
+|---|---:|---:|---:|---|---|
+| ⟨3,5,24⟩ | 268 | 268 | **264** | (4,6,12) | [JSON](schemes/3x5x24_m264_ZT.json) · [TXT](schemes/3x5x24_264.txt) · [Maple](catalogue/maple/3x5x24_rank264_tensor.mpl) |
+| ⟨3,7,16⟩ | 251 | 250 | **240** | (4,8,8) | [JSON](schemes/3x7x16_m240_ZT.json) · [TXT](schemes/3x7x16_240.txt) · [Maple](catalogue/maple/3x7x16_rank240_tensor.mpl) |
+| ⟨3,11,24⟩ | 588 | 588 | **552** | (4,12,12) | [JSON](schemes/3x11x24_m552_ZT.json) · [TXT](schemes/3x11x24_552.txt) · [Maple](catalogue/maple/3x11x24_rank552_tensor.mpl) |
+| ⟨3,15,32⟩ | 1068 | 1053 | **992** | (4,16,16) | [JSON](schemes/3x15x32_m992_ZT.json) · [TXT](schemes/3x15x32_992.txt) · [Maple](catalogue/maple/3x15x32_rank992_tensor.mpl) |
+| ⟨4,9,20⟩ | 500 | 494 | **480** | (5,10,10) | [JSON](schemes/4x9x20_m480_ZT.json) · [TXT](schemes/4x9x20_480.txt) · [Maple](catalogue/maple/4x9x20_rank480_tensor.mpl) |
+| ⟨4,14,30⟩ | 1114 | 1102 | **1095** | (5,15,15) | [JSON](schemes/4x14x30_m1095_ZT.json) · [TXT](schemes/4x14x30_1095.txt) · [Maple](catalogue/maple/4x14x30_rank1095_tensor.mpl) |
+| ⟨5,11,24⟩ | 891 | 860 | **840** | (6,12,12) | [JSON](schemes/5x11x24_m840_ZT.json) · [TXT](schemes/5x11x24_840.txt) · [Maple](catalogue/maple/5x11x24_rank840_tensor.mpl) |
+| ⟨6,6,14⟩ | 336 | 336 | **329** | (7,7,7) | [JSON](schemes/6x6x14_m329_ZT.json) · [TXT](schemes/6x6x14_329.txt) · [Maple](catalogue/maple/6x6x14_rank329_tensor.mpl) |
+| ⟨6,13,28⟩ | 1379 | 1364 | **1344** | (7,14,14) | [JSON](schemes/6x13x28_m1344_ZT.json) · [TXT](schemes/6x13x28_1344.txt) · [Maple](catalogue/maple/6x13x28_rank1344_tensor.mpl) |
+| ⟨7,7,16⟩ | 537 | 535 | **496** | (8,8,8) | [JSON](schemes/7x7x16_m496_ZT.json) · [TXT](schemes/7x7x16_496.txt) · [Maple](catalogue/maple/7x7x16_rank496_tensor.mpl) |
+| ⟨7,15,32⟩ | 2110 | 2061 | **2016** | (8,16,16) | [JSON](schemes/7x15x32_m2016_ZT.json) · [TXT](schemes/7x15x32_2016.txt) · [Maple](catalogue/maple/7x15x32_rank2016_tensor.mpl) |
+| ⟨8,8,18⟩ | 728 | 728 | **711** | (9,9,9) | [JSON](schemes/8x8x18_m711_ZT.json) · [TXT](schemes/8x8x18_711.txt) · [Maple](catalogue/maple/8x8x18_rank711_tensor.mpl) |
+| ⟨9,9,20⟩ | 1028 | 1002 | **980** | (10,10,10) | [JSON](schemes/9x9x20_m980_ZT.json) · [TXT](schemes/9x9x20_980.txt) · [Maple](catalogue/maple/9x9x20_rank980_tensor.mpl) |
+| ⟨10,10,22⟩ | 1365 | 1349 | **1309** | (11,11,11) | [JSON](schemes/10x10x22_m1309_ZT.json) · [TXT](schemes/10x10x22_1309.txt) · [Maple](catalogue/maple/10x10x22_rank1309_tensor.mpl) |
+| ⟨11,11,24⟩ | 1748 | 1740 | **1704** | (12,12,12) | [JSON](schemes/11x11x24_m1704_ZT.json) · [TXT](schemes/11x11x24_1704.txt) · [Maple](catalogue/maple/11x11x24_rank1704_tensor.mpl) |
+| ⟨13,13,28⟩ | 2874 | 2838 | **2716** | (14,14,14) | [JSON](schemes/13x13x28_m2716_ZT.json) · [TXT](schemes/13x13x28_2716.txt) · [Maple](catalogue/maple/13x13x28_rank2716_tensor.mpl) |
+| ⟨14,14,30⟩ | 3418 | 3414 | **3345** | (15,15,15) | [JSON](schemes/14x14x30_m3345_ZT.json) · [TXT](schemes/14x14x30_3345.txt) · [Maple](catalogue/maple/14x14x30_rank3345_tensor.mpl) |
 
-Eight schemes follow directly from the [interpolation identity](INTERPOLATION.md). Seven others restrict the columns of a larger scheme. The construction column gives the type (r,s,t) or the parent format and the number of columns removed. Each row works over any associative ring with identity in which the listed primes are invertible. This includes matrix blocks over such rings.
+## Column restrictions
 
-The comparison uses the [Lille website](https://fmm.univ-lille.fr/) as read on 28 December 2026 and the [pinned MMC table](https://github.com/solven-eu/matmulcatalog/tree/73860ff57aad086463310d25fcd7cefd36b3f1ff/docs/catalog) for exact noncommutative schemes over ℚ. See [comparison details](SOURCES.md#interpolation-schemes) for the differences between the Lille website and its GitHub digest.
+Remove the first column of B and the matching column of the output. In each listed case exactly three terms vanish. The remaining coefficients still belong to {−1,0,1}.
+
+| Format | Lille | MMC | Here | Parent | Coefficients |
+|---|---:|---:|---:|---|---|
+| ⟨3,11,23⟩ | 565 | 563 | **549** | ⟨3,11,24⟩, 552 products | [JSON](schemes/3x11x23_m549_ZT.json) · [TXT](schemes/3x11x23_549.txt) · [Maple](catalogue/maple/3x11x23_rank549_tensor.mpl) |
+| ⟨3,15,31⟩ | 1035 | 1029 | **989** | ⟨3,15,32⟩, 992 products | [JSON](schemes/3x15x31_m989_ZT.json) · [TXT](schemes/3x15x31_989.txt) · [Maple](catalogue/maple/3x15x31_rank989_tensor.mpl) |
+| ⟨5,11,23⟩ | 864 | 851 | **837** | ⟨5,11,24⟩, 840 products | [JSON](schemes/5x11x23_m837_ZT.json) · [TXT](schemes/5x11x23_837.txt) · [Maple](catalogue/maple/5x11x23_rank837_tensor.mpl) |
+| ⟨7,7,15⟩ | 507 | 503 | **493** | ⟨7,7,16⟩, 496 products | [JSON](schemes/7x7x15_m493_ZT.json) · [TXT](schemes/7x7x15_493.txt) · [Maple](catalogue/maple/7x7x15_rank493_tensor.mpl) |
+| ⟨11,11,23⟩ | 1708 | 1707 | **1701** | ⟨11,11,24⟩, 1704 products | [JSON](schemes/11x11x23_m1701_ZT.json) · [TXT](schemes/11x11x23_1701.txt) · [Maple](catalogue/maple/11x11x23_rank1701_tensor.mpl) |
+| ⟨13,13,27⟩ | 2782 | 2748 | **2713** | ⟨13,13,28⟩, 2716 products | [JSON](schemes/13x13x27_m2713_ZT.json) · [TXT](schemes/13x13x27_2713.txt) · [Maple](catalogue/maple/13x13x27_rank2713_tensor.mpl) |
+
+## Interpolation
+
+Eight schemes follow directly from the [interpolation identity](INTERPOLATION.md). Four restrict a larger parent. The construction column gives the type (r,s,t) or parent and number of columns removed. Each row works over any associative ring with identity in which the listed primes are invertible.
 
 | Format | Lille | MMC | Products here | Construction | Invert | Coefficients |
 |---|---:|---:|---:|---|---|---|
@@ -46,11 +67,8 @@ The comparison uses the [Lille website](https://fmm.univ-lille.fr/) as read on 2
 | ⟨3,5,15⟩ | 169 | 169 | **165** | (1,2,4) | 2, 3, 5 | [JSON](schemes/3x5x15_m165_Q.json) · [TXT](schemes/3x5x15_165.txt) · [Maple](catalogue/maple/3x5x15_rank165_tensor.mpl) |
 | ⟨3,6,20⟩ | 268 | 268 | **265** | ⟨3,6,21⟩ − 1 col. | 2, 3, 5 | [JSON](schemes/3x6x20_m265_Q.json) · [TXT](schemes/3x6x20_265.txt) · [Maple](catalogue/maple/3x6x20_rank265_tensor.mpl) |
 | ⟨3,6,21⟩ | 280 | 280 | **273** | (1,2,5) | 2, 3, 5 | [JSON](schemes/3x6x21_m273_Q.json) · [TXT](schemes/3x6x21_273.txt) · [Maple](catalogue/maple/3x6x21_rank273_tensor.mpl) |
-| ⟨3,7,25⟩ | 391 | 391 | **390** | ⟨3,7,28⟩ − 3 col. | 2, 3, 5, 7 | [JSON](schemes/3x7x25_m390_Q.json) · [TXT](schemes/3x7x25_390.txt) · [Maple](catalogue/maple/3x7x25_rank390_tensor.mpl) |
-| ⟨3,7,26⟩ | 406 | 406 | **401** | ⟨3,7,28⟩ − 2 col. | 2, 3, 5, 7 | [JSON](schemes/3x7x26_m401_Q.json) · [TXT](schemes/3x7x26_401.txt) · [Maple](catalogue/maple/3x7x26_rank401_tensor.mpl) |
 | ⟨3,7,27⟩ | 422 | 421 | **411** | ⟨3,7,28⟩ − 1 col. | 2, 3, 5, 7 | [JSON](schemes/3x7x27_m411_Q.json) · [TXT](schemes/3x7x27_411.txt) · [Maple](catalogue/maple/3x7x27_rank411_tensor.mpl) |
 | ⟨3,7,28⟩ | 438 | 437 | **420** | (1,2,6) | 2, 3, 5, 7 | [JSON](schemes/3x7x28_m420_Q.json) · [TXT](schemes/3x7x28_420.txt) · [Maple](catalogue/maple/3x7x28_rank420_tensor.mpl) |
-| ⟨3,8,31⟩ | 554 | 553 | **552** | ⟨3,8,36⟩ − 5 col. | 2, 3, 5, 7 | [JSON](schemes/3x8x31_m552_Q.json) · [TXT](schemes/3x8x31_552.txt) · [Maple](catalogue/maple/3x8x31_rank552_tensor.mpl) |
 | ⟨3,8,32⟩ | 573 | 570 | **566** | ⟨3,8,36⟩ − 4 col. | 2, 3, 5, 7 | [JSON](schemes/3x8x32_m566_Q.json) · [TXT](schemes/3x8x32_566.txt) · [Maple](catalogue/maple/3x8x32_rank566_tensor.mpl) |
 | ⟨4,5,32⟩ | 466 | 466 | **463** | ⟨4,5,35⟩ − 3 col. | 2, 3, 5 | [JSON](schemes/4x5x32_m463_Q.json) · [TXT](schemes/4x5x32_463.txt) · [Maple](catalogue/maple/4x5x32_rank463_tensor.mpl) |
 | ⟨6,6,6⟩ | 153 | 153 | **151** | (2,2,2) | 2, 3 | [JSON](schemes/6x6x6_m151_Q.json) · [TXT](schemes/6x6x6_151.txt) · [Maple](catalogue/maple/6x6x6_rank151_tensor.mpl) |
@@ -60,29 +78,55 @@ The comparison uses the [Lille website](https://fmm.univ-lille.fr/) as read on 2
 
 For **⟨6,6,6⟩**, the three levels have 90 + 60 + 1 = **151** products. The file uses the projective nodes ∞, 0, 1, −1, 2 and 1/2. The largest individual denominator is 108. The **least common denominator is 216**. For example, the coefficient of product 94 in C[3,2] is −1/8, using one-based indices. The supplied scheme works over ℤ[1/6]. Choosing six distinct projective points in the [general construction](INTERPOLATION.md) gives the same upper bound over any field with at least five elements.
 
-### Reproduce all 45 interpolation files
+## Triangle construction
+
+The ⟨4,4,6⟩ scheme uses 48 triangle products and 12 correction blocks of two products each. The two larger schemes append one or two copies of [Perminov's 115-product scheme](SOURCES.md#auxiliary-schemes) for ⟨4,4,10⟩. All three work over ℤ[1/2]. See [the construction and proof](CONSTRUCTION.md).
+
+| Format | Lille | MMC | Here | Products | Coefficients |
+|---|---:|---:|---:|---|---|
+| ⟨4,4,6⟩ | 73 | 73 | **72** | 48 + 12 × 2 | [JSON](schemes/4x4x6_m72_Q.json) · [TXT](schemes/4x4x6_72.txt) · [Maple](catalogue/maple/4x4x6_rank72_tensor.mpl) |
+| ⟨4,4,16⟩ | 188 | 188 | **187** | 72 + 115 | [JSON](schemes/4x4x16_m187_Q.json) · [TXT](schemes/4x4x16_187.txt) · [Maple](catalogue/maple/4x4x16_rank187_tensor.mpl) |
+| ⟨4,4,26⟩ | 303 | 303 | **302** | 72 + 115 + 115 | [JSON](schemes/4x4x26_m302_Q.json) · [TXT](schemes/4x4x26_302.txt) · [Maple](catalogue/maple/4x4x26_rank302_tensor.mpl) |
+
+## Verification
+
+Run the following commands at the repository root with Python 3.10 or later. Verification uses only the standard library and needs no network access.
 
 ```sh
-python3 construction/interpolation.py
+python3 verify.py schemes/*.json
+python3 verify.py
+python3 verify.py --seeds
+python3 -m unittest discover -s tests -v
+sha256sum --check SHA256SUMS
 ```
 
-The [generator](construction/interpolation.py) builds the factors from the node sets and computes the restrictions by exact elimination. It compares all 45 files byte for byte. Use `--out DIR` to write the same directory structure elsewhere. Regeneration needs only Python's standard library.
+| Selection | Files | Exact coefficient checks |
+|---|---:|---:|
+| All MMC JSON files | 41 | 141,982,653 |
+| Cyclic schemes, cuts and sums in all encodings (`--cyclic`) | 78 | 400,504,569 |
+| Interpolation schemes in all encodings (`--interpolation`) | 36 | 24,699,966 |
+| All 41 schemes in TXT, MMC JSON and Maple | 123 | 425,947,959 |
+| All 123 files plus five auxiliary TXT files (`--seeds`) | 128 | 426,024,436 |
 
-## Three schemes from the triangle construction
+For each basis matrix A = Eᵢⱼ, [verify.py](verify.py) checks that the induced map from B to C copies row j of B into row i of C and zeros the other rows. It clears denominators and compares every coefficient using arbitrary-precision integers. It imports no generator code and takes expected dimensions, product counts and denominators independently of the files and index. It parses Maple matrices as data. The tests also cross-check the encodings, exercise noncommuting blocks and reject corrupted inputs.
 
-The ⟨4,4,6⟩ scheme uses 48 triangle products and 12 correction blocks of two products each. The two larger schemes append one or two copies of [Andrew Perminov's 115-product scheme](SOURCES.md) for ⟨4,4,10⟩. All three work over ℤ[1/2]. The comparison uses the [Lille digest of 16 December 2026](https://github.com/sedoglavic/fmm_digest/blob/292ac448da19ffbcaa4df8a9a425dc78834e2d5a/fmm_sota.json) and the [MMC table of 27 December 2026](https://github.com/solven-eu/matmulcatalog/tree/0f5e72d713636ef5458793d61a0aa17676031566/docs/catalog) over ℚ.
-
-| Format | Lille | MMC | Products here | Construction | Equations | Coefficients |
-|---|---:|---:|---:|---|---:|---|
-| ⟨4,4,6⟩ | 73 | 73 | **72** | 48 + 12 × 2 | 9,216 | [MMC JSON](schemes/4x4x6_m72_Q.json) · [Text](schemes/4x4x6_72.txt) |
-| ⟨4,4,16⟩ | 188 | 188 | **187** | 72 + 115 | 65,536 | [MMC JSON](schemes/4x4x16_m187_Q.json) · [Text](schemes/4x4x16_187.txt) |
-| ⟨4,4,26⟩ | 303 | 303 | **302** | 72 + 115 + 115 | 173,056 | [MMC JSON](schemes/4x4x26_m302_Q.json) · [Text](schemes/4x4x26_302.txt) |
+To verify a single scheme, pass its file path.
 
 ```sh
+python3 verify.py schemes/3x7x16_m240_ZT.json
+python3 verify.py schemes/3x7x26_397.txt
+python3 verify.py catalogue/maple/6x6x14_rank329_tensor.mpl
+```
+
+## Reproduction
+
+The following commands compare the generated coefficients with the published files byte for byte. The first two support `--out DIR` to recreate the directory structure elsewhere. The triangle generator writes its nine files directly into the specified output directory and by default reads the base text file for ⟨4,4,6⟩.
+
+```sh
+python3 construction/cyclic.py
+python3 construction/interpolation.py
 python3 construction/build.py
 ```
-
-This compares all six files byte for byte using the base text file and [Perminov's scheme](construction/seeds/4x4x10_115.txt). Add `--out DIR` to write the six files to a separate directory.
 
 The following optional commands require SymPy (tested with 1.14.0). Run without Python's `-O` flag.
 
@@ -91,7 +135,7 @@ python3 construction/build.py --from-signs
 python3 construction/tangent_446.py
 ```
 
-The first command reconstructs the base family from its sign matrices and block weights, verifies the identity symbolically for an invertible parameter, specializes to t = 1 and compares all six files. The second certifies the tangent-space dimension at t = 1 in characteristic zero. See the [triangle construction and proof](CONSTRUCTION.md).
+The first command reconstructs the base family from its sign matrices and block weights, verifies the identity symbolically for an invertible parameter, specializes to t = 1 and compares all nine files. The second certifies the tangent-space dimension at t = 1 in characteristic zero. See the [triangle construction and proof](CONSTRUCTION.md).
 
 ## Coefficient conventions
 
@@ -103,7 +147,7 @@ C_{i\ell} \mathrel{+}= W_{i\ell}
 \left(\sum_{c,d} V_{cd} B_{cd}\right).
 $$
 
-[MMC JSON](https://github.com/solven-eu/matmulcatalog/blob/73860ff57aad086463310d25fcd7cefd36b3f1ff/PUBLISHING_SCHEMES.md) uses dense rows and class `Q`. The key `n` holds the dimension triple and `m` holds the number of products. Arrays `u`, `v` and `w` each contain one full row per product. Integers are JSON integers. Other rationals are strings such as `"-1/8"`. The offsets below start at zero.
+[MMC JSON](https://github.com/solven-eu/matmulcatalog/blob/73860ff57aad086463310d25fcd7cefd36b3f1ff/PUBLISHING_SCHEMES.md) uses dense rows. The index lists 24 ternary schemes (`ZT`) and 17 rational schemes (`Q`). The key `n` holds the dimension triple and `m` holds the number of products. Arrays `u`, `v` and `w` each contain one full row per product. Integers are JSON integers. Other rationals are strings such as `"-1/8"`. The offsets below start at zero.
 
 | Factor | Shape | MMC JSON | Text |
 |---|---|---|---|
@@ -115,4 +159,4 @@ Text files have no header. Each line contains U, V and W concatenated in that or
 
 ## Credits and scope
 
-Bartosz Paprzycki ([@compxed](https://github.com/compxed)) publishes the coefficients and constructions here. [Smirnov's 2023 algorithm](https://www.researchgate.net/publication/366989954_Bilinear_Algorithm_4_4_6_73_for_Matrix_Multiplication) uses 73 products for ⟨4,4,6⟩. The 48-product square algorithm studied by [Dumas, Pernet and Sedoglavic](https://arxiv.org/abs/2506.13242) motivated the triangle construction. See [sources and notices](SOURCES.md) for comparison data, the auxiliary scheme and its MIT licence.
+Bartosz Paprzycki ([@compxed](https://github.com/compxed)) publishes the coefficients and constructions here. [Smirnov's 2023 algorithm](https://www.researchgate.net/publication/366989954_Bilinear_Algorithm_4_4_6_73_for_Matrix_Multiplication) uses 73 products for ⟨4,4,6⟩. The 48-product square algorithm studied by [Dumas, Pernet and Sedoglavic](https://arxiv.org/abs/2506.13242) motivated the triangle construction. See [sources and notices](SOURCES.md) for comparison data, the auxiliary schemes and applicable notices.

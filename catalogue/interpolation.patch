@@ -1,5 +1,5 @@
 diff --git a/fmm_sota.json b/fmm_sota.json
-index f637995..0dd5f72 100644
+index f637995..bb7a457 100644
 --- a/fmm_sota.json
 +++ b/fmm_sota.json
 @@ -537,7 +537,7 @@
@@ -31,28 +31,22 @@ index f637995..0dd5f72 100644
  		{ "format": [3,6,22], "rank": 294, "exponent": 2.850620 },
  		{ "format": [3,6,23], "rank": 308, "exponent": 2.852752 },
  		{ "format": [3,6,24], "rank": 320, "exponent": 2.851640 },
-@@ -633,10 +633,10 @@
- 		{ "format": [3,7,22], "rank": 345, "exponent": 2.857216 },
- 		{ "format": [3,7,23], "rank": 360, "exponent": 2.857324 },
+@@ -635,8 +635,8 @@
  		{ "format": [3,7,24], "rank": 376, "exponent": 2.858746 },
--		{ "format": [3,7,25], "rank": 392, "exponent": 2.860074 },
--		{ "format": [3,7,26], "rank": 407, "exponent": 2.860151 },
+ 		{ "format": [3,7,25], "rank": 392, "exponent": 2.860074 },
+ 		{ "format": [3,7,26], "rank": 407, "exponent": 2.860151 },
 -		{ "format": [3,7,27], "rank": 423, "exponent": 2.861370 },
 -		{ "format": [3,7,28], "rank": 438, "exponent": 2.861446 },
-+		{ "format": [3,7,25], "rank": 390, "exponent": 2.857624 },
-+		{ "format": [3,7,26], "rank": 401, "exponent": 2.853081 },
 +		{ "format": [3,7,27], "rank": 411, "exponent": 2.847753 },
 +		{ "format": [3,7,28], "rank": 420, "exponent": 2.841703 },
  		{ "format": [3,7,29], "rank": 454, "exponent": 2.862572 },
  		{ "format": [3,7,30], "rank": 470, "exponent": 2.863636 },
  		{ "format": [3,7,31], "rank": 486, "exponent": 2.864644 },
-@@ -664,8 +664,8 @@
- 		{ "format": [3,8,28], "rank": 501, "exponent": 2.864682 },
+@@ -665,7 +665,7 @@
  		{ "format": [3,8,29], "rank": 518, "exponent": 2.864618 },
  		{ "format": [3,8,30], "rank": 536, "exponent": 2.865433 },
--		{ "format": [3,8,31], "rank": 554, "exponent": 2.866209 },
+ 		{ "format": [3,8,31], "rank": 554, "exponent": 2.866209 },
 -		{ "format": [3,8,32], "rank": 573, "exponent": 2.867739 },
-+		{ "format": [3,8,31], "rank": 552, "exponent": 2.864568 },
 +		{ "format": [3,8,32], "rank": 566, "exponent": 2.862189 },
  		{ "format": [3,9,9], "rank": 183, "exponent": 2.845127 },
  		{ "format": [3,9,10], "rank": 200, "exponent": 2.839184 },

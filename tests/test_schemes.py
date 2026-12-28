@@ -48,7 +48,7 @@ class VerifierTests(unittest.TestCase):
             for spec in verify.BOUNDS:
                 file = verify.ROOT / "schemes" / name(*spec)
                 total += verify.check(file, *spec)
-            self.assertEqual(total, 9608407)
+            self.assertEqual(total, 141982653)
 
 
 class MMCTests(unittest.TestCase):
@@ -60,9 +60,18 @@ class MMCTests(unittest.TestCase):
         self.assertTrue(index["citation"] and index["licence"])
         specs = [(*s["format"], s["rank"]) for s in index["schemes"]]
         self.assertCountEqual(specs, verify.BOUNDS)
+        self.assertEqual(len(set(s[:3] for s in specs)), 41)
+        self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 24)
+        for folder, ext, name in (("schemes", "*.json", verify.mmc_filename),
+                                  ("schemes", "*.txt", verify.filename),
+                                  ("catalogue/maple", "*.mpl", verify.maple_filename)):
+            actual = {f.name for f in (verify.ROOT / folder).glob(ext)}
+            self.assertEqual(actual, {name(*s) for s in specs})
         for entry, spec in zip(index["schemes"], specs):
             m, k, n, rank = spec
-            self.assertEqual(entry["class"], "Q")
+            self.assertEqual(entry["class"], "ZT" if spec in verify.TERNARY else "Q")
+            self.assertRegex(entry["contribution"]["published"], r"^\d{4}-\d{2}-\d{2}$")
+            self.assertRegex(entry["contribution"]["evidence"], r"/blob/[a-f0-9]{40}/schemes/")
             self.assertEqual(entry["path"], "schemes/" + verify.mmc_filename(*spec))
             raw = (verify.ROOT / entry["path"]).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["sha256"])
@@ -73,7 +82,10 @@ class MMCTests(unittest.TestCase):
             for r, line in enumerate(rows):
                 u, v, w = (data[key][r] for key in ("u", "v", "w"))
                 output = [w[j*m+i] for i in range(m) for j in range(n)]
-                self.assertEqual(list(map(str, u + v + output)), line.split())
+                values = u + v + output
+                if spec in verify.TERNARY:
+                    self.assertTrue(all(x in (-1, 0, 1) for x in values))
+                self.assertEqual(list(map(str, values)), line.split())
 
     def setUp(self):
         self.temp = TemporaryDirectory()
@@ -99,6 +111,13 @@ class MMCTests(unittest.TestCase):
         self.data["v"][0].pop()
         self.reject("expected 24 entries")
 
+    def test_duplicate_keys_and_modular_only(self):
+        self.path.write_text('{"m":72,' + json.dumps(self.data)[1:])
+        with self.assertRaisesRegex(ValueError, "duplicate key"):
+            verify.check(self.path, 4, 4, 6, 72)
+        self.data["z2"] = True
+        self.reject("unexpected MMC")
+
     def test_nonexact_values(self):
         for x in (True, 1.0, None, "1/3"):
             with self.subTest(value=x):
@@ -106,10 +125,10 @@ class MMCTests(unittest.TestCase):
                 self.reject("expected integer|common denominator")
 
 
-class InterpolationTests(unittest.TestCase):
+class EncodingTests(unittest.TestCase):
     def test_maple_order_and_equations(self):
         total = 0
-        for spec in verify.INTERPOLATION:
+        for spec in verify.BOUNDS:
             m, k, n, rank = spec
             maple = verify.ROOT / "catalogue" / "maple" / verify.maple_filename(*spec)
             mmc = verify.ROOT / "schemes" / verify.mmc_filename(*spec)
@@ -120,7 +139,32 @@ class InterpolationTests(unittest.TestCase):
                 for factors, values in zip(lines, rows, strict=True):
                     for factor, row in zip(factors, values, strict=True):
                         self.assertEqual(factor, list(map(str, row)))
-        self.assertEqual(total, 9360599)
+        self.assertEqual(total, 141982653)
+
+    def test_revised_sums_and_cuts(self):
+        actual = {s[:3]: s[3] for s in verify.BOUNDS}
+        self.assertEqual([actual[t] for t in ((3, 7, 25), (3, 7, 26), (3, 8, 31))],
+                         [381, 397, 550])
+        self.assertEqual(len(verify.COLUMN_CUTS), 6)
+        for a, b, c, r in verify.COLUMN_CUTS:
+            self.assertEqual(actual[a, b, c+1], r+3)
+        for a, b, c, r in verify.CYCLIC_BASE:
+            self.assertEqual(c % 2, 0)
+            self.assertEqual(r, c // 2 * ((a+1)*(b+1)-2))
+
+    def test_ternary_class_and_wrong_sign(self):
+        spec = (3, 7, 16, 240)
+        name = verify.mmc_filename(*spec)
+        data = json.loads((verify.ROOT / "schemes" / name).read_bytes())
+        pos = next(i for i, x in enumerate(data["u"][0]) if x)
+        old = data["u"][0][pos]
+        with TemporaryDirectory() as folder:
+            dest = Path(folder) / name
+            for value, error in ((-old, "Brent residual"), (2, "ternary class")):
+                data["u"][0][pos] = value
+                dest.write_text(json.dumps(data))
+                with self.assertRaisesRegex(ValueError, error):
+                    verify.check(dest, *spec)
 
     def test_denominators_666(self):
         spec = (6, 6, 6, 151)
@@ -166,7 +210,8 @@ def linear(weights, blocks):
 
 class BlockTest(unittest.TestCase):
     def test_noncommuting_entries(self):
-        for spec in [(4, 4, 6, 72), (6, 6, 6, 151), (3, 6, 20, 265)]:
+        for spec in [(4, 4, 6, 72), (6, 6, 6, 151), (3, 6, 20, 265),
+                     (3, 7, 16, 240), (7, 7, 15, 493), (3, 7, 26, 397)]:
             with self.subTest(format=spec):
                 self.evaluate(*spec)
 

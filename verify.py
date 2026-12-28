@@ -2,8 +2,9 @@
 
     python3 verify.py                       # all published coefficients
     python3 verify.py schemes/*.json        # only MMC dense rows
-    python3 verify.py --interpolation       # only the 15 interpolation and restriction schemes
-    python3 verify.py --seeds               # also check the auxiliary scheme
+    python3 verify.py --interpolation       # only the 12 interpolation and restriction schemes
+    python3 verify.py --cyclic              # cyclic schemes, restrictions and revised sums
+    python3 verify.py --seeds               # also check the five auxiliary schemes
     python3 verify.py schemes/4x4x6_72.txt  # one or more named files
 
 This program imports no code from the construction and reads no metadata
@@ -27,11 +28,8 @@ INTERPOLATION = {
     (3, 5, 15, 165): 2160,
     (3, 6, 20, 265): 43200,
     (3, 6, 21, 273): 43200,
-    (3, 7, 25, 390): 1512000,
-    (3, 7, 26, 401): 1512000,
     (3, 7, 27, 411): 1512000,
     (3, 7, 28, 420): 1512000,
-    (3, 8, 31, 552): 21168000,
     (3, 8, 32, 566): 21168000,
     (4, 5, 32, 463): 259200,
     (6, 6, 6, 151): 216,
@@ -39,8 +37,27 @@ INTERPOLATION = {
     (6, 15, 15, 855): 1036800,
     (10, 10, 20, 1220): 1036800,
 }
-BOUNDS = TRIANGLES + tuple(INTERPOLATION)
-SEEDS = ((4, 4, 10, 115),)
+CYCLIC_BASE = (
+    (3, 5, 24, 264), (3, 7, 16, 240), (3, 11, 24, 552), (3, 15, 32, 992),
+    (4, 9, 20, 480), (4, 14, 30, 1095), (5, 11, 24, 840), (6, 6, 14, 329),
+    (6, 13, 28, 1344), (7, 7, 16, 496), (7, 15, 32, 2016), (8, 8, 18, 711),
+    (9, 9, 20, 980), (10, 10, 22, 1309), (11, 11, 24, 1704),
+    (13, 13, 28, 2716), (14, 14, 30, 3345),
+)
+COLUMN_CUTS = (
+    (3, 11, 23, 549), (3, 15, 31, 989), (5, 11, 23, 837),
+    (7, 7, 15, 493), (11, 11, 23, 1701), (13, 13, 27, 2713),
+)
+SUMS = {(3, 7, 25, 381): 1, (3, 7, 26, 397): 8, (3, 8, 31, 550): 8}
+CYCLIC = CYCLIC_BASE + COLUMN_CUTS + tuple(SUMS)
+TERNARY = frozenset(CYCLIC_BASE + COLUMN_CUTS + ((3, 7, 25, 381),))
+BOUNDS = TRIANGLES + tuple(INTERPOLATION) + CYCLIC
+SEEDS = {
+    (4, 4, 10, 115): 1, (3, 3, 6, 40): 8, (3, 4, 6, 54): 1,
+    (3, 4, 7, 63): 2, (3, 7, 9, 141): 1,
+}
+DENOMINATORS = {**dict.fromkeys(TRIANGLES, 4), **INTERPOLATION, **SEEDS,
+                **dict.fromkeys(TERNARY, 1), **SUMS}
 
 
 @lru_cache(maxsize=16384)
@@ -59,11 +76,19 @@ def text_rows(path, a, b, c):
             yield fields[:a], fields[a:a+b], fields[a+b:]
 
 
+def no_duplicate_keys(pairs):
+    data = dict(pairs)
+    if len(data) != len(pairs):
+        raise ValueError("duplicate key in JSON")
+    return data
+
+
 def mmc_rows(path, m, k, n, rank):
-    data = json.loads(path.read_text(encoding="ascii"))
+    data = json.loads(path.read_text(encoding="ascii"), object_pairs_hook=no_duplicate_keys)
     if (not isinstance(data, dict) or data.get("n") != [m, k, n]
             or any(type(x) is not int for x in data["n"])
-            or type(data.get("m")) is not int or data["m"] != rank):
+            or type(data.get("m")) is not int or data["m"] != rank
+            or data.get("z2", False) is not False):
         raise ValueError("unexpected MMC dimensions or rank")
     for key, width in (("u", m*k), ("v", k*n), ("w", m*n)):
         rows = data.get(key)
@@ -140,7 +165,9 @@ def parse(path, m, k, n, rank):
     if len(terms) != rank:
         raise ValueError(f"expected {rank} terms, got {len(terms)}")
     spec = (m, k, n, rank)
-    expected = INTERPOLATION.get(spec, 4 if spec in TRIANGLES else 1)
+    if spec in TERNARY and any(abs(x) != 1 for term in terms for row in term for _, x in row):
+        raise ValueError("coefficient outside the ternary class ZT")
+    expected = DENOMINATORS[spec]
     if lcm(*scales) != expected:
         raise ValueError(f"expected common denominator {expected}, got {lcm(*scales)}")
     return terms, scales
@@ -190,7 +217,8 @@ def filename(m, k, n, r):
 
 
 def mmc_filename(m, k, n, r):
-    return f"{m}x{k}x{n}_m{r}_Q.json"
+    cls = "ZT" if (m, k, n, r) in TERNARY else "Q"
+    return f"{m}x{k}x{n}_m{r}_{cls}.json"
 
 
 def maple_filename(m, k, n, r):
@@ -201,18 +229,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("files", nargs="*", type=Path)
     parser.add_argument("--seeds", action="store_true", help="also check input schemes")
-    parser.add_argument("--interpolation", action="store_true",
-                        help="check the 15 interpolation and restriction schemes")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--interpolation", action="store_true",
+                       help="check the 12 interpolation and restriction schemes")
+    group.add_argument("--cyclic", action="store_true",
+                       help="check 17 cyclic schemes, 6 cuts and 3 sums")
     args = parser.parse_args()
-    if args.interpolation and (args.files or args.seeds):
-        parser.error("--interpolation selects its own files")
-    specs = INTERPOLATION if args.interpolation else BOUNDS
-    known = {name(*s): s for s in specs for name in (filename, mmc_filename)}
-    files = [ROOT / "schemes" / name for name in known]
-    for spec in INTERPOLATION:
-        name = maple_filename(*spec)
-        known[name] = spec
-        files.append(ROOT / "catalogue" / "maple" / name)
+    if (args.interpolation or args.cyclic) and (args.files or args.seeds):
+        parser.error("group options select their own files")
+    specs = INTERPOLATION if args.interpolation else CYCLIC if args.cyclic else BOUNDS
+    known = {}
+    files = []
+    for spec in specs:
+        for folder, formatter in (("schemes", filename), ("schemes", mmc_filename),
+                                  ("catalogue/maple", maple_filename)):
+            name = formatter(*spec)
+            known[name] = spec
+            files.append(ROOT / folder / name)
     files = args.files or files
     known.update({filename(*s): s for s in SEEDS})
     if args.seeds:

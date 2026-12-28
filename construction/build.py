@@ -1,4 +1,4 @@
-"""Reproduce the three schemes in text and MMC dense JSON formats.
+"""Reproduce the three triangle schemes as text, MMC JSON and Maple.
 
 Run from any directory. By default compare results to the distributed files.
 Use --out DIR to write files instead. Only --from-signs imports SymPy.
@@ -28,7 +28,9 @@ class Scheme:
 
     @property
     def mmc_name(self):
-        return f"{self.m}x{self.k}x{self.n}_m{len(self.terms)}_Q.json"
+        ternary = all(x in (-1, 0, 1) for t in self.terms for row in t for x in row)
+        cls = "ZT" if ternary else "Q"
+        return f"{self.m}x{self.k}x{self.n}_m{len(self.terms)}_{cls}.json"
 
     def append(self, other):
         """Split B and C by columns. The two products share A."""
@@ -110,23 +112,57 @@ def encode_mmc(s):
     return ("{\n  " + ",\n  ".join(fields) + "\n}\n").encode("ascii")
 
 
+def maple(scheme):
+    m, k, n = scheme.m, scheme.k, scheme.n
+
+    def matrix(a, b, values):
+        rows = [",".join(map(str, values[i:i+b])) for i in range(0, len(values), b)]
+        return f"Matrix({a}, {b}, [[" + "],[".join(rows) + "]])"
+
+    lines = []
+    for label, a, b in (("A", m, k), ("B", k, n), ("C", n, m)):
+        symbols = [f"{label}_{i+1}_{j+1}" for i in range(a) for j in range(b)]
+        lines.append(label + ":=" + matrix(a, b, symbols) + ":")
+    terms = []
+    for u, v, w in scheme.terms:
+        wt = [w[i*n+j] for j in range(n) for i in range(m)]
+        factors = matrix(m, k, u), matrix(k, n, v), matrix(n, m, wt)
+        terms.append("Triad([" + ", ".join(factors) + "])")
+    lines.append("Tensor:=TriadSet([" + ", ".join(terms) + "]):")
+    lines.append("map(expand,A.B-add(LinearAlgebra:-Trace(LinearAlgebra:-Transpose(op([1,i,1,1],Tensor)).A)"
+                 "*LinearAlgebra:-Trace(LinearAlgebra:-Transpose(op([1,i,1,2],Tensor)).B)"
+                 f"*LinearAlgebra:-Transpose(op([1,i,1,3],Tensor)),i=1..{len(terms)}));")
+    return ("\n".join(lines)+"\n").encode("ascii")
+
+
+def export(s, out, *, triangle=False):
+    """Write all encodings under out, or compare them with the current release."""
+    root = HERE.parent
+    stem = f"{s.m}x{s.k}x{s.n}_rank{len(s.terms)}_tensor.mpl"
+    files = [(Path("schemes") / s.name, encode),
+             (Path("schemes") / s.mmc_name, encode_mmc),
+             (Path("catalogue/maple") / stem, maple)]
+    for rel, encoder in files:
+        data = encoder(s)
+        if out:
+            # build.py historically writes TXT and JSON directly under --out.
+            path = out / (rel.name if triangle else rel)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        elif (root / rel).read_bytes() != data:
+            raise SystemExit(f"File differs: {rel}")
+    return len(files)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, help="directory for generated files")
     parser.add_argument("--from-signs", action="store_true",
                         help="also reconstruct the base family using SymPy")
     args = parser.parse_args()
-    if args.out:
-        args.out.mkdir(parents=True, exist_ok=True)
     for s in schemes(args.from_signs):
-        for name, data in [(s.name, encode(s)), (s.mmc_name, encode_mmc(s))]:
-            if args.out:
-                (args.out / name).write_bytes(data)
-                print("Wrote", name)
-            elif (SCHEMES / name).read_bytes() != data:
-                raise SystemExit(f"File differs: {name}")
-            else:
-                print("Identical:", name)
+        export(s, args.out, triangle=True)
+        print("Wrote" if args.out else "Verified byte for byte", s.name, s.mmc_name, "and Maple")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # An interpolation identity for matrix multiplication
 
-The [generator](construction/interpolation.py) uses the identity below to construct eight schemes directly and two further parents used only for restrictions. Section 6 explains the seven restrictions. The [independent verifier](verify.py) checks the finite coefficient identities for every published scheme.
+The [generator](construction/interpolation.py) uses the identity below to construct eight schemes directly and two further parents used only for restrictions. Section 6 explains the four restrictions. The [independent verifier](verify.py) checks the finite coefficient identities for every published scheme.
 
 ## 1. Statement
 
@@ -134,7 +134,7 @@ Six projective nodes exist over every field with at least five elements. The [su
 $216=2^3\cdot3^3$. Its coefficient identity holds over any unital associative ring
 in which $2$ and $3$ are units, because the coefficients in $\mathbb{Z}[1/6]$ act centrally.
 
-## 6. Seven exact column restrictions
+## 6. Four exact column restrictions
 
 Suppose a parent has output width $n$ and the desired width is $n-d$. Choose matrices $P$ of size $(n-d)\times n$ and $Q$ of size $n\times(n-d)$ satisfying $P Q=I_{n-d}$. Apply the parent to $A$ and $B P$, then postmultiply its output by $Q$. Associativity gives
 
@@ -144,11 +144,11 @@ $$
 
 In row-major coefficient matrices the resulting terms are $(U,V P^{\mathsf T},W Q)$. Drop a term if its transformed input or output factor vanishes. The two maps are rational scalar matrices, so this also preserves the multiplication order for block inputs.
 
-For these seven restrictions the following choices determine the maps without a search. Use the nodes in the order $\infty,0,1,-1,2,-2,3,-3,4,-4$, taking the first $N$ nodes. Each reference set and each level uses the required initial segment. Enumerate $I$, then $J$, then $K$ lexicographically in node order, by increasing level. Inside each term, scale U and V to primitive integer vectors with positive first nonzero coefficient. Divide W by the product of those two scales.
+For these four restrictions the following choices determine the maps without a search. Use the nodes in the order $\infty,0,1,-1,2,-2,3,-3,4,-4$, taking the first $N$ nodes. Each reference set and each level uses the required initial segment. Enumerate $I$, then $J$, then $K$ lexicographically in node order, by increasing level. Inside each term, scale U and V to primitive integer vectors with positive first nonzero coefficient. Divide W by the product of those two scales.
 
 1. For each of the first $d$ products of the parent, take the first nonzero row of V and the first nonzero row of W. Each of these matrices has rank one. Stack the rows from V in $\Psi$ and the rows from W in $\Omega$.
 2. Let the columns of $Q$ be the free-variable basis of $\ker\Omega$ obtained by reduced row echelon form with left-to-right pivots and increasing free indices.
-3. Form $M=[Q\ \Psi^{\mathsf T}]$. In all seven cases it is invertible. Let $P$ be the first $n-d$ rows of $M^{-1}$. Then $P Q=I$, $P\Psi^{\mathsf T}=0$ and $\Omega Q=0$.
+3. Form $M=[Q\ \Psi^{\mathsf T}]$. In all four cases it is invertible. Let $P$ be the first $n-d$ rows of $M^{-1}$. Then $P Q=I$, $P\Psi^{\mathsf T}=0$ and $\Omega Q=0$.
 
 Thus a term vanishes if its V rows lie in the row space of $\Psi$ or its W rows lie in the row space of $\Omega$. The generator applies the maps to every term and counts the survivors in exact arithmetic.
 
@@ -156,10 +156,7 @@ Thus a term vanishes if its V rows lie in the row space of $\Psi$ or its W rows 
 |---|---|---:|---:|---:|---|---:|
 | (1,2,5) | ⟨3,6,21⟩ | 273 | 1 | 8 | ⟨3,6,20⟩ | 265 |
 | (1,2,6) | ⟨3,7,28⟩ | 420 | 1 | 9 | ⟨3,7,27⟩ | 411 |
-| (1,2,6) | ⟨3,7,28⟩ | 420 | 2 | 19 | ⟨3,7,26⟩ | 401 |
-| (1,2,6) | ⟨3,7,28⟩ | 420 | 3 | 30 | ⟨3,7,25⟩ | 390 |
 | (1,2,7) | ⟨3,8,36⟩ | 612 | 4 | 46 | ⟨3,8,32⟩ | 566 |
-| (1,2,7) | ⟨3,8,36⟩ | 612 | 5 | 60 | ⟨3,8,31⟩ | 552 |
 | (1,3,4) | ⟨4,5,35⟩ | 490 | 3 | 27 | ⟨4,5,32⟩ | 463 |
 
-The [README](README.md#fifteen-schemes-from-interpolation) lists the prime denominators required for the exported coefficients. The field-size bound in Section 1 concerns the full interpolation family. The seven restrictions above are certified for the stated rational coefficients.
+The [README](README.md#interpolation) lists the prime denominators required for the exported coefficients. The field-size bound in Section 1 concerns the full interpolation family. The four restrictions above are certified for the stated rational coefficients.
