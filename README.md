@@ -1,12 +1,31 @@
-# Exact matrix multiplication schemes for 63 formats
+# Exact matrix multiplication schemes for 69 formats
 
-This repository gives complete coefficients and an [independent verifier](verify.py) for 63 bilinear matrix multiplication schemes. Each scheme preserves the order of the two inputs, so it also works on matrix blocks. The format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Counts include products of input forms and exclude additions and scalar multiplications by constants.
+This repository gives complete coefficients and an [independent verifier](verify.py) for 69 bilinear matrix multiplication schemes. Each scheme preserves the order of the two inputs, so it also works on matrix blocks. The format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Counts include products of input forms and exclude additions and scalar multiplications by constants.
 
 [MMC index](matmulcatalog-index.json) · [JSON and text files](schemes/) · [Maple tensors and Lille patches](catalogue/) · [Verification](#verification) · [Sources](SOURCES.md)
 
-**28 December 2026.** This update adds [15 formats](#fifteen-additional-formats) and improves two of the [previous 48](https://github.com/compxed/fmm-4x4x6/tree/5ae3458153f9d9330105cb0b271511e0b532f2b0). Run `python3 verify.py --restrictions` to check all 17 updated schemes in TXT, MMC JSON and Maple. Run `python3 construction/restrictions.py` to reproduce the 51 files.
+**28 December 2026.** A new [grid construction](GRID.md) gives **82 products for ⟨3,4,9⟩**. Five more bounds follow by combining it with existing schemes. These six formats extend the [previous 63](https://github.com/compxed/fmm-4x4x6/tree/f0d25a1973b94a02bfe33f10b7bf646207bc1a19). Run `python3 verify.py --grid` to check all 18 coefficient files or `python3 construction/grid.py` to reproduce them.
+
+## The 82-product grid and five derived bounds
+
+The grid pairs four interpolation nodes with one another. Each of the 16 pairs contributes three products. Another 24 block products and 10 mixed products complete the identity. Five schemes work over ℤ[1/6]. The coefficients for ⟨3,9,28⟩ also require 5 to be invertible. See [the derivation and denominators](GRID.md) and [the source schemes](SOURCES.md#the-82-product-grid-and-its-consequences).
+
+| Format | Lille | MMC | Before | Here | Products | Coefficients |
+|---|---:|---:|---:|---:|---|---|
+| ⟨3,4,9⟩ | 83 | 83 | 83 | **82** | 48 + 24 + 10 | [JSON](schemes/3x4x9_m82_Q.json) · [TXT](schemes/3x4x9_82.txt) · [Maple](catalogue/maple/3x4x9_rank82_tensor.mpl) |
+| ⟨3,9,28⟩ | 560 | 560 | 556 | **555** | 82 + (4 × 40 + 273 + 40) | [JSON](schemes/3x9x28_m555_Q.json) · [TXT](schemes/3x9x28_555.txt) · [Maple](catalogue/maple/3x9x28_rank555_tensor.mpl) |
+| ⟨4,9,23⟩ | 575 | 569 | 563 | **562** | 82 + 480 | [JSON](schemes/4x9x23_m562_Q.json) · [TXT](schemes/4x9x23_562.txt) · [Maple](catalogue/maple/4x9x23_rank562_tensor.mpl) |
+| ⟨9,24,27⟩ | 3320 | 3318 | 3318 | **3280** | 82 × 40 | [JSON](schemes/9x24x27_m3280_Q.json) · [TXT](schemes/9x24x27_3280.txt) · [Maple](catalogue/maple/9x24x27_rank3280_tensor.mpl) |
+| ⟨9,26,27⟩ | 3683 | 3643 | 3643 | **3640** | 3280 + 147 + 213 | [JSON](schemes/9x26x27_m3640_Q.json) · [TXT](schemes/9x26x27_3640.txt) · [Maple](catalogue/maple/9x26x27_rank3640_tensor.mpl) |
+| ⟨12,18,27⟩ | 3320 | 3318 | 3318 | **3280** | 82 × 40 | [JSON](schemes/12x18x27_m3280_Q.json) · [TXT](schemes/12x18x27_3280.txt) · [Maple](catalogue/maple/12x18x27_rank3280_tensor.mpl) |
+
+**Before** includes bounds obtainable from earlier schemes by splitting a dimension, taking tensor products or reducing dimensions. For ⟨3,9,28⟩, 83 + 473 gives 556. For ⟨4,9,23⟩, 83 + 480 gives 563. Replacing 83 by 82 saves one product in each. For ⟨9,26,27⟩ the 360-product block comes from two schemes by [Aviv Orly](SOURCES.md#the-82-product-grid-and-its-consequences).
+
+The Lille and MMC columns use the [Lille website](https://fmm.univ-lille.fr/) read on 28 December 2026 and [MMC](https://github.com/solven-eu/matmulcatalog/tree/73860ff57aad086463310d25fcd7cefd36b3f1ff/docs/catalog) filtered to verified exact noncommutative schemes over ℚ. These values are upper bounds. The comparisons do not establish priority or optimality. See [the precise selection and dates](SOURCES.md#comparison-snapshots).
 
 ## Two improved bounds
+
+The [previous update](https://github.com/compxed/fmm-4x4x6/tree/f0d25a1973b94a02bfe33f10b7bf646207bc1a19) added [15 formats](#fifteen-additional-formats) and improved two of the [earlier 48](https://github.com/compxed/fmm-4x4x6/tree/5ae3458153f9d9330105cb0b271511e0b532f2b0). Run `python3 verify.py --restrictions` to check those 17 schemes.
 
 | Format | Lille | MMC | Here | Change from the previous release | Coefficients |
 |---|---:|---:|---:|---|---|
@@ -16,8 +35,6 @@ This repository gives complete coefficients and an [independent verifier](verify
 For **⟨3,8,31⟩** the first 17 columns use the 298-product scheme below. The last 14 use [Aviv Orly’s 250-product scheme](SOURCES.md#auxiliary-schemes). The sum has least common denominator 64 and works over ℤ[1/2].
 
 For **⟨11,11,23⟩**, the successive counts are 2171 → 2132 → 1966 → 1835 → 1704 → 1700. Its coefficients are all −1, 0 or 1.
-
-The Lille and MMC columns use the [Lille website](https://fmm.univ-lille.fr/) read on 28 December 2026 and [MMC](https://github.com/solven-eu/matmulcatalog/tree/73860ff57aad086463310d25fcd7cefd36b3f1ff/docs/catalog) filtered to verified exact noncommutative schemes over ℚ. These values are upper bounds. The comparisons do not establish priority or optimality. See [the precise selection and dates](SOURCES.md#comparison-snapshots).
 
 ## Fifteen additional formats
 
@@ -138,6 +155,7 @@ The ⟨4,4,6⟩ scheme uses 48 triangle products and 12 correction blocks of two
 Run the following commands at the repository root with Python 3.10 or later. Verification uses only the standard library and needs no network access.
 
 ```sh
+python3 verify.py --grid
 python3 verify.py --restrictions
 python3 verify.py --large
 python3 verify.py schemes/*.json
@@ -149,29 +167,31 @@ sha256sum --check SHA256SUMS
 
 | Selection | Files | Exact coefficient checks |
 |---|---:|---:|
+| Grid and five derived bounds in all encodings (`--grid`) | 18 | 327,631,068 |
 | Structured restrictions and the 548-product sum in all encodings (`--restrictions`) | 51 | 199,965,867 |
 | Seven larger cyclic formats in all encodings (`--large`) | 21 | 124,789,440 |
-| All MMC JSON files | 63 | 241,935,797 |
+| All MMC JSON files | 69 | 351,146,153 |
 | Cyclic schemes, cuts and sums in all encodings (`--cyclic`) | 144 | 700,364,001 |
 | Interpolation schemes in all encodings (`--interpolation`) | 36 | 24,699,966 |
-| All 63 schemes in TXT, MMC JSON and Maple | 189 | 725,807,391 |
-| All 189 files plus six auxiliary TXT files (`--seeds`) | 195 | 725,996,764 |
+| All 69 schemes in TXT, MMC JSON and Maple | 207 | 1,053,438,459 |
+| All 207 files plus eight auxiliary TXT files (`--seeds`) | 215 | 1,053,749,980 |
 
 For each basis matrix A = Eᵢⱼ, [verify.py](verify.py) checks that the induced map from B to C copies row j of B into row i of C and zeros the other rows. It clears denominators and compares every coefficient using arbitrary-precision integers. It imports no generator code and takes expected dimensions, product counts and denominators independently of the files and index. It parses Maple matrices as data. The tests also cross-check the encodings, exercise noncommuting blocks and reject corrupted inputs.
 
 To verify a single scheme, pass its file path.
 
 ```sh
-python3 verify.py schemes/3x8x31_m548_Q.json
+python3 verify.py schemes/3x4x9_m82_Q.json
 python3 verify.py schemes/11x11x23_1700.txt
 python3 verify.py catalogue/maple/6x6x14_rank329_tensor.mpl
 ```
 
 ## Reproduction
 
-The following commands compare the generated coefficients with the published files byte for byte. The first three support `--out DIR` to recreate the directory structure elsewhere. The triangle generator writes its nine files directly into the specified output directory and by default reads the base text file for ⟨4,4,6⟩.
+The following commands compare the generated coefficients with the published files byte for byte. The first four support `--out DIR` to recreate the directory structure elsewhere. The triangle generator writes its nine files directly into the specified output directory and by default reads the base text file for ⟨4,4,6⟩.
 
 ```sh
+python3 construction/grid.py
 python3 construction/cyclic.py
 python3 construction/restrictions.py
 python3 construction/interpolation.py
@@ -197,7 +217,7 @@ C_{i\ell} \mathrel{+}= W_{i\ell}
 \left(\sum_{c,d} V_{cd} B_{cd}\right).
 $$
 
-[MMC JSON](https://github.com/solven-eu/matmulcatalog/blob/73860ff57aad086463310d25fcd7cefd36b3f1ff/PUBLISHING_SCHEMES.md) uses dense rows. The index lists 46 ternary schemes (`ZT`) and 17 rational schemes (`Q`). The key `n` holds the dimension triple and `m` holds the number of products. Arrays `u`, `v` and `w` each contain one full row per product. Integers are JSON integers. Other rationals are strings such as `"-1/8"`. The offsets below start at zero.
+[MMC JSON](https://github.com/solven-eu/matmulcatalog/blob/73860ff57aad086463310d25fcd7cefd36b3f1ff/PUBLISHING_SCHEMES.md) uses dense rows. The index lists 46 ternary schemes (`ZT`) and 23 rational schemes (`Q`). The key `n` holds the dimension triple and `m` holds the number of products. Arrays `u`, `v` and `w` each contain one full row per product. Integers are JSON integers. Other rationals are strings such as `"-1/8"`. The offsets below start at zero.
 
 | Factor | Shape | MMC JSON | Text |
 |---|---|---|---|

@@ -1,9 +1,9 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "Exact matrix multiplication schemes for 63 formats",
+  "name": "Exact matrix multiplication schemes for 69 formats",
   "authors": ["Bartosz Paprzycki"],
   "licence": "none",
-  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 63 formats, 2026, https://github.com/compxed/fmm-4x4x6",
+  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 69 formats, 2026, https://github.com/compxed/fmm-4x4x6",
   "layout": "dense-rows",
   "c_order": "column-major",
   "schemes": [
@@ -966,6 +966,148 @@
       "contribution": {
         "published": "2026-12-28",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/3x8x31_m548_Q.json"
+      }
+    },
+    {
+      "path": "schemes/3x4x9_m82_Q.json",
+      "format": [3, 4, 9],
+      "rank": 82,
+      "class": "Q",
+      "sha256": "8e0e8d831534e66eca5282b994896b4c817e6bbde9e873cfde4ef2c500be5b3d",
+      "construction": "Interpolation on a 4 by 4 grid with 48 node products, 24 block products and 10 mixed products",
+      "claim": "unknown",
+      "note": "Exact over Z[1/6]. Input order preserved. Least common denominator 144.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/fcec1f2b9c8d0dbd7b8bf0d54d968cc9ac04f15a/schemes/3x4x9_m82_Q.json"
+      }
+    },
+    {
+      "path": "schemes/3x9x28_m555_Q.json",
+      "format": [3, 9, 28],
+      "rank": 555,
+      "class": "Q",
+      "sha256": "f3d13d4af8a8463cffa71c30a35423ec7ff49e1d1bef5ab6deb080d8f31d08a9",
+      "construction": "Column split 4+24 with 82 + (4*40 + 273 + 40) products. Split the width-24 block along the inner dimension as 3+6.",
+      "blocks_per_axis": [
+        [
+          3
+        ],
+        [
+          9
+        ],
+        [
+          4,
+          24
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/fcec1f2b9c8d0dbd7b8bf0d54d968cc9ac04f15a/schemes/3x4x9_m82_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/acc86862eef69fc63df4fdbf93be3dc3d5bf0b0c/schemes/known/tensor/3x3x6_tensor.mpl",
+        "https://github.com/compxed/fmm-4x4x6/blob/eb74a9eac0029d9fd395c8821b28e8983b54ef50/schemes/3x6x21_m273_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z[1/30]. Input order preserved. Least common denominator 43200.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/fcec1f2b9c8d0dbd7b8bf0d54d968cc9ac04f15a/schemes/3x9x28_m555_Q.json"
+      }
+    },
+    {
+      "path": "schemes/4x9x23_m562_Q.json",
+      "format": [4, 9, 23],
+      "rank": 562,
+      "class": "Q",
+      "sha256": "3f75a74bc3f2177f9360d242da97fb95d66175e6032334bc7260ff947f8a451b",
+      "construction": "Column split 3+20 with 82+480 products",
+      "blocks_per_axis": [
+        [
+          4
+        ],
+        [
+          9
+        ],
+        [
+          3,
+          20
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/fcec1f2b9c8d0dbd7b8bf0d54d968cc9ac04f15a/schemes/3x4x9_m82_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/4x9x20_m480_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z[1/6]. Input order preserved. Least common denominator 144.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/fcec1f2b9c8d0dbd7b8bf0d54d968cc9ac04f15a/schemes/4x9x23_m562_Q.json"
+      }
+    },
+    {
+      "path": "schemes/9x24x27_m3280_Q.json",
+      "format": [9, 24, 27],
+      "rank": 3280,
+      "class": "Q",
+      "sha256": "4f2ee3ebf34ff2e9fe96d3bc5b10b0d11b3bb927e08438e291ff7cafe909422e",
+      "construction": "Kronecker product <3,4,9> x <3,6,3> with 82*40 products",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/fcec1f2b9c8d0dbd7b8bf0d54d968cc9ac04f15a/schemes/3x4x9_m82_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/acc86862eef69fc63df4fdbf93be3dc3d5bf0b0c/schemes/known/tensor/3x3x6_tensor.mpl"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z[1/6]. Input order preserved. Least common denominator 144.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/fcec1f2b9c8d0dbd7b8bf0d54d968cc9ac04f15a/schemes/9x24x27_m3280_Q.json"
+      }
+    },
+    {
+      "path": "schemes/9x26x27_m3640_Q.json",
+      "format": [9, 26, 27],
+      "rank": 3640,
+      "class": "Q",
+      "sha256": "c255f67a83d98fb0b0dab4a8e973475e3fa9c96c88f2c043a78a1c549a8319ec",
+      "construction": "Inner split 24+2 with 3280+(147+213) products. Permute the width-11 and width-16 sum for <2,9,27>.",
+      "blocks_per_axis": [
+        [
+          9
+        ],
+        [
+          24,
+          2
+        ],
+        [
+          27
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/fcec1f2b9c8d0dbd7b8bf0d54d968cc9ac04f15a/schemes/9x24x27_m3280_Q.json",
+        "https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r12/2x9x11-r147.json",
+        "https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r12/2x9x16-r213.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z[1/6]. Input order preserved. Least common denominator 144. Includes two schemes by Aviv Orly (CC BY 4.0), expanded, permuted and padded.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/fcec1f2b9c8d0dbd7b8bf0d54d968cc9ac04f15a/schemes/9x26x27_m3640_Q.json"
+      }
+    },
+    {
+      "path": "schemes/12x18x27_m3280_Q.json",
+      "format": [12, 18, 27],
+      "rank": 3280,
+      "class": "Q",
+      "sha256": "5178ded661b27703052935239f31fdd819e02588bb583e07e71c7627e4df5bb5",
+      "construction": "Kronecker product <4,3,9> x <3,6,3> with 82*40 products",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/fcec1f2b9c8d0dbd7b8bf0d54d968cc9ac04f15a/schemes/3x4x9_m82_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/acc86862eef69fc63df4fdbf93be3dc3d5bf0b0c/schemes/known/tensor/3x3x6_tensor.mpl"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z[1/6]. Input order preserved. Least common denominator 1152.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/fcec1f2b9c8d0dbd7b8bf0d54d968cc9ac04f15a/schemes/12x18x27_m3280_Q.json"
       }
     }
   ]

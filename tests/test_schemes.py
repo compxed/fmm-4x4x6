@@ -48,7 +48,7 @@ class VerifierTests(unittest.TestCase):
             for spec in verify.BOUNDS:
                 file = verify.ROOT / "schemes" / name(*spec)
                 total += verify.check(file, *spec)
-            self.assertEqual(total, 241935797)
+            self.assertEqual(total, 351146153)
 
 
 class MMCTests(unittest.TestCase):
@@ -60,7 +60,7 @@ class MMCTests(unittest.TestCase):
         self.assertTrue(index["citation"] and index["licence"])
         specs = [(*s["format"], s["rank"]) for s in index["schemes"]]
         self.assertCountEqual(specs, verify.BOUNDS)
-        self.assertEqual(len(set(s[:3] for s in specs)), 63)
+        self.assertEqual(len(set(s[:3] for s in specs)), 69)
         self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 46)
         for folder, ext, name in (("schemes", "*.json", verify.mmc_filename),
                                   ("schemes", "*.txt", verify.filename),
@@ -139,7 +139,35 @@ class EncodingTests(unittest.TestCase):
                 for factors, values in zip(lines, rows, strict=True):
                     for factor, row in zip(factors, values, strict=True):
                         self.assertEqual(factor, list(map(str, row)))
-        self.assertEqual(total, 241935797)
+        self.assertEqual(total, 351146153)
+
+    def test_grid_specifications(self):
+        self.assertEqual(len(verify.GRID), 6)
+        self.assertTrue(set(verify.GRID) <= set(verify.BOUNDS))
+        self.assertEqual(sum((m*k*n)**2 for m, k, n, _ in verify.GRID), 109210356)
+        spec = (3, 4, 9, 82)
+        path = verify.ROOT / "schemes" / verify.filename(*spec)
+        terms, scales = verify.parse(path, *spec)
+        self.assertEqual(scales, [1, 1, 144])
+        self.assertEqual([sum(map(len, rows)) for rows in zip(*terms)], [348, 606, 342])
+        self.assertEqual(max(x.denominator for t in terms for row in t for _, x in row), 72)
+        self.assertEqual(verify.GRID[3, 9, 28, 555], 43200)
+
+    def test_3640_inner_split(self):
+        # The first block uses the inner coordinates 0..23. The two
+        # remaining blocks use 24..25 and split the output after column 11.
+        path = verify.ROOT / "schemes" / "9x26x27_3640.txt"
+        counts = [0, 0, 0]
+        for i, (u, v, w) in enumerate(verify.text_rows(path, 9*26, 26*27, 9*27)):
+            block = 0 if i < 3280 else 1 if i < 3280+147 else 2
+            counts[block] += 1
+            inner = range(24) if not block else range(24, 26)
+            cols = (range(27), range(11), range(11, 27))[block]
+            self.assertTrue(all(j % 26 in inner for j, x in enumerate(u) if x != "0"))
+            self.assertTrue(all(j // 27 in inner and j % 27 in cols
+                                for j, x in enumerate(v) if x != "0"))
+            self.assertTrue(all(j % 27 in cols for j, x in enumerate(w) if x != "0"))
+        self.assertEqual(counts, [3280, 147, 213])
 
     def test_large_cyclic_parameters(self):
         self.assertCountEqual([s for s in verify.BOUNDS if max(s[:3]) > 32], verify.LARGE)
@@ -248,7 +276,7 @@ def linear(weights, blocks):
 
 class BlockTest(unittest.TestCase):
     def test_noncommuting_entries(self):
-        for spec in [(4, 4, 6, 72), (6, 6, 6, 151), (3, 6, 20, 265),
+        for spec in [(3, 4, 9, 82), (4, 4, 6, 72), (6, 6, 6, 151), (3, 6, 20, 265),
                      (3, 7, 16, 240), (7, 7, 15, 493), (3, 7, 26, 397),
                      (3, 6, 56, 728), (3, 8, 17, 298), (3, 8, 31, 548)]:
             with self.subTest(format=spec):
