@@ -17,13 +17,13 @@ The [Lille index](https://fmm.univ-lille.fr/) read on 28 December 2026 had SHA-2
 
 MMC comparison data are from [matmulcatalog (Benoit Chatain Lacelle and contributors)](https://github.com/solven-eu/matmulcatalog), [CC BY 4.0](https://github.com/solven-eu/matmulcatalog/blob/73860ff57aad086463310d25fcd7cefd36b3f1ff/LICENSE-DATA). In the [pinned catalogue files](https://github.com/solven-eu/matmulcatalog/tree/73860ff57aad086463310d25fcd7cefd36b3f1ff/docs/catalog) we selected verified noncommutative, non-border schemes with Q or Z in `fields` and took the lowest product count per format. The table shows these filtered minima.
 
-The [index](matmulcatalog-index.json) cites the first public coefficient files as evidence of the publication date. Its `licence` value of `none` indicates that no repository-wide licence has been granted. The third-party licence below still applies to Perminov's material.
+The [index](matmulcatalog-index.json) cites the first public coefficient files as evidence of the publication date. Its `licence` value of `none` indicates that no repository-wide licence has been granted. The third-party licences below still apply to the material from Perminov and Orly.
 
 ## Auxiliary schemes
 
 The two larger triangle schemes use the [115-product scheme for ⟨4,4,10⟩](https://github.com/dronperminov/FastMatrixMultiplication/blob/acc86862eef69fc63df4fdbf93be3dc3d5bf0b0c/schemes/results/ZT/4x4x10_m115_ZT.json) from *FastMatrixMultiplication*. The [local text file](construction/seeds/4x4x10_115.txt) preserves the rows of `u` and `v` and converts each `w` row from column-major to row-major order. The MMC exports restore column-major output order after column concatenation.
 
-The three [revised sums](CYCLIC.md#three-sums) use four additional schemes from the same pinned repository. The text files store the original terms in order and convert the output factor to row-major order. For the Maple sources this means transposing the third matrix. The following links identify the coefficient files used, independently of discovery claims.
+The [sums for ⟨3,7,25⟩ and ⟨3,7,26⟩](CYCLIC.md#three-sums) use four additional schemes from the same pinned repository. The text files store the original terms in order and convert the output factor to row-major order. For the Maple sources this means transposing the third matrix. The following links identify the coefficient files used, independently of discovery claims.
 
 - [3x3x6, 40 products](https://github.com/dronperminov/FastMatrixMultiplication/blob/acc86862eef69fc63df4fdbf93be3dc3d5bf0b0c/schemes/known/tensor/3x3x6_tensor.mpl) · [local text](construction/seeds/3x3x6_40.txt)
 - [3x4x6, 54 products](https://github.com/dronperminov/FastMatrixMultiplication/blob/acc86862eef69fc63df4fdbf93be3dc3d5bf0b0c/schemes/results/ZT/3x4x6_m54_ZT.json) · [local text](construction/seeds/3x4x6_54.txt)
@@ -32,11 +32,19 @@ The three [revised sums](CYCLIC.md#three-sums) use four additional schemes from 
 
 Copyright (c) 2025 Andrew Perminov. The [MIT licence and notice](construction/seeds/Perminov-LICENSE.txt) apply to the Perminov material. See also [Meta Flip Graph meets Serendipitous Product](https://arxiv.org/abs/2606.02480).
 
+The sum for ⟨3,8,31⟩ uses [Aviv Orly’s 250-product scheme for ⟨3,8,14⟩](https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r18/3x8x14-r250.json) from *matmul-explicit-schemes*, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([source licence](https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/LICENSE)). The [local copy](construction/seeds/3x8x14_250.txt) expands the sparse arrays, converts W to row-major order and preserves the order of the 250 terms. The combined scheme pads V and W with 17 leading zero columns for these terms and appends them after 298 terms for ⟨3,8,17⟩. The source JSON has SHA-256 `422acddbba348899693bbbb4d13c2370350d9a929d1ef2cd71cbdbff7ed3e0b9`.
+
 ## Cyclic schemes
 
 The [coefficient commit](https://github.com/compxed/fmm-4x4x6/commit/beedd68b838be924248d0e2b0c7611bb7b0bd9f6) contains the 17 cyclic schemes, six column restrictions and three revised sums. The [generator](construction/cyclic.py) uses the rectangular construction for the equal and unequal parameter cases. The claims here cover the listed finite instances. See [construction details](CYCLIC.md).
 
 The construction was inspired by the common cyclic structure of Perminov's ⟨4,4,10⟩ and ⟨5,5,12⟩ schemes with 115 and 204 products. See [Perminov's table](https://github.com/dronperminov/FastMatrixMultiplication/blob/acc86862eef69fc63df4fdbf93be3dc3d5bf0b0c/docs/ranks.md) and his papers [2603.02398](https://arxiv.org/abs/2603.02398) and [2606.02480](https://arxiv.org/abs/2606.02480).
+
+## Structured restrictions
+
+The [generator](construction/restrictions.py) specifies the line and hyperplane at every step of the 16 restrictions. It starts with the same cyclic formula as the earlier release. For ⟨11,11,23⟩ the parent ⟨12,12,26⟩ is generated on demand with (N,M,K) = (13,13,13). The 2171-product parent is an intermediate construction. All other parents already have complete coefficient files in the [previous release](https://github.com/compxed/fmm-4x4x6/tree/5ae3458153f9d9330105cb0b271511e0b532f2b0/schemes).
+
+Two entries replace earlier versions. The [1701-product restriction](https://github.com/compxed/fmm-4x4x6/blob/5ae3458153f9d9330105cb0b271511e0b532f2b0/schemes/11x11x23_m1701_ZT.json) removes a single column. The new sequence of five restrictions gives 1700. For ⟨3,8,31⟩ the [550-product sum](https://github.com/compxed/fmm-4x4x6/blob/5ae3458153f9d9330105cb0b271511e0b532f2b0/schemes/3x8x31_m550_Q.json) split the columns into 24 and 7. The split into 17 and 14 now gives 548 using [Orly’s scheme](#auxiliary-schemes). Both sums work over ℤ[1/2].
 
 ## Seven larger formats
 
@@ -75,6 +83,6 @@ PY
 
 ## Interpolation schemes
 
-The [earlier release](https://github.com/compxed/fmm-4x4x6/tree/a5a114fffe1da04ad22b81cd571095a23bf9050e) contained 15 interpolation schemes and restrictions. Three are superseded in the active index by the sums with 381, 397 and 550 products. The other [12](README.md#interpolation) retain their original files and [publication commit](https://github.com/compxed/fmm-4x4x6/commit/eb74a9eac0029d9fd395c8821b28e8983b54ef50). The [derivation](INTERPOLATION.md) explains the identity, the coefficient convention and the column restrictions.
+The [earlier release](https://github.com/compxed/fmm-4x4x6/tree/a5a114fffe1da04ad22b81cd571095a23bf9050e) contained 15 interpolation schemes and restrictions. Three are superseded in the active index by the sums with 381, 397 and 548 products. The other [12](README.md#interpolation) retain their original files and [publication commit](https://github.com/compxed/fmm-4x4x6/commit/eb74a9eac0029d9fd395c8821b28e8983b54ef50). The [derivation](INTERPOLATION.md) explains the identity, the coefficient convention and the column restrictions.
 
 The selection includes only explicit schemes that improve both comparisons. For example, the interpolation type (2,2,5) also gives 1631 products for ⟨6,21,21⟩. [Aviv Orly's earlier scheme](https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r18/6x21x21-r1618.json) uses 1618, so that format is excluded from this release.
