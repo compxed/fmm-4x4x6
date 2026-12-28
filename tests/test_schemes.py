@@ -48,7 +48,7 @@ class VerifierTests(unittest.TestCase):
             for spec in verify.BOUNDS:
                 file = verify.ROOT / "schemes" / name(*spec)
                 total += verify.check(file, *spec)
-            self.assertEqual(total, 183579133)
+            self.assertEqual(total, 241935797)
 
 
 class MMCTests(unittest.TestCase):
@@ -60,8 +60,8 @@ class MMCTests(unittest.TestCase):
         self.assertTrue(index["citation"] and index["licence"])
         specs = [(*s["format"], s["rank"]) for s in index["schemes"]]
         self.assertCountEqual(specs, verify.BOUNDS)
-        self.assertEqual(len(set(s[:3] for s in specs)), 48)
-        self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 31)
+        self.assertEqual(len(set(s[:3] for s in specs)), 63)
+        self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 46)
         for folder, ext, name in (("schemes", "*.json", verify.mmc_filename),
                                   ("schemes", "*.txt", verify.filename),
                                   ("catalogue/maple", "*.mpl", verify.maple_filename)):
@@ -139,7 +139,7 @@ class EncodingTests(unittest.TestCase):
                 for factors, values in zip(lines, rows, strict=True):
                     for factor, row in zip(factors, values, strict=True):
                         self.assertEqual(factor, list(map(str, row)))
-        self.assertEqual(total, 183579133)
+        self.assertEqual(total, 241935797)
 
     def test_large_cyclic_parameters(self):
         self.assertCountEqual([s for s in verify.BOUNDS if max(s[:3]) > 32], verify.LARGE)
@@ -153,13 +153,42 @@ class EncodingTests(unittest.TestCase):
     def test_revised_sums_and_cuts(self):
         actual = {s[:3]: s[3] for s in verify.BOUNDS}
         self.assertEqual([actual[t] for t in ((3, 7, 25), (3, 7, 26), (3, 8, 31))],
-                         [381, 397, 550])
-        self.assertEqual(len(verify.COLUMN_CUTS), 6)
+                         [381, 397, 548])
+        self.assertEqual(len(verify.COLUMN_CUTS), 5)
         for a, b, c, r in verify.COLUMN_CUTS:
             self.assertEqual(actual[a, b, c+1], r+3)
         for a, b, c, r in verify.CYCLIC_BASE:
             self.assertEqual(c % 2, 0)
             self.assertEqual(r, c // 2 * ((a+1)*(b+1)-2))
+
+    def test_structured_restrictions(self):
+        self.assertEqual(len(set(verify.STRUCTURED_CUTS)), 16)
+        self.assertIn((11, 11, 23, 1700), verify.STRUCTURED_CUTS)
+        self.assertTrue(set(verify.STRUCTURED_CUTS) <= verify.TERNARY)
+        self.assertEqual(set(verify.RESTRICTIONS) - verify.TERNARY, {(3, 8, 31, 548)})
+        self.assertTrue(set(verify.RESTRICTIONS) <= set(verify.CYCLIC))
+        self.assertEqual(sum((m*k*n)**2 for m, k, n, _ in verify.RESTRICTIONS), 66655289)
+
+    def test_548_column_split(self):
+        spec = (3, 8, 31, 548)
+        self.assertEqual(verify.DENOMINATORS[spec], 64)
+        left = verify.ROOT / "schemes" / "3x8x17_298.txt"
+        right = verify.ROOT / "construction" / "seeds" / "3x8x14_250.txt"
+        path = verify.ROOT / "schemes" / verify.filename(*spec)
+        combined = verify.text_rows(path, 24, 8*31, 3*31)
+        for src, width, offset, rank in ((left, 17, 0, 298), (right, 14, 17, 250)):
+            count = 0
+            for u, v, w in verify.text_rows(src, 24, 8*width, 3*width):
+                whole_u, whole_v, whole_w = next(combined)
+                self.assertEqual(whole_u, u)
+                for block, whole in ((v, whole_v), (w, whole_w)):
+                    for i in range(len(block) // width):
+                        row = block[i*width:(i+1)*width]
+                        padded = ["0"]*offset + row + ["0"]*(31-offset-width)
+                        self.assertEqual(whole[i*31:(i+1)*31], padded)
+                count += 1
+            self.assertEqual(count, rank)
+        self.assertIsNone(next(combined, None))
 
     def test_ternary_class_and_wrong_sign(self):
         spec = (3, 7, 16, 240)
@@ -221,7 +250,7 @@ class BlockTest(unittest.TestCase):
     def test_noncommuting_entries(self):
         for spec in [(4, 4, 6, 72), (6, 6, 6, 151), (3, 6, 20, 265),
                      (3, 7, 16, 240), (7, 7, 15, 493), (3, 7, 26, 397),
-                     (3, 6, 56, 728)]:
+                     (3, 6, 56, 728), (3, 8, 17, 298), (3, 8, 31, 548)]:
             with self.subTest(format=spec):
                 self.evaluate(*spec)
 

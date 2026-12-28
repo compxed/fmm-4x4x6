@@ -1,9 +1,9 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "Exact matrix multiplication schemes for 48 formats",
+  "name": "Exact matrix multiplication schemes for 63 formats",
   "authors": ["Bartosz Paprzycki"],
   "licence": "none",
-  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 48 formats, 2026, https://github.com/compxed/fmm-4x4x6",
+  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 63 formats, 2026, https://github.com/compxed/fmm-4x4x6",
   "layout": "dense-rows",
   "c_order": "column-major",
   "schemes": [
@@ -520,22 +520,6 @@
       }
     },
     {
-      "path": "schemes/11x11x23_m1701_ZT.json",
-      "format": [11, 11, 23],
-      "rank": 1701,
-      "class": "ZT",
-      "sha256": "225269049b4cc0ce7df9accd88a183ea0a9061429af9c33360ff88eb143831f2",
-      "construction": "Remove the first output column of <11,11,24> and drop three zero terms",
-      "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/11x11x24_m1704_ZT.json"
-      ],
-      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
-      "contribution": {
-        "published": "2026-12-28",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/11x11x23_m1701_ZT.json"
-      }
-    },
-    {
       "path": "schemes/13x13x27_m2713_ZT.json",
       "format": [13, 13, 27],
       "rank": 2713,
@@ -585,24 +569,6 @@
       "contribution": {
         "published": "2026-12-28",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/3x7x26_m397_Q.json"
-      }
-    },
-    {
-      "path": "schemes/3x8x31_m550_Q.json",
-      "format": [3, 8, 31],
-      "rank": 550,
-      "class": "Q",
-      "sha256": "0d88a1292662c5f7b8b7be9c48acfe9121c1fae7ca8311159439592746e1a212",
-      "construction": "Column split 24+7 with (4*40+264)+2*63 products",
-      "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/3x5x24_m264_ZT.json",
-        "https://github.com/dronperminov/FastMatrixMultiplication/blob/acc86862eef69fc63df4fdbf93be3dc3d5bf0b0c/schemes/known/tensor/3x3x6_tensor.mpl",
-        "https://github.com/dronperminov/FastMatrixMultiplication/blob/acc86862eef69fc63df4fdbf93be3dc3d5bf0b0c/schemes/known/tensor/3x4x7_tensor.mpl"
-      ],
-      "note": "Exact over Z[1/2]. Input order preserved. Least common denominator 8.",
-      "contribution": {
-        "published": "2026-12-28",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/3x8x31_m550_Q.json"
       }
     },
     {
@@ -701,6 +667,305 @@
       "contribution": {
         "published": "2026-12-28",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/7033db4976a705979f76fdd7bc53fcfa87bd6f00/schemes/6x7x112_m3024_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/3x8x17_m298_ZT.json",
+      "format": [3, 8, 17],
+      "rank": 298,
+      "class": "ZT",
+      "sha256": "001ee0e426ad575c36b390b21fa8ddb7fb381abb1f1484c5fe1dde84e1cc1061",
+      "construction": "Structured restrictions a,b,c,c,c of cyclic <4,9,20> with product counts 480 -> 420 -> 379 -> 350 -> 324 -> 298",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/4x9x20_m480_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/3x8x17_m298_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/3x10x23_m501_ZT.json",
+      "format": [3, 10, 23],
+      "rank": 501,
+      "class": "ZT",
+      "sha256": "b0062e591f2f7c86cb06286a774d652cd23953c4bc759c5e13020a0c6a2efa80",
+      "construction": "Structured restrictions b,c of cyclic <3,11,24> with product counts 552 -> 540 -> 501",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/3x11x24_m552_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/3x10x23_m501_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/3x14x31_m925_ZT.json",
+      "format": [3, 14, 31],
+      "rank": 925,
+      "class": "ZT",
+      "sha256": "df94f0bb789317a5a2b141fb2a7d488d1e93d5d70095787e633e866c994e0075",
+      "construction": "Structured restrictions b,c of cyclic <3,15,32> with product counts 992 -> 980 -> 925",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/3x15x32_m992_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/3x14x31_m925_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/4x8x19_m426_ZT.json",
+      "format": [4, 8, 19],
+      "rank": 426,
+      "class": "ZT",
+      "sha256": "23de6075abf21fd79565426afec58d1368ff6dc44b0cd0d294c4d5f61dd54335",
+      "construction": "Structured restrictions b,c of cyclic <4,9,20> with product counts 480 -> 465 -> 426",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/4x9x20_m480_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/4x8x19_m426_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/4x10x21_m573_ZT.json",
+      "format": [4, 10, 21],
+      "rank": 573,
+      "class": "ZT",
+      "sha256": "1d00d0ddd938f377dd52112433ce876630e33eb58f5385d9f1a22b7fa18eca90",
+      "construction": "Structured restrictions b,c,a,c,c of cyclic <5,11,24> with product counts 840 -> 822 -> 763 -> 659 -> 616 -> 573",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/5x11x24_m840_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/4x10x21_m573_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/5x6x13_m274_ZT.json",
+      "format": [5, 6, 13],
+      "rank": 274,
+      "class": "ZT",
+      "sha256": "b17870851ad09c5fab7d5503e9e3d97d0d080ddfd09cb86f4707ced51167552a",
+      "construction": "Structured restrictions a,c of cyclic <6,6,14> with product counts 329 -> 308 -> 274",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/6x6x14_m329_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/5x6x13_m274_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/5x10x23_m763_ZT.json",
+      "format": [5, 10, 23],
+      "rank": 763,
+      "class": "ZT",
+      "sha256": "3de18777629c7c4495a2b6663c00aeb52be0ac53e662801fd4413e0e9ff21ca0",
+      "construction": "Structured restrictions b,c of cyclic <5,11,24> with product counts 840 -> 822 -> 763",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/5x11x24_m840_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/5x10x23_m763_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/5x12x25_m976_ZT.json",
+      "format": [5, 12, 25],
+      "rank": 976,
+      "class": "ZT",
+      "sha256": "925f95381ccf413a06a92a238fefed9f76a860eb0df89e1e01bb000bcdc5b457",
+      "construction": "Structured restrictions a,b,c,c,c of cyclic <6,13,28> with product counts 1344 -> 1260 -> 1174 -> 1104 -> 1040 -> 976",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/6x13x28_m1344_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/5x12x25_m976_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/5x13x26_m1122_ZT.json",
+      "format": [5, 13, 26],
+      "rank": 1122,
+      "class": "ZT",
+      "sha256": "f233320d2bebf43ddb48e422216d02be04a604e469a81152e5a55501152df65c",
+      "construction": "Structured restrictions a,c,c of cyclic <6,13,28> with product counts 1344 -> 1260 -> 1191 -> 1122",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/6x13x28_m1344_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/5x13x26_m1122_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/6x7x15_m425_ZT.json",
+      "format": [6, 7, 15],
+      "rank": 425,
+      "class": "ZT",
+      "sha256": "52faea123b99398cf926ebf85e65a547c7a30a014cf42c9cdc03685f8d2dd389",
+      "construction": "Structured restrictions a,c of cyclic <7,7,16> with product counts 496 -> 472 -> 425",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/7x7x16_m496_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/6x7x15_m425_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/7x8x17_m622_ZT.json",
+      "format": [7, 8, 17],
+      "rank": 622,
+      "class": "ZT",
+      "sha256": "28f94f704aef1443c1033407f2852194604ad54a770debbbde453e6a52a39c70",
+      "construction": "Structured restrictions a,c of cyclic <8,8,18> with product counts 711 -> 684 -> 622",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/8x8x18_m711_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/7x8x17_m622_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/7x14x31_m1881_ZT.json",
+      "format": [7, 14, 31],
+      "rank": 1881,
+      "class": "ZT",
+      "sha256": "6872ee573dc2e2f425913f474bea0ff6d66c4c326b1c468e71b8d2a35e25ca1e",
+      "construction": "Structured restrictions b,c of cyclic <7,15,32> with product counts 2016 -> 1992 -> 1881",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/7x15x32_m2016_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/7x14x31_m1881_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/9x10x21_m1178_ZT.json",
+      "format": [9, 10, 21],
+      "rank": 1178,
+      "class": "ZT",
+      "sha256": "7e8138ebf57f79f15f70ef8dad49b184a4bcc03c07f3586753af081a54302928",
+      "construction": "Structured restrictions a,c of cyclic <10,10,22> with product counts 1309 -> 1276 -> 1178",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/10x10x22_m1309_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/9x10x21_m1178_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/10x11x23_m1549_ZT.json",
+      "format": [10, 11, 23],
+      "rank": 1549,
+      "class": "ZT",
+      "sha256": "2eea9ae43ed8ea211c28a1f46e4b00404a253eb46ff952984e47871be93febec",
+      "construction": "Structured restrictions a,c of cyclic <11,11,24> with product counts 1704 -> 1668 -> 1549",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/11x11x24_m1704_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/10x11x23_m1549_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/11x11x23_m1700_ZT.json",
+      "format": [11, 11, 23],
+      "rank": 1700,
+      "class": "ZT",
+      "sha256": "82ab9e9200c081ac375f6e9778ba1568caf99c09ef5f9e2de6e3a9a34bc571ba",
+      "construction": "Structured restrictions a,b,c,c,c of cyclic <12,12,26> with product counts 2171 -> 2132 -> 1966 -> 1835 -> 1704 -> 1700 (parent generated with N=M=K=13)",
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/11x11x23_m1700_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/13x14x29_m3106_ZT.json",
+      "format": [13, 14, 29],
+      "rank": 3106,
+      "class": "ZT",
+      "sha256": "2de063f2696850d8ab96112ddf8025fab9e0f5726a2c81c5b637801ecb5c6cca",
+      "construction": "Structured restrictions a,c of cyclic <14,14,30> with product counts 3345 -> 3300 -> 3106",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/beedd68b838be924248d0e2b0c7611bb7b0bd9f6/schemes/14x14x30_m3345_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "All coefficients in {-1, 0, 1}. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/13x14x29_m3106_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/3x8x31_m548_Q.json",
+      "format": [3, 8, 31],
+      "rank": 548,
+      "class": "Q",
+      "sha256": "ab3a2342a8999e8711ec92aa9a029643079d3d59ffcf4a283bca3a8797e7577f",
+      "construction": "Column split 17+14 with 298+250 products",
+      "blocks_per_axis": [
+        [
+          3
+        ],
+        [
+          8
+        ],
+        [
+          17,
+          14
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/3x8x17_m298_ZT.json",
+        "https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r18/3x8x14-r250.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z[1/2]. Input order preserved. Least common denominator 64. Includes the 250-product scheme of Aviv Orly (CC BY 4.0), expanded and zero-padded.",
+      "contribution": {
+        "published": "2026-12-28",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/81ee535b43e265a26f555d3f6a447b6c93516885/schemes/3x8x31_m548_Q.json"
       }
     }
   ]

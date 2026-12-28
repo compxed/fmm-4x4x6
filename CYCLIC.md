@@ -1,6 +1,6 @@
 # Cyclic schemes for rectangular matrix products
 
-The [generator](construction/cyclic.py) uses one formula for 24 parameter triples, including [seven cases with 2K > 32](README.md#seven-larger-cyclic-schemes). The [verifier](verify.py) independently checks the finite coefficient identities for those triples, six restrictions and three sums. The verification establishes the listed upper bounds. The scope here is finite. A general proof for arbitrary parameters is outside this release.
+The [cyclic generator](construction/cyclic.py) gives 24 directly tabulated schemes, including [seven cases with 2K > 32](README.md#seven-larger-cyclic-schemes). The [verifier](verify.py) independently checks the finite coefficient identities for those triples, five single-column restrictions, [16 structured restrictions](#structured-restrictions) and three sums. The verification establishes the listed upper bounds. The scope here is finite. A general proof for arbitrary parameters is outside this release.
 
 ## Coordinates
 
@@ -46,9 +46,43 @@ There are $K(NM-2)$ terms. For example, $(N,M,K)=(4,8,8)$ gives ⟨3,7,16⟩ in 
 
 The earlier [generator](https://github.com/compxed/fmm-4x4x6/blob/4d4f0a020d78651b8e0ef7459f6dda7f65521470/construction/cyclic.py) already implements the formula. The seven larger instances now have explicit coefficients and independent checks of all 41,596,480 Brent equations per encoding. Run `python3 verify.py --large` from the repository root.
 
-## Six restrictions
+## Single-column restrictions
 
-Start with any of the six parents listed in [Column restrictions](README.md#column-restrictions). To multiply by a matrix with one fewer column, insert a zero column at the first position of B and remove the first column of the result. In coefficient form, delete the first column of each V and W. A term with a zero factor now contributes nothing. The generator checks that exactly three terms vanish for each of the six parents. No division is needed.
+Start with any of the five parents listed in [Column restrictions](README.md#column-restrictions). To multiply by a matrix with one fewer column, insert a zero column at the first position of B and remove the first column of the result. In coefficient form, delete the first column of each V and W. A term with a zero factor now contributes nothing. The generator checks that exactly three terms vanish for each of the five parents. No division is needed.
+
+## Structured restrictions
+
+The [restriction generator](construction/restrictions.py) starts from a cyclic product. Its `PLANS` give the parameters, the steps and the expected count after every step. Each step restricts a single index space of the current format ⟨a,b,c⟩. The two coefficient factors carrying that index must change together.
+
+Let the chosen space have dimension $h$. Choose a column $e$ and a row $\eta$ with $d=\eta e=\pm1$. In the code, signed one-based positions represent nonzero entries. For example, `(1, -2)` means $(1,-1,0,\ldots,0)$. At every step the positions refer to the current coordinates. Choose $j$ as the first position with $\eta_j=1$. Let $D$ delete coordinate $j$. Let $f_i$ be the standard basis vectors of the original space. Use the columns $J_i$ for $i\ne j$ in their original order and set
+
+$$
+J_i=f_i-\eta_i f_j,\qquad P=D(dI-e\eta).
+$$
+
+Then $\eta J=0$, $Pe=0$ and $PJ=dI_{h-1}$. In the repository's row-major matrix convention apply the following maps.
+
+| Reduced index | U | V | W |
+|---|---|---|---|
+| a | $J^{\mathsf T}U$ | $V$ | $PW$ |
+| b | $UP^{\mathsf T}$ | $J^{\mathsf T}V$ | $W$ |
+| c | $U$ | $VP^{\mathsf T}$ | $WJ$ |
+
+The contraction on the reduced index in the Brent equations is now $PJ$. Multiplying W by $d$ restores the identity since $d^2=1$. Discard each term with a zero factor. If two terms agree up to signs in two factors, transfer both signs to the third factor and add those third factors. Drop any zero sums. The generator processes the pairs (U,V), (U,W) and (V,W) until the number of terms stops changing.
+
+For ⟨11,11,23⟩ the cyclic formula with $N=M=K=13$ first gives ⟨12,12,26⟩ with 2171 products. The five restrictions are as follows.
+
+| Index | Line e | Normal η | Products left |
+|---|---|---|---:|
+| a | (2) | (1, −2) | 2132 |
+| b | (1, −2) | (1) | 1966 |
+| c | (1, −14) | (1) | 1835 |
+| c | (1) | (1, 14) | 1704 |
+| c | (12) | (12) | 1700 |
+
+For ⟨3,8,17⟩ and ⟨5,12,25⟩ the generator also matches the published coordinates. It uses a column addition followed by a permutation on V, the inverse transpose on W and simultaneous sign changes on U and W. These transformations preserve every coefficient identity. The two coordinate changes use only integers and have integer inverses.
+
+Run `python3 construction/restrictions.py` to reconstruct all 16 restrictions and the 548-product sum. Run `python3 verify.py --restrictions` to check their three encodings independently.
 
 ## Three sums
 
@@ -58,6 +92,6 @@ The [auxiliary schemes](SOURCES.md#auxiliary-schemes) give these three construct
 
 - **⟨3,7,25⟩** uses 16 columns of the 240-product scheme and nine of the 141-product scheme. The result uses 381 products with ternary coefficients.
 - **⟨3,7,26⟩** uses column widths 16, 6 and 4. For the middle block split the inner dimension into 3 and 4, using ⟨3,3,6⟩ and ⟨3,4,6⟩. The final block permutes ⟨3,4,7⟩. The count is 240 + (40 + 54) + 63 = 397.
-- **⟨3,8,31⟩** uses column widths 24 and 7. The first block splits the inner dimension into 3 and 5, combining four copies of ⟨3,3,6⟩ with the cyclic ⟨3,5,24⟩. The final block combines two copies of ⟨3,4,7⟩. The count is (4 × 40 + 264) + 2 × 63 = 550.
+- **⟨3,8,31⟩** uses column widths 17 and 14. Restricting ⟨4,9,20⟩ on a, b, c, c, c takes the count through 480 → 420 → 379 → 350 → 324 → 298. Append [Aviv Orly’s 250-product scheme](SOURCES.md#auxiliary-schemes) for ⟨3,8,14⟩. The result uses 298 + 250 = 548 products.
 
-The latter two sums have least common denominator 8 and require 2 to be invertible. Every product count is checked by exact coefficient comparison over the integers after clearing denominators.
+The last two sums require 2 to be invertible. Their least common denominators are 8 and 64 respectively. The verifier clears denominators and checks every coefficient of each identity over the integers.

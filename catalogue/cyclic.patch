@@ -1,5 +1,5 @@
 diff --git a/fmm_sota.json b/fmm_sota.json
-index f637995..16a6781 100644
+index f637995..3bfc5b7 100644
 --- a/fmm_sota.json
 +++ b/fmm_sota.json
 @@ -579,7 +579,7 @@
@@ -31,15 +31,6 @@ index f637995..16a6781 100644
  		{ "format": [3,7,27], "rank": 423, "exponent": 2.861370 },
  		{ "format": [3,7,28], "rank": 438, "exponent": 2.861446 },
  		{ "format": [3,7,29], "rank": 454, "exponent": 2.862572 },
-@@ -664,7 +664,7 @@
- 		{ "format": [3,8,28], "rank": 501, "exponent": 2.864682 },
- 		{ "format": [3,8,29], "rank": 518, "exponent": 2.864618 },
- 		{ "format": [3,8,30], "rank": 536, "exponent": 2.865433 },
--		{ "format": [3,8,31], "rank": 554, "exponent": 2.866209 },
-+		{ "format": [3,8,31], "rank": 550, "exponent": 2.862922 },
- 		{ "format": [3,8,32], "rank": 573, "exponent": 2.867739 },
- 		{ "format": [3,9,9], "rank": 183, "exponent": 2.845127 },
- 		{ "format": [3,9,10], "rank": 200, "exponent": 2.839184 },
 @@ -725,8 +725,8 @@
  		{ "format": [3,11,20], "rank": 492, "exponent": 2.864256 },
  		{ "format": [3,11,21], "rank": 516, "exponent": 2.864735 },
@@ -156,13 +147,11 @@ index f637995..16a6781 100644
  		{ "format": [10,10,23], "rank": 1401, "exponent": 2.807876 },
  		{ "format": [10,10,24], "rank": 1428, "exponent": 2.799880 },
  		{ "format": [10,10,25], "rank": 1520, "exponent": 2.809211 },
-@@ -3449,8 +3449,8 @@
- 		{ "format": [11,11,20], "rank": 1529, "exponent": 2.823210 },
+@@ -3450,7 +3450,7 @@
  		{ "format": [11,11,21], "rank": 1595, "exponent": 2.821812 },
  		{ "format": [11,11,22], "rank": 1666, "exponent": 2.821734 },
--		{ "format": [11,11,23], "rank": 1708, "exponent": 2.815336 },
+ 		{ "format": [11,11,23], "rank": 1708, "exponent": 2.815336 },
 -		{ "format": [11,11,24], "rank": 1748, "exponent": 2.809019 },
-+		{ "format": [11,11,23], "rank": 1701, "exponent": 2.813783 },
 +		{ "format": [11,11,24], "rank": 1704, "exponent": 2.799428 },
  		{ "format": [11,11,25], "rank": 1862, "exponent": 2.818361 },
  		{ "format": [11,11,26], "rank": 1926, "exponent": 2.817224 },

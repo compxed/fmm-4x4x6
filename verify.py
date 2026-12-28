@@ -3,9 +3,10 @@
     python3 verify.py                       # all published coefficients
     python3 verify.py schemes/*.json        # only MMC dense rows
     python3 verify.py --interpolation       # only the 12 interpolation and restriction schemes
-    python3 verify.py --cyclic              # cyclic schemes, restrictions and revised sums
+    python3 verify.py --cyclic              # all cyclic schemes, restrictions and sums
+    python3 verify.py --restrictions        # 16 structured restrictions and one sum
     python3 verify.py --large               # seven cyclic schemes with n > 32
-    python3 verify.py --seeds               # also check the five auxiliary schemes
+    python3 verify.py --seeds               # also check the six auxiliary schemes
     python3 verify.py schemes/4x4x6_72.txt  # one or more named files
 
 This program imports no code from the construction and reads no metadata
@@ -52,15 +53,25 @@ CYCLIC_BASE = (
 ) + LARGE
 COLUMN_CUTS = (
     (3, 11, 23, 549), (3, 15, 31, 989), (5, 11, 23, 837),
-    (7, 7, 15, 493), (11, 11, 23, 1701), (13, 13, 27, 2713),
+    (7, 7, 15, 493), (13, 13, 27, 2713),
 )
-SUMS = {(3, 7, 25, 381): 1, (3, 7, 26, 397): 8, (3, 8, 31, 550): 8}
-CYCLIC = CYCLIC_BASE + COLUMN_CUTS + tuple(SUMS)
-TERNARY = frozenset(CYCLIC_BASE + COLUMN_CUTS + ((3, 7, 25, 381),))
+STRUCTURED_CUTS = (
+    (3, 8, 17, 298), (3, 10, 23, 501), (3, 14, 31, 925),
+    (4, 8, 19, 426), (4, 10, 21, 573), (5, 6, 13, 274),
+    (5, 10, 23, 763), (5, 12, 25, 976), (5, 13, 26, 1122),
+    (6, 7, 15, 425), (7, 8, 17, 622), (7, 14, 31, 1881),
+    (9, 10, 21, 1178), (10, 11, 23, 1549), (11, 11, 23, 1700),
+    (13, 14, 29, 3106),
+)
+COLUMN_SUM = (3, 8, 31, 548)
+RESTRICTIONS = STRUCTURED_CUTS + (COLUMN_SUM,)
+SUMS = {(3, 7, 25, 381): 1, (3, 7, 26, 397): 8, COLUMN_SUM: 64}
+CYCLIC = CYCLIC_BASE + COLUMN_CUTS + STRUCTURED_CUTS + tuple(SUMS)
+TERNARY = frozenset(CYCLIC_BASE + COLUMN_CUTS + STRUCTURED_CUTS + ((3, 7, 25, 381),))
 BOUNDS = TRIANGLES + tuple(INTERPOLATION) + CYCLIC
 SEEDS = {
     (4, 4, 10, 115): 1, (3, 3, 6, 40): 8, (3, 4, 6, 54): 1,
-    (3, 4, 7, 63): 2, (3, 7, 9, 141): 1,
+    (3, 4, 7, 63): 2, (3, 7, 9, 141): 1, (3, 8, 14, 250): 64,
 }
 DENOMINATORS = {**dict.fromkeys(TRIANGLES, 4), **INTERPOLATION, **SEEDS,
                 **dict.fromkeys(TERNARY, 1), **SUMS}
@@ -239,7 +250,9 @@ def main():
     group.add_argument("--interpolation", dest="group", action="store_const", const=INTERPOLATION,
                        help="check the 12 interpolation and restriction schemes")
     group.add_argument("--cyclic", dest="group", action="store_const", const=CYCLIC,
-                       help="check 24 cyclic schemes, 6 cuts and 3 sums")
+                       help="check 24 cyclic schemes, 21 restrictions and 3 sums")
+    group.add_argument("--restrictions", dest="group", action="store_const", const=RESTRICTIONS,
+                       help="check 16 structured restrictions and the 548-product sum")
     group.add_argument("--large", dest="group", action="store_const", const=LARGE,
                        help="check the seven cyclic schemes with final dimension above 32")
     args = parser.parse_args()

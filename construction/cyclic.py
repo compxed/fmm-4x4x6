@@ -1,8 +1,8 @@
-"""Reproduce the 24 cyclic schemes, six column restrictions and three sums.
+"""Reproduce the 24 cyclic schemes, five column restrictions and two sums.
 
 Run with Python 3.10+ and the standard library. The default compares all
-99 files with the release. Use --out DIR to write a separate copy.
-The definitions and coordinate convention are in CYCLIC.md.
+93 files with the release. Use --out DIR to write a separate copy.
+See restrictions.py for the other 17 schemes and CYCLIC.md for definitions.
 """
 import argparse
 from pathlib import Path
@@ -21,7 +21,7 @@ PARAMETERS = (
     (6, 7, 42), (6, 8, 24), (7, 8, 56),
 )
 RESTRICT = {(4, 12, 12), (4, 16, 16), (6, 12, 12),
-            (8, 8, 8), (12, 12, 12), (14, 14, 14)}
+            (8, 8, 8), (14, 14, 14)}
 
 
 def potentials(i, length, limit, sign):
@@ -115,24 +115,20 @@ def inner(left, right):
 
 
 def schemes():
-    bases = {}
     for params in PARAMETERS:
         s = cyclic(*params)
         yield s
         if params in RESTRICT:
             yield drop_column(s)
-        if (s.m, s.k, s.n) in ((3, 5, 24), (3, 7, 16)):
-            bases[s.n] = s
+        if (s.m, s.k, s.n) == (3, 7, 16):
+            base = s
 
     s336 = read(SEEDS, 3, 3, 6, 40)
     s346 = read(SEEDS, 3, 4, 6, 54)
     s374 = swap(read(SEEDS, 3, 4, 7, 63))
     s379 = read(SEEDS, 3, 7, 9, 141)
-    yield bases[16].append(s379)
-    yield bases[16].append(inner(s336, s346)).append(s374)
-    s3312 = s336.append(s336)
-    s3824 = inner(s3312.append(s3312), bases[24])
-    yield s3824.append(swap(s374.append(s374)))
+    yield base.append(s379)
+    yield base.append(inner(s336, s346)).append(s374)
 
 
 def main():
