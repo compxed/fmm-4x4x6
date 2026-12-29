@@ -55,7 +55,7 @@ int verify(uint32_t m, uint32_t k, uint32_t n, uint32_t r) {
 int main(){
     ios::sync_with_stdio(false);cin.tie(nullptr);
     uint32_t m,k,n,r,bits;readval(m);readval(k);readval(n);readval(r);readval(bits);
-    if(!m || !k || !n || m>112 || k>112 || n>112 || u64(m)*k*n*n>4000000 || !r || r>10000) return 2;
+    if(!m || !k || !n || m>112 || k>112 || n>112 || u64(m)*k*n*n>4000000 || !r || r>16000) return 2;
     if(bits==64)return verify<u64>(m,k,n,r);
     if(bits==128)return verify<wide>(m,k,n,r);
     return 2;

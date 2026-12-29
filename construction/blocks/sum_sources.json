@@ -1,0 +1,64 @@
+{
+  "22x22x23": {
+    "repo": "heht24-cyber/fmm-oblique-records",
+    "class": "Q",
+    "commit": "8822c8e8dcb56e1a53a3cdc243ba14bba4d840bd",
+    "path": "schemes_large/22x22x23_m5413_Q.json.gz",
+    "sha256": "00f4dd49103fe57ffe3fa7e7181476f9f33666972338232e481fb7b1f6adfebc",
+    "c_order": "row",
+    "rank": 5413
+  },
+  "22x23x23": {
+    "repo": "heht24-cyber/fmm-oblique-records",
+    "class": "Q",
+    "commit": "8822c8e8dcb56e1a53a3cdc243ba14bba4d840bd",
+    "path": "schemes_large/22x23x23_m5700_Q.json.gz",
+    "sha256": "adaca3709bc2a0abc1849aec26bc0c5c9fa2e59decf65ae9198c2afdb1a8ad7a",
+    "c_order": "row",
+    "rank": 5700
+  },
+  "6x22x28": {
+    "repo": "avivorly/matmul-explicit-schemes",
+    "class": "Q",
+    "commit": "5409bc96ac7af970e59cacd66c7bc1a17c6e843f",
+    "path": "r14/6x22x28-r2224.json",
+    "sha256": "0b7178d1f2acd4f81c949d2a263e0b92843a232d3efb4d1ae98276bcbd2657e2",
+    "c_order": "column",
+    "rank": 2224
+  },
+  "6x22x29": {
+    "repo": "avivorly/matmul-explicit-schemes",
+    "class": "Q",
+    "commit": "5409bc96ac7af970e59cacd66c7bc1a17c6e843f",
+    "path": "r14/6x22x29-r2292.json",
+    "sha256": "f2550725608a0848494b4ee640fe4f38f8a7b56cec250f90b6e29b9feaa01983",
+    "c_order": "column",
+    "rank": 2292
+  },
+  "9x22x28": {
+    "repo": "aviv-stack/matmul-explicit-schemes",
+    "class": "Q",
+    "commit": "8fdaf94097014a4a09d933d3b27cc5d7c6c72627",
+    "path": "r10/orly_2026-9x22x28_m3192.json",
+    "sha256": "94bd552b5121abe8d6914a1946a72c2b2a6b99dae8787e6c107edb0c540e106d",
+    "c_order": "column",
+    "rank": 3192
+  },
+  "9x22x29": {
+    "repo": "avivorly/matmul-explicit-schemes",
+    "class": "Q",
+    "commit": "5409bc96ac7af970e59cacd66c7bc1a17c6e843f",
+    "path": "r15/9x22x29-r3307.json",
+    "sha256": "dbb14949e5c5bfcfe2f87a3eda184f07d2fba8e6c6220aff4edea660baca1ddb",
+    "c_order": "column",
+    "rank": 3307
+  },
+  "19x22x22": {
+    "repo": "gsidebottom/mat_mul",
+    "commit": "a39a5b6cb900de9a6f461277a1b99b5418b37bcd",
+    "path": "oblique/19x22x22_4894_rational/19x22x22_m4894_Q.json.gz",
+    "sha256": "b7ee253f0e7931d6fadd997f887f1614417da35cad68dd3541132863341e50e3",
+    "c_order": "column",
+    "rank": 4894
+  }
+}
