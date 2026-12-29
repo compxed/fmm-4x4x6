@@ -1,14 +1,17 @@
 """Reproduce the counts from comparison.csv. Only four named formats are tested beyond 32."""
 import csv
 from pathlib import Path
+import sys
 from math import prod
 from closure import key, name, close, diff
 import io
-import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from verify import PROJECTED as TARGETS, mmc_filename
 
 root = Path(__file__).resolve().parent
+sys.path.insert(0, str(root.parent))
+from comparisons import with_reference
+
 with (root/'comparison.csv').open() as f:
     data = {key(r['format']):r for r in csv.DictReader(f)}
 
@@ -38,8 +41,9 @@ with io.StringIO() as f:
         w.writerow([name(t),row.get('Lille',''),row.get('MMC_Q',''),row.get('GitHub',''),a,b,a-b,
                     status,prod(t)**2,TARGETS[t+(b,)],item['method'],'schemes/'+mmc_filename(*t,b)])
         print(name(t),a,'->',b,status)
-    if f.getvalue() != (root/'results.csv').read_text():
-        raise ValueError('Recomputed comparison differs from results.csv')
+    actual = list(csv.DictReader(io.StringIO(f.getvalue())))
+    if actual != with_reference(root / 'results.csv', 'projected_grids'):
+        raise ValueError('Recomputed counts differ from the saved data')
 print('Up to 32:',len(improvements)-len(outside),'Beyond 32:',len(outside))
 print('Updates:',sum(t in values('GitHub') for t in improvements),'of',len(improvements))
 print('Distinct coefficient equations:',sum(prod(t)**2 for t in improvements))

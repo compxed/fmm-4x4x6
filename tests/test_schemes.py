@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 import verify
+from construction.comparisons import with_reference
 
 # Explicit opt-in for the three full-catalogue passes. Unit tests for invalid
 # inputs also exercise the pure Python verifier.
@@ -266,8 +267,7 @@ class EncodingTests(unittest.TestCase):
                     (3, 11, 25, 552 + 3*11): 1,
                     (3, 21, 25, 549 + 585): 64}
         self.assertEqual(verify.BLOCK_SUMS, expected)
-        with (verify.ROOT / "catalogue" / "block_sums.csv").open() as fp:
-            rows = list(csv.DictReader(fp))
+        rows = with_reference(verify.ROOT / "catalogue" / "block_sums.csv", "block_sums")
         self.assertEqual(len(rows), len(expected))
         self.assertCountEqual([row["json"] for row in rows],
                               ["schemes/" + verify.mmc_filename(*s) for s in expected])
@@ -334,13 +334,34 @@ class EncodingTests(unittest.TestCase):
                 self.assertEqual(extra["format"], "x".join(map(str, target)))
                 seen[extra["format"]] = extra["rank"]
         self.assertEqual(seen, expected)
-        with (verify.ROOT / "catalogue" / "grouped.csv").open() as fp:
-            rows = list(csv.DictReader(fp))
+        rows = with_reference(verify.ROOT / "catalogue" / "grouped.csv", "grouped")
         self.assertEqual({r["format"]: int(r["products"]) for r in rows}, expected)
         self.assertEqual(sum(int(r["saving"]) for r in rows), 270)
         for row in rows:
             self.assertEqual(int(row["before"]) - int(row["products"]), int(row["saving"]))
             self.assertLess(int(row["products"]), min(int(row["Lille"]), int(row["MMC_Q"])))
+
+    def test_public_results(self):
+        public = verify.ROOT / "catalogue" / "results.csv"
+        with public.open() as src:
+            rows = list(csv.DictReader(src))
+        self.assertEqual(list(rows[0]), [
+            "format", "products", "method", "coefficient_class", "denominator_lcm",
+            "equations", "json", "txt", "maple", "sha256", "json_sha256"
+        ])
+        self.assertEqual([(*map(int, r["format"].split("x")), int(r["products"]))
+                          for r in rows], list(verify.BOUNDS))
+        for filename in ["README.md", "by_method.md"]:
+            text = (public.parent / filename).read_text(encoding="utf-8")
+            table = [line.split("|")[1:-1] for line in text.splitlines()
+                     if line.startswith("| ⟨")]
+            self.assertEqual(len(table), len(rows))
+            self.assertTrue(all(len(row) == 5 for row in table))
+            self.assertEqual({row[0].strip():row[1].strip() for row in table},
+                             {"⟨"+r["format"].replace("x", ",")+"⟩":"**"+r["products"]+"**"
+                              for r in rows})
+            for label in ["Lille", "MMC_Q", "Superseded", "Matched", "| Here |"]:
+                self.assertNotIn(label, text)
 
     def test_grid_quotients_and_sums(self):
         self.assertEqual(len(verify.QUOTIENTS), 154)
@@ -351,8 +372,7 @@ class EncodingTests(unittest.TestCase):
         self.assertIn((3,8,31,535), verify.HISTORY)
         self.assertIn((3,8,20,351), verify.HISTORY)
         path = verify.ROOT / 'construction' / 'quotients' / 'results.csv'
-        with path.open() as f:
-            rows = list(csv.DictReader(f))
+        rows = with_reference(path, "quotients")
         self.assertEqual(sum(bool(x['repo_606']) for x in rows), 57)
         self.assertEqual(sum(x['method']=='sum' for x in rows), 128)
         self.assertEqual(sum(bool(x['Lille'] and x['MMC_Q']) for x in rows), 141)

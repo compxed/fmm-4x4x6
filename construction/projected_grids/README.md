@@ -1,10 +1,10 @@
 # Sharing products on two and three axes
 
-[43 results](results.csv) · [Latin cube coefficients](https://github.com/compxed/fmm-4x4x6/blob/9d60757dd4a55c0b4b15505dc378fc6de74e6bf5/catalogue/by_method.md#latin-cube) · [Projected grid coefficients](../../catalogue/by_method.md#projected-grids) · [Inputs](sources.csv) · [Verification](#reproduction)
+[43 results](results.csv) · [Latin cube coefficients](../../catalogue/by_method.md#latin-cube) · [Projected grid coefficients](../../catalogue/by_method.md#projected-grids) · [Inputs](sources.csv) · [Verification](#reproduction)
 
 The [grid quotients and restrictions](../quotients/README.md) subsequently improved 15 of these entries. The counts and commands below reproduce the earlier release.
 
-These constructions lower 26 product counts from the [589-format release](https://github.com/compxed/fmm-4x4x6/tree/766d6f2a2ea765d284d0eaa424226e7ffe74d35b) and add 17 formats. Four starting schemes give 462 products for ⟨3,8,27⟩, 182 for ⟨4,4,16⟩, 350 for ⟨4,5,25⟩ and 592 for ⟨4,6,36⟩. The counts measure ordered bilinear products. They exclude additions and scalar multiplications.
+Four starting schemes give 462 products for ⟨3,8,27⟩, 182 for ⟨4,4,16⟩, 350 for ⟨4,5,25⟩ and 592 for ⟨4,6,36⟩. The counts measure ordered bilinear products. They exclude additions and scalar multiplications.
 
 ## What can be shared
 
@@ -54,7 +54,7 @@ The 56 projected columns have determinant **2²⁷** in the quotient coordinates
 
 More generally, with compatible frames on d axes, lines cover the terms with zero or one L factor. This leaves at most (dim E)ᵈ − (dim K)ᵈ − d (dim L) (dim K)ᵈ⁻¹ dimensions. A candidate rectangular projection still needs a rank check.
 
-The [⟨2,8,8⟩ example](research/2x8x8_97.txt) on a 3³ grid costs 54 + 27 + (20 − 4) = 97 products. The comparison already gives 96, so this example is excluded from the 43 results.
+The [⟨2,8,8⟩ example](research/2x8x8_97.txt) on a 3³ grid costs 54 + 27 + (20 − 4) = 97 products. This example is separate from the 43 published schemes.
 
 ## Projected grids
 
@@ -74,12 +74,6 @@ Removing one column saves 10 products for ⟨3,8,26⟩, 7 for ⟨4,4,15⟩, 8 fo
 
 [build.py](build.py) gives the block sums and the tensor product with Strassen's scheme, which yields 7 × 182 = 1,274 for ⟨8,8,32⟩. Each row of [results.csv](results.csv) gives the construction, product count and least common denominator. Scalar coefficients must act centrally and their denominators must be units.
 
-## Comparison
-
-[compare.py](compare.py) takes the [input costs](comparison.csv) from the previous release, [Lille and MMC snapshots](../../SOURCES.md#comparison-snapshots) and earlier comparisons. It closes the costs under permutations, sums, tensor products and dimension restrictions, then repeats the calculation with the new constructions. Of the 5,984 sorted formats with dimensions at most 32, **39** improve. The [Lille patch](../../catalogue/projected_grids.patch) covers these 39.
-
-The four additional improvements are ⟨4,6,k⟩ for k = 33, 34, 35, 36. They use the computed baseline and earlier repository costs where available. Their Lille and MMC cells are blank. This comparison establishes upper bounds and makes no claim of priority or optimality.
-
 ## Reproduction
 
 Run from the repository root with Python 3.10 or later. These commands use the standard library.
@@ -89,7 +83,6 @@ python3 construction/projected_grids/build.py
 python3 construction/projected_grids/structure.py
 python3 construction/projected_grids/latin.py
 python3 construction/projected_grids/local18.py
-python3 construction/projected_grids/compare.py
 python3 verify.py --projected --jobs 3
 python3 verify.py construction/projected_grids/research/2x8x8_97.txt
 ```

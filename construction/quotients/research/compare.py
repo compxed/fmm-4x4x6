@@ -19,8 +19,11 @@ def values(label):
     return {t:int(x[label]) for t,x in data.items() if x[label]}
 
 
-with (HERE.parent / 'results.csv').open() as f:
-    results = {key(r['format']):r for r in csv.DictReader(f)}
+from sys import path
+path.insert(0, str(HERE.parents[1]))
+from comparisons import with_reference
+
+results = {key(r['format']):r for r in with_reference(HERE.parent / 'results.csv', 'quotients')}
 
 repo = read('repo606')
 lille, mmc = values('Lille'), values('MMC_Q')
@@ -32,7 +35,6 @@ scope = {t for t in base if max(t)<=32 or (t[:2]==(4,7) and 37<=t[-1]<=49)}
 changed = {t:after[t] for t in scope if after[t]<base[t]}
 if len(repo)!=606 or changed!=witnesses or base[3,4,8]!=72:
     raise ValueError('inconsistent reference or scheme counts')
-from sys import path
 path.insert(0,str(HERE.parents[2]))
 from verify import QUOTIENTS
 if {(*t,r):int(results[t]['denominator_lcm']) for t,r in changed.items()} != QUOTIENTS:

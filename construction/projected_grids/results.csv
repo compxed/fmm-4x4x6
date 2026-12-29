@@ -1,44 +1,44 @@
-format,Lille,MMC_Q,GitHub,baseline,products,saved,status,equations,denominator_lcm,method,file
-3x8x26,466,463,456,456,452,4,updated,389376,4,"Restriction of 462 by one column, ten zero products",schemes/3x8x26_m452_Q.json.gz
-3x8x27,483,480,476,476,462,14,updated,419904,4,192 + 144 + 2 times 63,schemes/3x8x27_m462_Q.json.gz
-3x8x28,501,500,493,493,486,7,updated,451584,4,462 + 24,schemes/3x8x28_m486_Q.json.gz
-3x8x29,518,517,510,510,502,8,updated,484416,4,462 + 40,schemes/3x8x29_m502_Q.json.gz
-3x8x30,536,534,529,529,517,12,updated,518400,8,462 + 55,schemes/3x8x30_m517_Q.json.gz
-3x8x31,554,553,546,546,535,11,updated,553536,4,462 + 73,schemes/3x8x31_m535_Q.json.gz
-3x8x32,573,570,564,564,552,12,updated,589824,4,462 + 90,schemes/3x8x32_m552_Q.json.gz
-3x12x27,720,720,,704,702,2,new,944784,468720,462 + 3 times 80,schemes/3x12x27_m702_Q.json.gz
-3x12x30,800,800,,784,782,2,new,1166400,468720,702 + 2 times 40,schemes/3x12x30_m782_Q.json.gz
-3x12x31,828,828,,811,810,1,new,1245456,468720,702 + 2 times 54,schemes/3x12x31_m810_Q.json.gz
-3x16x27,960,956,,925,924,1,new,1679616,4,462 + 462,schemes/3x16x27_m924_Q.json.gz
-3x19x26,1098,1086,1063,1063,1059,4,updated,2196324,4,452 + 607,schemes/3x19x26_m1059_Q.json.gz
-3x19x27,1141,1120,1103,1103,1090,13,updated,2368521,4,462 + 628,schemes/3x19x27_m1090_Q.json.gz
-3x19x28,1183,1162,1144,1144,1138,6,updated,2547216,468720,486 + 652,schemes/3x19x28_m1138_Q.json.gz
-3x19x29,1226,1204,1186,1186,1180,6,updated,2732409,4,502 + 678,schemes/3x19x29_m1180_Q.json.gz
-3x19x30,1265,1245,1228,1228,1217,11,updated,2924100,8,517 + 700,schemes/3x19x30_m1217_Q.json.gz
-3x23x27,1368,1346,,1332,1330,2,new,3470769,468720,240 + 1090,schemes/3x23x27_m1330_Q.json.gz
-3x23x32,1615,1600,1556,1556,1544,12,updated,4875264,4,552 + 992,schemes/3x23x32_m1544_Q.json.gz
-4x4x15,176,176,,176,175,1,new,57600,24,"Restriction of 182 by one column, seven zero products",schemes/4x4x15_m175_Q.json.gz
-4x4x16,188,188,184,184,182,2,updated,65536,24,100 + 60 + (26 - 8) + 4,schemes/4x4x16_m182_Q.json.gz
-4x4x17,199,199,,199,198,1,new,73984,24,182 + 16,schemes/4x4x17_m198_Q.json.gz
-4x4x21,244,244,,244,243,1,new,112896,24,182 + 61,schemes/4x4x21_m243_Q.json.gz
-4x4x22,256,256,,256,254,2,new,123904,24,182 + 72,schemes/4x4x22_m254_Q.json.gz
-4x4x24,278,278,,278,277,1,new,147456,120,182 + 95,schemes/4x4x24_m277_Q.json.gz
-4x4x25,291,291,288,288,286,2,updated,160000,120,182 + 104,schemes/4x4x25_m286_Q.json.gz
-4x4x26,303,303,299,299,297,2,updated,173056,24,182 + 115,schemes/4x4x26_m297_Q.json.gz
-4x4x27,312,312,,312,311,1,new,186624,24,182 + 129,schemes/4x4x27_m311_Q.json.gz
-4x4x31,359,359,,359,357,2,new,246016,24,182 + 175,schemes/4x4x31_m357_Q.json.gz
-4x4x32,371,371,368,368,364,4,updated,262144,24,182 + 182,schemes/4x4x32_m364_Q.json.gz
-4x5x24,348,348,,348,342,6,new,230400,240,"Restriction of 350 by one column, eight zero products",schemes/4x5x24_m342_Q.json.gz
-4x5x25,365,365,360,360,350,10,updated,250000,240,180 + 120 + 40 + 10,schemes/4x5x25_m350_Q.json.gz
-4x5x26,380,380,,380,370,10,new,270400,240,350 + 20,schemes/4x5x26_m370_Q.json.gz
-4x5x27,395,395,392,392,382,10,updated,291600,240,350 + 32,schemes/4x5x27_m382_Q.json.gz
-4x5x28,409,409,407,407,397,10,updated,313600,240,350 + 47,schemes/4x5x28_m397_Q.json.gz
-4x5x29,424,423,421,421,411,10,updated,336400,240,350 + 61,schemes/4x5x29_m411_Q.json.gz
-4x5x30,438,437,436,436,426,10,updated,360000,240,350 + 76,schemes/4x5x30_m426_Q.json.gz
-4x5x31,452,451,450,450,440,10,updated,384400,240,350 + 90,schemes/4x5x31_m440_Q.json.gz
-4x5x32,466,466,463,463,454,9,updated,409600,240,350 + 104,schemes/4x5x32_m454_Q.json.gz
-4x6x33,,,,571,562,9,new,627264,1440,"Alternate lift, three columns removed, 592 - 30",schemes/4x6x33_m562_Q.json.gz
-4x6x34,,,,586,573,13,new,665856,1440,"Alternate lift, two columns removed, 592 - 18 - 1",schemes/4x6x34_m573_Q.json.gz
-4x6x35,,,,604,583,21,new,705600,480,"Restriction of 592 by one column, nine zero products",schemes/4x6x35_m583_Q.json.gz
-4x6x36,,,614,614,592,22,updated,746496,480,294 + 210 + 68 + 20,schemes/4x6x36_m592_Q.json.gz
-8x8x32,1309,1302,1288,1288,1274,14,updated,4194304,24,"Strassen tensor product, 7 times 182",schemes/8x8x32_m1274_Q.json.gz
+format,products,equations,denominator_lcm,method,file
+3x8x26,452,389376,4,"Restriction of 462 by one column, ten zero products",schemes/3x8x26_m452_Q.json.gz
+3x8x27,462,419904,4,192 + 144 + 2 times 63,schemes/3x8x27_m462_Q.json.gz
+3x8x28,486,451584,4,462 + 24,schemes/3x8x28_m486_Q.json.gz
+3x8x29,502,484416,4,462 + 40,schemes/3x8x29_m502_Q.json.gz
+3x8x30,517,518400,8,462 + 55,schemes/3x8x30_m517_Q.json.gz
+3x8x31,535,553536,4,462 + 73,schemes/3x8x31_m535_Q.json.gz
+3x8x32,552,589824,4,462 + 90,schemes/3x8x32_m552_Q.json.gz
+3x12x27,702,944784,468720,462 + 3 times 80,schemes/3x12x27_m702_Q.json.gz
+3x12x30,782,1166400,468720,702 + 2 times 40,schemes/3x12x30_m782_Q.json.gz
+3x12x31,810,1245456,468720,702 + 2 times 54,schemes/3x12x31_m810_Q.json.gz
+3x16x27,924,1679616,4,462 + 462,schemes/3x16x27_m924_Q.json.gz
+3x19x26,1059,2196324,4,452 + 607,schemes/3x19x26_m1059_Q.json.gz
+3x19x27,1090,2368521,4,462 + 628,schemes/3x19x27_m1090_Q.json.gz
+3x19x28,1138,2547216,468720,486 + 652,schemes/3x19x28_m1138_Q.json.gz
+3x19x29,1180,2732409,4,502 + 678,schemes/3x19x29_m1180_Q.json.gz
+3x19x30,1217,2924100,8,517 + 700,schemes/3x19x30_m1217_Q.json.gz
+3x23x27,1330,3470769,468720,240 + 1090,schemes/3x23x27_m1330_Q.json.gz
+3x23x32,1544,4875264,4,552 + 992,schemes/3x23x32_m1544_Q.json.gz
+4x4x15,175,57600,24,"Restriction of 182 by one column, seven zero products",schemes/4x4x15_m175_Q.json.gz
+4x4x16,182,65536,24,100 + 60 + (26 - 8) + 4,schemes/4x4x16_m182_Q.json.gz
+4x4x17,198,73984,24,182 + 16,schemes/4x4x17_m198_Q.json.gz
+4x4x21,243,112896,24,182 + 61,schemes/4x4x21_m243_Q.json.gz
+4x4x22,254,123904,24,182 + 72,schemes/4x4x22_m254_Q.json.gz
+4x4x24,277,147456,120,182 + 95,schemes/4x4x24_m277_Q.json.gz
+4x4x25,286,160000,120,182 + 104,schemes/4x4x25_m286_Q.json.gz
+4x4x26,297,173056,24,182 + 115,schemes/4x4x26_m297_Q.json.gz
+4x4x27,311,186624,24,182 + 129,schemes/4x4x27_m311_Q.json.gz
+4x4x31,357,246016,24,182 + 175,schemes/4x4x31_m357_Q.json.gz
+4x4x32,364,262144,24,182 + 182,schemes/4x4x32_m364_Q.json.gz
+4x5x24,342,230400,240,"Restriction of 350 by one column, eight zero products",schemes/4x5x24_m342_Q.json.gz
+4x5x25,350,250000,240,180 + 120 + 40 + 10,schemes/4x5x25_m350_Q.json.gz
+4x5x26,370,270400,240,350 + 20,schemes/4x5x26_m370_Q.json.gz
+4x5x27,382,291600,240,350 + 32,schemes/4x5x27_m382_Q.json.gz
+4x5x28,397,313600,240,350 + 47,schemes/4x5x28_m397_Q.json.gz
+4x5x29,411,336400,240,350 + 61,schemes/4x5x29_m411_Q.json.gz
+4x5x30,426,360000,240,350 + 76,schemes/4x5x30_m426_Q.json.gz
+4x5x31,440,384400,240,350 + 90,schemes/4x5x31_m440_Q.json.gz
+4x5x32,454,409600,240,350 + 104,schemes/4x5x32_m454_Q.json.gz
+4x6x33,562,627264,1440,"Alternate lift, three columns removed, 592 - 30",schemes/4x6x33_m562_Q.json.gz
+4x6x34,573,665856,1440,"Alternate lift, two columns removed, 592 - 18 - 1",schemes/4x6x34_m573_Q.json.gz
+4x6x35,583,705600,480,"Restriction of 592 by one column, nine zero products",schemes/4x6x35_m583_Q.json.gz
+4x6x36,592,746496,480,294 + 210 + 68 + 20,schemes/4x6x36_m592_Q.json.gz
+8x8x32,1274,4194304,24,"Strassen tensor product, 7 times 182",schemes/8x8x32_m1274_Q.json.gz

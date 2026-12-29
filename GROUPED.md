@@ -34,7 +34,7 @@ The result has dimensions ⟨18,8,13⟩ before the final permutation. The [MMC f
 
 A lower cost for a single product can be useful inside a group even when the same scheme is a poor outer choice.
 
-* For the auxiliary ⟨8,9,24⟩ in [the earlier construction](SHORTENED.md), the 75-product bases give 15 × 30 + 15 × 40 = **1050**. The [Lille 73-product file](construction/seeds/3x4x8_73_Lille.txt) gives 60 singletons, five pairs and one triple, costing 60 × 18 + 5 × 30 + 40 = **1270** for that grouping.
+* For the auxiliary ⟨8,9,24⟩ in [the earlier construction](SHORTENED.md), the 75-product bases give 15 × 30 + 15 × 40 = **1050**. The [73-product input](construction/seeds/3x4x8_73_Lille.txt) gives 60 singletons, five pairs and one triple, costing 60 × 18 + 5 × 30 + 40 = **1270** for that grouping.
 * For [⟨8,16,23⟩](schemes/8x16x23_m1802_Q.json), use the ternary outer scheme with P = (8,8,7) and Q = (4,4,4,4). Eleven of the triples use [73 products](construction/seeds/3x4x8_73.txt) each. The cost is **3 × 45 + 12 × 51 + 4 × 63 + 11 × 73 = 1802**, one below the reference count of 1803. Using 75 inside those eleven triples would give 1824.
 
 ## Three sums
@@ -60,7 +60,7 @@ With only the Python standard library, use `python3 verify.py --grouped` for the
 
 ## Checking the comparison
 
-The first command below recomputes the [reference costs](catalogue/grouped_reference.csv) and the 36 changes. The remaining commands optionally repeat the search in the fixed ⟨3,8,4⟩ coordinates. They enumerate 4960 × 35,960 = 178,361,600 positive block splits per base with both total lengths at most 32.
+The first command below recomputes the [reference costs](construction/comparisons/grouped_reference.csv) and the 36 changes. The remaining commands optionally repeat the search in the fixed ⟨3,8,4⟩ coordinates. They enumerate 4960 × 35,960 = 178,361,600 positive block splits per base with both total lengths at most 32.
 
 ~~~sh
 python3 construction/grouped_counts.py
@@ -68,4 +68,4 @@ g++ -std=c++17 -O3 construction/grouped_search.cpp -o /tmp/fmm-group-search
 python3 construction/grouped_counts.py --search /tmp/fmm-group-search
 ~~~
 
-The ternary 75-product outer scheme improves 33 formats directly. The rational 75-product variant improves 30 of those formats. The Lille 73-product file improves none in this search. The three sums bring the total to 36. This comparison fixes the input schemes, coordinates, grouping rule and range of dimensions. It does not establish priority or optimality.
+The ternary 75-product outer scheme improves 33 formats directly. The rational 75-product variant improves 30 of those formats. The 73-product input improves none in this search. The three sums bring the total to 36. This comparison fixes the input schemes, coordinates, grouping rule and range of dimensions. It does not establish priority or optimality.

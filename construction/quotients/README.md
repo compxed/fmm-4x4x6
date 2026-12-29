@@ -4,7 +4,7 @@
 
 A grid for ⟨3,8,27⟩ needs 192 node products, 144 line products and 126 more to handle the remaining directions. Choosing a quotient of the column space first gives **⟨3,8,20⟩ in 336 products**. Only the nodes and lines remain. Two further restrictions give ⟨3,8,19⟩ in 324 and ⟨3,8,18⟩ in 312. The coefficient files for these three schemes have common denominator 4.
 
-The release adds 97 formats and lowers 57 counts from the [606-format release](https://github.com/compxed/fmm-4x4x6/tree/9d60757dd4a55c0b4b15505dc378fc6de74e6bf5). All schemes multiply the form in A by the form in B, in that order. The bounds hold over ℚ and for blocks with central scalars where the stated denominators are invertible. No optimality or priority claim is implied.
+The release covers 154 formats. All schemes multiply the form in A by the form in B, in that order. The bounds hold over ℚ and for blocks with central scalars where the stated denominators are invertible.
 
 ## Quotient criterion
 
@@ -28,14 +28,14 @@ To restrict further, collect products for which all nonzero rows of V span the s
 
 For 21, 22 and 23 columns we use six, five and four directions from the [previous projection](../projected_grids/geometry.py). Rectangles of sizes 2 × 4, 4 × 4 and 4 × 6 cover the remaining 8, 16 and 24 directions. Their auxiliary products cost 20, 38 and 54. The full parameters are in [rect21.json](research/rect21.json), [rect22.json](research/rect22.json) and [rect23.json](research/rect23.json).
 
-| Format | Products | Baseline | Construction |
-|---|---:|---:|---|
-| ⟨3,8,18⟩ | **312** | 320 | 336 − 24 |
-| ⟨3,8,19⟩ | **324** | 336 | 336 − 12 |
-| ⟨3,8,20⟩ | **336** | 351 | 192 + 144 |
-| ⟨3,8,21⟩ | **356** | 368 | 336 + 20 |
-| ⟨3,8,22⟩ | **374** | 386 | 336 + 38 |
-| ⟨3,8,23⟩ | **390** | 404 | 336 + 54 |
+| Format | Products | Construction |
+|---|---:|---|
+| ⟨3,8,18⟩ | **312** | 336 − 24 |
+| ⟨3,8,19⟩ | **324** | 336 − 12 |
+| ⟨3,8,20⟩ | **336** | 192 + 144 |
+| ⟨3,8,21⟩ | **356** | 336 + 20 |
+| ⟨3,8,22⟩ | **374** | 336 + 38 |
+| ⟨3,8,23⟩ | **390** | 336 + 54 |
 
 ### Colourings
 
@@ -57,29 +57,28 @@ Every (i,h) block of an element of the grid pair span lies in E₀. Every such b
 
 The [12 tested completions](research/overlap.txt) all give zero intersection. They cover ⟨3,8,21–23⟩, ⟨4,5,22–23⟩, ⟨4,6,30–32⟩ and the direct versions of ⟨4,7,41–44⟩. In each case dim C equals the number of missing scalar directions and dim E₀ + dim C = kn. Any successful completion with the same grid and rectangle dimension must fill the entire block space E₀ + C, since it must contain all diagonal blocks of S(X). It must therefore have zero intersection as well.
 
-For comparison, the [published ⟨4,4,16⟩ construction](../projected_grids/README.md#projected-grids) gives dimensions 55, 8 and 61 for E₀, C and E₀ + C. The two common directions permit [eight shared pairs](research/example.txt) in this example. The cost is 160 + (26 − 8) + 4 = 182. Rectangles with one or two surplus dimensions are candidates for further searches.
+The [published ⟨4,4,16⟩ construction](../projected_grids/README.md#projected-grids) gives dimensions 55, 8 and 61 for E₀, C and E₀ + C. The two common directions permit [eight shared pairs](research/example.txt) in this example. The cost is 160 + (26 − 8) + 4 = 182. Rectangles with one or two surplus dimensions are candidates for further searches.
 
 ## Block sums
 
-The [plan](plan.json) lists all 128 sums, their inputs and the SHA-256 of each input after decompression. For example, ⟨4,7,43⟩ costs 784 + 63 = **847**, beating the direct geometry at 849. Splitting the middle dimension gives ⟨3,16,20⟩ in twice 336 = **672**. The baseline after closing known bounds is 694. In ⟨19,21,28⟩ the two parts cost 1,945 and 4,128, giving 6,073.
+The [plan](plan.json) lists all 128 sums, their inputs and the SHA-256 of each input after decompression. For example, ⟨4,7,43⟩ costs 784 + 63 = **847**. Splitting the middle dimension gives ⟨3,16,20⟩ in twice 336 = **672**. In ⟨19,21,28⟩ the two parts cost 1,945 and 4,128, giving 6,073.
 
-## Comparison and limits
+## Search scope
 
-The [comparison](research/compare.py) closes the [previous release](research/repo606.json), [Lille and MMC snapshots](../projected_grids/comparison.csv) and [supplementary counts](../../SOURCES.md#grid-quotients-and-restrictions) under permutations, block sums, tensor products and dimension restrictions up to 52 on each axis. We report all strict improvements among the 5,984 sorted formats with maximum dimension at most 32, plus the 13 tested formats ⟨4,7,37⟩ through ⟨4,7,49⟩. For 141 formats the new counts beat both catalogue columns. The 13 larger formats have only a computed baseline. The CSV records each cost and saving against that baseline.
+The search used permutations, block sums, tensor products and dimension restrictions up to 52 on each axis. The result list includes 141 schemes with dimensions at most 32 and 13 schemes for ⟨4,7,n⟩ with n from 37 through 49.
 
-* A quotient of ⟨3,4,9⟩ gives ⟨3,4,8⟩ in 72 products. All terms coincide in order with the [public coefficients](research/prior348.json) after moving scales between factors. We use 72 in the baseline and exclude the tie.
-* XOR, cyclic and mixed colourings give 336 at 20 columns on the earlier projection. With XOR, 24, 190 and 496 sets of directions passed the initial test for one, two and three removed dimensions. A heuristic selection gave 326, 316 and 305 products. For ⟨3,8,17⟩ the baseline is 296.
+* A quotient of ⟨3,4,9⟩ supplies the [72-product ⟨3,4,8⟩ input](inputs/3x4x8_72.txt.gz) used in several sums. Its [provenance](../../SOURCES.md#grid-quotients-and-restrictions) is recorded separately.
+* XOR, cyclic and mixed colourings give 336 at 20 columns on the earlier projection. With XOR, 24, 190 and 496 sets of directions passed the initial test for one, two and three removed dimensions. A heuristic selection gave 326, 316 and 305 products.
 * [search.py](research/search.py) tests 11 subcube pairs and up to 2,500 sampled projections for each compatible pair. Each of the three rectangular completions uses up to 80 batches of 160 trials with early stopping. Floating point is used to prioritize candidates. The final determinants and coefficient identities are checked exactly.
-* The [two-axis search](research/experiments.txt) includes 21 initial removal patterns and 170 additional attempts at partitions, of which 164 reached the product-count stage. Some trials repeat partitions. For ⟨4,6,28⟩ the cost 485 ties the baseline. For ⟨4,5,18⟩ and ⟨4,5,19⟩ the costs 266 and 281 exceed 264 and 278. For ⟨4,6,26⟩ and ⟨4,6,27⟩ the costs 458 and 474 exceed 449 and 468.
+* The [two-axis search](research/experiments.txt) includes 21 initial removal patterns and 170 additional attempts at partitions, of which 164 reached the product-count stage. Some trials repeat partitions.
 
 ## Reproduction
 
-From the repository root with Python 3.10 or later, the following commands check the geometric witnesses, the 128 sums, the comparison and all three coefficient formats. The independent verifier checks 376,285,230 equations per encoding, 1,128,855,690 in total. The CSV paths are relative to the repository root. Its three file checksums refer to the uncompressed data.
+From the repository root with Python 3.10 or later, the following commands check the geometric witnesses, the 128 sums and all three coefficient formats. The independent verifier checks 376,285,230 equations per encoding, 1,128,855,690 in total. The CSV paths are relative to the repository root. Its three file checksums refer to the uncompressed data.
 
 ~~~sh
 python3 construction/quotients/research/rebuild.py
 python3 construction/quotients/compose_all.py
-python3 construction/quotients/research/compare.py
 python3 construction/quotients/research/patterns.py
 python3 construction/quotients/research/overlap.py
 python3 construction/quotients/research/example.py

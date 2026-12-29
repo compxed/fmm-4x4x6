@@ -3,9 +3,13 @@ import csv
 import json
 import io
 from pathlib import Path
+import sys
 from closure import key, name, close, diff, shapes
 
 root = Path(__file__).resolve().parent
+sys.path.insert(0, str(root.parent))
+from comparisons import with_reference
+
 with (root/'comparison.csv').open() as f:
     data = {key(r['format']):r for r in csv.DictReader(f)}
 if set(data) != set(shapes):
@@ -17,7 +21,6 @@ base = close(values('Lille'), values('MMC_Q'), values('GitHub'))[0]
 after, why = close(base, {(4,4,16):184})
 improvements = diff(base,after)
 # Later releases retain these coefficients for reproducibility.
-import sys
 sys.path.insert(0,str(root.parents[1]))
 from verify import TWO_FACTOR
 published = {(m,k,n):r for m,k,n,r in TWO_FACTOR}
@@ -32,6 +35,7 @@ with io.StringIO() as f:
         w.writerow([name(t),row['Lille'],row['MMC_Q'],row['GitHub'],a,b,a-b,
                     status,(t[0]*t[1]*t[2])**2,why.get(t,'given')])
         print(name(t),a,'->',b,status)
-    if f.getvalue() != (root/'results.csv').read_text():
-        raise ValueError('Recomputed comparison differs from results.csv')
+    actual = list(csv.DictReader(io.StringIO(f.getvalue())))
+    if actual != with_reference(root / 'results.csv', 'two_factor'):
+        raise ValueError('Recomputed counts differ from the saved data')
 print(len(shapes),'formats,',len(improvements),'improvements.')

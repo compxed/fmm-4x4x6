@@ -1,5 +1,5 @@
-format,Lille,MMC_Q,previous_comparison,products,class,construction,denominator_lcm,json
-3x10x16,355,355,349,349,Q,240 + 29 + 2 × 40,8,schemes/3x10x16_m349_Q.json
-3x10x25,555,555,549,549,Q,200 + 349,64,schemes/3x10x25_m549_Q.json
-3x11x25,613,613,585,585,ZT,552 + 33,1,schemes/3x11x25_m585_ZT.json
-3x21x25,1158,1145,1134,1134,Q,549 + 585,64,schemes/3x21x25_m1134_Q.json
+format,products,class,construction,denominator_lcm,json
+3x10x16,349,Q,240 + 29 + 2 × 40,8,schemes/3x10x16_m349_Q.json
+3x10x25,549,Q,200 + 349,64,schemes/3x10x25_m549_Q.json
+3x11x25,585,ZT,552 + 33,1,schemes/3x11x25_m585_ZT.json
+3x21x25,1134,Q,549 + 585,64,schemes/3x21x25_m1134_Q.json

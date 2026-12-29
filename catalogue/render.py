@@ -52,22 +52,13 @@ def anchor(title):
 
 
 def table(entries):
-    lines = ["| Format | Lille | MMC | Here | Class | Method | Coefficients |",
-             "|---|---:|---:|---:|---|---|---|"]
+    lines = ["| Format | Products | Class | Method | Coefficients |",
+             "|---|---:|---|---|---|"]
     for row in entries:
         fmt = "⟨" + row["format"].replace("x", ",") + "⟩"
-        count = row["products"]
-        here = f"**{count}**"
-        status = row["status"]
-        if status == "matched":
-            here += f"<br>[Matched]({row['other_source']})"
-        elif status == "superseded":
-            here = f"~~{count}~~<br>[Superseded by {row['other_result']}]({row['other_source']})"
-        elif status:
-            raise ValueError(f"Unknown status for {fmt}")
         links = (f"[JSON](../{row['json']}) · [TXT](../{row['txt']}) · "
                  f"[Maple]({row['maple'].removeprefix('catalogue/')})")
-        lines.append(f"| {fmt} | {row['Lille']} | {row['MMC_Q']} | {here} | "
+        lines.append(f"| {fmt} | **{row['products']}** | "
                      f"{row['coefficient_class']} | {row['method']} | {links} |")
     return "\n".join(lines)
 
@@ -97,10 +88,7 @@ def views():
     groups = ["# Schemes by construction",
               f"[All {len(rows)} formats by dimension](README.md) · [CSV](results.csv) · "
               "[How the schemes are found](../README.md#how-the-schemes-are-found)",
-              "Each format appears once. A family can include sums and restrictions derived "
-              "from a common starting scheme. **Here** counts ordered products. "
-              "Lille and MMC are [snapshot comparisons](../SOURCES.md#comparison-snapshots). "
-              "Blank cells are outside the comparison range. "
+              "Each format appears once. Products count ordered bilinear multiplications. "
               "See [coefficient classes](../README.md#coefficient-conventions).",
               " · ".join(f"[{t} ({len(families[t])})](#{anchor(t)})" for t, *_ in FAMILIES)]
     for title, _, description, notes in FAMILIES:

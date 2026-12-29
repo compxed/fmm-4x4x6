@@ -17,8 +17,8 @@ CATALOGUE = Path(__file__).resolve().parents[1] / "catalogue"
 N = 32
 
 
-def table(filename):
-    with (CATALOGUE / filename).open(encoding="utf-8", newline="") as fp:
+def table(filename, folder=CATALOGUE):
+    with (folder / filename).open(encoding="utf-8", newline="") as fp:
         return {shape(row["format"]): row for row in csv.DictReader(fp)}
 
 
@@ -71,7 +71,7 @@ def close(costs, operations):
 
 
 def compare():
-    records = table("grouped_reference.csv")
+    records = table("grouped_reference.csv", Path(__file__).parent / "comparisons")
     ops = rules()
     if records.keys() != ops.keys():
         raise ValueError("incomplete reference table")
@@ -95,7 +95,7 @@ def compare():
 
     after = close({t: direct.get(t, r) for t, r in before.items()}, ops)
     changes = {t: (before[t], after[t]) for t in before if before[t] > after[t]}
-    expected = {t: (int(row["before"]), int(row["products"]))
+    expected = {t: (before[t], int(row["products"]))
                 for t, row in table("grouped.csv").items()}
     if changes != expected:
         raise ValueError("changes differ from grouped.csv")

@@ -1,6 +1,6 @@
 # 184 products for 4×4 by 4×16
 
-[Five sets of coefficients](https://github.com/compxed/fmm-4x4x6/blob/766d6f2a2ea765d284d0eaa424226e7ffe74d35b/catalogue/by_method.md#the-184-product-family) · [Comparison](results.csv) · [Lille patch](../../catalogue/two_factor.patch) · [MMC index](../../matmulcatalog-index.json)
+[Five schemes](results.csv) · [Construction](build.py) · [Verification](#reconstruction-and-verification)
 
 The [182-product construction](../projected_grids/README.md#projected-grids) has since lowered all five counts. This page preserves the earlier construction.
 
@@ -8,15 +8,13 @@ The starting point is Bartosz Paprzycki's [184-product file](../seeds/scheme_4x4
 
 ## Results
 
-The comparison uses the [586-format release](https://github.com/compxed/fmm-4x4x6/tree/8616837f882a5a307511fbe2b0f56703808bedaa), Lille and MMC. We close the upper bounds under block sums, tensor products, permutations and dimension restrictions, both before and after adding the 184 products. This compares 5,984 sorted triples with all dimensions between 1 and 32.
+* 4×4×16 uses **184**. The input labels the three groups as 100 node, 60 block and 24 mixed products.
+* 4×4×25 uses **288** by adding 104 products for 4×4×9.
+* 4×4×26 uses **299** by adding 115 products for 4×4×10.
+* 4×4×32 uses **368** by concatenating two copies.
+* 8×8×32 uses **1288** by taking the tensor product with Strassen's seven products.
 
-* 4×4×16 improves from 187 to **184**. The input labels the three groups as 100 node, 60 block and 24 mixed products.
-* 4×4×25 improves from 291 to **288** by adding 104 products for 4×4×9.
-* 4×4×26 improves from 302 to **299** by adding 115 products for 4×4×10.
-* 4×4×32 improves from 371 to **368** by concatenating two copies.
-* 8×8×32 improves from 1302 to **1288** by taking the tensor product with Strassen's seven products.
-
-This gives two revisions and three additional formats. These comparisons establish neither priority nor minimal rank. The five schemes have 4,855,040 distinct Brent equations in total.
+The five schemes have 4,855,040 distinct Brent equations in total.
 
 ## Reconstruction and verification
 
@@ -26,14 +24,13 @@ Run from the repository root with Python 3.10 or later. No third-party packages 
 python3 verify.py --two-factor --jobs 3
 python3 construction/two_factor/build.py
 python3 construction/two_factor/structure.py
-python3 construction/two_factor/compare.py
 ~~~
 
 The [verifier](../../verify.py) checks the source file and all 15 output files without importing any generator. It clears denominators and compares all coefficients using arbitrary-precision integers. To check just the original, run `python3 verify.py construction/seeds/scheme_4x4x16_rank184.txt`.
 
 The [builder](build.py) starts from the supplied 184 terms and the two auxiliary schemes. It checks all three source hashes, applies the change of basis below, rescales the factors and constructs the four consequences. The default compares the generated JSON, TXT and Maple files with the decompressed bytes in this repository. Add `--out extracted` to write the 15 uncompressed files to a separate directory. See the [storage conventions](../../README.md#coefficient-conventions).
 
-The [structure check](structure.py) independently verifies the change of basis, term rescalings, denominator witnesses and pair ranks. The [comparison script](compare.py) recomputes the improvements from [the input counts](comparison.csv) and checks them against both the [result list](results.csv) and the MMC index.
+The [structure check](structure.py) independently verifies the change of basis, term rescalings, denominator witnesses and pair ranks.
 
 ## A smaller common denominator
 
@@ -75,10 +72,10 @@ The three matrices with rows Uᵢ ⊗ Vᵢ, Uᵢ ⊗ Wᵢ and Vᵢ ⊗ Wᵢ each
 
 Column concatenation keeps every family of pairs independent because each pair includes V or W, with disjoint column support between the two blocks. Tensor products preserve independence by the Kronecker product identity up to coordinate permutation. Hence none of the five decompositions admits a direct elimination from a linear dependence between such pairs. Other transformations and shorter decompositions remain possible.
 
-## Comparison sources and credits
+## Sources and credits
 
 * [compxed/fmm-4x4x6](https://github.com/compxed/fmm-4x4x6/tree/8616837f882a5a307511fbe2b0f56703808bedaa) supplies the previous counts and the two auxiliary inputs under [construction/seeds](https://github.com/compxed/fmm-4x4x6/tree/8616837f882a5a307511fbe2b0f56703808bedaa/construction/seeds).
 * [Lille](https://fmm.univ-lille.fr/) was checked on 29 December 2026. SHA-256 of the index was `9cfa357e2d950285c24540e8dce6f9f1b325156af1280ed7a41f3691dc4e297b`.
 * [matmulcatalog](https://github.com/solven-eu/matmulcatalog), Benoit Chatain Lacelle and contributors, [CC BY 4.0](https://github.com/solven-eu/matmulcatalog/blob/89514bcbd31d706e2e5df185ba8dbf8b131cb302/LICENSE-DATA). [Comparison data](comparison.csv) contain filtered minima from [this snapshot](https://github.com/solven-eu/matmulcatalog/tree/89514bcbd31d706e2e5df185ba8dbf8b131cb302/docs/catalog) for verified, exact, noncommutative schemes over Q or Z. Files d16, d25, d26 and d32 were unchanged in [the later revision](https://github.com/solven-eu/matmulcatalog/tree/70ffd8ecee39aff01c758bf8825612f4cbc8b0b9/docs/catalog).
-* [Smirnov's 4×4×9 input](https://fmm.univ-lille.fr/4x4x9.html) comes via [matmulcatalog_schemes](https://github.com/solven-eu/matmulcatalog_schemes/tree/2bcd58c76315e0d6a55ec136bbdd531a483121e2). See [the data notice](../seeds/MMC-NOTICE.txt). Its terms are rescaled before concatenation. The [4×4×10 input](https://github.com/dronperminov/FastMatrixMultiplication/blob/acc86862eef69fc63df4fdbf93be3dc3d5bf0b0c/schemes/results/ZT/4x4x10_m115_ZT.json) comes from FastMatrixMultiplication. Its [comparison table](https://github.com/dronperminov/FastMatrixMultiplication/blob/28f5876c6f31eef50c03b5f72991104df2bd1dbb/docs/ranks.md) lists 187 over Q for 4×4×16.
+* [Smirnov's 4×4×9 input](https://fmm.univ-lille.fr/4x4x9.html) comes via [matmulcatalog_schemes](https://github.com/solven-eu/matmulcatalog_schemes/tree/2bcd58c76315e0d6a55ec136bbdd531a483121e2). See [the data notice](../seeds/MMC-NOTICE.txt). Its terms are rescaled before concatenation. The [4×4×10 input](https://github.com/dronperminov/FastMatrixMultiplication/blob/acc86862eef69fc63df4fdbf93be3dc3d5bf0b0c/schemes/results/ZT/4x4x10_m115_ZT.json) comes from FastMatrixMultiplication.
 * V. Strassen, *Gaussian elimination is not optimal*, Numerische Mathematik 13 (1969), 354–356.
