@@ -54,7 +54,7 @@ class VerifierTests(unittest.TestCase):
             for spec in verify.BOUNDS:
                 file = verify.ROOT / "schemes" / name(*spec)
                 total += verify.check(file, *spec, kernel=KERNEL)
-            self.assertEqual(total, 2614241915)
+            self.assertEqual(total, 2618196065)
 
 
 class MMCTests(unittest.TestCase):
@@ -66,8 +66,8 @@ class MMCTests(unittest.TestCase):
         self.assertTrue(index["citation"] and index["licence"])
         specs = [(*s["format"], s["rank"]) for s in index["schemes"]]
         self.assertCountEqual(specs, verify.BOUNDS)
-        self.assertEqual(len(set(s[:3] for s in specs)), 190)
-        self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 48)
+        self.assertEqual(len(set(s[:3] for s in specs)), 194)
+        self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 49)
         self.assertEqual(sum(e["class"] == "Z" for e in index["schemes"]), 7)
         for folder, ext, name in (("schemes", "*.json", verify.mmc_filename),
                                   ("schemes", "*.txt", verify.filename),
@@ -78,7 +78,7 @@ class MMCTests(unittest.TestCase):
             m, k, n, rank = spec
             cls = "ZT" if spec in verify.TERNARY else "Z" if verify.DENOMINATORS[spec] == 1 else "Q"
             self.assertEqual(entry["class"], cls)
-            if spec in verify.GROUPED:
+            if spec in verify.GROUPED or spec in verify.BLOCK_SUMS:
                 sizes = entry["blocks_per_axis"]
                 self.assertEqual(list(map(sum, sizes)), entry["format"])
                 if "outer_scheme" in entry:
@@ -156,7 +156,7 @@ class EncodingTests(unittest.TestCase):
                 for factors, values in zip(lines, rows, strict=True):
                     for factor, row in zip(factors, values, strict=True):
                         self.assertEqual(factor, list(map(str, row)))
-        self.assertEqual(total, 2614241915)
+        self.assertEqual(total, 2618196065)
 
     def test_node_grids(self):
         self.assertEqual(len(verify.NODES), 7)
@@ -250,6 +250,55 @@ class EncodingTests(unittest.TestCase):
             else:
                 self.assertEqual(op, "restrict")
                 self.assertEqual(counts, [rank])
+
+    def test_block_sums(self):
+        expected = {(3, 10, 16, 240 + 29 + 2*40): 8,
+                    (3, 10, 25, 200 + 349): 64,
+                    (3, 11, 25, 552 + 3*11): 1,
+                    (3, 21, 25, 549 + 585): 64}
+        self.assertEqual(verify.BLOCK_SUMS, expected)
+        with (verify.ROOT / "catalogue" / "block_sums.csv").open() as fp:
+            rows = list(csv.DictReader(fp))
+        self.assertEqual(len(rows), len(expected))
+        self.assertCountEqual([row["json"] for row in rows],
+                              ["schemes/" + verify.mmc_filename(*s) for s in expected])
+        for row in rows:
+            spec = (*map(int, row["format"].split("x")), int(row["products"]))
+            self.assertEqual(expected[spec], int(row["denominator_lcm"]))
+            self.assertEqual(spec[3], int(row["previous_comparison"]))
+            self.assertLess(spec[3], min(int(row["Lille"]), int(row["MMC_Q"])))
+
+    def test_orly_terms_in_both_sums(self):
+        # The first nine columns use (W, V^T, U) from the 200-product seed.
+        seed = verify.ROOT / "construction" / "seeds" / "3x9x10_200.txt"
+        rows = list(verify.text_rows(seed, 3*9, 9*10, 3*10))
+        self.assertEqual(len(rows), 200)
+        for k, rank in ((10, 549), (21, 1134)):
+            path = verify.ROOT / "schemes" / verify.filename(3, k, 25, rank)
+            terms = verify.text_rows(path, 3*k, k*25, 3*25)
+            for u, v, w in rows:
+                a, b, c = next(terms)
+                for i in range(3):
+                    self.assertEqual(a[i*k:(i+1)*k], w[i*10:(i+1)*10] + ["0"]*(k-10))
+                    self.assertEqual(c[i*25:(i+1)*25], u[i*9:(i+1)*9] + ["0"]*16)
+                for j in range(10):
+                    self.assertEqual(b[j*25:(j+1)*25], v[j::10] + ["0"]*16)
+                self.assertEqual(b[10*25:], ["0"]*((k-10)*25))
+            terms.close()
+
+    def test_block_sum_corruption(self):
+        # The last 33 products supply the extra column. Check its final sign.
+        spec = (3, 11, 25, 585)
+        name = verify.mmc_filename(*spec)
+        obj = json.loads((verify.ROOT / "schemes" / name).read_bytes())
+        self.assertEqual(obj["w"][-1][-1], 1)
+        obj["w"][-1][-1] = -1
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / name
+            path.write_text(json.dumps(obj))
+            for kernel in {None, KERNEL}:
+                with self.assertRaisesRegex(ValueError, "Brent residual"):
+                    verify.check(path, *spec, kernel=kernel)
 
     def test_grouped_plan(self):
         plan = json.loads((verify.ROOT / "construction" / "grouped_plan.json").read_bytes())
@@ -462,7 +511,7 @@ def linear(weights, blocks):
 
 class BlockTest(unittest.TestCase):
     def test_noncommuting_entries(self):
-        for spec in [(8, 9, 22, 989), (8, 14, 24, 1645),
+        for spec in [*verify.BLOCK_SUMS, (8, 9, 22, 989), (8, 14, 24, 1645),
                      (4, 5, 25, 360), (4, 6, 36, 614), (4, 5, 27, 392),
                      (3, 4, 9, 80), (4, 4, 6, 72), (6, 6, 6, 151), (3, 6, 20, 265),
                      (3, 7, 16, 240), (7, 7, 15, 493), (3, 7, 26, 397),

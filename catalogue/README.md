@@ -1,14 +1,15 @@
 # Proposed Lille catalogue updates
 
-[All 190 Maple tensors](maple/) · [Coefficient tables](../README.md) · [Verification](../README.md#verification)
+[All 194 Maple tensors](maple/) · [Coefficient tables](../README.md) · [Verification](../README.md#verification)
 
-The [seven larger cyclic formats](../README.md#seven-larger-cyclic-schemes) and [⟨4,6,36⟩](maple/4x6x36_rank614_tensor.mpl) have Maple files here. These eight formats exceed the dimension limit of 32. The patches cover the 182 formats that have existing entries.
+The [seven larger cyclic formats](../README.md#seven-larger-cyclic-schemes) and [⟨4,6,36⟩](maple/4x6x36_rank614_tensor.mpl) have Maple files here. These eight formats exceed the dimension limit of 32. The patches cover the 186 formats that have existing entries.
 
 The patches update rank bounds and exponents in the [16 December 2026 digest](https://github.com/sedoglavic/fmm_digest/blob/292ac448da19ffbcaa4df8a9a425dc78834e2d5a/fmm_sota.json). Each patch applies to that original snapshot. Use [all.patch](all.patch) for the full set, or select a smaller patch to review a single group.
 
 | Patch | Formats |
 |---|---:|
-| [All bounds in the digest range](all.patch) | 182 |
+| [All bounds in the digest range](all.patch) | 186 |
+| [Four block sums](block_sums.patch) | 4 |
 | [Grouped products and three sums](grouped.patch) | 36 |
 | [360-product grid and five column sums](nodes.patch) | 6 |
 | [Shortened blocks and three sums](shortened.patch) | 21 |
@@ -18,9 +19,9 @@ The patches update rank bounds and exponents in the [16 December 2026 digest](ht
 | [Interpolation schemes and restrictions](interpolation.patch) | 12 |
 | [Triangle construction and its two sums](fmm_digest.patch) | 3 |
 
-The digest and the [Lille website](https://fmm.univ-lille.fr/) differed in [seven of these formats](../SOURCES.md#comparison-snapshots) on 29 December 2026. Below, the reference column uses the digest. The main README uses the website. Each proposed value improves both. The exponent is `3 log(r) / log(mkn)`, rounded to six decimal places, for product count r and dimensions m, k, n.
+The digest and the [Lille website](https://fmm.univ-lille.fr/) differed in [eight of these formats](../SOURCES.md#comparison-snapshots) on 29 December 2026. Below, the reference column uses the digest. The main README uses the website. Each proposed value improves both. The exponent is `3 log(r) / log(mkn)`, rounded to six decimal places, for product count r and dimensions m, k, n.
 
-Use [grouped.patch](grouped.patch) for the 36 new formats. The [comparison file](grouped.csv) lists the block lengths, product counts and denominators. The [previous 21 changes](shortened.patch) include [three revisions](shortened.csv) from 3200 products. The remaining 63 grid schemes have their own [patch](grid.patch) and [comparison file](grid.csv). For the earlier ⟨4,5,25⟩ family use [nodes.patch](nodes.patch). Struck-through counts and their exponents describe the historical patches. The lower counts link to the [three improved schemes in FastMatrixMultiplication](https://github.com/dronperminov/FastMatrixMultiplication/commit/91f7a3312282ef0bb24837ebad02420166f21bb6).
+Use [block_sums.patch](block_sums.patch) for the [four block sums](block_sums.csv). For ⟨3,11,25⟩ the patch starts from 615 in the digest. The website lists 613. The scheme uses 585 products. For the 36 grouped results, see [grouped.patch](grouped.patch) and the [comparison file](grouped.csv). The [previous 21 changes](shortened.patch) include [three revisions](shortened.csv) from 3200 products. The remaining 63 grid schemes have their own [patch](grid.patch) and [comparison file](grid.csv). For the earlier ⟨4,5,25⟩ family use [nodes.patch](nodes.patch). Struck-through counts and their exponents describe the historical patches. The lower counts link to the [three improved schemes in FastMatrixMultiplication](https://github.com/dronperminov/FastMatrixMultiplication/commit/91f7a3312282ef0bb24837ebad02420166f21bb6).
 
 ## Coefficients and digest values
 
@@ -57,13 +58,16 @@ Each Maple file contains U, V and the transpose of W in each triad, followed by 
 | [⟨3,9,19⟩](maple/3x9x19_rank379_tensor.mpl) | 381 | **379** | 2.854459 |
 | [⟨3,9,28⟩](maple/3x9x28_rank553_tensor.mpl) | 560 | **553** | 2.858473 |
 | [⟨3,9,32⟩](maple/3x9x32_rank633_tensor.mpl) | 640 | **633** | 2.861969 |
+| [⟨3,10,16⟩](maple/3x10x16_rank349_tensor.mpl) | 355 | **349** | 2.845129 |
 | [⟨3,10,21⟩](maple/3x10x21_rank461_tensor.mpl) | 468 | **461** | 2.854638 |
 | [⟨3,10,23⟩](maple/3x10x23_rank501_tensor.mpl) | 512 | **501** | 2.853097 |
+| [⟨3,10,25⟩](maple/3x10x25_rank549_tensor.mpl) | 555 | **549** | 2.858623 |
 | [⟨3,11,16⟩](maple/3x11x16_rank383_tensor.mpl) | 394 | **383** | 2.846360 |
 | [⟨3,11,19⟩](maple/3x11x19_rank459_tensor.mpl) | 467 | **459** | 2.854728 |
 | [⟨3,11,22⟩](maple/3x11x22_rank531_tensor.mpl) | 542 | **531** | 2.857555 |
 | [⟨3,11,23⟩](maple/3x11x23_rank549_tensor.mpl) | 567 | **549** | 2.853482 |
 | [⟨3,11,24⟩](maple/3x11x24_rank552_tensor.mpl) | 588 | **552** | 2.837736 |
+| [⟨3,11,25⟩](maple/3x11x25_rank585_tensor.mpl) | 615 | **585** | 2.846425 |
 | [⟨3,11,28⟩](maple/3x11x28_rank652_tensor.mpl) | 688 | **652** | 2.846823 |
 | [⟨3,14,15⟩](maple/3x14x15_rank464_tensor.mpl) | 469 | **464** | 2.857657 |
 | [⟨3,14,31⟩](maple/3x14x31_rank925_tensor.mpl) | 967 | **925** | 2.856994 |
@@ -83,6 +87,7 @@ Each Maple file contains U, V and the transpose of W in each triad, followed by 
 | [⟨3,19,26⟩](maple/3x19x26_rank1065_tensor.mpl) | 1098 | **1065** | 2.864233 |
 | [⟨3,19,28⟩](maple/3x19x28_rank1146_tensor.mpl) | 1183 | **1146** | 2.865270 |
 | [⟨3,20,21⟩](maple/3x20x21_rank908_tensor.mpl) | 934 | **908** | 2.862322 |
+| [⟨3,21,25⟩](maple/3x21x25_rank1134_tensor.mpl) | 1158 | **1134** | 2.866135 |
 | [⟨3,22,28⟩](maple/3x22x28_rank1301_tensor.mpl) | 1365 | **1301** | 2.860020 |
 | [⟨3,23,28⟩](maple/3x23x28_rank1379_tensor.mpl) | 1419 | **1379** | 2.866303 |
 | [⟨3,24,32⟩](maple/3x24x32_rank1625_tensor.mpl) | 1672 | **1625** | 2.864717 |
@@ -233,4 +238,4 @@ git diff --stat
 git diff -- fmm_sota.json
 ```
 
-The combined patch makes 182 insertions and 182 deletions in one file and leaves the release metadata unchanged. For newer snapshots, retain any stronger bounds already present. To undo the change in the temporary checkout, run `git apply --reverse "$patch_file"`.
+The combined patch makes 186 insertions and 186 deletions in one file and leaves the release metadata unchanged. For newer snapshots, retain any stronger bounds already present. To undo the change in the temporary checkout, run `git apply --reverse "$patch_file"`.

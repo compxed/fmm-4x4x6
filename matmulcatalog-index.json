@@ -1,9 +1,9 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "Exact matrix multiplication schemes for 190 formats",
+  "name": "Exact matrix multiplication schemes for 194 formats",
   "authors": ["Bartosz Paprzycki"],
   "licence": "none",
-  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 190 formats, 2026, https://github.com/compxed/fmm-4x4x6",
+  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 194 formats, 2026, https://github.com/compxed/fmm-4x4x6",
   "layout": "dense-rows",
   "c_order": "column-major",
   "schemes": [
@@ -4965,6 +4965,126 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/21x21x28_m6592_Q.json"
+      }
+    },
+    {
+      "path": "schemes/3x10x16_m349_Q.json",
+      "format": [3, 10, 16],
+      "rank": 349,
+      "sha256": "3a1623413e7abe95094ed0f2fbf7262cec134ac6d92a984e999016e818185afb",
+      "class": "Q",
+      "construction": "Split the inner dimension into 7 + 3. Split the second part into 4 + 6 + 6 columns. The cost is 240 + 29 + 2 × 40.",
+      "blocks_per_axis": [
+        [
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/67e859ec20a72435112ee8f6f3e63e55d1d97b8c/schemes/3x7x16_240.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/67e859ec20a72435112ee8f6f3e63e55d1d97b8c/construction/seeds/3x3x4_29.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/67e859ec20a72435112ee8f6f3e63e55d1d97b8c/construction/seeds/3x3x6_40.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z[1/2]. Least common denominator 8. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/67e859ec20a72435112ee8f6f3e63e55d1d97b8c/schemes/3x10x16_m349_Q.json"
+      }
+    },
+    {
+      "path": "schemes/3x10x25_m549_Q.json",
+      "format": [3, 10, 25],
+      "rank": 549,
+      "sha256": "f945750ca21b8a2dc8bb74171f86ef1dcb32fcf213d9c5dfa541e2fd3e8b9e20",
+      "class": "Q",
+      "construction": "Split the columns into 9 + 16. Exchange the last two axes of Aviv Orly’s 200-product scheme for the first 9 columns. The cost is 200 + 349.",
+      "blocks_per_axis": [
+        [
+          3
+        ],
+        [
+          10
+        ],
+        [
+          9,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/67e859ec20a72435112ee8f6f3e63e55d1d97b8c/construction/seeds/3x9x10_200.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/67e859ec20a72435112ee8f6f3e63e55d1d97b8c/schemes/3x10x16_m349_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z[1/2]. Least common denominator 64. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/67e859ec20a72435112ee8f6f3e63e55d1d97b8c/schemes/3x10x25_m549_Q.json"
+      }
+    },
+    {
+      "path": "schemes/3x11x25_m585_ZT.json",
+      "format": [3, 11, 25],
+      "rank": 585,
+      "sha256": "fb365f16d81ebd9f7cba4fed031912a2c614855862ecfed8a459107f4d1fbdc9",
+      "class": "ZT",
+      "construction": "Split the columns into 24 + 1 and multiply the final column directly. The cost is 552 + 33.",
+      "blocks_per_axis": [
+        [
+          3
+        ],
+        [
+          11
+        ],
+        [
+          24,
+          1
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/67e859ec20a72435112ee8f6f3e63e55d1d97b8c/schemes/3x11x24_552.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/67e859ec20a72435112ee8f6f3e63e55d1d97b8c/schemes/3x11x25_m585_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/3x21x25_m1134_Q.json",
+      "format": [3, 21, 25],
+      "rank": 1134,
+      "sha256": "84311e8b4cb58c9d5908238dd2451896620c157fa9f2e7752fd87728ace26505",
+      "class": "Q",
+      "construction": "Split the inner dimension into 10 + 11 and add the two partial products. The cost is 549 + 585.",
+      "blocks_per_axis": [
+        [
+          3
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          25
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/67e859ec20a72435112ee8f6f3e63e55d1d97b8c/schemes/3x10x25_m549_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/67e859ec20a72435112ee8f6f3e63e55d1d97b8c/schemes/3x11x25_m585_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z[1/2]. Least common denominator 64. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/67e859ec20a72435112ee8f6f3e63e55d1d97b8c/schemes/3x21x25_m1134_Q.json"
       }
     }
   ]

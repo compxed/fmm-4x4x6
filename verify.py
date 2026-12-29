@@ -4,6 +4,7 @@
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
     python3 verify.py schemes/*.json        # only MMC dense rows
     python3 verify.py --nodes              # 4x5x25, its five sums and 4x6x36
+    python3 verify.py --block-sums         # four sums with first dimension 3
     python3 verify.py --grouped           # 33 grouped products and three sums
     python3 verify.py --shortened         # shortened blocks and three sums
     python3 verify.py --grid               # 3x4x9 and its 62 consequences
@@ -11,7 +12,7 @@
     python3 verify.py --cyclic              # all cyclic schemes, restrictions and sums
     python3 verify.py --restrictions        # 16 structured restrictions and one sum
     python3 verify.py --large               # seven cyclic schemes with n > 32
-    python3 verify.py --seeds               # also check the 64 auxiliary schemes
+    python3 verify.py --seeds               # also check the 66 auxiliary schemes
     python3 verify.py schemes/4x4x6_72.txt  # one or more named files
 
 This program imports no code from the construction and reads no metadata
@@ -41,6 +42,12 @@ NODES = {
     (4, 5, 30, 436): 230400,
     (4, 5, 31, 450): 230400,
     (4, 6, 36, 614): 11059200,
+}
+BLOCK_SUMS = {
+    (3, 10, 16, 349): 8,
+    (3, 10, 25, 549): 64,
+    (3, 11, 25, 585): 1,
+    (3, 21, 25, 1134): 64,
 }
 GROUPED = {
     (8, 9, 22, 989): 8,
@@ -211,9 +218,12 @@ RESTRICTIONS = STRUCTURED_CUTS + (COLUMN_SUM,)
 SUMS = {(3, 7, 25, 381): 1, (3, 7, 26, 397): 8, COLUMN_SUM: 64}
 CYCLIC = CYCLIC_BASE + COLUMN_CUTS + STRUCTURED_CUTS + tuple(SUMS)
 TERNARY = frozenset(CYCLIC_BASE + COLUMN_CUTS + STRUCTURED_CUTS + ((3, 7, 25, 381),))
-TERNARY = TERNARY.union({(13, 14, 32, 3403), (14, 14, 31, 3463)})
-BOUNDS = TRIANGLES + tuple(INTERPOLATION) + CYCLIC + tuple(GRID) + tuple(NODES) + tuple(SHORTENED) + tuple(GROUPED)
+TERNARY = TERNARY.union({(3, 11, 25, 585), (13, 14, 32, 3403), (14, 14, 31, 3463)})
+BOUNDS = (TRIANGLES + tuple(INTERPOLATION) + CYCLIC + tuple(GRID) + tuple(NODES)
+          + tuple(SHORTENED) + tuple(GROUPED) + tuple(BLOCK_SUMS))
 SEEDS = {
+    (3, 3, 4, 29): 1,
+    (3, 9, 10, 200): 64,
     (16, 16, 17, 2385): 50400,
     (19, 20, 20, 3914): 311040,
     (20, 21, 21, 4462): 5820416,
@@ -275,8 +285,8 @@ SEED_VARIANTS = {
     "3x4x8_75_ZT.txt": ((3, 4, 8, 75), 1),
     "3x4x8_73_Lille.txt": ((3, 4, 8, 73), 784485),
 }
-DENOMINATORS = {**dict.fromkeys(TRIANGLES, 4), **INTERPOLATION, **GRID, **NODES, **SHORTENED, **GROUPED, **SEEDS,
-                **dict.fromkeys(TERNARY, 1), **SUMS}
+DENOMINATORS = {**dict.fromkeys(TRIANGLES, 4), **INTERPOLATION, **GRID, **NODES, **SHORTENED, **GROUPED,
+                **BLOCK_SUMS, **SEEDS, **dict.fromkeys(TERNARY, 1), **SUMS}
 
 
 @lru_cache(maxsize=16384)
@@ -510,6 +520,8 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--nodes", dest="group", action="store_const", const=NODES,
                        help="check the two node grids (360 and 614 products) and five sums")
+    group.add_argument("--block-sums", dest="group", action="store_const", const=BLOCK_SUMS,
+                       help="check the four block sums of 349, 549, 585 and 1134 products")
     group.add_argument("--grouped", dest="group", action="store_const", const=GROUPED,
                        help="check the 33 grouped products and their three sums")
     group.add_argument("--shortened", dest="group", action="store_const", const=SHORTENED,

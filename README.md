@@ -1,18 +1,37 @@
-# Exact matrix multiplication schemes for 190 formats
+# Exact matrix multiplication schemes for 194 formats
 
-This repository gives complete coefficients and an [independent verifier](verify.py) for 190 bilinear matrix multiplication schemes. Each scheme preserves the order of the two inputs, so it also works on matrix blocks. The format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Counts include products of input forms and exclude additions and scalar multiplications by constants.
+This repository gives complete coefficients and an [independent verifier](verify.py) for 194 bilinear matrix multiplication schemes. Each scheme preserves the order of the two inputs, so it also works on matrix blocks. The format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Counts include products of input forms and exclude additions and scalar multiplications by constants.
 
 [MMC index](matmulcatalog-index.json) · [JSON and text files](schemes/) · [Maple tensors and Lille patches](catalogue/) · [Verification](#verification) · [Sources](SOURCES.md)
 
-**29 December 2026.** This update adds [36 formats](#grouped-products-and-three-sums). The largest decreases are 20 products each for ⟨8,13,17⟩ (1142 to **1122**) and ⟨8,13,18⟩ (1178 to **1158**). Seven of the 36 schemes have integer coefficients. All 36 are exact over ℚ.
-
-[36 results as CSV](catalogue/grouped.csv) · [Construction](GROUPED.md) · [Block lengths](construction/grouped_plan.json) · [Lille patch](catalogue/grouped.patch) · [Verify the new files](GROUPED.md#verification)
+**29 December 2026.** This update supplies full coefficients for [four block sums](#four-block-sums). The largest saving is 28 products for ⟨3,11,25⟩, from 613 to **585**. The four counts already appeared in our [earlier comparison](catalogue/grouped_reference.csv) as consequences of known schemes.
 
 The Lille and MMC columns use the [Lille website](https://fmm.univ-lille.fr/) read on 29 December 2026 and [MMC](https://github.com/solven-eu/matmulcatalog/tree/89514bcbd31d706e2e5df185ba8dbf8b131cb302/docs/catalog) filtered to verified exact noncommutative schemes over ℚ. These values are upper bounds. The comparisons do not establish priority or optimality. See [the precise selection and dates](SOURCES.md#comparison-snapshots).
 
 Struck-through counts mark superseded schemes. The lower counts link to the [three improved schemes in FastMatrixMultiplication](https://github.com/dronperminov/FastMatrixMultiplication/commit/91f7a3312282ef0bb24837ebad02420166f21bb6). The JSON, TXT and Maple links in the last column point to our original coefficients.
 
+## Four block sums
+
+| Format | Lille | MMC | Here | Products | Coefficients |
+|---|---:|---:|---:|---|---|
+| ⟨3,10,16⟩ | 355 | 355 | **349** | 240 + 29 + 2 × 40 | [JSON](schemes/3x10x16_m349_Q.json) · [TXT](schemes/3x10x16_349.txt) · [Maple](catalogue/maple/3x10x16_rank349_tensor.mpl) |
+| ⟨3,10,25⟩ | 555 | 555 | **549** | 200 + 349 | [JSON](schemes/3x10x25_m549_Q.json) · [TXT](schemes/3x10x25_549.txt) · [Maple](catalogue/maple/3x10x25_rank549_tensor.mpl) |
+| ⟨3,11,25⟩ | 613 | 613 | **585** | 552 + 33 | [JSON](schemes/3x11x25_m585_ZT.json) · [TXT](schemes/3x11x25_585.txt) · [Maple](catalogue/maple/3x11x25_rank585_tensor.mpl) |
+| ⟨3,21,25⟩ | 1158 | 1145 | **1134** | 549 + 585 | [JSON](schemes/3x21x25_m1134_Q.json) · [TXT](schemes/3x21x25_1134.txt) · [Maple](catalogue/maple/3x21x25_rank1134_tensor.mpl) |
+
+For **349**, split the inner dimension into 7 + 3. The first part uses [240 products](schemes/3x7x16_240.txt). The second splits 16 columns into 4 + 6 + 6 and uses 29 + 40 + 40 products. For **549**, use [Aviv Orly’s 200-product scheme](SOURCES.md#four-block-sums) with its last two axes exchanged for the first 9 columns and the 349-product scheme for the remaining 16.
+
+For **585**, append one column to the [552-product scheme](schemes/3x11x24_552.txt). The extra column costs 3 × 11 products. For **1134**, split the inner dimension into 10 + 11 and add the outputs of the 549- and 585-product schemes.
+
+The 585-product scheme uses only 0 and ±1. The other three work over ℤ[1/2]. Run `python3 verify.py --block-sums` to check all 12 coefficient files independently. Run `python3 construction/block_sums.py` to reproduce them from the input schemes.
+
+[Comparison CSV](catalogue/block_sums.csv) · [Construction](construction/block_sums.py) · [Input sources](SOURCES.md#four-block-sums) · [Lille patch](catalogue/block_sums.patch)
+
 ## Grouped products and three sums
+
+The [190-format release](https://github.com/compxed/fmm-4x4x6/tree/241ad0a2dfcf6585c78b1e6fa1a383149b2c1b0b) added 36 formats. The largest decreases are 20 products each for ⟨8,13,17⟩ (1142 to **1122**) and ⟨8,13,18⟩ (1178 to **1158**). Seven of the 36 schemes have integer coefficients. All 36 are exact over ℚ.
+
+[36 results as CSV](catalogue/grouped.csv) · [Construction](GROUPED.md) · [Block lengths](construction/grouped_plan.json) · [Lille patch](catalogue/grouped.patch) · [Verify these 36 schemes](GROUPED.md#verification)
 
 The [75-product scheme for ⟨3,4,8⟩](construction/seeds/3x4x8_75_ZT.txt) gives 15 pairs and 15 triples of proportional factors. Each group multiplies two smaller matrices sized to its active rows and columns. For ⟨8,16,23⟩, eleven groups use the [73-product scheme](construction/seeds/3x4x8_73.txt) inside the 75-product construction.
 
@@ -347,6 +366,7 @@ FMM_TEST_KERNEL=/tmp/fmm-check python3 -m unittest discover -s tests -v
 The following selections also work without a compiler. Large tensor products can take substantially longer in pure Python.
 
 ```sh
+python3 verify.py --block-sums
 python3 verify.py --grouped
 python3 verify.py --shortened
 python3 verify.py --nodes
@@ -362,23 +382,25 @@ sha256sum --check SHA256SUMS
 
 | Selection | Files | Exact coefficient checks |
 |---|---:|---:|
+| Four block sums in all encodings (`--block-sums`) | 12 | 11,862,450 |
 | Grouped products and three sums in all encodings (`--grouped`) | 108 | 1,910,576,112 |
 | Two node grids and five column sums in all encodings (`--nodes`) | 21 | 8,047,488 |
 | Shortened blocks and three sums in all encodings (`--shortened`) | 63 | 2,068,392,273 |
 | 80-product grid and 62 derived bounds in all encodings (`--grid`) | 189 | 3,129,902,481 |
 | Structured restrictions and the 548-product sum in all encodings (`--restrictions`) | 51 | 199,965,867 |
 | Seven larger cyclic formats in all encodings (`--large`) | 21 | 124,789,440 |
-| All MMC JSON files | 190 | 2,614,241,915 |
+| All MMC JSON files | 194 | 2,618,196,065 |
 | Cyclic schemes, cuts and sums in all encodings (`--cyclic`) | 144 | 700,364,001 |
 | Interpolation schemes in all encodings (`--interpolation`) | 36 | 24,699,966 |
-| All 190 schemes in TXT, MMC JSON and Maple | 570 | 7,842,725,745 |
-| All 570 files plus 64 auxiliary TXT files (`--seeds`) | 634 | 8,136,617,287 |
+| All 194 schemes in TXT, MMC JSON and Maple | 582 | 7,854,588,195 |
+| All 582 files plus 66 auxiliary TXT files (`--seeds`) | 648 | 8,148,553,933 |
 
 For each basis matrix A = Eᵢⱼ, [verify.py](verify.py) checks that the induced map from B to C copies row j of B into row i of C and zeros the other rows. It clears denominators and uses arbitrary-precision integers by default. The [optional kernel](verify_kernel.cpp) computes residues modulo a power of two strictly larger than the [proved absolute bound](GRID.md#exact-verification) for every residual. It imports no generator code and takes expected dimensions, product counts and denominators independently of the files and index. It parses Maple matrices as data. The tests also cross-check the encodings, exercise noncommuting blocks and reject corrupted inputs.
 
 To verify a single scheme, pass its file path.
 
 ```sh
+python3 verify.py schemes/3x10x25_m549_Q.json
 python3 verify.py schemes/8x16x23_m1802_Q.json
 python3 verify.py schemes/7x9x27_m1098_Q.json
 python3 verify.py schemes/4x6x36_m614_Q.json
@@ -389,9 +411,10 @@ python3 verify.py catalogue/maple/6x6x14_rank329_tensor.mpl
 
 ## Reproduction
 
-The following commands compare the generated coefficients with the published files byte for byte. The first seven support `--out DIR` to recreate the directory structure elsewhere. The triangle generator writes its nine files directly into the specified output directory and by default reads the base text file for ⟨4,4,6⟩.
+The following commands compare the generated coefficients with the published files byte for byte. The first eight support `--out DIR` to recreate the directory structure elsewhere. The triangle generator writes its nine files directly into the specified output directory and by default reads the base text file for ⟨4,4,6⟩.
 
 ```sh
+python3 construction/block_sums.py
 python3 construction/grouped.py
 python3 construction/shortened.py
 python3 construction/nodes.py
@@ -421,7 +444,7 @@ C_{i\ell} \mathrel{+}= W_{i\ell}
 \left(\sum_{c,d} V_{cd} B_{cd}\right).
 $$
 
-[MMC JSON](https://github.com/solven-eu/matmulcatalog/blob/89514bcbd31d706e2e5df185ba8dbf8b131cb302/PUBLISHING_SCHEMES.md) uses dense rows. The index lists 48 ternary schemes (`ZT`), 7 other integer schemes (`Z`) and 135 schemes with rational fractions (`Q`). The key `n` holds the dimension triple and `m` holds the number of products. Arrays `u`, `v` and `w` each contain one full row per product. Integers are JSON integers. Other rationals are strings such as `"-1/8"`. The offsets below start at zero.
+[MMC JSON](https://github.com/solven-eu/matmulcatalog/blob/89514bcbd31d706e2e5df185ba8dbf8b131cb302/PUBLISHING_SCHEMES.md) uses dense rows. The index lists 49 ternary schemes (`ZT`), 7 other integer schemes (`Z`) and 138 schemes with rational fractions (`Q`). The key `n` holds the dimension triple and `m` holds the number of products. Arrays `u`, `v` and `w` each contain one full row per product. Integers are JSON integers. Other rationals are strings such as `"-1/8"`. The offsets below start at zero.
 
 | Factor | Shape | MMC JSON | Text |
 |---|---|---|---|
