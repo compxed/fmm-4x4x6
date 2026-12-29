@@ -1,5 +1,5 @@
 diff --git a/fmm_sota.json b/fmm_sota.json
-index f637995..73f401f 100644
+index f637995..3ec4668 100644
 --- a/fmm_sota.json
 +++ b/fmm_sota.json
 @@ -536,8 +536,8 @@
@@ -162,11 +162,24 @@ index f637995..73f401f 100644
  		{ "format": [4,4,27], "rank": 312, "exponent": 2.839123 },
  		{ "format": [4,4,28], "rank": 323, "exponent": 2.839237 },
  		{ "format": [4,4,29], "rank": 334, "exponent": 2.839373 },
-@@ -1022,7 +1022,7 @@
- 		{ "format": [4,5,29], "rank": 424, "exponent": 2.852290 },
- 		{ "format": [4,5,30], "rank": 438, "exponent": 2.852409 },
- 		{ "format": [4,5,31], "rank": 452, "exponent": 2.852542 },
+@@ -1015,14 +1015,14 @@
+ 		{ "format": [4,5,22], "rank": 320, "exponent": 2.843043 },
+ 		{ "format": [4,5,23], "rank": 334, "exponent": 2.843383 },
+ 		{ "format": [4,5,24], "rank": 348, "exponent": 2.843734 },
+-		{ "format": [4,5,25], "rank": 365, "exponent": 2.848079 },
++		{ "format": [4,5,25], "rank": 360, "exponent": 2.841420 },
+ 		{ "format": [4,5,26], "rank": 380, "exponent": 2.849537 },
+-		{ "format": [4,5,27], "rank": 395, "exponent": 2.850904 },
+-		{ "format": [4,5,28], "rank": 409, "exponent": 2.851031 },
+-		{ "format": [4,5,29], "rank": 424, "exponent": 2.852290 },
+-		{ "format": [4,5,30], "rank": 438, "exponent": 2.852409 },
+-		{ "format": [4,5,31], "rank": 452, "exponent": 2.852542 },
 -		{ "format": [4,5,32], "rank": 466, "exponent": 2.852689 },
++		{ "format": [4,5,27], "rank": 392, "exponent": 2.847268 },
++		{ "format": [4,5,28], "rank": 407, "exponent": 2.848707 },
++		{ "format": [4,5,29], "rank": 421, "exponent": 2.848942 },
++		{ "format": [4,5,30], "rank": 436, "exponent": 2.850262 },
++		{ "format": [4,5,31], "rank": 450, "exponent": 2.850473 },
 +		{ "format": [4,5,32], "rank": 463, "exponent": 2.849690 },
  		{ "format": [4,6,6], "rank": 105, "exponent": 2.809337 },
  		{ "format": [4,6,7], "rank": 123, "exponent": 2.817458 },

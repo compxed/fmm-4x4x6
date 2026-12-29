@@ -1,9 +1,9 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "Exact matrix multiplication schemes for 69 formats",
+  "name": "Exact matrix multiplication schemes for 76 formats",
   "authors": ["Bartosz Paprzycki"],
   "licence": "none",
-  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 69 formats, 2026, https://github.com/compxed/fmm-4x4x6",
+  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 76 formats, 2026, https://github.com/compxed/fmm-4x4x6",
   "layout": "dense-rows",
   "c_order": "column-major",
   "schemes": [
@@ -1108,6 +1108,184 @@
       "contribution": {
         "published": "2026-12-28",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/fcec1f2b9c8d0dbd7b8bf0d54d968cc9ac04f15a/schemes/12x18x27_m3280_Q.json"
+      }
+    },
+    {
+      "path": "schemes/4x5x25_m360_Q.json",
+      "format": [4, 5, 25],
+      "rank": 360,
+      "class": "Q",
+      "sha256": "0bceaa5f7842de41b14096dfead8a0d93121a32f93028e6e1eff981d03424139",
+      "construction": "Interpolation on a 6 by 6 node grid with 180 + 120 + 50 + 10 products",
+      "claim": "unknown",
+      "note": "Exact over Z[1/30]. Input order preserved. Least common denominator 230400.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x25_m360_Q.json"
+      }
+    },
+    {
+      "path": "schemes/4x5x27_m392_Q.json",
+      "format": [4, 5, 27],
+      "rank": 392,
+      "class": "Q",
+      "sha256": "e692dbfa948c441029f728dfaa0e4f3921da342d3760b656e33e85406ee30576",
+      "construction": "Column split 25+2 with 360+32 products",
+      "blocks_per_axis": [
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          25,
+          2
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x25_m360_Q.json",
+        "https://github.com/solven-eu/matmulcatalog_schemes/blob/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/known/section5/2x4x5-r32-alphaevolve-6216e15.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z[1/30]. Input order preserved. Least common denominator 230400.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x27_m392_Q.json"
+      }
+    },
+    {
+      "path": "schemes/4x5x28_m407_Q.json",
+      "format": [4, 5, 28],
+      "rank": 407,
+      "class": "Q",
+      "sha256": "51625e95e03e6772d0200ef19d726b372fa98fd2530b0cf1549118c13abfa563",
+      "construction": "Column split 25+3 with 360+47 products",
+      "blocks_per_axis": [
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          25,
+          3
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x25_m360_Q.json",
+        "https://github.com/solven-eu/matmulcatalog_schemes/blob/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/known/section5/3x4x5-r47-perminov_ZT-81f2a2f.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z[1/30]. Input order preserved. Least common denominator 230400.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x28_m407_Q.json"
+      }
+    },
+    {
+      "path": "schemes/4x5x29_m421_Q.json",
+      "format": [4, 5, 29],
+      "rank": 421,
+      "class": "Q",
+      "sha256": "c59550d041470ab3c1974d06df61de68a0a1b5964ad0d84ad4954e7798673842",
+      "construction": "Column split 25+4 with 360+61 products",
+      "blocks_per_axis": [
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          25,
+          4
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x25_m360_Q.json",
+        "https://github.com/solven-eu/matmulcatalog_schemes/blob/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/known/section5/4x4x5-r61-perminov_c452_ZT-efdf6db.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z[1/30]. Input order preserved. Least common denominator 230400.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x29_m421_Q.json"
+      }
+    },
+    {
+      "path": "schemes/4x5x30_m436_Q.json",
+      "format": [4, 5, 30],
+      "rank": 436,
+      "class": "Q",
+      "sha256": "2fa97b9af0b9f5ad24a2264a2683a246d70a176f2fd717c9ab8f482983ce598a",
+      "construction": "Column split 25+5 with 360+76 products",
+      "blocks_per_axis": [
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          25,
+          5
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x25_m360_Q.json",
+        "https://github.com/solven-eu/matmulcatalog_schemes/blob/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/known/section5/4x5x5-r76-perminov_c528_ZT-4ad0434.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z[1/30]. Input order preserved. Least common denominator 230400.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x30_m436_Q.json"
+      }
+    },
+    {
+      "path": "schemes/4x5x31_m450_Q.json",
+      "format": [4, 5, 31],
+      "rank": 450,
+      "class": "Q",
+      "sha256": "f3ef8e6b247392077b95584dc8a4741d5159cb8d06a958ee2fc48c59e72a87e6",
+      "construction": "Column split 25+6 with 360+90 products",
+      "blocks_per_axis": [
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          25,
+          6
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x25_m360_Q.json",
+        "https://github.com/solven-eu/matmulcatalog_schemes/blob/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/known/section6/4x5x6-r90-perminov_ZT-8b52e4d.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z[1/30]. Input order preserved. Least common denominator 230400.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x31_m450_Q.json"
+      }
+    },
+    {
+      "path": "schemes/4x6x36_m614_Q.json",
+      "format": [4, 6, 36],
+      "rank": 614,
+      "class": "Q",
+      "sha256": "36c973cb8856e124e88fcf43f7d61bd435fe1ff8e413ed29249326289e9d8c05",
+      "construction": "Interpolation on a 7 by 7 node grid with 294 + 210 + 90 + 20 products",
+      "claim": "unknown",
+      "note": "Exact over Z[1/30]. Input order preserved. Least common denominator 11059200. Outside the comparison tables through dimension 32.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x6x36_m614_Q.json"
       }
     }
   ]

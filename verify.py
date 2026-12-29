@@ -2,12 +2,13 @@
 
     python3 verify.py                       # all published coefficients
     python3 verify.py schemes/*.json        # only MMC dense rows
+    python3 verify.py --nodes              # 4x5x25, its five sums and 4x6x36
     python3 verify.py --grid               # 3x4x9 and its five consequences
     python3 verify.py --interpolation       # only the 12 interpolation and restriction schemes
     python3 verify.py --cyclic              # all cyclic schemes, restrictions and sums
     python3 verify.py --restrictions        # 16 structured restrictions and one sum
     python3 verify.py --large               # seven cyclic schemes with n > 32
-    python3 verify.py --seeds               # also check the eight auxiliary schemes
+    python3 verify.py --seeds               # also check the thirteen auxiliary schemes
     python3 verify.py schemes/4x4x6_72.txt  # one or more named files
 
 This program imports no code from the construction and reads no metadata
@@ -26,6 +27,15 @@ ROOT = Path(__file__).resolve().parent
 TRIANGLES = ((4, 4, 6, 72), (4, 4, 16, 187), (4, 4, 26, 302))
 # Fixed specifications (m, k, n, products) and expected least common
 # denominators, independent of all file headers and of the MMC index.
+NODES = {
+    (4, 5, 25, 360): 230400,
+    (4, 5, 27, 392): 230400,
+    (4, 5, 28, 407): 230400,
+    (4, 5, 29, 421): 230400,
+    (4, 5, 30, 436): 230400,
+    (4, 5, 31, 450): 230400,
+    (4, 6, 36, 614): 11059200,
+}
 GRID = {
     (3, 4, 9, 82): 144,
     (3, 9, 28, 555): 43200,
@@ -77,13 +87,15 @@ RESTRICTIONS = STRUCTURED_CUTS + (COLUMN_SUM,)
 SUMS = {(3, 7, 25, 381): 1, (3, 7, 26, 397): 8, COLUMN_SUM: 64}
 CYCLIC = CYCLIC_BASE + COLUMN_CUTS + STRUCTURED_CUTS + tuple(SUMS)
 TERNARY = frozenset(CYCLIC_BASE + COLUMN_CUTS + STRUCTURED_CUTS + ((3, 7, 25, 381),))
-BOUNDS = TRIANGLES + tuple(INTERPOLATION) + CYCLIC + tuple(GRID)
+BOUNDS = TRIANGLES + tuple(INTERPOLATION) + CYCLIC + tuple(GRID) + tuple(NODES)
 SEEDS = {
+    (2, 4, 5, 32): 2, (3, 4, 5, 47): 1, (4, 4, 5, 61): 1,
+    (4, 5, 5, 76): 1, (4, 5, 6, 90): 1,
     (4, 4, 10, 115): 1, (3, 3, 6, 40): 8, (3, 4, 6, 54): 1,
     (3, 4, 7, 63): 2, (3, 7, 9, 141): 1, (3, 8, 14, 250): 64,
     (2, 9, 11, 147): 1, (2, 9, 16, 213): 3,
 }
-DENOMINATORS = {**dict.fromkeys(TRIANGLES, 4), **INTERPOLATION, **GRID, **SEEDS,
+DENOMINATORS = {**dict.fromkeys(TRIANGLES, 4), **INTERPOLATION, **GRID, **NODES, **SEEDS,
                 **dict.fromkeys(TERNARY, 1), **SUMS}
 
 
@@ -257,6 +269,8 @@ def main():
     parser.add_argument("files", nargs="*", type=Path)
     parser.add_argument("--seeds", action="store_true", help="also check input schemes")
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--nodes", dest="group", action="store_const", const=NODES,
+                       help="check the two node grids (360 and 614 products) and five sums")
     group.add_argument("--grid", dest="group", action="store_const", const=GRID,
                        help="check the 82-product grid scheme and its five consequences")
     group.add_argument("--interpolation", dest="group", action="store_const", const=INTERPOLATION,

@@ -48,7 +48,7 @@ class VerifierTests(unittest.TestCase):
             for spec in verify.BOUNDS:
                 file = verify.ROOT / "schemes" / name(*spec)
                 total += verify.check(file, *spec)
-            self.assertEqual(total, 351146153)
+            self.assertEqual(total, 353828649)
 
 
 class MMCTests(unittest.TestCase):
@@ -60,7 +60,7 @@ class MMCTests(unittest.TestCase):
         self.assertTrue(index["citation"] and index["licence"])
         specs = [(*s["format"], s["rank"]) for s in index["schemes"]]
         self.assertCountEqual(specs, verify.BOUNDS)
-        self.assertEqual(len(set(s[:3] for s in specs)), 69)
+        self.assertEqual(len(set(s[:3] for s in specs)), 76)
         self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 46)
         for folder, ext, name in (("schemes", "*.json", verify.mmc_filename),
                                   ("schemes", "*.txt", verify.filename),
@@ -139,7 +139,41 @@ class EncodingTests(unittest.TestCase):
                 for factors, values in zip(lines, rows, strict=True):
                     for factor, row in zip(factors, values, strict=True):
                         self.assertEqual(factor, list(map(str, row)))
-        self.assertEqual(total, 351146153)
+        self.assertEqual(total, 353828649)
+
+    def test_node_grids(self):
+        self.assertEqual(len(verify.NODES), 7)
+        self.assertEqual(sum((m*k*n)**2 for m, k, n, _ in verify.NODES), 2682496)
+        for k, rank, den, nonzero in [(5, 360, 230400, (2144, 2730, 6098)),
+                                      (6, 614, 11059200, (4078, 6820, 14610))]:
+            spec = (4, k, k*k, rank)
+            self.assertIn(spec, verify.NODES)
+            path = verify.ROOT / "schemes" / verify.filename(*spec)
+            terms, scales = verify.parse(path, *spec)
+            self.assertEqual(scales, [1, 1, den])
+            self.assertEqual(tuple(sum(map(len, rows)) for rows in zip(*terms)), nonzero)
+
+    def test_node_sums(self):
+        base = verify.ROOT / "schemes" / "4x5x25_360.txt"
+        first = list(verify.text_rows(base, 20, 125, 100))
+        for width, extra in [(2, 32), (3, 47), (4, 61), (5, 76), (6, 90)]:
+            n = 25 + width
+            spec = (4, 5, n, 360 + extra)
+            self.assertIn(spec, verify.NODES)
+            path = verify.ROOT / "schemes" / verify.filename(*spec)
+            rows = verify.text_rows(path, 20, 5*n, 4*n)
+            for u, v, w in first:
+                a, b, c = next(rows)
+                self.assertEqual(u, a)
+                for small, big in ((v, b), (w, c)):
+                    for i in range(len(small) // 25):
+                        self.assertEqual(big[i*n:(i+1)*n],
+                                         small[25*i:25*(i+1)] + ["0"]*width)
+            tail = list(rows)
+            self.assertEqual(len(tail), extra)
+            for _, v, w in tail:
+                self.assertTrue(all(i % n >= 25 for vec in (v, w)
+                                    for i, x in enumerate(vec) if x != "0"))
 
     def test_grid_specifications(self):
         self.assertEqual(len(verify.GRID), 6)
@@ -170,7 +204,7 @@ class EncodingTests(unittest.TestCase):
         self.assertEqual(counts, [3280, 147, 213])
 
     def test_large_cyclic_parameters(self):
-        self.assertCountEqual([s for s in verify.BOUNDS if max(s[:3]) > 32], verify.LARGE)
+        self.assertCountEqual([s for s in verify.CYCLIC if max(s[:3]) > 32], verify.LARGE)
         self.assertEqual(len(verify.LARGE), 7)
         for a, b, c, r in verify.LARGE:
             length = lcm(a + 1, b + 1)
@@ -276,7 +310,8 @@ def linear(weights, blocks):
 
 class BlockTest(unittest.TestCase):
     def test_noncommuting_entries(self):
-        for spec in [(3, 4, 9, 82), (4, 4, 6, 72), (6, 6, 6, 151), (3, 6, 20, 265),
+        for spec in [(4, 5, 25, 360), (4, 6, 36, 614), (4, 5, 27, 392),
+                     (3, 4, 9, 82), (4, 4, 6, 72), (6, 6, 6, 151), (3, 6, 20, 265),
                      (3, 7, 16, 240), (7, 7, 15, 493), (3, 7, 26, 397),
                      (3, 6, 56, 728), (3, 8, 17, 298), (3, 8, 31, 548)]:
             with self.subTest(format=spec):
