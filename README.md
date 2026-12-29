@@ -22,7 +22,7 @@ For ⟨4,6,36⟩, both comparison tables stop at dimension 32. The 620-product b
 
 The Lille and MMC columns use the [Lille website](https://fmm.univ-lille.fr/) read on 29 December 2026 and [MMC](https://github.com/solven-eu/matmulcatalog/tree/89514bcbd31d706e2e5df185ba8dbf8b131cb302/docs/catalog) filtered to verified exact noncommutative schemes over ℚ. These values are upper bounds. The comparisons do not establish priority or optimality. See [the precise selection and dates](SOURCES.md#comparison-snapshots).
 
-Struck-through counts mark schemes superseded by [Andrew Perminov on 29 December](https://github.com/dronperminov/FastMatrixMultiplication/blob/bb85115ce90fbe1c11597a5a035ff69c70957aab/CHANGELOG.md). The lower count next to each format links to his coefficients. The JSON, TXT and Maple links still point to our original coefficients.
+Struck-through counts mark superseded schemes. The lower counts link to the [three improved schemes in FastMatrixMultiplication](https://github.com/dronperminov/FastMatrixMultiplication/commit/91f7a3312282ef0bb24837ebad02420166f21bb6). The JSON, TXT and Maple links in the last column point to our original coefficients.
 
 ## The 82-product grid and five derived bounds
 
@@ -63,11 +63,11 @@ All 15 use only −1, 0 and 1 and work over any associative ring. Starting with 
 | ⟨3,14,31⟩ | 967 | 966 | **925** | ⟨3,15,32⟩ / bc | [JSON](schemes/3x14x31_m925_ZT.json) · [TXT](schemes/3x14x31_925.txt) · [Maple](catalogue/maple/3x14x31_rank925_tensor.mpl) |
 | ⟨4,8,19⟩ | 430 | 430 | **426** | ⟨4,9,20⟩ / bc | [JSON](schemes/4x8x19_m426_ZT.json) · [TXT](schemes/4x8x19_426.txt) · [Maple](catalogue/maple/4x8x19_rank426_tensor.mpl) |
 | ⟨4,10,21⟩ | 579 | 579 | **573** | ⟨5,11,24⟩ / bcacc | [JSON](schemes/4x10x21_m573_ZT.json) · [TXT](schemes/4x10x21_573.txt) · [Maple](catalogue/maple/4x10x21_rank573_tensor.mpl) |
-| ⟨5,6,13⟩<br>**Superseded**<br>[**270** by Perminov](https://github.com/dronperminov/FastMatrixMultiplication/blob/bb85115ce90fbe1c11597a5a035ff69c70957aab/schemes/results/ZT/5x6x13_m270_ZT.json) | 278 | 278 | ~~274~~ | ⟨6,6,14⟩ / ac | [JSON](schemes/5x6x13_m274_ZT.json) · [TXT](schemes/5x6x13_274.txt) · [Maple](catalogue/maple/5x6x13_rank274_tensor.mpl) |
+| ⟨5,6,13⟩<br>**Superseded**<br>[**270** products](https://github.com/dronperminov/FastMatrixMultiplication/blob/91f7a3312282ef0bb24837ebad02420166f21bb6/schemes/results/ZT/5x6x13_m270_ZT.json) | 278 | 278 | ~~274~~ | ⟨6,6,14⟩ / ac | [JSON](schemes/5x6x13_m274_ZT.json) · [TXT](schemes/5x6x13_274.txt) · [Maple](catalogue/maple/5x6x13_rank274_tensor.mpl) |
 | ⟨5,10,23⟩ | 787 | 780 | **763** | ⟨5,11,24⟩ / bc | [JSON](schemes/5x10x23_m763_ZT.json) · [TXT](schemes/5x10x23_763.txt) · [Maple](catalogue/maple/5x10x23_rank763_tensor.mpl) |
 | ⟨5,12,25⟩ | 996 | 989 | **976** | ⟨6,13,28⟩ / abccc | [JSON](schemes/5x12x25_m976_ZT.json) · [TXT](schemes/5x12x25_976.txt) · [Maple](catalogue/maple/5x12x25_rank976_tensor.mpl) |
 | ⟨5,13,26⟩ | 1134 | 1130 | **1122** | ⟨6,13,28⟩ / acc | [JSON](schemes/5x13x26_m1122_ZT.json) · [TXT](schemes/5x13x26_1122.txt) · [Maple](catalogue/maple/5x13x26_rank1122_tensor.mpl) |
-| ⟨6,7,15⟩<br>**Superseded**<br>[**420** by Perminov](https://github.com/dronperminov/FastMatrixMultiplication/blob/bb85115ce90fbe1c11597a5a035ff69c70957aab/schemes/results/ZT/6x7x15_m420_ZT.json) | 430 | 429 | ~~425~~ | ⟨7,7,16⟩ / ac | [JSON](schemes/6x7x15_m425_ZT.json) · [TXT](schemes/6x7x15_425.txt) · [Maple](catalogue/maple/6x7x15_rank425_tensor.mpl) |
+| ⟨6,7,15⟩<br>**Superseded**<br>[**420** products](https://github.com/dronperminov/FastMatrixMultiplication/blob/91f7a3312282ef0bb24837ebad02420166f21bb6/schemes/results/ZT/6x7x15_m420_ZT.json) | 430 | 429 | ~~425~~ | ⟨7,7,16⟩ / ac | [JSON](schemes/6x7x15_m425_ZT.json) · [TXT](schemes/6x7x15_425.txt) · [Maple](catalogue/maple/6x7x15_rank425_tensor.mpl) |
 | ⟨7,8,17⟩ | 635 | 636 | **622** | ⟨8,8,18⟩ / ac | [JSON](schemes/7x8x17_m622_ZT.json) · [TXT](schemes/7x8x17_622.txt) · [Maple](catalogue/maple/7x8x17_rank622_tensor.mpl) |
 | ⟨7,14,31⟩ | 1958 | 1901 | **1881** | ⟨7,15,32⟩ / bc | [JSON](schemes/7x14x31_m1881_ZT.json) · [TXT](schemes/7x14x31_1881.txt) · [Maple](catalogue/maple/7x14x31_rank1881_tensor.mpl) |
 | ⟨9,10,21⟩ | 1184 | 1181 | **1178** | ⟨10,10,22⟩ / ac | [JSON](schemes/9x10x21_m1178_ZT.json) · [TXT](schemes/9x10x21_1178.txt) · [Maple](catalogue/maple/9x10x21_rank1178_tensor.mpl) |
@@ -132,7 +132,7 @@ Remove the first column of B and the matching column of the output. In each list
 | ⟨3,11,23⟩ | 565 | 563 | **549** | ⟨3,11,24⟩, 552 products | [JSON](schemes/3x11x23_m549_ZT.json) · [TXT](schemes/3x11x23_549.txt) · [Maple](catalogue/maple/3x11x23_rank549_tensor.mpl) |
 | ⟨3,15,31⟩ | 1035 | 1029 | **989** | ⟨3,15,32⟩, 992 products | [JSON](schemes/3x15x31_m989_ZT.json) · [TXT](schemes/3x15x31_989.txt) · [Maple](catalogue/maple/3x15x31_rank989_tensor.mpl) |
 | ⟨5,11,23⟩ | 864 | 851 | **837** | ⟨5,11,24⟩, 840 products | [JSON](schemes/5x11x23_m837_ZT.json) · [TXT](schemes/5x11x23_837.txt) · [Maple](catalogue/maple/5x11x23_rank837_tensor.mpl) |
-| ⟨7,7,15⟩<br>**Superseded**<br>[**483** by Perminov](https://github.com/dronperminov/FastMatrixMultiplication/blob/bb85115ce90fbe1c11597a5a035ff69c70957aab/schemes/results/ZT/7x7x15_m483_ZT.json) | 507 | 503 | ~~493~~ | ⟨7,7,16⟩, 496 products | [JSON](schemes/7x7x15_m493_ZT.json) · [TXT](schemes/7x7x15_493.txt) · [Maple](catalogue/maple/7x7x15_rank493_tensor.mpl) |
+| ⟨7,7,15⟩<br>**Superseded**<br>[**483** products](https://github.com/dronperminov/FastMatrixMultiplication/blob/91f7a3312282ef0bb24837ebad02420166f21bb6/schemes/results/ZT/7x7x15_m483_ZT.json) | 507 | 503 | ~~493~~ | ⟨7,7,16⟩, 496 products | [JSON](schemes/7x7x15_m493_ZT.json) · [TXT](schemes/7x7x15_493.txt) · [Maple](catalogue/maple/7x7x15_rank493_tensor.mpl) |
 | ⟨13,13,27⟩ | 2782 | 2748 | **2713** | ⟨13,13,28⟩, 2716 products | [JSON](schemes/13x13x27_m2713_ZT.json) · [TXT](schemes/13x13x27_2713.txt) · [Maple](catalogue/maple/13x13x27_rank2713_tensor.mpl) |
 
 ## Interpolation
