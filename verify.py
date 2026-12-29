@@ -4,12 +4,13 @@
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
     python3 verify.py schemes/*.json        # only MMC dense rows
     python3 verify.py --nodes              # 4x5x25, its five sums and 4x6x36
-    python3 verify.py --grid               # 3x4x9 and its 65 consequences
+    python3 verify.py --shortened         # shortened blocks and three sums
+    python3 verify.py --grid               # 3x4x9 and its 62 consequences
     python3 verify.py --interpolation       # only the 12 interpolation and restriction schemes
     python3 verify.py --cyclic              # all cyclic schemes, restrictions and sums
     python3 verify.py --restrictions        # 16 structured restrictions and one sum
     python3 verify.py --large               # seven cyclic schemes with n > 32
-    python3 verify.py --seeds               # also check the 34 auxiliary schemes
+    python3 verify.py --seeds               # also check the 40 auxiliary schemes
     python3 verify.py schemes/4x4x6_72.txt  # one or more named files
 
 This program imports no code from the construction and reads no metadata
@@ -39,6 +40,29 @@ NODES = {
     (4, 5, 30, 436): 230400,
     (4, 5, 31, 450): 230400,
     (4, 6, 36, 614): 11059200,
+}
+SHORTENED = {
+    (5, 28, 30, 2660): 16,
+    (7, 9, 27, 1098): 468720,
+    (7, 12, 27, 1416): 2812320,
+    (7, 16, 27, 1888): 2812320,
+    (7, 27, 27, 3117): 468720,
+    (8, 11, 27, 1464): 2812320,
+    (9, 23, 27, 3172): 1874880,
+    (9, 24, 25, 3068): 3749760,
+    (9, 24, 26, 3140): 3749760,
+    (9, 25, 26, 3374): 3749760,
+    (9, 26, 26, 3487): 3749760,
+    (9, 26, 32, 4298): 3749760,
+    (11, 18, 27, 3130): 1874880,
+    (12, 17, 27, 3144): 1874880,
+    (12, 18, 25, 3068): 1874880,
+    (12, 18, 26, 3140): 1874880,
+    (13, 14, 32, 3403): 1,
+    (14, 14, 31, 3463): 1,
+    (16, 18, 20, 3294): 2,
+    (16, 18, 26, 4230): 468720,
+    (16, 24, 29, 6078): 12960,
 }
 GRID = {
     (3, 4, 9, 80): 468720,
@@ -89,8 +113,6 @@ GRID = {
     (4, 21, 27, 1437): 668863440,
     (8, 9, 27, 1200): 468720,
     (9, 11, 27, 1621): 468720,
-    (9, 23, 27, 3200): 3749760,
-    (9, 24, 26, 3200): 3749760,
     (9, 24, 27, 3200): 3749760,
     (9, 24, 29, 3520): 79483662720,
     (9, 25, 27, 3443): 3749760,
@@ -98,7 +120,6 @@ GRID = {
     (9, 27, 27, 3736): 18748800,
     (9, 27, 29, 4018): 3749760,
     (9, 27, 32, 4400): 3749760,
-    (12, 17, 27, 3200): 1874880,
     (12, 18, 27, 3200): 1874880,
     (12, 18, 29, 3515): 6413964480,
     (12, 20, 27, 3668): 1874880,
@@ -151,8 +172,15 @@ RESTRICTIONS = STRUCTURED_CUTS + (COLUMN_SUM,)
 SUMS = {(3, 7, 25, 381): 1, (3, 7, 26, 397): 8, COLUMN_SUM: 64}
 CYCLIC = CYCLIC_BASE + COLUMN_CUTS + STRUCTURED_CUTS + tuple(SUMS)
 TERNARY = frozenset(CYCLIC_BASE + COLUMN_CUTS + STRUCTURED_CUTS + ((3, 7, 25, 381),))
-BOUNDS = TRIANGLES + tuple(INTERPOLATION) + CYCLIC + tuple(GRID) + tuple(NODES)
+TERNARY = TERNARY.union({(13, 14, 32, 3403), (14, 14, 31, 3463)})
+BOUNDS = TRIANGLES + tuple(INTERPOLATION) + CYCLIC + tuple(GRID) + tuple(NODES) + tuple(SHORTENED)
 SEEDS = {
+    (2, 4, 6, 39): 1,
+    (2, 6, 7, 65): 1,
+    (2, 8, 9, 108): 2,
+    (2, 9, 10, 134): 2,
+    (3, 3, 5, 36): 1,
+    (3, 4, 8, 75): 9,
     (2, 3, 3, 15): 1,
     (2, 3, 4, 20): 1,
     (2, 3, 11, 55): 1,
@@ -180,7 +208,7 @@ SEEDS = {
     (3, 4, 7, 63): 2, (3, 7, 9, 141): 1, (3, 8, 14, 250): 64,
     (2, 9, 11, 147): 1, (2, 9, 16, 213): 3,
 }
-DENOMINATORS = {**dict.fromkeys(TRIANGLES, 4), **INTERPOLATION, **GRID, **NODES, **SEEDS,
+DENOMINATORS = {**dict.fromkeys(TRIANGLES, 4), **INTERPOLATION, **GRID, **NODES, **SHORTENED, **SEEDS,
                 **dict.fromkeys(TERNARY, 1), **SUMS}
 
 
@@ -409,8 +437,10 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--nodes", dest="group", action="store_const", const=NODES,
                        help="check the two node grids (360 and 614 products) and five sums")
+    group.add_argument("--shortened", dest="group", action="store_const", const=SHORTENED,
+                       help="check the 18 shortened block constructions and three sums")
     group.add_argument("--grid", dest="group", action="store_const", const=GRID,
-                       help="check the 80-product grid and its 65 consequences")
+                       help="check the 80-product grid and its 62 consequences")
     group.add_argument("--interpolation", dest="group", action="store_const", const=INTERPOLATION,
                        help="check the 12 interpolation and restriction schemes")
     group.add_argument("--cyclic", dest="group", action="store_const", const=CYCLIC,

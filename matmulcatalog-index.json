@@ -1,9 +1,9 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "Exact matrix multiplication schemes for 136 formats",
+  "name": "Exact matrix multiplication schemes for 154 formats",
   "authors": ["Bartosz Paprzycki"],
   "licence": "none",
-  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 136 formats, 2026, https://github.com/compxed/fmm-4x4x6",
+  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 154 formats, 2026, https://github.com/compxed/fmm-4x4x6",
   "layout": "dense-rows",
   "c_order": "column-major",
   "schemes": [
@@ -2639,37 +2639,41 @@
       }
     },
     {
-      "path": "schemes/9x23x27_m3200_Q.json",
+      "path": "schemes/9x23x27_m3172_Q.json",
       "format": [9, 23, 27],
-      "rank": 3200,
+      "rank": 3172,
+      "sha256": "2386f932be21fd261e30c412c3d6023ff644a3505f6457d44637c1892081d7ba",
       "class": "Q",
-      "sha256": "361c438179dfc3268f3f7db7223c4aa11fef5fdb129e94b215d0b5772d783b25",
-      "construction": "Restriction of 9x24x27 by dropping the last coordinate of the shortened dimension",
+      "construction": "Outer 3x4x9, shorten axis 2 by 1 before sorting. 73 blocks of 3x6x3 and 7 blocks of 3x5x3.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/5bdd98827a520ad5c45f38f121f663263a0317f3/schemes/9x24x27_m3200_Q.json"
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x4x9_m80_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x5_36.txt"
       ],
       "claim": "unknown",
-      "note": "Exact over Q. Input order preserved. Least common denominator 3749760.",
+      "note": "Exact over Q. Least common denominator 1874880. Input order preserved.",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5bdd98827a520ad5c45f38f121f663263a0317f3/schemes/9x23x27_m3200_Q.json"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/9x23x27_m3172_Q.json"
       }
     },
     {
-      "path": "schemes/9x24x26_m3200_Q.json",
+      "path": "schemes/9x24x26_m3140_Q.json",
       "format": [9, 24, 26],
-      "rank": 3200,
+      "rank": 3140,
+      "sha256": "60b044457ac864ffa843086928e200818e7561026d7164b2fe21cde2dea7a325",
       "class": "Q",
-      "sha256": "eb430d291e5d2dc50c2a6a239de42517406eaaf3a24a38bd024d80a89b924c81",
-      "construction": "Restriction of 9x24x27 by dropping the last coordinate of the shortened dimension",
+      "construction": "Outer 3x4x9, shorten axis 3 by 1 before sorting. 74 blocks of 3x6x3 and 6 blocks of 3x6x2.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/5bdd98827a520ad5c45f38f121f663263a0317f3/schemes/9x24x27_m3200_Q.json"
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x4x9_m80_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x3x3_15.txt"
       ],
       "claim": "unknown",
-      "note": "Exact over Q. Input order preserved. Least common denominator 3749760.",
+      "note": "Exact over Q. Least common denominator 3749760. Input order preserved.",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5bdd98827a520ad5c45f38f121f663263a0317f3/schemes/9x24x26_m3200_Q.json"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/9x24x26_m3140_Q.json"
       }
     },
     {
@@ -2825,20 +2829,22 @@
       }
     },
     {
-      "path": "schemes/12x17x27_m3200_Q.json",
+      "path": "schemes/12x17x27_m3144_Q.json",
       "format": [12, 17, 27],
-      "rank": 3200,
+      "rank": 3144,
+      "sha256": "49141cd05877c2fcbd04358eea20ee6dc24f97b2095d27a86916f257b98d0963",
       "class": "Q",
-      "sha256": "7c59088be9b624439f3636170bc9a6d90bade4dee08817db7387e7c710b27a9a",
-      "construction": "Restriction of 12x18x27 by dropping the last coordinate of the shortened dimension",
+      "construction": "Outer 3x4x9, shorten axis 1 by 1 before sorting. 66 blocks of 6x3x3 and 14 blocks of 5x3x3.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/5bdd98827a520ad5c45f38f121f663263a0317f3/schemes/12x18x27_m3200_Q.json"
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x4x9_m80_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x5_36.txt"
       ],
       "claim": "unknown",
-      "note": "Exact over Q. Input order preserved. Least common denominator 1874880.",
+      "note": "Exact over Q. Least common denominator 1874880. Input order preserved.",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5bdd98827a520ad5c45f38f121f663263a0317f3/schemes/12x17x27_m3200_Q.json"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/12x17x27_m3144_Q.json"
       }
     },
     {
@@ -3014,6 +3020,378 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5bdd98827a520ad5c45f38f121f663263a0317f3/schemes/21x27x27_m8248_Q.json"
+      }
+    },
+    {
+      "path": "schemes/5x28x30_m2660_Q.json",
+      "format": [5, 28, 30],
+      "rank": 2660,
+      "sha256": "0ee4d3575e3cc715b5b5db6f7f94aa4b58bebb3eb27b4ba66e30b5a5a8a08758",
+      "class": "Q",
+      "construction": "Outer 2x4x5, shorten axis 1 by 1 before sorting. 20 blocks of 3x7x6 and 12 blocks of 2x7x6.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x4x5_32.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x4x6_54.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x6x7_65.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 16. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/5x28x30_m2660_Q.json"
+      }
+    },
+    {
+      "path": "schemes/7x9x27_m1098_Q.json",
+      "format": [7, 9, 27],
+      "rank": 1098,
+      "sha256": "71ff65c262da5a46f9deee7ec237ce19ce983f19366aa888923b3d1a328d1ac5",
+      "class": "Q",
+      "construction": "Outer 2x3x3, shorten axis 1 by 1 before sorting. 9 blocks of 4x3x9 and 6 blocks of 3x3x9.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x3x3_15.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x4x9_m80_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x9_63.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 468720. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/7x9x27_m1098_Q.json"
+      }
+    },
+    {
+      "path": "schemes/7x12x27_m1416_Q.json",
+      "format": [7, 12, 27],
+      "rank": 1416,
+      "sha256": "278c182249de8e707805d9ea415f895419a1071f07360ad38ebd6b6588e55271",
+      "class": "Q",
+      "construction": "Outer 2x3x3, shorten axis 1 by 1 before sorting. 9 blocks of 4x4x9 and 6 blocks of 3x4x9.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x3x3_15.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/4x4x9_104.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x4x9_m80_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 2812320. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/7x12x27_m1416_Q.json"
+      }
+    },
+    {
+      "path": "schemes/7x16x27_m1888_Q.json",
+      "format": [7, 16, 27],
+      "rank": 1888,
+      "sha256": "4c7f649cd805da9746393c8788ddd8809635856e1b0797a94c5cca3091859e9c",
+      "class": "Q",
+      "construction": "Outer 2x3x4, shorten axis 1 by 1 before sorting. 12 blocks of 4x9x4 and 8 blocks of 3x9x4.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x3x4_20.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/4x4x9_104.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x4x9_m80_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 2812320. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/7x16x27_m1888_Q.json"
+      }
+    },
+    {
+      "path": "schemes/7x27x27_m3117_Q.json",
+      "format": [7, 27, 27],
+      "rank": 3117,
+      "sha256": "bcad54d20ee475f5af02fcbae77d85bd8458809207d89958728a1ee7b92f1624",
+      "class": "Q",
+      "construction": "Outer 2x3x3, shorten axis 1 by 1 before sorting. 9 blocks of 4x9x9 and 6 blocks of 3x9x9.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x3x3_15.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x9x9_m182_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 468720. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/7x27x27_m3117_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x11x27_m1464_Q.json",
+      "format": [8, 11, 27],
+      "rank": 1464,
+      "sha256": "bb88b1dbe158a48a7f7e92ca916abdd4408e3f23b65f455197765a5ab8f6fe46",
+      "class": "Q",
+      "construction": "Outer 2x3x3, shorten axis 2 by 1 before sorting. 11 blocks of 4x4x9 and 4 blocks of 4x3x9.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x3x3_15.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/4x4x9_104.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x4x9_m80_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 2812320. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/8x11x27_m1464_Q.json"
+      }
+    },
+    {
+      "path": "schemes/9x24x25_m3068_Q.json",
+      "format": [9, 24, 25],
+      "rank": 3068,
+      "sha256": "3861361f7de3a2f33529bdd0582b6c07f296e4fff6ac2e3271540bbdf3010935",
+      "class": "Q",
+      "construction": "Outer 3x4x9, shorten axis 3 by 2 before sorting. 74 blocks of 3x6x3 and 6 blocks of 3x6x1.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x4x9_m80_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x6_40.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 3749760. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/9x24x25_m3068_Q.json"
+      }
+    },
+    {
+      "path": "schemes/9x25x26_m3374_Q.json",
+      "format": [9, 25, 26],
+      "rank": 3374,
+      "sha256": "37c858cd42057557de50a866d90adea9ab4d942338b16ad93de58e09af3563d7",
+      "class": "Q",
+      "construction": "Inner split 24+1 into 9x24x26 and 1x9x26 after permuting the axes",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/9x24x26_m3140_Q.json"
+      ],
+      "blocks_per_axis": [
+        [
+          9
+        ],
+        [
+          24,
+          1
+        ],
+        [
+          26
+        ]
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 3749760. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/9x25x26_m3374_Q.json"
+      }
+    },
+    {
+      "path": "schemes/9x26x26_m3487_Q.json",
+      "format": [9, 26, 26],
+      "rank": 3487,
+      "sha256": "55b1547b2adc7ace9de4fa1eea12096bf8578b09f18cef8b33ba6e00068e2856",
+      "class": "Q",
+      "construction": "Inner split 24+2 into 9x24x26 and 2x9x26 after permuting the axes",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/9x24x26_m3140_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x9x10_134.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x9x16_213.txt"
+      ],
+      "blocks_per_axis": [
+        [
+          9
+        ],
+        [
+          24,
+          2
+        ],
+        [
+          26
+        ]
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 3749760. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/9x26x26_m3487_Q.json"
+      }
+    },
+    {
+      "path": "schemes/9x26x32_m4298_Q.json",
+      "format": [9, 26, 32],
+      "rank": 4298,
+      "sha256": "93043934cd3332ebaf250e957f40fd0d76a2d79293486a144a7523a890885acf",
+      "class": "Q",
+      "construction": "Column split 24+8 into 9x24x26 and 8x9x26 after permuting the axes",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/9x24x26_m3140_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x8x9_108.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x4x8_75.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x3x3_15.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x3x3_15.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x6_40.txt"
+      ],
+      "blocks_per_axis": [
+        [
+          9
+        ],
+        [
+          26
+        ],
+        [
+          24,
+          8
+        ]
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 3749760. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/9x26x32_m4298_Q.json"
+      }
+    },
+    {
+      "path": "schemes/11x18x27_m3130_Q.json",
+      "format": [11, 18, 27],
+      "rank": 3130,
+      "sha256": "db0e840db4e163ad077855b0c952a89bc8ef88565ca6d50e4a262bfb20c19227",
+      "class": "Q",
+      "construction": "Outer 3x4x9, shorten axis 2 by 1 before sorting. 73 blocks of 6x3x3 and 7 blocks of 6x2x3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x4x9_m80_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x3x3_15.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 1874880. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/11x18x27_m3130_Q.json"
+      }
+    },
+    {
+      "path": "schemes/12x18x25_m3068_Q.json",
+      "format": [12, 18, 25],
+      "rank": 3068,
+      "sha256": "aac845361d71347615565bf6a9a40758d192f967af79f530e78b18f13e80f8d1",
+      "class": "Q",
+      "construction": "Outer 3x4x9, shorten axis 3 by 2 before sorting. 74 blocks of 6x3x3 and 6 blocks of 6x3x1.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x4x9_m80_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x6_40.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 1874880. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/12x18x25_m3068_Q.json"
+      }
+    },
+    {
+      "path": "schemes/12x18x26_m3140_Q.json",
+      "format": [12, 18, 26],
+      "rank": 3140,
+      "sha256": "eba393f9677c5d6e6422803dca5390eeb603032bd5467f031163ccb5250831fd",
+      "class": "Q",
+      "construction": "Outer 3x4x9, shorten axis 3 by 1 before sorting. 74 blocks of 6x3x3 and 6 blocks of 6x3x2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x4x9_m80_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x3x3_15.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 1874880. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/12x18x26_m3140_Q.json"
+      }
+    },
+    {
+      "path": "schemes/13x14x32_m3403_ZT.json",
+      "format": [13, 14, 32],
+      "rank": 3403,
+      "sha256": "e61fb85f6cbdf19b3dba00c484d7c77d80ead501b039df3ba24245255ded5f69",
+      "class": "ZT",
+      "construction": "Outer 7x7x16, shorten axis 1 by 1 before sorting. 473 blocks of 2x2x2 and 23 blocks of 1x2x2. Full blocks use Strassen.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/7x7x16_m496_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z. Ternary coefficients. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/13x14x32_m3403_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/14x14x31_m3463_ZT.json",
+      "format": [14, 14, 31],
+      "rank": 3463,
+      "sha256": "38699dd11ad231f31b7a5ec31e9a1b7d25f6cd8c66c1044bdf9f078c3cba1feb",
+      "class": "ZT",
+      "construction": "Outer 7x7x16, shorten axis 3 by 1 before sorting. 493 blocks of 2x2x2 and 3 blocks of 2x2x1. Full blocks use Strassen.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/7x7x16_m496_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z. Ternary coefficients. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/14x14x31_m3463_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/16x18x20_m3294_Q.json",
+      "format": [16, 18, 20],
+      "rank": 3294,
+      "sha256": "66cbf16b116d1d878af7eac953f97e543a82bd39869ff3062fc89d8cf7236ccd",
+      "class": "Q",
+      "construction": "Outer 3x4x6, shorten axis 1 by 1 before sorting. 42 blocks of 7x4x3 and 12 blocks of 6x4x3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x4x6_54.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x4x7_63.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 2. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/16x18x20_m3294_Q.json"
+      }
+    },
+    {
+      "path": "schemes/16x18x26_m4230_Q.json",
+      "format": [16, 18, 26],
+      "rank": 4230,
+      "sha256": "f16b918e99158c2246ec35cbfc3951b045930d251d93e529e49ee9e56faee61f",
+      "class": "Q",
+      "construction": "Outer 3x4x9, shorten axis 3 by 1 before sorting. 74 blocks of 6x4x3 and 6 blocks of 6x4x2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x4x9_m80_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x4x6_54.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x4x6_39.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 468720. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/16x18x26_m4230_Q.json"
+      }
+    },
+    {
+      "path": "schemes/16x24x29_m6078_Q.json",
+      "format": [16, 24, 29],
+      "rank": 6078,
+      "sha256": "06f0dbef5ff4056ebc77a255a82c1d74389aae231d95386405306f026de8070a",
+      "class": "Q",
+      "construction": "Outer 3x4x6, shorten axis 1 by 1 before sorting. 42 blocks of 10x4x4 and 12 blocks of 9x4x4.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x4x6_54.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/4x4x10_115.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/4x4x9_104.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 12960. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/16x24x29_m6078_Q.json"
       }
     }
   ]

@@ -16,7 +16,7 @@ g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check
 python3 verify.py --grid --kernel /tmp/fmm-check --jobs 3
 ~~~
 
-The first two commands reproduce the base files and independently check the JSON. The remaining commands reproduce and verify all 198 coefficient files. Use `python3 construction/grid.py --out DIR` to write a separate copy. The Python verifier can also check all three encodings without a compiler using `python3 verify.py --grid`.
+The first two commands reproduce the base files and independently check the JSON. The remaining commands reproduce and verify all 189 coefficient files in this group. Use `python3 construction/grid.py --out DIR` to write a separate copy. The Python verifier can also check all three encodings without a compiler using `python3 verify.py --grid`.
 
 ## The 48 node pairs
 
@@ -70,7 +70,7 @@ U, V and W have 488, 1,670 and 1,001 nonzero entries. The largest denominator is
 
 ## Derived schemes
 
-The [composition code](construction/grid.py) follows the [plan](construction/grid_plan.json). Each step lists its product count, operation and inputs. It permutes tensor axes as needed. The 65 derived outputs consist of 56 sums, six tensor products and three restrictions, classified by their final operation. The [comparison file](catalogue/grid.csv) gives counts, denominators and coefficient paths. The [sources](SOURCES.md#grid-inputs) identify the auxiliary schemes.
+The [composition code](construction/grid.py) follows the [plan](construction/grid_plan.json). Each step lists its product count, operation and inputs. It permutes tensor axes as needed. The 62 derived outputs consist of 56 sums and six tensor products, classified by their final operation. Three former restrictions now use [shortened blocks](SHORTENED.md). The [comparison file](catalogue/grid.csv) gives counts, denominators and coefficient paths. The [sources](SOURCES.md#grid-inputs) identify the auxiliary schemes.
 
 The five revised consequences of the base scheme are as follows.
 

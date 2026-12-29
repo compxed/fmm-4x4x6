@@ -1,4 +1,4 @@
-"""Reproduce the 80-product scheme and 65 consequences, using only Python.
+"""Reproduce the 80-product scheme and 62 consequences, using only Python.
 
 Compare the three published encodings by default, or regenerate them under
 --out DIR. The plan includes auxiliary steps that are not release targets.
@@ -108,15 +108,20 @@ def grouped(small, three, four):
     """Build <9,11,24> from the repeated output factors of <3,11,4>."""
     # The 104-term auxiliary seed is distinct from our new 100-term output.
     source = sparse(read(SEEDS, 3, 4, 11, 104))
+    two = combine((3, 2, 6), "sum", (2, 3, 3), (2, 3, 3), [small, small])
+    return grouped_terms(orient(source, (3, 4, 11), (3, 11, 4)),
+                         {2: two, 3: three, 4: four}, {4: 15, 3: 14, 2: 1})
+
+
+def grouped_terms(source, inner, expected):
+    """Expand proportional W groups using a <3,s,6> scheme per size s."""
     groups = defaultdict(list)
-    for u, v, w in orient(source, (3, 4, 11), (3, 11, 4)):
+    for u, v, w in source:
         k = w[min(w)]
         weights = tuple(sorted((ij, Fraction(x, k)) for ij, x in w.items()))
         groups[weights].append((u, {ij: x*k for ij, x in v.items()}))
-    if Counter(map(len, groups.values())) != {4: 15, 3: 14, 2: 1}:
+    if Counter(map(len, groups.values())) != expected:
         raise ValueError("unexpected multiplicities of W")
-    two = combine((3, 2, 6), "sum", (2, 3, 3), (2, 3, 3), [small, small])
-    inner = {2: two, 3: three, 4: four}
     out = []
     for weights, pairs in groups.items():
         # Each pair in the group contributes one inner coordinate.
@@ -137,8 +142,8 @@ def grouped(small, three, four):
 def schemes():
     plan = json.loads(Path(__file__).with_name("grid_plan.json").read_text())
     outputs = plan["outputs"]
-    if len(set(outputs)) != 66 or len(outputs) != 66:
-        raise ValueError("expected 66 unique outputs")
+    if len(set(outputs)) != 63 or len(outputs) != 63:
+        raise ValueError("expected 63 unique outputs")
 
     # Retain shared parents, but release large single-use products after export.
     uses = Counter(child for _, _, *parts in plan["steps"].values() for child in parts)

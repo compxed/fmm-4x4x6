@@ -53,7 +53,7 @@ class VerifierTests(unittest.TestCase):
             for spec in verify.BOUNDS:
                 file = verify.ROOT / "schemes" / name(*spec)
                 total += verify.check(file, *spec, kernel=KERNEL)
-            self.assertEqual(total, 1381033561)
+            self.assertEqual(total, 1977383211)
 
 
 class MMCTests(unittest.TestCase):
@@ -65,8 +65,8 @@ class MMCTests(unittest.TestCase):
         self.assertTrue(index["citation"] and index["licence"])
         specs = [(*s["format"], s["rank"]) for s in index["schemes"]]
         self.assertCountEqual(specs, verify.BOUNDS)
-        self.assertEqual(len(set(s[:3] for s in specs)), 136)
-        self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 46)
+        self.assertEqual(len(set(s[:3] for s in specs)), 154)
+        self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 48)
         for folder, ext, name in (("schemes", "*.json", verify.mmc_filename),
                                   ("schemes", "*.txt", verify.filename),
                                   ("catalogue/maple", "*.mpl", verify.maple_filename)):
@@ -144,7 +144,7 @@ class EncodingTests(unittest.TestCase):
                 for factors, values in zip(lines, rows, strict=True):
                     for factor, row in zip(factors, values, strict=True):
                         self.assertEqual(factor, list(map(str, row)))
-        self.assertEqual(total, 1381033561)
+        self.assertEqual(total, 1977383211)
 
     def test_node_grids(self):
         self.assertEqual(len(verify.NODES), 7)
@@ -181,9 +181,9 @@ class EncodingTests(unittest.TestCase):
                                     for i, x in enumerate(vec) if x != "0"))
 
     def test_grid_specifications(self):
-        self.assertEqual(len(verify.GRID), 66)
+        self.assertEqual(len(verify.GRID), 63)
         self.assertTrue(set(verify.GRID) <= set(verify.BOUNDS))
-        self.assertEqual(sum((m*k*n)**2 for m, k, n, _ in verify.GRID), 1136415268)
+        self.assertEqual(sum((m*k*n)**2 for m, k, n, _ in verify.GRID), 1043300827)
         spec = (3, 4, 9, 80)
         path = verify.ROOT / "schemes" / verify.filename(*spec)
         terms, scales = verify.parse(path, *spec)
@@ -224,7 +224,7 @@ class EncodingTests(unittest.TestCase):
         plan = json.loads((verify.ROOT / "construction" / "grid_plan.json").read_bytes())
         grid = {f"{m}x{k}x{n}": r for m, k, n, r in verify.GRID}
         self.assertCountEqual(plan["outputs"], grid.keys())
-        self.assertEqual(len(grid), 66)
+        self.assertEqual(len(grid), 63)
         for label, rank in grid.items():
             value, op, *parts = plan["steps"][label]
             self.assertEqual(value, rank)
@@ -238,6 +238,52 @@ class EncodingTests(unittest.TestCase):
             else:
                 self.assertEqual(op, "restrict")
                 self.assertEqual(counts, [rank])
+
+    def test_shortened_blocks(self):
+        plan = json.loads((verify.ROOT / "construction" / "shortened_plan.json").read_bytes())
+        expected = {f"{m}x{k}x{n}": r for m, k, n, r in verify.SHORTENED}
+        self.assertEqual(len(expected), 21)
+        self.assertEqual(sum((m*k*n)**2 for m, k, n, _ in verify.SHORTENED), 689464091)
+        self.assertEqual(len(plan["blocks"]), 18)
+        self.assertEqual(len(plan["sums"]), 3)
+        self.assertCountEqual([*plan["blocks"], *plan["sums"]], expected.keys())
+
+        def block_cost(dims):
+            return plan["inputs"]["x".join(map(str, sorted(dims)))][0]
+
+        for name, spec in plan["blocks"].items():
+            outer = list(map(int, spec["outer"].split("x")))
+            inner = list(map(int, spec["inner"].split("x")))
+            j = spec["axis"]
+            short = inner.copy()
+            short[j] -= spec["remove"]
+            self.assertGreater(short[j], 0)
+            target = [a*b for a, b in zip(outer, inner)]
+            target[j] -= spec["remove"]
+            self.assertEqual(name, "x".join(map(str, sorted(target))))
+            e, eta = spec["e"], spec["eta"]
+            self.assertEqual((len(e), len(eta)), (outer[j], outer[j]))
+            self.assertNotEqual(sum(x*y for x, y in zip(e, eta)), 0)
+            h = spec["short_blocks"]
+            cost = (block_cost(outer)-h)*block_cost(inner) + h*block_cost(short)
+            self.assertEqual((cost, spec["products"]), (expected[name], expected[name]))
+        for name, (rank, a, b) in plan["sums"].items():
+            self.assertEqual(rank, expected[name])
+            self.assertEqual(rank, expected[a] + plan["inputs"][b][0])
+        self.assertEqual(verify.TERNARY.intersection(verify.SHORTENED),
+                         {(13, 14, 32, 3403), (14, 14, 31, 3463)})
+
+    def test_shortened_corruption(self):
+        spec = (7, 9, 27, 1098)
+        name = verify.mmc_filename(*spec)
+        obj = json.loads((verify.ROOT / "schemes" / name).read_bytes())
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / name
+            obj["u"][0][0] = int(obj["u"][0][0]) + 3
+            path.write_text(json.dumps(obj))
+            for kernel in {None, KERNEL}:
+                with self.assertRaisesRegex(ValueError, "Brent residual"):
+                    verify.check(path, *spec, kernel=kernel)
 
     def test_large_cyclic_parameters(self):
         self.assertCountEqual([s for s in verify.CYCLIC if max(s[:3]) > 32], verify.LARGE)
@@ -349,7 +395,7 @@ class BlockTest(unittest.TestCase):
         for spec in [(4, 5, 25, 360), (4, 6, 36, 614), (4, 5, 27, 392),
                      (3, 4, 9, 80), (4, 4, 6, 72), (6, 6, 6, 151), (3, 6, 20, 265),
                      (3, 7, 16, 240), (7, 7, 15, 493), (3, 7, 26, 397),
-                     (3, 6, 56, 728), (3, 8, 17, 298), (3, 8, 31, 548)]:
+                     (3, 6, 56, 728), (3, 8, 17, 298), (3, 8, 31, 548), (7, 9, 27, 1098)]:
             with self.subTest(format=spec):
                 self.evaluate(*spec)
 
