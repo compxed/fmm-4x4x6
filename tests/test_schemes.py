@@ -55,7 +55,7 @@ class VerifierTests(unittest.TestCase):
             for spec in verify.BOUNDS:
                 file = verify.ROOT / "schemes" / name(*spec)
                 total += verify.check(file, *spec, kernel=KERNEL)
-            self.assertEqual(total, 25993115033)
+            self.assertEqual(total, 26005070058)
 
 
 class MMCTests(unittest.TestCase):
@@ -67,13 +67,13 @@ class MMCTests(unittest.TestCase):
         self.assertTrue(index["citation"] and index["licence"])
         specs = [(*s["format"], s["rank"]) for s in index["schemes"]]
         self.assertCountEqual(specs, verify.BOUNDS)
-        self.assertEqual(len(verify.HISTORY), 44)
+        self.assertEqual(len(verify.HISTORY), 70)
         self.assertEqual(len(verify.BLOCKS), 434)
         current = {s[:3]: s[3] for s in specs}
         for old in verify.HISTORY:
             self.assertLess(current[old[:3]], old[3])
-        self.assertEqual(len(set(s[:3] for s in specs)), 589)
-        self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 90)
+        self.assertEqual(len(set(s[:3] for s in specs)), 606)
+        self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 89)
         self.assertEqual(sum(e["class"] == "Z" for e in index["schemes"]), 22)
         for folder, ext, name in (("schemes", "*.json", verify.mmc_filename),
                                   ("schemes", "*.txt", verify.filename),
@@ -165,7 +165,7 @@ class EncodingTests(unittest.TestCase):
                 for factors, values in zip(lines, rows, strict=True):
                     for factor, row in zip(factors, values, strict=True):
                         self.assertEqual(factor, list(map(str, row)))
-        self.assertEqual(total, 25993115033)
+        self.assertEqual(total, 26005070058)
 
     def test_node_grids(self):
         self.assertEqual(len(verify.NODES), 7)
@@ -342,10 +342,28 @@ class EncodingTests(unittest.TestCase):
             self.assertEqual(int(row["before"]) - int(row["products"]), int(row["saving"]))
             self.assertLess(int(row["products"]), min(int(row["Lille"]), int(row["MMC_Q"])))
 
+    def test_projected_schemes(self):
+        self.assertEqual(len(verify.PROJECTED), 43)
+        self.assertTrue(set(verify.PROJECTED) <= set(verify.BOUNDS))
+        self.assertEqual(sum((m*k*n)**2 for m,k,n,_ in verify.PROJECTED), 40953035)
+        self.assertEqual(verify.PROJECTED[3,8,27,462], 4)
+        self.assertEqual(verify.PROJECTED[4,4,16,182], 24)
+        self.assertIn((3,8,31,546), verify.HISTORY)
+        self.assertNotIn((2,8,8,97), verify.BOUNDS)
+        spec = (3,8,27,462)
+        name = verify.mmc_filename(*spec)
+        with TemporaryDirectory() as folder:
+            target = Path(folder) / name
+            data = json.loads(gzip.decompress((verify.ROOT / 'schemes' / name).read_bytes()))
+            data['u'][0][0] = 1234567
+            target.write_bytes(gzip.compress(json.dumps(data).encode()))
+            with self.assertRaisesRegex(ValueError, 'Brent residual'):
+                verify.check(target, *spec)
+
     def test_two_factor_schemes(self):
         self.assertEqual(len(verify.TWO_FACTOR), 5)
         self.assertEqual(sum((m*k*n)**2 for m, k, n, _ in verify.TWO_FACTOR), 4855040)
-        self.assertTrue(set(verify.TWO_FACTOR) <= set(verify.BOUNDS))
+        self.assertTrue(set(verify.TWO_FACTOR) <= set(verify.HISTORY))
         for spec in ((4, 4, 16, 187), (4, 4, 26, 302)):
             self.assertIn(spec, verify.HISTORY)
             self.assertEqual(verify.DENOMINATORS[spec], 4)
@@ -442,7 +460,7 @@ class EncodingTests(unittest.TestCase):
     def test_revised_sums_and_cuts(self):
         actual = {s[:3]: s[3] for s in verify.BOUNDS}
         self.assertEqual([actual[t] for t in ((3, 7, 25), (3, 7, 26), (3, 8, 31))],
-                         [381, 397, 546])
+                         [381, 397, 535])
         self.assertIn((3, 8, 31, 548), verify.HISTORY)
         self.assertEqual(len(verify.COLUMN_CUTS), 5)
         for a, b, c, r in verify.COLUMN_CUTS:

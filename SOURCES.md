@@ -19,6 +19,12 @@ MMC comparison data are from [matmulcatalog (Benoit Chatain Lacelle and contribu
 
 The [index](matmulcatalog-index.json) cites the first public coefficient files as evidence of the publication date. Its `licence` value of `none` indicates that no repository-wide licence has been granted. The third-party licences and notices below continue to apply to the corresponding material.
 
+## Latin cube and projected grids
+
+The [43 constructions](construction/projected_grids/README.md) use the [589-format release](https://github.com/compxed/fmm-4x4x6/tree/766d6f2a2ea765d284d0eaa424226e7ffe74d35b) as the repository baseline. [sources.csv](construction/projected_grids/sources.csv) lists every input, its source, conversion and SHA-256. [comparison.csv](construction/projected_grids/comparison.csv) records the costs used to reproduce the comparison with the snapshots above.
+
+The two small interpolation inputs [⟨2,3,3⟩](construction/seeds/2x3x3_15_interp.txt) and [⟨2,4,4⟩](construction/seeds/2x4x4_26.txt) come from `parent(1,1,2)` and `parent(1,1,3)` in [interpolation.py](construction/interpolation.py). The [129 products for ⟨4,4,11⟩](construction/seeds/4x4x11_129.txt) are a row-major conversion of [this JSON in the FastMatrixMultiplication collection](https://github.com/dronperminov/FastMatrixMultiplication/blob/28f5876c6f31eef50c03b5f72991104df2bd1dbb/schemes/results/ZT/4x4x11_m129_ZT.json). The [MIT notice](construction/seeds/Perminov-LICENSE.txt) is retained.
+
 ## The 184-product family
 
 Bartosz Paprzycki's [original 184 products](construction/seeds/scheme_4x4x16_rank184.txt) are preserved in their supplied order. The [basis change](construction/two_factor/basis.json) and term rescalings give a smaller common denominator. The [construction notes](construction/two_factor/README.md) give the proof, comparison snapshots and source links. The four consequences use column sums with the [104-product input](construction/seeds/4x4x9_104.txt) and [115-product input](construction/seeds/4x4x10_115.txt), a doubled column block and the tensor product with Strassen's seven products.

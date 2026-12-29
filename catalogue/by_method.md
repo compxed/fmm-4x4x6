@@ -1,10 +1,10 @@
 # Schemes by construction
 
-[All 589 formats by dimension](README.md) · [CSV](results.csv) · [How the schemes are found](../README.md#how-the-schemes-are-found)
+[All 606 formats by dimension](README.md) · [CSV](results.csv) · [How the schemes are found](../README.md#how-the-schemes-are-found)
 
 Each format appears once. A family can include sums and restrictions derived from a common starting scheme. **Here** counts ordered products. Lille and MMC are [snapshot comparisons](../SOURCES.md#comparison-snapshots). Blank cells are outside the comparison range. See [coefficient classes](../README.md#coefficient-conventions).
 
-[Triangles (1)](#triangles) · [Interpolation (11)](#interpolation) · [Cyclic schemes (31)](#cyclic-schemes) · [The 80-product grid (52)](#the-80-product-grid) · [Rectangular grids (7)](#rectangular-grids) · [The 184-product family (5)](#the-184-product-family) · [Shortened blocks (12)](#shortened-blocks) · [Unequal blocks (112)](#unequal-blocks) · [Folded blocks and subspaces (53)](#folded-blocks-and-subspaces) · [Grouped products (147)](#grouped-products) · [Block sums (133)](#block-sums) · [Linear elimination (25)](#linear-elimination)
+[Triangles (1)](#triangles) · [Interpolation (10)](#interpolation) · [Cyclic schemes (31)](#cyclic-schemes) · [The 80-product grid (52)](#the-80-product-grid) · [Latin cube (18)](#latin-cube) · [Projected grids (25)](#projected-grids) · [Shortened blocks (12)](#shortened-blocks) · [Unequal blocks (112)](#unequal-blocks) · [Folded blocks and subspaces (53)](#folded-blocks-and-subspaces) · [Grouped products (147)](#grouped-products) · [Block sums (123)](#block-sums) · [Linear elimination (22)](#linear-elimination)
 
 ## Triangles
 
@@ -16,7 +16,7 @@ Each format appears once. A family can include sums and restrictions derived fro
 
 ## Interpolation
 
-[Construction notes](../INTERPOLATION.md) · 11 formats
+[Construction notes](../INTERPOLATION.md) · 10 formats
 
 | Format | Lille | MMC | Here | Class | Method | Coefficients |
 |---|---:|---:|---:|---|---|---|
@@ -26,7 +26,6 @@ Each format appears once. A family can include sums and restrictions derived fro
 | ⟨3,6,21⟩ | 280 | 280 | **273** | Q | interpolation | [JSON](../schemes/3x6x21_m273_Q.json) · [TXT](../schemes/3x6x21_273.txt) · [Maple](maple/3x6x21_rank273_tensor.mpl) |
 | ⟨3,7,27⟩ | 422 | 421 | **411** | Q | interpolation | [JSON](../schemes/3x7x27_m411_Q.json) · [TXT](../schemes/3x7x27_411.txt) · [Maple](maple/3x7x27_rank411_tensor.mpl) |
 | ⟨3,7,28⟩ | 438 | 437 | **420** | Q | interpolation | [JSON](../schemes/3x7x28_m420_Q.json) · [TXT](../schemes/3x7x28_420.txt) · [Maple](maple/3x7x28_rank420_tensor.mpl) |
-| ⟨4,5,32⟩ | 466 | 466 | **463** | Q | interpolation | [JSON](../schemes/4x5x32_m463_Q.json) · [TXT](../schemes/4x5x32_463.txt) · [Maple](maple/4x5x32_rank463_tensor.mpl) |
 | ⟨6,6,6⟩ | 153 | 153 | **151** | Q | interpolation | [JSON](../schemes/6x6x6_m151_Q.json) · [TXT](../schemes/6x6x6_151.txt) · [Maple](maple/6x6x6_rank151_tensor.mpl) |
 | ⟨6,10,10⟩ | 406 | 406 | **395** | Q | interpolation | [JSON](../schemes/6x10x10_m395_Q.json) · [TXT](../schemes/6x10x10_395.txt) · [Maple](maple/6x10x10_rank395_tensor.mpl) |
 | ⟨6,15,15⟩ | 859 | 859 | **855** | Q | interpolation | [JSON](../schemes/6x15x15_m855_Q.json) · [TXT](../schemes/6x15x15_855.txt) · [Maple](maple/6x15x15_rank855_tensor.mpl) |
@@ -129,31 +128,62 @@ Each format appears once. A family can include sums and restrictions derived fro
 | ⟨16,27,27⟩ | 6450 | 6408 | **6400** | Q | 3×4×9 grid | [JSON](../schemes/16x27x27_m6400_Q.json) · [TXT](../schemes/16x27x27_6400.txt) · [Maple](maple/16x27x27_rank6400_tensor.mpl) |
 | ⟨21,27,27⟩ | 8316 | 8316 | **8248** | Q | 3×4×9 grid | [JSON](../schemes/21x27x27_m8248_Q.json) · [TXT](../schemes/21x27x27_8248.txt) · [Maple](maple/21x27x27_rank8248_tensor.mpl) |
 
-## Rectangular grids
+## Latin cube
 
-[Construction notes](../NODE_GRIDS.md) · 7 formats
-
-| Format | Lille | MMC | Here | Class | Method | Coefficients |
-|---|---:|---:|---:|---|---|---|
-| ⟨4,5,25⟩ | 365 | 365 | **360** | Q | node grid | [JSON](../schemes/4x5x25_m360_Q.json) · [TXT](../schemes/4x5x25_360.txt) · [Maple](maple/4x5x25_rank360_tensor.mpl) |
-| ⟨4,5,27⟩ | 395 | 395 | **392** | Q | node grid | [JSON](../schemes/4x5x27_m392_Q.json) · [TXT](../schemes/4x5x27_392.txt) · [Maple](maple/4x5x27_rank392_tensor.mpl) |
-| ⟨4,5,28⟩ | 409 | 409 | **407** | Q | node grid | [JSON](../schemes/4x5x28_m407_Q.json) · [TXT](../schemes/4x5x28_407.txt) · [Maple](maple/4x5x28_rank407_tensor.mpl) |
-| ⟨4,5,29⟩ | 424 | 423 | **421** | Q | node grid | [JSON](../schemes/4x5x29_m421_Q.json) · [TXT](../schemes/4x5x29_421.txt) · [Maple](maple/4x5x29_rank421_tensor.mpl) |
-| ⟨4,5,30⟩ | 438 | 437 | **436** | Q | node grid | [JSON](../schemes/4x5x30_m436_Q.json) · [TXT](../schemes/4x5x30_436.txt) · [Maple](maple/4x5x30_rank436_tensor.mpl) |
-| ⟨4,5,31⟩ | 452 | 451 | **450** | Q | node grid | [JSON](../schemes/4x5x31_m450_Q.json) · [TXT](../schemes/4x5x31_450.txt) · [Maple](maple/4x5x31_rank450_tensor.mpl) |
-| ⟨4,6,36⟩ |  |  | **614** | Q | node grid | [JSON](../schemes/4x6x36_m614_Q.json) · [TXT](../schemes/4x6x36_614.txt) · [Maple](maple/4x6x36_rank614_tensor.mpl) |
-
-## The 184-product family
-
-[Construction notes](../construction/two_factor/README.md) · 5 formats
+[Construction notes](../construction/projected_grids/README.md#latin-cube) · 18 formats
 
 | Format | Lille | MMC | Here | Class | Method | Coefficients |
 |---|---:|---:|---:|---|---|---|
-| ⟨4,4,16⟩ | 188 | 188 | **184** | Q | two-factor nodes | [JSON](../schemes/4x4x16_m184_Q.json.gz) · [TXT](../schemes/4x4x16_184.txt.gz) · [Maple](maple/4x4x16_rank184_tensor.mpl.gz) |
-| ⟨4,4,25⟩ | 291 | 291 | **288** | Q | 184 + 104 | [JSON](../schemes/4x4x25_m288_Q.json.gz) · [TXT](../schemes/4x4x25_288.txt.gz) · [Maple](maple/4x4x25_rank288_tensor.mpl.gz) |
-| ⟨4,4,26⟩ | 303 | 303 | **299** | Q | 184 + 115 | [JSON](../schemes/4x4x26_m299_Q.json.gz) · [TXT](../schemes/4x4x26_299.txt.gz) · [Maple](maple/4x4x26_rank299_tensor.mpl.gz) |
-| ⟨4,4,32⟩ | 371 | 371 | **368** | Q | 184 + 184 | [JSON](../schemes/4x4x32_m368_Q.json.gz) · [TXT](../schemes/4x4x32_368.txt.gz) · [Maple](maple/4x4x32_rank368_tensor.mpl.gz) |
-| ⟨8,8,32⟩ | 1309 | 1302 | **1288** | Q | 7 × 184 | [JSON](../schemes/8x8x32_m1288_Q.json.gz) · [TXT](../schemes/8x8x32_1288.txt.gz) · [Maple](maple/8x8x32_rank1288_tensor.mpl.gz) |
+| ⟨3,8,26⟩ | 466 | 463 | **452** | Q | Latin cube | [JSON](../schemes/3x8x26_m452_Q.json.gz) · [TXT](../schemes/3x8x26_452.txt.gz) · [Maple](maple/3x8x26_rank452_tensor.mpl.gz) |
+| ⟨3,8,27⟩ | 483 | 480 | **462** | Q | Latin cube | [JSON](../schemes/3x8x27_m462_Q.json.gz) · [TXT](../schemes/3x8x27_462.txt.gz) · [Maple](maple/3x8x27_rank462_tensor.mpl.gz) |
+| ⟨3,8,28⟩ | 501 | 500 | **486** | Q | Latin cube | [JSON](../schemes/3x8x28_m486_Q.json.gz) · [TXT](../schemes/3x8x28_486.txt.gz) · [Maple](maple/3x8x28_rank486_tensor.mpl.gz) |
+| ⟨3,8,29⟩ | 518 | 517 | **502** | Q | Latin cube | [JSON](../schemes/3x8x29_m502_Q.json.gz) · [TXT](../schemes/3x8x29_502.txt.gz) · [Maple](maple/3x8x29_rank502_tensor.mpl.gz) |
+| ⟨3,8,30⟩ | 536 | 534 | **517** | Q | Latin cube | [JSON](../schemes/3x8x30_m517_Q.json.gz) · [TXT](../schemes/3x8x30_517.txt.gz) · [Maple](maple/3x8x30_rank517_tensor.mpl.gz) |
+| ⟨3,8,31⟩ | 554 | 553 | **535** | Q | Latin cube | [JSON](../schemes/3x8x31_m535_Q.json.gz) · [TXT](../schemes/3x8x31_535.txt.gz) · [Maple](maple/3x8x31_rank535_tensor.mpl.gz) |
+| ⟨3,8,32⟩ | 573 | 570 | **552** | Q | Latin cube | [JSON](../schemes/3x8x32_m552_Q.json.gz) · [TXT](../schemes/3x8x32_552.txt.gz) · [Maple](maple/3x8x32_rank552_tensor.mpl.gz) |
+| ⟨3,12,27⟩ | 720 | 720 | **702** | Q | Latin cube | [JSON](../schemes/3x12x27_m702_Q.json.gz) · [TXT](../schemes/3x12x27_702.txt.gz) · [Maple](maple/3x12x27_rank702_tensor.mpl.gz) |
+| ⟨3,12,30⟩ | 800 | 800 | **782** | Q | Latin cube | [JSON](../schemes/3x12x30_m782_Q.json.gz) · [TXT](../schemes/3x12x30_782.txt.gz) · [Maple](maple/3x12x30_rank782_tensor.mpl.gz) |
+| ⟨3,12,31⟩ | 828 | 828 | **810** | Q | Latin cube | [JSON](../schemes/3x12x31_m810_Q.json.gz) · [TXT](../schemes/3x12x31_810.txt.gz) · [Maple](maple/3x12x31_rank810_tensor.mpl.gz) |
+| ⟨3,16,27⟩ | 960 | 956 | **924** | Q | Latin cube | [JSON](../schemes/3x16x27_m924_Q.json.gz) · [TXT](../schemes/3x16x27_924.txt.gz) · [Maple](maple/3x16x27_rank924_tensor.mpl.gz) |
+| ⟨3,19,26⟩ | 1098 | 1086 | **1059** | Q | Latin cube | [JSON](../schemes/3x19x26_m1059_Q.json.gz) · [TXT](../schemes/3x19x26_1059.txt.gz) · [Maple](maple/3x19x26_rank1059_tensor.mpl.gz) |
+| ⟨3,19,27⟩ | 1141 | 1120 | **1090** | Q | Latin cube | [JSON](../schemes/3x19x27_m1090_Q.json.gz) · [TXT](../schemes/3x19x27_1090.txt.gz) · [Maple](maple/3x19x27_rank1090_tensor.mpl.gz) |
+| ⟨3,19,28⟩ | 1183 | 1162 | **1138** | Q | Latin cube | [JSON](../schemes/3x19x28_m1138_Q.json.gz) · [TXT](../schemes/3x19x28_1138.txt.gz) · [Maple](maple/3x19x28_rank1138_tensor.mpl.gz) |
+| ⟨3,19,29⟩ | 1226 | 1204 | **1180** | Q | Latin cube | [JSON](../schemes/3x19x29_m1180_Q.json.gz) · [TXT](../schemes/3x19x29_1180.txt.gz) · [Maple](maple/3x19x29_rank1180_tensor.mpl.gz) |
+| ⟨3,19,30⟩ | 1265 | 1245 | **1217** | Q | Latin cube | [JSON](../schemes/3x19x30_m1217_Q.json.gz) · [TXT](../schemes/3x19x30_1217.txt.gz) · [Maple](maple/3x19x30_rank1217_tensor.mpl.gz) |
+| ⟨3,23,27⟩ | 1368 | 1346 | **1330** | Q | Latin cube | [JSON](../schemes/3x23x27_m1330_Q.json.gz) · [TXT](../schemes/3x23x27_1330.txt.gz) · [Maple](maple/3x23x27_rank1330_tensor.mpl.gz) |
+| ⟨3,23,32⟩ | 1615 | 1600 | **1544** | Q | Latin cube | [JSON](../schemes/3x23x32_m1544_Q.json.gz) · [TXT](../schemes/3x23x32_1544.txt.gz) · [Maple](maple/3x23x32_rank1544_tensor.mpl.gz) |
+
+## Projected grids
+
+[Construction notes](../construction/projected_grids/README.md#projected-grids) · 25 formats
+
+| Format | Lille | MMC | Here | Class | Method | Coefficients |
+|---|---:|---:|---:|---|---|---|
+| ⟨4,4,15⟩ | 176 | 176 | **175** | Q | projected grid | [JSON](../schemes/4x4x15_m175_Q.json.gz) · [TXT](../schemes/4x4x15_175.txt.gz) · [Maple](maple/4x4x15_rank175_tensor.mpl.gz) |
+| ⟨4,4,16⟩ | 188 | 188 | **182** | Q | projected grid | [JSON](../schemes/4x4x16_m182_Q.json.gz) · [TXT](../schemes/4x4x16_182.txt.gz) · [Maple](maple/4x4x16_rank182_tensor.mpl.gz) |
+| ⟨4,4,17⟩ | 199 | 199 | **198** | Q | projected grid | [JSON](../schemes/4x4x17_m198_Q.json.gz) · [TXT](../schemes/4x4x17_198.txt.gz) · [Maple](maple/4x4x17_rank198_tensor.mpl.gz) |
+| ⟨4,4,21⟩ | 244 | 244 | **243** | Q | projected grid | [JSON](../schemes/4x4x21_m243_Q.json.gz) · [TXT](../schemes/4x4x21_243.txt.gz) · [Maple](maple/4x4x21_rank243_tensor.mpl.gz) |
+| ⟨4,4,22⟩ | 256 | 256 | **254** | Q | projected grid | [JSON](../schemes/4x4x22_m254_Q.json.gz) · [TXT](../schemes/4x4x22_254.txt.gz) · [Maple](maple/4x4x22_rank254_tensor.mpl.gz) |
+| ⟨4,4,24⟩ | 278 | 278 | **277** | Q | projected grid | [JSON](../schemes/4x4x24_m277_Q.json.gz) · [TXT](../schemes/4x4x24_277.txt.gz) · [Maple](maple/4x4x24_rank277_tensor.mpl.gz) |
+| ⟨4,4,25⟩ | 291 | 291 | **286** | Q | projected grid | [JSON](../schemes/4x4x25_m286_Q.json.gz) · [TXT](../schemes/4x4x25_286.txt.gz) · [Maple](maple/4x4x25_rank286_tensor.mpl.gz) |
+| ⟨4,4,26⟩ | 303 | 303 | **297** | Q | projected grid | [JSON](../schemes/4x4x26_m297_Q.json.gz) · [TXT](../schemes/4x4x26_297.txt.gz) · [Maple](maple/4x4x26_rank297_tensor.mpl.gz) |
+| ⟨4,4,27⟩ | 312 | 312 | **311** | Q | projected grid | [JSON](../schemes/4x4x27_m311_Q.json.gz) · [TXT](../schemes/4x4x27_311.txt.gz) · [Maple](maple/4x4x27_rank311_tensor.mpl.gz) |
+| ⟨4,4,31⟩ | 359 | 359 | **357** | Q | projected grid | [JSON](../schemes/4x4x31_m357_Q.json.gz) · [TXT](../schemes/4x4x31_357.txt.gz) · [Maple](maple/4x4x31_rank357_tensor.mpl.gz) |
+| ⟨4,4,32⟩ | 371 | 371 | **364** | Q | projected grid | [JSON](../schemes/4x4x32_m364_Q.json.gz) · [TXT](../schemes/4x4x32_364.txt.gz) · [Maple](maple/4x4x32_rank364_tensor.mpl.gz) |
+| ⟨4,5,24⟩ | 348 | 348 | **342** | Q | projected grid | [JSON](../schemes/4x5x24_m342_Q.json.gz) · [TXT](../schemes/4x5x24_342.txt.gz) · [Maple](maple/4x5x24_rank342_tensor.mpl.gz) |
+| ⟨4,5,25⟩ | 365 | 365 | **350** | Q | projected grid | [JSON](../schemes/4x5x25_m350_Q.json.gz) · [TXT](../schemes/4x5x25_350.txt.gz) · [Maple](maple/4x5x25_rank350_tensor.mpl.gz) |
+| ⟨4,5,26⟩ | 380 | 380 | **370** | Q | projected grid | [JSON](../schemes/4x5x26_m370_Q.json.gz) · [TXT](../schemes/4x5x26_370.txt.gz) · [Maple](maple/4x5x26_rank370_tensor.mpl.gz) |
+| ⟨4,5,27⟩ | 395 | 395 | **382** | Q | projected grid | [JSON](../schemes/4x5x27_m382_Q.json.gz) · [TXT](../schemes/4x5x27_382.txt.gz) · [Maple](maple/4x5x27_rank382_tensor.mpl.gz) |
+| ⟨4,5,28⟩ | 409 | 409 | **397** | Q | projected grid | [JSON](../schemes/4x5x28_m397_Q.json.gz) · [TXT](../schemes/4x5x28_397.txt.gz) · [Maple](maple/4x5x28_rank397_tensor.mpl.gz) |
+| ⟨4,5,29⟩ | 424 | 423 | **411** | Q | projected grid | [JSON](../schemes/4x5x29_m411_Q.json.gz) · [TXT](../schemes/4x5x29_411.txt.gz) · [Maple](maple/4x5x29_rank411_tensor.mpl.gz) |
+| ⟨4,5,30⟩ | 438 | 437 | **426** | Q | projected grid | [JSON](../schemes/4x5x30_m426_Q.json.gz) · [TXT](../schemes/4x5x30_426.txt.gz) · [Maple](maple/4x5x30_rank426_tensor.mpl.gz) |
+| ⟨4,5,31⟩ | 452 | 451 | **440** | Q | projected grid | [JSON](../schemes/4x5x31_m440_Q.json.gz) · [TXT](../schemes/4x5x31_440.txt.gz) · [Maple](maple/4x5x31_rank440_tensor.mpl.gz) |
+| ⟨4,5,32⟩ | 466 | 466 | **454** | Q | projected grid | [JSON](../schemes/4x5x32_m454_Q.json.gz) · [TXT](../schemes/4x5x32_454.txt.gz) · [Maple](maple/4x5x32_rank454_tensor.mpl.gz) |
+| ⟨4,6,33⟩ |  |  | **562** | Q | projected grid | [JSON](../schemes/4x6x33_m562_Q.json.gz) · [TXT](../schemes/4x6x33_562.txt.gz) · [Maple](maple/4x6x33_rank562_tensor.mpl.gz) |
+| ⟨4,6,34⟩ |  |  | **573** | Q | projected grid | [JSON](../schemes/4x6x34_m573_Q.json.gz) · [TXT](../schemes/4x6x34_573.txt.gz) · [Maple](maple/4x6x34_rank573_tensor.mpl.gz) |
+| ⟨4,6,35⟩ |  |  | **583** | Q | projected grid | [JSON](../schemes/4x6x35_m583_Q.json.gz) · [TXT](../schemes/4x6x35_583.txt.gz) · [Maple](maple/4x6x35_rank583_tensor.mpl.gz) |
+| ⟨4,6,36⟩ |  |  | **592** | Q | projected grid | [JSON](../schemes/4x6x36_m592_Q.json.gz) · [TXT](../schemes/4x6x36_592.txt.gz) · [Maple](maple/4x6x36_rank592_tensor.mpl.gz) |
+| ⟨8,8,32⟩ | 1309 | 1302 | **1274** | Q | projected grid | [JSON](../schemes/8x8x32_m1274_Q.json.gz) · [TXT](../schemes/8x8x32_1274.txt.gz) · [Maple](maple/8x8x32_rank1274_tensor.mpl.gz) |
 
 ## Shortened blocks
 
@@ -509,7 +539,7 @@ Each format appears once. A family can include sums and restrictions derived fro
 
 ## Block sums
 
-[Construction notes](../BLOCKS.md#propagation-through-blocks) · 133 formats
+[Construction notes](../BLOCKS.md#propagation-through-blocks) · 123 formats
 
 | Format | Lille | MMC | Here | Class | Method | Coefficients |
 |---|---:|---:|---:|---|---|---|
@@ -520,11 +550,6 @@ Each format appears once. A family can include sums and restrictions derived fro
 | ⟨3,8,23⟩ | 411 | 410 | **404** | Q | block sum | [JSON](../schemes/3x8x23_m404_Q.json.gz) · [TXT](../schemes/3x8x23_404.txt.gz) · [Maple](maple/3x8x23_rank404_tensor.mpl.gz) |
 | ⟨3,8,24⟩ | 428 | 428 | **422** | Q | block sum | [JSON](../schemes/3x8x24_m422_Q.json.gz) · [TXT](../schemes/3x8x24_422.txt.gz) · [Maple](maple/3x8x24_rank422_tensor.mpl.gz) |
 | ⟨3,8,25⟩ | 447 | 446 | **441** | Q | block sum | [JSON](../schemes/3x8x25_m441_Q.json.gz) · [TXT](../schemes/3x8x25_441.txt.gz) · [Maple](maple/3x8x25_rank441_tensor.mpl.gz) |
-| ⟨3,8,27⟩ | 483 | 480 | **476** | ZT | block sum | [JSON](../schemes/3x8x27_m476_ZT.json.gz) · [TXT](../schemes/3x8x27_476.txt.gz) · [Maple](maple/3x8x27_rank476_tensor.mpl.gz) |
-| ⟨3,8,28⟩ | 501 | 500 | **493** | Q | block sum | [JSON](../schemes/3x8x28_m493_Q.json.gz) · [TXT](../schemes/3x8x28_493.txt.gz) · [Maple](maple/3x8x28_rank493_tensor.mpl.gz) |
-| ⟨3,8,29⟩ | 518 | 517 | **510** | Q | block sum | [JSON](../schemes/3x8x29_m510_Q.json.gz) · [TXT](../schemes/3x8x29_510.txt.gz) · [Maple](maple/3x8x29_rank510_tensor.mpl.gz) |
-| ⟨3,8,30⟩ | 536 | 534 | **529** | Q | block sum | [JSON](../schemes/3x8x30_m529_Q.json.gz) · [TXT](../schemes/3x8x30_529.txt.gz) · [Maple](maple/3x8x30_rank529_tensor.mpl.gz) |
-| ⟨3,8,32⟩ | 573 | 570 | **564** | Q | block sum | [JSON](../schemes/3x8x32_m564_Q.json.gz) · [TXT](../schemes/3x8x32_564.txt.gz) · [Maple](maple/3x8x32_rank564_tensor.mpl.gz) |
 | ⟨3,10,16⟩ | 355 | 355 | **349** | Q | block sum | [JSON](../schemes/3x10x16_m349_Q.json) · [TXT](../schemes/3x10x16_349.txt) · [Maple](maple/3x10x16_rank349_tensor.mpl) |
 | ⟨3,10,24⟩ | 534 | 534 | **522** | ZT | block sum | [JSON](../schemes/3x10x24_m522_ZT.json.gz) · [TXT](../schemes/3x10x24_522.txt.gz) · [Maple](maple/3x10x24_rank522_tensor.mpl.gz) |
 | ⟨3,10,25⟩ | 555 | 555 | **542** | ZT | block sum | [JSON](../schemes/3x10x25_m542_ZT.json.gz) · [TXT](../schemes/3x10x25_542.txt.gz) · [Maple](maple/3x10x25_rank542_tensor.mpl.gz) |
@@ -558,10 +583,6 @@ Each format appears once. A family can include sums and restrictions derived fro
 | ⟨3,19,22⟩ | 929 | 924 | **911** | Q | block sum | [JSON](../schemes/3x19x22_m911_Q.json.gz) · [TXT](../schemes/3x19x22_911.txt.gz) · [Maple](maple/3x19x22_rank911_tensor.mpl.gz) |
 | ⟨3,19,24⟩ | 1014 | 991 | **974** | Q | block sum | [JSON](../schemes/3x19x24_m974_Q.json.gz) · [TXT](../schemes/3x19x24_974.txt.gz) · [Maple](maple/3x19x24_rank974_tensor.mpl.gz) |
 | ⟨3,19,25⟩ | 1056 | 1045 | **1026** | Q | block sum | [JSON](../schemes/3x19x25_m1026_Q.json.gz) · [TXT](../schemes/3x19x25_1026.txt.gz) · [Maple](maple/3x19x25_rank1026_tensor.mpl.gz) |
-| ⟨3,19,27⟩ | 1141 | 1120 | **1103** | Q | block sum | [JSON](../schemes/3x19x27_m1103_Q.json.gz) · [TXT](../schemes/3x19x27_1103.txt.gz) · [Maple](maple/3x19x27_rank1103_tensor.mpl.gz) |
-| ⟨3,19,28⟩ | 1183 | 1162 | **1144** | Q | block sum | [JSON](../schemes/3x19x28_m1144_Q.json.gz) · [TXT](../schemes/3x19x28_1144.txt.gz) · [Maple](maple/3x19x28_rank1144_tensor.mpl.gz) |
-| ⟨3,19,29⟩ | 1226 | 1204 | **1186** | Q | block sum | [JSON](../schemes/3x19x29_m1186_Q.json.gz) · [TXT](../schemes/3x19x29_1186.txt.gz) · [Maple](maple/3x19x29_rank1186_tensor.mpl.gz) |
-| ⟨3,19,30⟩ | 1265 | 1245 | **1228** | Q | block sum | [JSON](../schemes/3x19x30_m1228_Q.json.gz) · [TXT](../schemes/3x19x30_1228.txt.gz) · [Maple](maple/3x19x30_rank1228_tensor.mpl.gz) |
 | ⟨3,19,31⟩ | 1310 | 1288 | **1255** | ZT | block sum | [JSON](../schemes/3x19x31_m1255_ZT.json.gz) · [TXT](../schemes/3x19x31_1255.txt.gz) · [Maple](maple/3x19x31_rank1255_tensor.mpl.gz) |
 | ⟨3,20,22⟩ | 978 | 960 | **957** | Q | block sum | [JSON](../schemes/3x20x22_m957_Q.json.gz) · [TXT](../schemes/3x20x22_957.txt.gz) · [Maple](maple/3x20x22_rank957_tensor.mpl.gz) |
 | ⟨3,20,23⟩ | 1019 | 999 | **984** | ZT | block sum | [JSON](../schemes/3x20x23_m984_ZT.json.gz) · [TXT](../schemes/3x20x23_984.txt.gz) · [Maple](maple/3x20x23_rank984_tensor.mpl.gz) |
@@ -576,7 +597,6 @@ Each format appears once. A family can include sums and restrictions derived fro
 | ⟨3,21,30⟩ | 1390 | 1363 | **1347** | Q | block sum | [JSON](../schemes/3x21x30_m1347_Q.json.gz) · [TXT](../schemes/3x21x30_1347.txt.gz) · [Maple](maple/3x21x30_rank1347_tensor.mpl.gz) |
 | ⟨3,21,31⟩ | 1435 | 1412 | **1381** | Q | block sum | [JSON](../schemes/3x21x31_m1381_Q.json.gz) · [TXT](../schemes/3x21x31_1381.txt.gz) · [Maple](maple/3x21x31_rank1381_tensor.mpl.gz) |
 | ⟨3,23,30⟩ | 1500 | 1498 | **1476** | ZT | block sum | [JSON](../schemes/3x23x30_m1476_ZT.json.gz) · [TXT](../schemes/3x23x30_1476.txt.gz) · [Maple](maple/3x23x30_rank1476_tensor.mpl.gz) |
-| ⟨3,23,32⟩ | 1615 | 1600 | **1556** | Q | block sum | [JSON](../schemes/3x23x32_m1556_Q.json.gz) · [TXT](../schemes/3x23x32_1556.txt.gz) · [Maple](maple/3x23x32_rank1556_tensor.mpl.gz) |
 | ⟨3,24,30⟩ | 1552 | 1552 | **1526** | Q | block sum | [JSON](../schemes/3x24x30_m1526_Q.json.gz) · [TXT](../schemes/3x24x30_1526.txt.gz) · [Maple](maple/3x24x30_rank1526_tensor.mpl.gz) |
 | ⟨3,25,31⟩ | 1689 | 1685 | **1637** | Q | block sum | [JSON](../schemes/3x25x31_m1637_Q.json.gz) · [TXT](../schemes/3x25x31_1637.txt.gz) · [Maple](maple/3x25x31_rank1637_tensor.mpl.gz) |
 | ⟨3,25,32⟩ | 1745 | 1736 | **1684** | Q | block sum | [JSON](../schemes/3x25x32_m1684_Q.json.gz) · [TXT](../schemes/3x25x32_1684.txt.gz) · [Maple](maple/3x25x32_rank1684_tensor.mpl.gz) |
@@ -649,16 +669,13 @@ Each format appears once. A family can include sums and restrictions derived fro
 
 ## Linear elimination
 
-[Construction notes](../BLOCKS.md#reductions-by-linear-dependence) · 25 formats
+[Construction notes](../BLOCKS.md#reductions-by-linear-dependence) · 22 formats
 
 | Format | Lille | MMC | Here | Class | Method | Coefficients |
 |---|---:|---:|---:|---|---|---|
 | ⟨3,8,17⟩ | 304 | 303 | **296** | ZT | elimination | [JSON](../schemes/3x8x17_m296_ZT.json.gz) · [TXT](../schemes/3x8x17_296.txt.gz) · [Maple](maple/3x8x17_rank296_tensor.mpl.gz) |
-| ⟨3,8,26⟩ | 466 | 463 | **456** | Q | elimination | [JSON](../schemes/3x8x26_m456_Q.json.gz) · [TXT](../schemes/3x8x26_456.txt.gz) · [Maple](maple/3x8x26_rank456_tensor.mpl.gz) |
-| ⟨3,8,31⟩ | 554 | 553 | **546** | Q | elimination | [JSON](../schemes/3x8x31_m546_Q.json.gz) · [TXT](../schemes/3x8x31_546.txt.gz) · [Maple](maple/3x8x31_rank546_tensor.mpl.gz) |
 | ⟨3,10,23⟩ | 512 | 512 | **492** | ZT | elimination | [JSON](../schemes/3x10x23_m492_ZT.json.gz) · [TXT](../schemes/3x10x23_492.txt.gz) · [Maple](maple/3x10x23_rank492_tensor.mpl.gz) |
 | ⟨3,14,31⟩ | 967 | 966 | **912** | ZT | elimination | [JSON](../schemes/3x14x31_m912_ZT.json.gz) · [TXT](../schemes/3x14x31_912.txt.gz) · [Maple](maple/3x14x31_rank912_tensor.mpl.gz) |
-| ⟨3,19,26⟩ | 1098 | 1086 | **1063** | Q | elimination | [JSON](../schemes/3x19x26_m1063_Q.json.gz) · [TXT](../schemes/3x19x26_1063.txt.gz) · [Maple](maple/3x19x26_rank1063_tensor.mpl.gz) |
 | ⟨4,8,19⟩ | 430 | 430 | **419** | ZT | elimination | [JSON](../schemes/4x8x19_m419_ZT.json.gz) · [TXT](../schemes/4x8x19_419.txt.gz) · [Maple](maple/4x8x19_rank419_tensor.mpl.gz) |
 | ⟨4,10,21⟩ | 579 | 579 | **570** | ZT | elimination | [JSON](../schemes/4x10x21_m570_ZT.json.gz) · [TXT](../schemes/4x10x21_570.txt.gz) · [Maple](maple/4x10x21_rank570_tensor.mpl.gz) |
 | ⟨5,6,13⟩ | 278 | 278 | **270**<br>[Matched](https://github.com/dronperminov/FastMatrixMultiplication/blob/91f7a3312282ef0bb24837ebad02420166f21bb6/schemes/results/ZT/5x6x13_m270_ZT.json) | ZT | elimination | [JSON](../schemes/5x6x13_m270_ZT.json.gz) · [TXT](../schemes/5x6x13_270.txt.gz) · [Maple](maple/5x6x13_rank270_tensor.mpl.gz) |

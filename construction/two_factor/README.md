@@ -1,6 +1,8 @@
 # 184 products for 4×4 by 4×16
 
-[Five sets of coefficients](../../catalogue/by_method.md#the-184-product-family) · [Comparison](results.csv) · [Lille patch](../../catalogue/two_factor.patch) · [MMC index](../../matmulcatalog-index.json)
+[Five sets of coefficients](https://github.com/compxed/fmm-4x4x6/blob/766d6f2a2ea765d284d0eaa424226e7ffe74d35b/catalogue/by_method.md#the-184-product-family) · [Comparison](results.csv) · [Lille patch](../../catalogue/two_factor.patch) · [MMC index](../../matmulcatalog-index.json)
+
+The [182-product construction](../projected_grids/README.md#projected-grids) has since lowered all five counts. This page preserves the earlier construction.
 
 The starting point is Bartosz Paprzycki's [184-product file](../seeds/scheme_4x4x16_rank184.txt). The other four bounds follow by concatenating columns or taking a tensor product. Each multiplication uses the input forms in order, so the identities also hold for matrix blocks over the indicated rings.
 

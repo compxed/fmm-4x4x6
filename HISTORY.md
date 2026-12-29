@@ -1,6 +1,6 @@
 # Earlier construction tables
 
-[All 589 formats](catalogue/README.md) · [Current schemes by construction](catalogue/by_method.md) · [Verification](README.md#verification)
+[All 606 formats](catalogue/README.md) · [Current schemes by construction](catalogue/by_method.md) · [Verification](README.md#verification)
 
 These tables document the 194-format release. Where a count has since fallen, the new value links to the current coefficients. The other links, comparisons, constructions and verification commands refer to the earlier files. The 187- and 302-product schemes remain available for rings in which only 2 is invertible.
 
@@ -144,7 +144,7 @@ The 80-product scheme works over ℚ and over rings where 2, 3, 5, 7 and 31 are 
 | ⟨3,4,22⟩ | 199 | 198 | 198 | **197** | 54 + 143 | [JSON](schemes/3x4x22_m197_Q.json) · [TXT](schemes/3x4x22_197.txt) · [Maple](catalogue/maple/3x4x22_rank197_tensor.mpl) |
 | ⟨3,4,23⟩ | 209 | 207 | 207 | **206** | 63 + 143 | [JSON](schemes/3x4x23_m206_Q.json) · [TXT](schemes/3x4x23_206.txt) · [Maple](catalogue/maple/3x4x23_rank206_tensor.mpl) |
 | ⟨3,8,9⟩ | 162 | 162 | 162 | **160** | 80 + 80 | [JSON](schemes/3x8x9_m160_Q.json) · [TXT](schemes/3x8x9_160.txt) · [Maple](catalogue/maple/3x8x9_rank160_tensor.mpl) |
-| ⟨3,8,26⟩<br>[**Now 456**](schemes/3x8x26_m456_Q.json.gz) | 466 | 463 | 460 | ~~458~~ | 160 + 298 | [JSON](schemes/3x8x26_m458_Q.json) · [TXT](schemes/3x8x26_458.txt) · [Maple](catalogue/maple/3x8x26_rank458_tensor.mpl) |
+| ⟨3,8,26⟩<br>[**Now 452**](schemes/3x8x26_m452_Q.json.gz) | 466 | 463 | 460 | ~~458~~ | 160 + 298 | [JSON](schemes/3x8x26_m458_Q.json) · [TXT](schemes/3x8x26_458.txt) · [Maple](catalogue/maple/3x8x26_rank458_tensor.mpl) |
 | ⟨3,9,9⟩ | 183 | 183 | 183 | **182** | 80 + 102 | [JSON](schemes/3x9x9_m182_Q.json) · [TXT](schemes/3x9x9_182.txt) · [Maple](catalogue/maple/3x9x9_rank182_tensor.mpl) |
 | ⟨3,9,11⟩ | 222 | 222 | 222 | **221** | 80 + 141 | [JSON](schemes/3x9x11_m221_Q.json) · [TXT](schemes/3x9x11_221.txt) · [Maple](catalogue/maple/3x9x11_rank221_tensor.mpl) |
 | ⟨3,9,15⟩ | 302 | 302 | 301 | **299** | 134 + 165 | [JSON](schemes/3x9x15_m299_Q.json) · [TXT](schemes/3x9x15_299.txt) · [Maple](catalogue/maple/3x9x15_rank299_tensor.mpl) |
@@ -167,8 +167,8 @@ The 80-product scheme works over ℚ and over rings where 2, 3, 5, 7 and 31 are 
 | ⟨3,18,23⟩<br>[**Now 896**](schemes/3x18x23_m896_Q.json.gz) | 920 | 906 | 899 | ~~898~~ | 275 + 623 | [JSON](schemes/3x18x23_m898_Q.json) · [TXT](schemes/3x18x23_898.txt) · [Maple](catalogue/maple/3x18x23_rank898_tensor.mpl) |
 | ⟨3,18,28⟩ | 1120 | 1103 | 1073 | **1072** | 420 + 652 | [JSON](schemes/3x18x28_m1072_Q.json) · [TXT](schemes/3x18x28_1072.txt) · [Maple](catalogue/maple/3x18x28_rank1072_tensor.mpl) |
 | ⟨3,18,31⟩<br>[**Now 1189**](schemes/3x18x31_m1189_Q.json.gz) | 1240 | 1223 | 1193 | ~~1192~~ | 120 + 1072 | [JSON](schemes/3x18x31_m1192_Q.json) · [TXT](schemes/3x18x31_1192.txt) · [Maple](catalogue/maple/3x18x31_rank1192_tensor.mpl) |
-| ⟨3,19,26⟩<br>[**Now 1063**](schemes/3x19x26_m1063_Q.json.gz) | 1098 | 1086 | 1067 | ~~1065~~ | 458 + 607 | [JSON](schemes/3x19x26_m1065_Q.json) · [TXT](schemes/3x19x26_1065.txt) · [Maple](catalogue/maple/3x19x26_rank1065_tensor.mpl) |
-| ⟨3,19,28⟩<br>[**Now 1144**](schemes/3x19x28_m1144_Q.json.gz) | 1183 | 1162 | 1147 | ~~1146~~ | 170 + 976 | [JSON](schemes/3x19x28_m1146_Q.json) · [TXT](schemes/3x19x28_1146.txt) · [Maple](catalogue/maple/3x19x28_rank1146_tensor.mpl) |
+| ⟨3,19,26⟩<br>[**Now 1059**](schemes/3x19x26_m1059_Q.json.gz) | 1098 | 1086 | 1067 | ~~1065~~ | 458 + 607 | [JSON](schemes/3x19x26_m1065_Q.json) · [TXT](schemes/3x19x26_1065.txt) · [Maple](catalogue/maple/3x19x26_rank1065_tensor.mpl) |
+| ⟨3,19,28⟩<br>[**Now 1138**](schemes/3x19x28_m1138_Q.json.gz) | 1183 | 1162 | 1147 | ~~1146~~ | 170 + 976 | [JSON](schemes/3x19x28_m1146_Q.json) · [TXT](schemes/3x19x28_1146.txt) · [Maple](catalogue/maple/3x19x28_rank1146_tensor.mpl) |
 | ⟨3,20,21⟩ | 934 | 921 | 909 | **908** | 188 + 720 | [JSON](schemes/3x20x21_m908_Q.json) · [TXT](schemes/3x20x21_908.txt) · [Maple](catalogue/maple/3x20x21_rank908_tensor.mpl) |
 | ⟨3,22,28⟩ | 1365 | 1331 | 1302 | **1301** | 197 + 1104 | [JSON](schemes/3x22x28_m1301_Q.json) · [TXT](schemes/3x22x28_1301.txt) · [Maple](catalogue/maple/3x22x28_rank1301_tensor.mpl) |
 | ⟨3,23,28⟩ | 1419 | 1396 | 1380 | **1379** | 420 + 959 | [JSON](schemes/3x23x28_m1379_Q.json) · [TXT](schemes/3x23x28_1379.txt) · [Maple](catalogue/maple/3x23x28_rank1379_tensor.mpl) |
@@ -210,13 +210,13 @@ The [two node grids](NODE_GRIDS.md) give **360 products for ⟨4,5,25⟩** and *
 
 | Format | Lille | MMC | Before | Here | Products | Coefficients |
 |---|---:|---:|---:|---:|---|---|
-| ⟨4,5,25⟩ | 365 | 365 | 365 | **360** | 180 + 120 + 50 + 10 | [JSON](schemes/4x5x25_m360_Q.json) · [TXT](schemes/4x5x25_360.txt) · [Maple](catalogue/maple/4x5x25_rank360_tensor.mpl) |
-| ⟨4,5,27⟩ | 395 | 395 | 395 | **392** | 360 + 32 | [JSON](schemes/4x5x27_m392_Q.json) · [TXT](schemes/4x5x27_392.txt) · [Maple](catalogue/maple/4x5x27_rank392_tensor.mpl) |
-| ⟨4,5,28⟩ | 409 | 409 | 409 | **407** | 360 + 47 | [JSON](schemes/4x5x28_m407_Q.json) · [TXT](schemes/4x5x28_407.txt) · [Maple](catalogue/maple/4x5x28_rank407_tensor.mpl) |
-| ⟨4,5,29⟩ | 424 | 423 | 423 | **421** | 360 + 61 | [JSON](schemes/4x5x29_m421_Q.json) · [TXT](schemes/4x5x29_421.txt) · [Maple](catalogue/maple/4x5x29_rank421_tensor.mpl) |
-| ⟨4,5,30⟩ | 438 | 437 | 437 | **436** | 360 + 76 | [JSON](schemes/4x5x30_m436_Q.json) · [TXT](schemes/4x5x30_436.txt) · [Maple](catalogue/maple/4x5x30_rank436_tensor.mpl) |
-| ⟨4,5,31⟩ | 452 | 451 | 451 | **450** | 360 + 90 | [JSON](schemes/4x5x31_m450_Q.json) · [TXT](schemes/4x5x31_450.txt) · [Maple](catalogue/maple/4x5x31_rank450_tensor.mpl) |
-| ⟨4,6,36⟩ | outside | outside | 620 (2 × 310) | **614** | 294 + 210 + 90 + 20 | [JSON](schemes/4x6x36_m614_Q.json) · [TXT](schemes/4x6x36_614.txt) · [Maple](catalogue/maple/4x6x36_rank614_tensor.mpl) |
+| ⟨4,5,25⟩<br>[**Now 350**](schemes/4x5x25_m350_Q.json.gz) | 365 | 365 | 365 | ~~360~~ | 180 + 120 + 50 + 10 | [JSON](schemes/4x5x25_m360_Q.json) · [TXT](schemes/4x5x25_360.txt) · [Maple](catalogue/maple/4x5x25_rank360_tensor.mpl) |
+| ⟨4,5,27⟩<br>[**Now 382**](schemes/4x5x27_m382_Q.json.gz) | 395 | 395 | 395 | ~~392~~ | 360 + 32 | [JSON](schemes/4x5x27_m392_Q.json) · [TXT](schemes/4x5x27_392.txt) · [Maple](catalogue/maple/4x5x27_rank392_tensor.mpl) |
+| ⟨4,5,28⟩<br>[**Now 397**](schemes/4x5x28_m397_Q.json.gz) | 409 | 409 | 409 | ~~407~~ | 360 + 47 | [JSON](schemes/4x5x28_m407_Q.json) · [TXT](schemes/4x5x28_407.txt) · [Maple](catalogue/maple/4x5x28_rank407_tensor.mpl) |
+| ⟨4,5,29⟩<br>[**Now 411**](schemes/4x5x29_m411_Q.json.gz) | 424 | 423 | 423 | ~~421~~ | 360 + 61 | [JSON](schemes/4x5x29_m421_Q.json) · [TXT](schemes/4x5x29_421.txt) · [Maple](catalogue/maple/4x5x29_rank421_tensor.mpl) |
+| ⟨4,5,30⟩<br>[**Now 426**](schemes/4x5x30_m426_Q.json.gz) | 438 | 437 | 437 | ~~436~~ | 360 + 76 | [JSON](schemes/4x5x30_m436_Q.json) · [TXT](schemes/4x5x30_436.txt) · [Maple](catalogue/maple/4x5x30_rank436_tensor.mpl) |
+| ⟨4,5,31⟩<br>[**Now 440**](schemes/4x5x31_m440_Q.json.gz) | 452 | 451 | 451 | ~~450~~ | 360 + 90 | [JSON](schemes/4x5x31_m450_Q.json) · [TXT](schemes/4x5x31_450.txt) · [Maple](catalogue/maple/4x5x31_rank450_tensor.mpl) |
+| ⟨4,6,36⟩<br>[**Now 592**](schemes/4x6x36_m592_Q.json.gz) | outside | outside | 620 (2 × 310) | ~~614~~ | 294 + 210 + 90 + 20 | [JSON](schemes/4x6x36_m614_Q.json) · [TXT](schemes/4x6x36_614.txt) · [Maple](catalogue/maple/4x6x36_rank614_tensor.mpl) |
 
 For ⟨4,6,36⟩, both comparison tables stop at dimension 32. The 620-product benchmark combines [two copies of ⟨4,6,18⟩](SOURCES.md#node-grids-and-column-sums). For ⟨4,5,32⟩ the [463-product restriction](#interpolation) remains better than 360 + 104. See [the five auxiliary schemes](SOURCES.md#node-grids-and-column-sums) and [the six proposed Lille updates](catalogue/nodes.patch).
 
@@ -226,7 +226,7 @@ The [63-format release](https://github.com/compxed/fmm-4x4x6/tree/f0d25a1973b94a
 
 | Format | Lille | MMC | Here | Change from the previous release | Coefficients |
 |---|---:|---:|---:|---|---|
-| ⟨3,8,31⟩<br>[**Now 546**](schemes/3x8x31_m546_Q.json.gz) | 554 | 553 | ~~548~~ | 550 → 548 by [column split](CYCLIC.md#three-sums), 298 + 250 | [JSON](schemes/3x8x31_m548_Q.json) · [TXT](schemes/3x8x31_548.txt) · [Maple](catalogue/maple/3x8x31_rank548_tensor.mpl) |
+| ⟨3,8,31⟩<br>[**Now 535**](schemes/3x8x31_m535_Q.json.gz) | 554 | 553 | ~~548~~ | 550 → 548 by [column split](CYCLIC.md#three-sums), 298 + 250 | [JSON](schemes/3x8x31_m548_Q.json) · [TXT](schemes/3x8x31_548.txt) · [Maple](catalogue/maple/3x8x31_rank548_tensor.mpl) |
 | ⟨11,11,23⟩<br>[**Now 1683**](schemes/11x11x23_m1683_ZT.json.gz) | 1708 | 1707 | ~~1700~~ | 1701 → 1700 by [five restrictions](CYCLIC.md#structured-restrictions) of ⟨12,12,26⟩ | [JSON](schemes/11x11x23_m1700_ZT.json) · [TXT](schemes/11x11x23_1700.txt) · [Maple](catalogue/maple/11x11x23_rank1700_tensor.mpl) |
 
 For **⟨3,8,31⟩** the first 17 columns use the 298-product scheme below. The last 14 use [Aviv Orly’s 250-product scheme](SOURCES.md#auxiliary-schemes). The sum has least common denominator 64 and works over ℤ[1/2].
@@ -328,8 +328,8 @@ Eight schemes follow directly from the [interpolation identity](INTERPOLATION.md
 | ⟨3,6,21⟩ | 280 | 280 | **273** | (1,2,5) | 2, 3, 5 | [JSON](schemes/3x6x21_m273_Q.json) · [TXT](schemes/3x6x21_273.txt) · [Maple](catalogue/maple/3x6x21_rank273_tensor.mpl) |
 | ⟨3,7,27⟩ | 422 | 421 | **411** | ⟨3,7,28⟩ − 1 col. | 2, 3, 5, 7 | [JSON](schemes/3x7x27_m411_Q.json) · [TXT](schemes/3x7x27_411.txt) · [Maple](catalogue/maple/3x7x27_rank411_tensor.mpl) |
 | ⟨3,7,28⟩ | 438 | 437 | **420** | (1,2,6) | 2, 3, 5, 7 | [JSON](schemes/3x7x28_m420_Q.json) · [TXT](schemes/3x7x28_420.txt) · [Maple](catalogue/maple/3x7x28_rank420_tensor.mpl) |
-| ⟨3,8,32⟩<br>[**Now 564**](schemes/3x8x32_m564_Q.json.gz) | 573 | 570 | ~~566~~ | ⟨3,8,36⟩ − 4 col. | 2, 3, 5, 7 | [JSON](schemes/3x8x32_m566_Q.json) · [TXT](schemes/3x8x32_566.txt) · [Maple](catalogue/maple/3x8x32_rank566_tensor.mpl) |
-| ⟨4,5,32⟩ | 466 | 466 | **463** | ⟨4,5,35⟩ − 3 col. | 2, 3, 5 | [JSON](schemes/4x5x32_m463_Q.json) · [TXT](schemes/4x5x32_463.txt) · [Maple](catalogue/maple/4x5x32_rank463_tensor.mpl) |
+| ⟨3,8,32⟩<br>[**Now 552**](schemes/3x8x32_m552_Q.json.gz) | 573 | 570 | ~~566~~ | ⟨3,8,36⟩ − 4 col. | 2, 3, 5, 7 | [JSON](schemes/3x8x32_m566_Q.json) · [TXT](schemes/3x8x32_566.txt) · [Maple](catalogue/maple/3x8x32_rank566_tensor.mpl) |
+| ⟨4,5,32⟩<br>[**Now 454**](schemes/4x5x32_m454_Q.json.gz) | 466 | 466 | ~~463~~ | ⟨4,5,35⟩ − 3 col. | 2, 3, 5 | [JSON](schemes/4x5x32_m463_Q.json) · [TXT](schemes/4x5x32_463.txt) · [Maple](catalogue/maple/4x5x32_rank463_tensor.mpl) |
 | ⟨6,6,6⟩ | 153 | 153 | **151** | (2,2,2) | 2, 3 | [JSON](schemes/6x6x6_m151_Q.json) · [TXT](schemes/6x6x6_151.txt) · [Maple](catalogue/maple/6x6x6_rank151_tensor.mpl) |
 | ⟨6,10,10⟩ | 406 | 406 | **395** | (2,2,3) | 2, 3, 5 | [JSON](schemes/6x10x10_m395_Q.json) · [TXT](schemes/6x10x10_395.txt) · [Maple](catalogue/maple/6x10x10_rank395_tensor.mpl) |
 | ⟨6,15,15⟩ | 859 | 859 | **855** | (2,2,4) | 2, 3, 5 | [JSON](schemes/6x15x15_m855_Q.json) · [TXT](schemes/6x15x15_855.txt) · [Maple](catalogue/maple/6x15x15_rank855_tensor.mpl) |
@@ -344,8 +344,8 @@ The ⟨4,4,6⟩ scheme uses 48 triangle products and 12 correction blocks of two
 | Format | Lille | MMC | Here | Products | Coefficients |
 |---|---:|---:|---:|---|---|
 | ⟨4,4,6⟩ | 73 | 73 | **72** | 48 + 12 × 2 | [JSON](schemes/4x4x6_m72_Q.json) · [TXT](schemes/4x4x6_72.txt) · [Maple](catalogue/maple/4x4x6_rank72_tensor.mpl) |
-| ⟨4,4,16⟩<br>[**Now 184**](schemes/4x4x16_m184_Q.json.gz) | 188 | 188 | ~~187~~ | 72 + 115 | [JSON](schemes/4x4x16_m187_Q.json) · [TXT](schemes/4x4x16_187.txt) · [Maple](catalogue/maple/4x4x16_rank187_tensor.mpl) |
-| ⟨4,4,26⟩<br>[**Now 299**](schemes/4x4x26_m299_Q.json.gz) | 303 | 303 | ~~302~~ | 72 + 115 + 115 | [JSON](schemes/4x4x26_m302_Q.json) · [TXT](schemes/4x4x26_302.txt) · [Maple](catalogue/maple/4x4x26_rank302_tensor.mpl) |
+| ⟨4,4,16⟩<br>[**Now 182**](schemes/4x4x16_m182_Q.json.gz) | 188 | 188 | ~~187~~ | 72 + 115 | [JSON](schemes/4x4x16_m187_Q.json) · [TXT](schemes/4x4x16_187.txt) · [Maple](catalogue/maple/4x4x16_rank187_tensor.mpl) |
+| ⟨4,4,26⟩<br>[**Now 297**](schemes/4x4x26_m297_Q.json.gz) | 303 | 303 | ~~302~~ | 72 + 115 + 115 | [JSON](schemes/4x4x26_m302_Q.json) · [TXT](schemes/4x4x26_302.txt) · [Maple](catalogue/maple/4x4x26_rank302_tensor.mpl) |
 
 ## Reproduction of the earlier constructions
 

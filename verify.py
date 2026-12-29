@@ -4,6 +4,7 @@
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
     python3 verify.py --mmc                 # current MMC JSON, including .gz
     python3 verify.py --blocks              # the 434 block release schemes
+    python3 verify.py --projected           # all 43 projected grid schemes
     python3 verify.py --two-factor          # 184 products, its source and four consequences
     python3 verify.py --nodes              # 4x5x25, its five sums and 4x6x36
     python3 verify.py --block-sums         # four sums with first dimension 3
@@ -14,7 +15,7 @@
     python3 verify.py --cyclic              # all cyclic schemes, restrictions and sums
     python3 verify.py --restrictions        # 16 structured restrictions and one sum
     python3 verify.py --large               # seven cyclic schemes with n > 32
-    python3 verify.py --seeds               # also check the 67 auxiliary schemes
+    python3 verify.py --seeds               # also check the 70 auxiliary schemes
     python3 verify.py schemes/4x4x6_72.txt  # one or more named files
 
 This program imports no code from the construction and reads no metadata
@@ -225,6 +226,7 @@ TERNARY = TERNARY.union({(3, 11, 25, 585), (13, 14, 32, 3403), (14, 14, 31, 3463
 ORIGINAL = (TRIANGLES + tuple(INTERPOLATION) + CYCLIC + tuple(GRID) + tuple(NODES)
           + tuple(SHORTENED) + tuple(GROUPED) + tuple(BLOCK_SUMS))
 SEEDS = {
+    (2, 4, 4, 26): 6, (4, 4, 11, 129): 1,
     (3, 3, 4, 29): 1,
     (3, 9, 10, 200): 64,
     (16, 16, 17, 2385): 50400,
@@ -292,6 +294,7 @@ TWO_FACTOR = {
 }
 TWO_FACTOR_INPUT = "scheme_4x4x16_rank184.txt"
 SEED_VARIANTS = {
+    "2x3x3_15_interp.txt": ((2, 3, 3, 15), 2),
     TWO_FACTOR_INPUT: ((4, 4, 16, 184), 266112),
     "3x4x8_75_ZT.txt": ((3, 4, 8, 75), 1),
     "3x4x8_73_Lille.txt": ((3, 4, 8, 73), 784485),
@@ -799,11 +802,62 @@ TERNARY = TERNARY.union({
     (20, 27, 31, 9078),
     (20, 30, 31, 10020),
 })
-COMPRESSED = {**BLOCKS, **TWO_FACTOR}
+# Latest projected schemes. Older compressed and plain files remain verifiable.
+PROJECTED = {
+    (3, 8, 26, 452): 4,
+    (3, 8, 27, 462): 4,
+    (3, 8, 28, 486): 4,
+    (3, 8, 29, 502): 4,
+    (3, 8, 30, 517): 8,
+    (3, 8, 31, 535): 4,
+    (3, 8, 32, 552): 4,
+    (3, 12, 27, 702): 468720,
+    (3, 12, 30, 782): 468720,
+    (3, 12, 31, 810): 468720,
+    (3, 16, 27, 924): 4,
+    (3, 19, 26, 1059): 4,
+    (3, 19, 27, 1090): 4,
+    (3, 19, 28, 1138): 468720,
+    (3, 19, 29, 1180): 4,
+    (3, 19, 30, 1217): 8,
+    (3, 23, 27, 1330): 468720,
+    (3, 23, 32, 1544): 4,
+    (4, 4, 15, 175): 24,
+    (4, 4, 16, 182): 24,
+    (4, 4, 17, 198): 24,
+    (4, 4, 21, 243): 24,
+    (4, 4, 22, 254): 24,
+    (4, 4, 24, 277): 120,
+    (4, 4, 25, 286): 120,
+    (4, 4, 26, 297): 24,
+    (4, 4, 27, 311): 24,
+    (4, 4, 31, 357): 24,
+    (4, 4, 32, 364): 24,
+    (4, 5, 24, 342): 240,
+    (4, 5, 25, 350): 240,
+    (4, 5, 26, 370): 240,
+    (4, 5, 27, 382): 240,
+    (4, 5, 28, 397): 240,
+    (4, 5, 29, 411): 240,
+    (4, 5, 30, 426): 240,
+    (4, 5, 31, 440): 240,
+    (4, 5, 32, 454): 240,
+    (4, 6, 33, 562): 1440,
+    (4, 6, 34, 573): 1440,
+    (4, 6, 35, 583): 480,
+    (4, 6, 36, 592): 480,
+    (8, 8, 32, 1274): 24,
+}
+COMPRESSED = {**BLOCKS, **TWO_FACTOR, **PROJECTED}
 DENOMINATORS.update(COMPRESSED)
-_REPLACED = {s[:3] for s in COMPRESSED}
-HISTORY = tuple(s for s in ORIGINAL if s[:3] in _REPLACED)
-BOUNDS = tuple(sorted([s for s in ORIGINAL if s not in HISTORY] + list(COMPRESSED)))
+DENOMINATORS[(2, 8, 8, 97)] = 2  # Worked example, outside the index.
+# A dimension can have several predecessors. Keep the lowest count in the index.
+_ALL = tuple(ORIGINAL) + tuple(COMPRESSED)
+_CURRENT = {}
+for _s in _ALL:
+    _CURRENT[_s[:3]] = min(_s, _CURRENT.get(_s[:3], _s))
+HISTORY = tuple(s for s in _ALL if _CURRENT[s[:3]] != s)
+BOUNDS = tuple(sorted(_CURRENT.values()))
 
 
 def open_ascii(path):
@@ -1118,6 +1172,8 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--blocks", dest="group", action="store_const", const=BLOCKS,
                        help="all new and revised block schemes")
+    group.add_argument("--projected", dest="group", action="store_const", const=PROJECTED,
+                       help="check the 43 projected grid schemes in all three encodings")
     group.add_argument("--two-factor", dest="group", action="store_const", const=TWO_FACTOR,
                        help="check the original 184 terms and all five two-factor outputs")
     group.add_argument("--history", dest="group", action="store_const", const=HISTORY,
@@ -1159,6 +1215,8 @@ def main():
         # Files exported without compression can also be checked by name.
         for formatter in (filename, mmc_filename, maple_filename):
             known[formatter(*spec).removesuffix(".gz")] = spec
+    for formatter in (filename, mmc_filename, maple_filename):
+        known[formatter(2, 8, 8, 97)] = (2, 8, 8, 97)
     known.update({filename(*s): s for s in SEEDS})
     known.update({name: spec for name, (spec, _) in SEED_VARIANTS.items()})
     if args.group is TWO_FACTOR:

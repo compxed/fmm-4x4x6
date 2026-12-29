@@ -128,8 +128,18 @@ def replay(index):
         for step in rec['steps']:
             apply(terms, step)
         target = index[k]
-        expected = read(target['path'], rec['result_sha256'])
-        require(len(terms) == rec['after'] == target['rank'], k)
+        # Keep the original result of an elimination available after a later improvement.
+        if target['rank'] != rec['after']:
+            import sys
+            sys.path.insert(0, str(ROOT))
+            from verify import mmc_filename
+            require(target['rank'] < rec['after'], k)
+            name = mmc_filename(*map(int,k.split('x')), rec['after'])
+            path = 'schemes/' + name
+        else:
+            path = target['path']
+        expected = read(path, rec['result_sha256'])
+        require(len(terms) == rec['after'] == len(expected), k)
         require(list(terms.values()) == list(expected.values()), k)
         print(k, rec['before'], '->', rec['after'], flush=True)
     print('Verified', len(certificates), 'certificates and',

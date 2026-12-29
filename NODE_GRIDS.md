@@ -1,5 +1,7 @@
 # Two node grids for rectangular products
 
+The [projected grids](construction/projected_grids/README.md#projected-grids) have since lowered these counts. This page documents the earlier schemes.
+
 The [generator](construction/nodes.py) builds two schemes from interpolation nodes and derives five more by splitting columns. The [independent verifier](verify.py) needs only the coefficient files. Both programs use the Python 3.10+ standard library.
 
 ```sh

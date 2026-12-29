@@ -1,11 +1,11 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "Exact matrix multiplication schemes for 589 formats",
+  "name": "Exact matrix multiplication schemes for 606 formats",
   "authors": [
     "Bartosz Paprzycki"
   ],
   "licence": "none",
-  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 589 formats, 2026, https://github.com/compxed/fmm-4x4x6",
+  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 606 formats, 2026, https://github.com/compxed/fmm-4x4x6",
   "layout": "dense-rows",
   "c_order": "column-major",
   "schemes": [
@@ -649,136 +649,136 @@
       }
     },
     {
+      "path": "schemes/3x8x26_m452_Q.json.gz",
       "format": [
         3,
         8,
         26
       ],
-      "rank": 456,
+      "rank": 452,
       "class": "Q",
-      "path": "schemes/3x8x26_m456_Q.json.gz",
-      "sha256": "6c7c27192e06ce158307e727e19acc57752630706d9d666adb5f6901d937c87f",
-      "json_sha256": "2d5a03e3694385ebcf9b4268ea60f9627003c60c3605ab4f946c459c713241ec",
-      "construction": "Shared-factor elimination, 458 - 2 = 456.",
+      "sha256": "efb23bc7d382f364ce0b3d67b946d4bccb922639ea44d55320e7a9a43e703a76",
+      "construction": "Restriction of 462 by one column, ten zero products",
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "note": "Ordered bilinear products. Least common denominator 4.",
+      "json_sha256": "2484534cabd87e99808b0579c9ac6b72c8d32d98e6684b90b23683e3df888d2d",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/3x8x26_m456_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x8x26_m452_Q.json.gz"
       }
     },
     {
+      "path": "schemes/3x8x27_m462_Q.json.gz",
       "format": [
         3,
         8,
         27
       ],
-      "rank": 476,
-      "class": "ZT",
-      "path": "schemes/3x8x27_m476_ZT.json.gz",
-      "sha256": "546d7adbf8b16cc2e5322992d6414c33ed73cadc53002a474014aad0485f0aa9",
-      "json_sha256": "72f740173a1fde13d61b3005623e29c589a8536d24871da03db3a756eb5b3645",
-      "construction": "Sum of 3x5x8 (90) and 3x8x22 (386).",
+      "rank": 462,
+      "class": "Q",
+      "sha256": "f06fe19b409da3962f584fb562fb8986069fcc4c75b312872ec9e998938e1dc8",
+      "construction": "192 + 144 + 2 times 63",
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 1.",
+      "note": "Ordered bilinear products. Least common denominator 4.",
+      "json_sha256": "0bd8ae215aa1376b74f4625a4bd9390b0da698371217e8ddc3aee90f1722e881",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/3x8x27_m476_ZT.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x8x27_m462_Q.json.gz"
       }
     },
     {
+      "path": "schemes/3x8x28_m486_Q.json.gz",
       "format": [
         3,
         8,
         28
       ],
-      "rank": 493,
+      "rank": 486,
       "class": "Q",
-      "path": "schemes/3x8x28_m493_Q.json.gz",
-      "sha256": "2df2a9352837f47c4e028536d5459c6ae22aa59a2ff291ff1decc4f21f757c2b",
-      "json_sha256": "05c3fa0f26e9b0d13d86e38d7cb7be314bfa244868b3afc109f8ec8e1771591f",
-      "construction": "Sum of 3x8x11 (197) and 3x8x17 (296).",
+      "sha256": "882ace48ff0e944dfd1a3458cf1d4f79c7e2706643561b103ef7f1c592a1cfac",
+      "construction": "462 + 24",
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 64.",
+      "note": "Ordered bilinear products. Least common denominator 4.",
+      "json_sha256": "49319caf3052b9e858a5b0d236d6307ec12634415ef0e51c7af9d034a2e6fd76",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/3x8x28_m493_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x8x28_m486_Q.json.gz"
       }
     },
     {
+      "path": "schemes/3x8x29_m502_Q.json.gz",
       "format": [
         3,
         8,
         29
       ],
-      "rank": 510,
+      "rank": 502,
       "class": "Q",
-      "path": "schemes/3x8x29_m510_Q.json.gz",
-      "sha256": "a294c40aadf9d70842b840191c18c60bc29f8655a270d21d852f3a979a4fc48a",
-      "json_sha256": "6c7339e5c1975d86dce72be343ad7a71dcd54156b2f52172af8f9462804d9338",
-      "construction": "Sum of 3x8x12 (214) and 3x8x17 (296).",
+      "sha256": "4af6d084130434f9a8364f7cdd61c2010ae382589349e77903559311fabdf218",
+      "construction": "462 + 40",
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 64.",
+      "note": "Ordered bilinear products. Least common denominator 4.",
+      "json_sha256": "78a19dd0a886c370d864ce86a3a75fd20aed69ca84ac39109660cd96f1dd706b",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/3x8x29_m510_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x8x29_m502_Q.json.gz"
       }
     },
     {
+      "path": "schemes/3x8x30_m517_Q.json.gz",
       "format": [
         3,
         8,
         30
       ],
-      "rank": 529,
+      "rank": 517,
       "class": "Q",
-      "path": "schemes/3x8x30_m529_Q.json.gz",
-      "sha256": "cb8328c24fa07cf36c5a208fde8e8f23d01e72a815d8e0264ab28e4b7da392c0",
-      "json_sha256": "7470990dd4e196b827117bd9ddce3d6c3d565d5a918756c089705826f65091a7",
-      "construction": "Sum of 3x4x8 (73) and 3x8x26 (456).",
+      "sha256": "c85dbae5ab105a5369495701b5376c7e76167168cd06a0ca591f252bc800184a",
+      "construction": "462 + 55",
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "note": "Ordered bilinear products. Least common denominator 8.",
+      "json_sha256": "598c7f2b1b33129981c4b0097afdbccae11e7366193f17cc74211485047cb386",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/3x8x30_m529_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x8x30_m517_Q.json.gz"
       }
     },
     {
+      "path": "schemes/3x8x31_m535_Q.json.gz",
       "format": [
         3,
         8,
         31
       ],
-      "rank": 546,
+      "rank": 535,
       "class": "Q",
-      "path": "schemes/3x8x31_m546_Q.json.gz",
-      "sha256": "c733113436458b30971546a9558cb858be6b611b16ec15319125abd3ce5f78df",
-      "json_sha256": "c6578bab8c816f3829ed0a64cb0f6230c3c9e8e8b4cd2a1e691f6200f8d3dbc2",
-      "construction": "Shared-factor elimination, 548 - 2 = 546.",
+      "sha256": "c47c75ea409f34fd789997935557cddcbd7dc6851dc68bbc0de25bf82bd16760",
+      "construction": "462 + 73",
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 64.",
+      "note": "Ordered bilinear products. Least common denominator 4.",
+      "json_sha256": "7563bae32c230e38fa757ff6565c216f737b199f1adadd76fa968d3d6ad7203e",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/3x8x31_m546_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x8x31_m535_Q.json.gz"
       }
     },
     {
+      "path": "schemes/3x8x32_m552_Q.json.gz",
       "format": [
         3,
         8,
         32
       ],
-      "rank": 564,
+      "rank": 552,
       "class": "Q",
-      "path": "schemes/3x8x32_m564_Q.json.gz",
-      "sha256": "2736e82587232791c000c2b28b92ff39b806905c9663269e9bbad66722703ff8",
-      "json_sha256": "dc0fd66c7a553425b44597459ee60b1d0e07610e65c79728c695039f723b720c",
-      "construction": "Sum of 3x6x8 (108) and 3x8x26 (456).",
+      "sha256": "38c7f9d34b9f1fe22d7daecfbb1734a6f634d7e4c1683625e0421d85e1f20fbf",
+      "construction": "462 + 90",
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "note": "Ordered bilinear products. Least common denominator 4.",
+      "json_sha256": "b3598f6fd5cfafd948425f66c995f30bbfba8bb2adc34844f6cf1935a2b2648d",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/3x8x32_m564_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x8x32_m552_Q.json.gz"
       }
     },
     {
@@ -1491,6 +1491,63 @@
       }
     },
     {
+      "path": "schemes/3x12x27_m702_Q.json.gz",
+      "format": [
+        3,
+        12,
+        27
+      ],
+      "rank": 702,
+      "class": "Q",
+      "sha256": "cb6ff669348fd82ae75507e0c6914e95df57d3c55b380dda6212fedc06c72706",
+      "construction": "462 + 3 times 80",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "json_sha256": "504ad919e02188770e4d4864c7b620fa7e2ec11582270502cc0fb1b8ef404cd3",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x12x27_m702_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x12x30_m782_Q.json.gz",
+      "format": [
+        3,
+        12,
+        30
+      ],
+      "rank": 782,
+      "class": "Q",
+      "sha256": "1e9c2d423a969bbb95f6f037e2db74c95d394a47c7d478d4074aa35dbcc1ec21",
+      "construction": "702 + 2 times 40",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "json_sha256": "82fe29c0193cf348119651c9d24275eeaeb6f5dd7c21d553869706b417e0823b",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x12x30_m782_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x12x31_m810_Q.json.gz",
+      "format": [
+        3,
+        12,
+        31
+      ],
+      "rank": 810,
+      "class": "Q",
+      "sha256": "4a42d28a8ab56e73ff2e0941a9c548a1827928349a359ece6d61f24f6b6618ae",
+      "construction": "702 + 2 times 54",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "json_sha256": "198e3b39e3ed08f53454f404b35c77a35a87bf3984f9118cb150f1c65f3df20d",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x12x31_m810_Q.json.gz"
+      }
+    },
+    {
       "format": [
         3,
         13,
@@ -1913,6 +1970,25 @@
       }
     },
     {
+      "path": "schemes/3x16x27_m924_Q.json.gz",
+      "format": [
+        3,
+        16,
+        27
+      ],
+      "rank": 924,
+      "class": "Q",
+      "sha256": "cf63ebcecbed89560cfc53abc9f7c4188d3ec342fc7340c4b649dab6765c6317",
+      "construction": "462 + 462",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 4.",
+      "json_sha256": "a47fa7c1809a4bf1502fcc3bede06d087a6523090e7c17e52d90350f7decdba3",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x16x27_m924_Q.json.gz"
+      }
+    },
+    {
       "path": "schemes/3x16x28_m959_Q.json",
       "format": [
         3,
@@ -2236,98 +2312,98 @@
       }
     },
     {
+      "path": "schemes/3x19x26_m1059_Q.json.gz",
       "format": [
         3,
         19,
         26
       ],
-      "rank": 1063,
+      "rank": 1059,
       "class": "Q",
-      "path": "schemes/3x19x26_m1063_Q.json.gz",
-      "sha256": "3a38dd6fd0e25d655fa2807cf80456fe154e20f5adb8eca7d7c71113379b9d51",
-      "json_sha256": "3f42ab19fde30c0f8c1804155f48018d215fc1909cb8a3cf72edaa34947568c1",
-      "construction": "Shared-factor elimination, 1065 - 2 = 1063.",
+      "sha256": "76c10c7b9abbeb44c73223e8d4af811501c335c717782787f783ce71825c8ea2",
+      "construction": "452 + 607",
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "note": "Ordered bilinear products. Least common denominator 4.",
+      "json_sha256": "234d1d8742e737463b28c885dcb041e57f650e84b9f4ac185ba8bb6fbbcdf6a8",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/3x19x26_m1063_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x19x26_m1059_Q.json.gz"
       }
     },
     {
+      "path": "schemes/3x19x27_m1090_Q.json.gz",
       "format": [
         3,
         19,
         27
       ],
-      "rank": 1103,
+      "rank": 1090,
       "class": "Q",
-      "path": "schemes/3x19x27_m1103_Q.json.gz",
-      "sha256": "354aa6ac27d306134b097227b72947c13491c8c8100efed9b6011306dd7a00c9",
-      "json_sha256": "c7316e13aa9f1da07fe99fd271c73ca9780662bbc1aab2261cab6ffad61c7db3",
-      "construction": "Sum of 3x3x19 (129) and 3x19x24 (974).",
+      "sha256": "034316aea9c7b0e97adcd19fc30dd963c0c3c3f0ddef269be1d4d854d198a71a",
+      "construction": "462 + 628",
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 8.",
+      "note": "Ordered bilinear products. Least common denominator 4.",
+      "json_sha256": "2b6d43cdf328cee885be60b8e416f7a6f418746bce00b6d3c539dfd7d84792dd",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/3x19x27_m1103_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x19x27_m1090_Q.json.gz"
       }
     },
     {
+      "path": "schemes/3x19x28_m1138_Q.json.gz",
       "format": [
         3,
         19,
         28
       ],
-      "rank": 1144,
+      "rank": 1138,
       "class": "Q",
-      "path": "schemes/3x19x28_m1144_Q.json.gz",
-      "sha256": "313bcda0dfd403945ee74e757b4eca004a9090651259db3e92e02b99d4ee7921",
-      "json_sha256": "325bde581038fa051120b3945be61bbfddac1b9d5142f6ee7286ccb40fc31ad5",
-      "construction": "Sum of 3x4x19 (170) and 3x19x24 (974).",
+      "sha256": "bc4d197218d2666c60dff41d83ed5da2f4ea33d6cc66b0083332da1098c1bc78",
+      "construction": "486 + 652",
       "claim": "unknown",
       "note": "Ordered bilinear products. Least common denominator 468720.",
+      "json_sha256": "03edac577eba082124edf3472db1ff11a6096e024399c74f3f001c7c917bb7ea",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/3x19x28_m1144_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x19x28_m1138_Q.json.gz"
       }
     },
     {
+      "path": "schemes/3x19x29_m1180_Q.json.gz",
       "format": [
         3,
         19,
         29
       ],
-      "rank": 1186,
+      "rank": 1180,
       "class": "Q",
-      "path": "schemes/3x19x29_m1186_Q.json.gz",
-      "sha256": "829a47b250493267be3ff51f49d305bc3d979344dee2ef29e67f1c4d32402124",
-      "json_sha256": "ba2713195338b190bb65ea7d33ba12b88b486b02087bfcdf00c85f60af5a892a",
-      "construction": "Sum of 3x5x19 (212) and 3x19x24 (974).",
+      "sha256": "5e042c86b2553c14a6e32f57fc3effc79e4da0e80bb511babd61a238e1ff4e2b",
+      "construction": "502 + 678",
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 2160.",
+      "note": "Ordered bilinear products. Least common denominator 4.",
+      "json_sha256": "cd49c606f27e53736853c0060ec417de20404ed4eaaf3c99e1a39d7cf3cf2f8f",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/3x19x29_m1186_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x19x29_m1180_Q.json.gz"
       }
     },
     {
+      "path": "schemes/3x19x30_m1217_Q.json.gz",
       "format": [
         3,
         19,
         30
       ],
-      "rank": 1228,
+      "rank": 1217,
       "class": "Q",
-      "path": "schemes/3x19x30_m1228_Q.json.gz",
-      "sha256": "66e708fa05ea0ceaa1e3aa6e79dc14f40de5193e47147cd702bff95bc6b483c9",
-      "json_sha256": "c718b63b9d8d7a9381ff6a86acfcb34c8b2dd82fc5e51cbc2e96028dea47b29c",
-      "construction": "Sum of 3x6x19 (254) and 3x19x24 (974).",
+      "sha256": "9dad02249382157bbb1436b4a252d74a60d02c1b9390c4ffa907bde2c31bcaef",
+      "construction": "517 + 700",
       "claim": "unknown",
       "note": "Ordered bilinear products. Least common denominator 8.",
+      "json_sha256": "f6b604007c740ae3d2931c0319a21e8d01ac8c9dcf6087b79f179dc483e73309",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/3x19x30_m1228_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x19x30_m1217_Q.json.gz"
       }
     },
     {
@@ -2646,6 +2722,25 @@
       }
     },
     {
+      "path": "schemes/3x23x27_m1330_Q.json.gz",
+      "format": [
+        3,
+        23,
+        27
+      ],
+      "rank": 1330,
+      "class": "Q",
+      "sha256": "8cbc9514354dae6bdca82cecc6b2afc55895a7ac51fa1ceb5f1ce8b4886532bf",
+      "construction": "240 + 1090",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "json_sha256": "ddc428c9eb821cda60b7639fd1acd877fa732fc5b701fc181f2fd90874045e3e",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x23x27_m1330_Q.json.gz"
+      }
+    },
+    {
       "path": "schemes/3x23x28_m1379_Q.json",
       "format": [
         3,
@@ -2699,22 +2794,22 @@
       }
     },
     {
+      "path": "schemes/3x23x32_m1544_Q.json.gz",
       "format": [
         3,
         23,
         32
       ],
-      "rank": 1556,
+      "rank": 1544,
       "class": "Q",
-      "path": "schemes/3x23x32_m1556_Q.json.gz",
-      "sha256": "dcfcdb1883ae8a4f390dbeb4685800ef4dc08520f7a50bc01c0c112017914849",
-      "json_sha256": "7f737671890b600e24477abfa079761512858ed194f97cc3c891dae1067f42ea",
-      "construction": "Sum of 3x8x32 (564) and 3x15x32 (992).",
+      "sha256": "f8e9bada9a49222b72f52bbc36edefd147d56f4eff53de41cb1976f4337d0605",
+      "construction": "552 + 992",
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "note": "Ordered bilinear products. Least common denominator 4.",
+      "json_sha256": "874f05e92618a7597d5e7917c1ecb8bc65768075b32c867c80a7897e3b11f2e4",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/3x23x32_m1556_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/3x23x32_m1544_Q.json.gz"
       }
     },
     {
@@ -2864,284 +2959,383 @@
       }
     },
     {
-      "path": "schemes/4x4x16_m184_Q.json.gz",
+      "path": "schemes/4x4x15_m175_Q.json.gz",
+      "format": [
+        4,
+        4,
+        15
+      ],
+      "rank": 175,
+      "class": "Q",
+      "sha256": "9c35d61d6e18a78e83f6e8aca39b3870ae7e2abf3d60aad29475b09ffa8e93c3",
+      "construction": "Restriction of 182 by one column, seven zero products",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 24.",
+      "json_sha256": "9e2cf1b2058fce89f2490d704643e9026413241ba663b52a8f2f09b97a61af34",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x4x15_m175_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x4x16_m182_Q.json.gz",
       "format": [
         4,
         4,
         16
       ],
-      "rank": 184,
+      "rank": 182,
       "class": "Q",
-      "sha256": "f3a006c12f18cfb17c87032de810aa1566c4ec7d9ead674577f0a10cb9880cfa",
-      "construction": "100 node, 60 block and 24 mixed products, basis change and rescaling",
+      "sha256": "224740653eaac702aec9ae9ad8c31582312aae7fd03b0b6a5a44448f12f99cd2",
+      "construction": "100 + 60 + (26 - 8) + 4",
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 132.",
-      "json_sha256": "6e55d70aa78dcfacdc092b61ad51a3fff35556a637c8e459f54ec9d96450c274",
+      "note": "Ordered bilinear products. Least common denominator 24.",
+      "json_sha256": "dabe85a11331bb8fe1bd7a059e4087b0f26a0c94d59d86f5a527e0da1677bfa9",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/d2b43a8ae5a02373fdc785b738da3c713a4db0c8/schemes/4x4x16_m184_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x4x16_m182_Q.json.gz"
       }
     },
     {
-      "path": "schemes/4x4x25_m288_Q.json.gz",
+      "path": "schemes/4x4x17_m198_Q.json.gz",
+      "format": [
+        4,
+        4,
+        17
+      ],
+      "rank": 198,
+      "class": "Q",
+      "sha256": "6d79e8ea660105e220f81307d324dbdedf5096d79e6b9285e02fb71e5dd6d136",
+      "construction": "182 + 16",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 24.",
+      "json_sha256": "fcdc227e862ca7efac799b9fc104fd6ded193a82c4742cf2c1884bdf4f66ee7a",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x4x17_m198_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x4x21_m243_Q.json.gz",
+      "format": [
+        4,
+        4,
+        21
+      ],
+      "rank": 243,
+      "class": "Q",
+      "sha256": "7dbee8d0c65994af899c02845acce46d6facbf066e7cc588a8397d7d8c9de43b",
+      "construction": "182 + 61",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 24.",
+      "json_sha256": "258137b82984ae4cfa987e4067be347efa9539d97b0b01a5a38b0bb060a1b218",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x4x21_m243_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x4x22_m254_Q.json.gz",
+      "format": [
+        4,
+        4,
+        22
+      ],
+      "rank": 254,
+      "class": "Q",
+      "sha256": "f79844f3bf838ace43e62e2f66522ff08be87d2bfa36a7d0d4a46f224c8f8016",
+      "construction": "182 + 72",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 24.",
+      "json_sha256": "5cb43c661e3b58b74ee32ac05a19dcc8738df4ef2d7d36815df47ef4e5327c48",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x4x22_m254_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x4x24_m277_Q.json.gz",
+      "format": [
+        4,
+        4,
+        24
+      ],
+      "rank": 277,
+      "class": "Q",
+      "sha256": "246b10ae5d5781da7644fca613196dea7aaa421bea4ef7f50ddf84841252f856",
+      "construction": "182 + 95",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 120.",
+      "json_sha256": "b50f3f93038d69adb817803f8debaf33339aca270b0ec5cffb54a096d3db6831",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x4x24_m277_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x4x25_m286_Q.json.gz",
       "format": [
         4,
         4,
         25
       ],
-      "rank": 288,
+      "rank": 286,
       "class": "Q",
-      "sha256": "c413fa1f1c02f66916990317d0749cb7110c7b2fafd94e6ef8c0c5d45d480355",
-      "construction": "Column split 16+9, 184+104",
+      "sha256": "9c11772a22202d5b51329642e6d0868cbf2a3d8808e510e5977b0bc78599c4a7",
+      "construction": "182 + 104",
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 1320.",
-      "json_sha256": "16546a5706b81775199f9dd50567c2a3d2b1ab65b677fa3c6935477f9af35267",
+      "note": "Ordered bilinear products. Least common denominator 120.",
+      "json_sha256": "e54608e09523e9ffd26d00fb4c943969055c9a493a0e0c50d27626dc6de52cae",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/d2b43a8ae5a02373fdc785b738da3c713a4db0c8/schemes/4x4x25_m288_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x4x25_m286_Q.json.gz"
       }
     },
     {
-      "path": "schemes/4x4x26_m299_Q.json.gz",
+      "path": "schemes/4x4x26_m297_Q.json.gz",
       "format": [
         4,
         4,
         26
       ],
-      "rank": 299,
+      "rank": 297,
       "class": "Q",
-      "sha256": "cfbf2eacc39bec0ad60683f4c817df471eff37e400e18f546ad286ff7eee0afe",
-      "construction": "Column split 16+10, 184+115",
+      "sha256": "d88a493071c0debd6059aee34e4bbf034e8184cdd3fd29f040f95b38798c88e2",
+      "construction": "182 + 115",
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 132.",
-      "json_sha256": "25e8d8ad6f1d5dd1af1832a724233802941c8ba1235ca5f5120a0ca86f6ecac9",
+      "note": "Ordered bilinear products. Least common denominator 24.",
+      "json_sha256": "508244d06d47663c2bce085cf7c14a59f0fcae36a336bf33143fded5728f9289",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/d2b43a8ae5a02373fdc785b738da3c713a4db0c8/schemes/4x4x26_m299_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x4x26_m297_Q.json.gz"
       }
     },
     {
-      "path": "schemes/4x4x32_m368_Q.json.gz",
+      "path": "schemes/4x4x27_m311_Q.json.gz",
+      "format": [
+        4,
+        4,
+        27
+      ],
+      "rank": 311,
+      "class": "Q",
+      "sha256": "ef358c67c9b02b3d3af4035af1695eed0c30a7ae7acb1321600acc7bb1e05c3a",
+      "construction": "182 + 129",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 24.",
+      "json_sha256": "48d17227215836a85770c1dd8b794ce0ff126b0caec10b102b8dc22579bfed1d",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x4x27_m311_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x4x31_m357_Q.json.gz",
+      "format": [
+        4,
+        4,
+        31
+      ],
+      "rank": 357,
+      "class": "Q",
+      "sha256": "5c67d1568354fdd64281ce4f9041c5024f9e83fcf47a54b8b3de6e2d88533dc6",
+      "construction": "182 + 175",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 24.",
+      "json_sha256": "bba4376acb7fb3c5c175bd85841f10ccb70695466d481ab1edf67ef72227d9e8",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x4x31_m357_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x4x32_m364_Q.json.gz",
       "format": [
         4,
         4,
         32
       ],
-      "rank": 368,
+      "rank": 364,
       "class": "Q",
-      "sha256": "9d97e0e8c3365cae2340b84040d39639dc8a28ab032c6389c51ce3dc0e89f77f",
-      "construction": "Column split 16+16, 184+184",
+      "sha256": "0af3328237ce09981e467a4b5baaf5cab36e1206cb6cf405389ba4333d9e0e3e",
+      "construction": "182 + 182",
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 132.",
-      "json_sha256": "379014f3fd96d8d50c83d4c17e8e8dcd5f070504f42196c72ae068cd148bc82c",
+      "note": "Ordered bilinear products. Least common denominator 24.",
+      "json_sha256": "ab50b8978af7c35f89b92f8e8993ed059f0f09d213c722ed9d5419ce4a097554",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/d2b43a8ae5a02373fdc785b738da3c713a4db0c8/schemes/4x4x32_m368_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x4x32_m364_Q.json.gz"
       }
     },
     {
-      "path": "schemes/4x5x25_m360_Q.json",
+      "path": "schemes/4x5x24_m342_Q.json.gz",
+      "format": [
+        4,
+        5,
+        24
+      ],
+      "rank": 342,
+      "class": "Q",
+      "sha256": "3e1905eff1c2a6bbe557ba67720f966219e80f1b8955cbc544ce3aa2673058e0",
+      "construction": "Restriction of 350 by one column, eight zero products",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 240.",
+      "json_sha256": "078068434ac46c73d9f59a197d93921a19382811b710a4ec69b8414555e3528e",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x5x24_m342_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x5x25_m350_Q.json.gz",
       "format": [
         4,
         5,
         25
       ],
-      "rank": 360,
+      "rank": 350,
       "class": "Q",
-      "sha256": "0bceaa5f7842de41b14096dfead8a0d93121a32f93028e6e1eff981d03424139",
-      "construction": "Interpolation on a 6 by 6 node grid with 180 + 120 + 50 + 10 products",
+      "sha256": "d2d7521de718c0ea95dc4162b7a1681834d1d68e44b3b824a3cb3fbcbdba655d",
+      "construction": "180 + 120 + 40 + 10",
       "claim": "unknown",
-      "note": "Exact over Z[1/30]. Input order preserved. Least common denominator 230400.",
+      "note": "Ordered bilinear products. Least common denominator 240.",
+      "json_sha256": "0ed1ebc7e96ba5c7e3b41d39de48c988444bf4d7093b33b04bca47bd5026032a",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x25_m360_Q.json"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x5x25_m350_Q.json.gz"
       }
     },
     {
-      "path": "schemes/4x5x27_m392_Q.json",
+      "path": "schemes/4x5x26_m370_Q.json.gz",
+      "format": [
+        4,
+        5,
+        26
+      ],
+      "rank": 370,
+      "class": "Q",
+      "sha256": "b4a99cb83ce9892245ce34fbc0e8b810c052dd1b238c9f133bcca54327cd8149",
+      "construction": "350 + 20",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 240.",
+      "json_sha256": "e320a11c8561958b3a7ba3d55a5356e266e696d4e86d0a2006ca5d7b82684812",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x5x26_m370_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x5x27_m382_Q.json.gz",
       "format": [
         4,
         5,
         27
       ],
-      "rank": 392,
+      "rank": 382,
       "class": "Q",
-      "sha256": "e692dbfa948c441029f728dfaa0e4f3921da342d3760b656e33e85406ee30576",
-      "construction": "Column split 25+2 with 360+32 products",
-      "blocks_per_axis": [
-        [
-          4
-        ],
-        [
-          5
-        ],
-        [
-          25,
-          2
-        ]
-      ],
-      "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x25_m360_Q.json",
-        "https://github.com/solven-eu/matmulcatalog_schemes/blob/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/known/section5/2x4x5-r32-alphaevolve-6216e15.json"
-      ],
+      "sha256": "3829a455ff045b17e0e13e52c0ab0814426efebe0c373a1fb9e2e8b880650932",
+      "construction": "350 + 32",
       "claim": "unknown",
-      "note": "Exact over Z[1/30]. Input order preserved. Least common denominator 230400.",
+      "note": "Ordered bilinear products. Least common denominator 240.",
+      "json_sha256": "827a8f23846c2a360235064740d34bbd5736ed1f3aebb438e1af9698f58469e9",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x27_m392_Q.json"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x5x27_m382_Q.json.gz"
       }
     },
     {
-      "path": "schemes/4x5x28_m407_Q.json",
+      "path": "schemes/4x5x28_m397_Q.json.gz",
       "format": [
         4,
         5,
         28
       ],
-      "rank": 407,
+      "rank": 397,
       "class": "Q",
-      "sha256": "51625e95e03e6772d0200ef19d726b372fa98fd2530b0cf1549118c13abfa563",
-      "construction": "Column split 25+3 with 360+47 products",
-      "blocks_per_axis": [
-        [
-          4
-        ],
-        [
-          5
-        ],
-        [
-          25,
-          3
-        ]
-      ],
-      "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x25_m360_Q.json",
-        "https://github.com/solven-eu/matmulcatalog_schemes/blob/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/known/section5/3x4x5-r47-perminov_ZT-81f2a2f.json"
-      ],
+      "sha256": "d1b76052b8aa646cf45591bae9d19186b6a6f1b2f0d10ad7ccf89fe4d531fa2a",
+      "construction": "350 + 47",
       "claim": "unknown",
-      "note": "Exact over Z[1/30]. Input order preserved. Least common denominator 230400.",
+      "note": "Ordered bilinear products. Least common denominator 240.",
+      "json_sha256": "3ce7af408b891da1981b325ca3147cbe6cb2afc5c6294ab6a6c6f8082bc59e99",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x28_m407_Q.json"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x5x28_m397_Q.json.gz"
       }
     },
     {
-      "path": "schemes/4x5x29_m421_Q.json",
+      "path": "schemes/4x5x29_m411_Q.json.gz",
       "format": [
         4,
         5,
         29
       ],
-      "rank": 421,
+      "rank": 411,
       "class": "Q",
-      "sha256": "c59550d041470ab3c1974d06df61de68a0a1b5964ad0d84ad4954e7798673842",
-      "construction": "Column split 25+4 with 360+61 products",
-      "blocks_per_axis": [
-        [
-          4
-        ],
-        [
-          5
-        ],
-        [
-          25,
-          4
-        ]
-      ],
-      "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x25_m360_Q.json",
-        "https://github.com/solven-eu/matmulcatalog_schemes/blob/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/known/section5/4x4x5-r61-perminov_c452_ZT-efdf6db.json"
-      ],
+      "sha256": "5de1a0bf6e78a5cd39e643a19f00f6a52cf3043a2a3623834468d62a7bfe344c",
+      "construction": "350 + 61",
       "claim": "unknown",
-      "note": "Exact over Z[1/30]. Input order preserved. Least common denominator 230400.",
+      "note": "Ordered bilinear products. Least common denominator 240.",
+      "json_sha256": "3c7b5af93ec709433cc83590700fa4a0163d2f6c735650332979496252e2c5c8",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x29_m421_Q.json"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x5x29_m411_Q.json.gz"
       }
     },
     {
-      "path": "schemes/4x5x30_m436_Q.json",
+      "path": "schemes/4x5x30_m426_Q.json.gz",
       "format": [
         4,
         5,
         30
       ],
-      "rank": 436,
+      "rank": 426,
       "class": "Q",
-      "sha256": "2fa97b9af0b9f5ad24a2264a2683a246d70a176f2fd717c9ab8f482983ce598a",
-      "construction": "Column split 25+5 with 360+76 products",
-      "blocks_per_axis": [
-        [
-          4
-        ],
-        [
-          5
-        ],
-        [
-          25,
-          5
-        ]
-      ],
-      "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x25_m360_Q.json",
-        "https://github.com/solven-eu/matmulcatalog_schemes/blob/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/known/section5/4x5x5-r76-perminov_c528_ZT-4ad0434.json"
-      ],
+      "sha256": "47a3e4c465cf3a0c993cfa2266e3ab5dc6d25d37f7ea1b54a4479f61923147db",
+      "construction": "350 + 76",
       "claim": "unknown",
-      "note": "Exact over Z[1/30]. Input order preserved. Least common denominator 230400.",
+      "note": "Ordered bilinear products. Least common denominator 240.",
+      "json_sha256": "cce095ff9991e5207a639c994fd5b70c32d1350dd2ec24f0aea539a07aafd56e",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x30_m436_Q.json"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x5x30_m426_Q.json.gz"
       }
     },
     {
-      "path": "schemes/4x5x31_m450_Q.json",
+      "path": "schemes/4x5x31_m440_Q.json.gz",
       "format": [
         4,
         5,
         31
       ],
-      "rank": 450,
+      "rank": 440,
       "class": "Q",
-      "sha256": "f3ef8e6b247392077b95584dc8a4741d5159cb8d06a958ee2fc48c59e72a87e6",
-      "construction": "Column split 25+6 with 360+90 products",
-      "blocks_per_axis": [
-        [
-          4
-        ],
-        [
-          5
-        ],
-        [
-          25,
-          6
-        ]
-      ],
-      "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x25_m360_Q.json",
-        "https://github.com/solven-eu/matmulcatalog_schemes/blob/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/known/section6/4x5x6-r90-perminov_ZT-8b52e4d.json"
-      ],
+      "sha256": "971932b6afa2410d7f461c64a096ece72ecc9eb225e77013d1710ecdb62da160",
+      "construction": "350 + 90",
       "claim": "unknown",
-      "note": "Exact over Z[1/30]. Input order preserved. Least common denominator 230400.",
+      "note": "Ordered bilinear products. Least common denominator 240.",
+      "json_sha256": "96fb848a0176f9d82a1659b300382643810d058d39357a43fdb6b647790b6533",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x5x31_m450_Q.json"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x5x31_m440_Q.json.gz"
       }
     },
     {
-      "path": "schemes/4x5x32_m463_Q.json",
+      "path": "schemes/4x5x32_m454_Q.json.gz",
       "format": [
         4,
         5,
         32
       ],
-      "rank": 463,
+      "rank": 454,
       "class": "Q",
-      "sha256": "dbee00682a5f4d4d7a3e747a8da1b5414308a264471e7eb2c5b1597fad10a59b",
-      "construction": "Restriction of <4,5,35> from 490 products by removing 3 columns",
-      "note": "Exact over Z[1/30] with input order preserved. Least common denominator 259200.",
+      "sha256": "996a5f780b85eb9c7b93c4944f870c8e4a8ba2183f5b48b56bc0aa7ac767bca0",
+      "construction": "350 + 104",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 240.",
+      "json_sha256": "7db532b62c156c02c5cd3fc9d92a69e1b9288cb4b18c95799365165793393ad3",
       "contribution": {
-        "published": "2026-12-28",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/eb74a9eac0029d9fd395c8821b28e8983b54ef50/schemes/4x5x32_m463_Q.json"
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x5x32_m454_Q.json.gz"
       }
     },
     {
@@ -3163,21 +3357,79 @@
       }
     },
     {
-      "path": "schemes/4x6x36_m614_Q.json",
+      "path": "schemes/4x6x33_m562_Q.json.gz",
+      "format": [
+        4,
+        6,
+        33
+      ],
+      "rank": 562,
+      "class": "Q",
+      "sha256": "3a207624ceef22c09784dc314baa09cc32a93f6626df579d7f96ad7dfb7d01a8",
+      "construction": "Alternate lift, three columns removed, 592 - 30",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 1440.",
+      "json_sha256": "48c2ed8e5163e822b473192e71ef014bbeb97629e041e8fe6de47da3dd3b977f",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x6x33_m562_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x6x34_m573_Q.json.gz",
+      "format": [
+        4,
+        6,
+        34
+      ],
+      "rank": 573,
+      "class": "Q",
+      "sha256": "e0b155b36330ab22768c50c8b8b1fa55f6c1dd8f20a49e3b73587c44aea0db33",
+      "construction": "Alternate lift, two columns removed, 592 - 18 - 1",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 1440.",
+      "json_sha256": "ce0a2ee2d4a8ac3b69bb055536772428b75546fe62ba50f7306fc33a5ca2f88f",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x6x34_m573_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x6x35_m583_Q.json.gz",
+      "format": [
+        4,
+        6,
+        35
+      ],
+      "rank": 583,
+      "class": "Q",
+      "sha256": "1da6186fb948aaf1243c0590df11ed7fb7d850e00f9abbc8170acb31d751a63b",
+      "construction": "Restriction of 592 by one column, nine zero products",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 480.",
+      "json_sha256": "78bb991e8f070f5c628bc488ee977f1c2d862cd262c6a92f3ce1d7d033c896da",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x6x35_m583_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x6x36_m592_Q.json.gz",
       "format": [
         4,
         6,
         36
       ],
-      "rank": 614,
+      "rank": 592,
       "class": "Q",
-      "sha256": "36c973cb8856e124e88fcf43f7d61bd435fe1ff8e413ed29249326289e9d8c05",
-      "construction": "Interpolation on a 7 by 7 node grid with 294 + 210 + 90 + 20 products",
+      "sha256": "a7884364b9f28b46cff9dadd1447c153711b6e727f5f5f7e608db3eec2237b96",
+      "construction": "294 + 210 + 68 + 20",
       "claim": "unknown",
-      "note": "Exact over Z[1/30]. Input order preserved. Least common denominator 11059200. Outside the comparison tables through dimension 32.",
+      "note": "Ordered bilinear products. Least common denominator 480.",
+      "json_sha256": "8806a2820249338118a7301b1b3240ab11357a30a4950edeae68cdda21a83ec8",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c0c437d7706ea8c0849ed633fb31410e8577b243/schemes/4x6x36_m614_Q.json"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/4x6x36_m592_Q.json.gz"
       }
     },
     {
@@ -6658,22 +6910,22 @@
       }
     },
     {
-      "path": "schemes/8x8x32_m1288_Q.json.gz",
+      "path": "schemes/8x8x32_m1274_Q.json.gz",
       "format": [
         8,
         8,
         32
       ],
-      "rank": 1288,
+      "rank": 1274,
       "class": "Q",
-      "sha256": "c7671df349fedbadc50c1f658b922cb26434447bbbf6aceb02b59383f40317ec",
-      "construction": "Strassen tensor product, 7 times 184",
+      "sha256": "33cefbf421e390fd9a59e7f45541a0c06307d41321ecc6b7b465a7184b32d7a7",
+      "construction": "Strassen tensor product, 7 times 182",
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 132.",
-      "json_sha256": "4f5ab0eb6a714582629910ebc8546ba799e36c07ea5b405dfd97f5255bb16998",
+      "note": "Ordered bilinear products. Least common denominator 24.",
+      "json_sha256": "b981de45b856050d1a7718e8c2d14482bd051d27f1d0f656dcf8ccba01cfbd5d",
       "contribution": {
         "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/d2b43a8ae5a02373fdc785b738da3c713a4db0c8/schemes/8x8x32_m1288_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/527f3eb0914d06a5cc560b8a7091c94b4f64fa78/schemes/8x8x32_m1274_Q.json.gz"
       }
     },
     {
