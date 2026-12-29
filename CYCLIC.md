@@ -1,6 +1,6 @@
 # Cyclic schemes for rectangular matrix products
 
-The [cyclic generator](construction/cyclic.py) gives 24 directly tabulated schemes, including [seven cases with 2K > 32](README.md#seven-larger-cyclic-schemes). The [verifier](verify.py) independently checks the finite coefficient identities for those triples, five single-column restrictions, [16 structured restrictions](#structured-restrictions) and three sums. The verification establishes the listed upper bounds. The scope here is finite. A general proof for arbitrary parameters is outside this release.
+The [cyclic generator](construction/cyclic.py) gives 24 directly tabulated schemes, including [seven cases with 2K > 32](HISTORY.md#seven-larger-cyclic-schemes). The [verifier](verify.py) independently checks the finite coefficient identities for those triples, five single-column restrictions, [16 structured restrictions](#structured-restrictions) and three sums. The verification establishes the listed upper bounds. The scope here is finite. A general proof for arbitrary parameters is outside this release.
 
 ## Coordinates
 
@@ -48,7 +48,7 @@ The earlier [generator](https://github.com/compxed/fmm-4x4x6/blob/4d4f0a020d7865
 
 ## Single-column restrictions
 
-Start with any of the five parents listed in [Column restrictions](README.md#column-restrictions). To multiply by a matrix with one fewer column, insert a zero column at the first position of B and remove the first column of the result. In coefficient form, delete the first column of each V and W. A term with a zero factor now contributes nothing. The generator checks that exactly three terms vanish for each of the five parents. No division is needed.
+Start with any of the five parents listed in [Column restrictions](HISTORY.md#column-restrictions). To multiply by a matrix with one fewer column, insert a zero column at the first position of B and remove the first column of the result. In coefficient form, delete the first column of each V and W. A term with a zero factor now contributes nothing. The generator checks that exactly three terms vanish for each of the five parents. No division is needed.
 
 ## Structured restrictions
 

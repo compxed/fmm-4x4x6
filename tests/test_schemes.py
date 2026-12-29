@@ -55,7 +55,7 @@ class VerifierTests(unittest.TestCase):
             for spec in verify.BOUNDS:
                 file = verify.ROOT / "schemes" / name(*spec)
                 total += verify.check(file, *spec, kernel=KERNEL)
-            self.assertEqual(total, 25988498585)
+            self.assertEqual(total, 25993115033)
 
 
 class MMCTests(unittest.TestCase):
@@ -67,12 +67,12 @@ class MMCTests(unittest.TestCase):
         self.assertTrue(index["citation"] and index["licence"])
         specs = [(*s["format"], s["rank"]) for s in index["schemes"]]
         self.assertCountEqual(specs, verify.BOUNDS)
-        self.assertEqual(len(verify.HISTORY), 42)
+        self.assertEqual(len(verify.HISTORY), 44)
         self.assertEqual(len(verify.BLOCKS), 434)
         current = {s[:3]: s[3] for s in specs}
         for old in verify.HISTORY:
             self.assertLess(current[old[:3]], old[3])
-        self.assertEqual(len(set(s[:3] for s in specs)), 586)
+        self.assertEqual(len(set(s[:3] for s in specs)), 589)
         self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 90)
         self.assertEqual(sum(e["class"] == "Z" for e in index["schemes"]), 22)
         for folder, ext, name in (("schemes", "*.json", verify.mmc_filename),
@@ -165,7 +165,7 @@ class EncodingTests(unittest.TestCase):
                 for factors, values in zip(lines, rows, strict=True):
                     for factor, row in zip(factors, values, strict=True):
                         self.assertEqual(factor, list(map(str, row)))
-        self.assertEqual(total, 25988498585)
+        self.assertEqual(total, 25993115033)
 
     def test_node_grids(self):
         self.assertEqual(len(verify.NODES), 7)
@@ -342,10 +342,27 @@ class EncodingTests(unittest.TestCase):
             self.assertEqual(int(row["before"]) - int(row["products"]), int(row["saving"]))
             self.assertLess(int(row["products"]), min(int(row["Lille"]), int(row["MMC_Q"])))
 
+    def test_two_factor_schemes(self):
+        self.assertEqual(len(verify.TWO_FACTOR), 5)
+        self.assertEqual(sum((m*k*n)**2 for m, k, n, _ in verify.TWO_FACTOR), 4855040)
+        self.assertTrue(set(verify.TWO_FACTOR) <= set(verify.BOUNDS))
+        for spec in ((4, 4, 16, 187), (4, 4, 26, 302)):
+            self.assertIn(spec, verify.HISTORY)
+            self.assertEqual(verify.DENOMINATORS[spec], 4)
+        src = verify.ROOT / "construction" / "seeds" / verify.TWO_FACTOR_INPUT
+        with TemporaryDirectory() as folder:
+            bad = Path(folder) / src.name
+            rows = src.read_text().splitlines(keepends=True)
+            i = next(i for i, line in enumerate(rows) if not line.startswith("#"))
+            rows[i] = rows[i].replace("|", "", 1)
+            bad.write_text("".join(rows))
+            with self.assertRaisesRegex(ValueError, "expected three factors"):
+                verify.check(bad, 4, 4, 16, 184)
+
     def test_grouped_variants(self):
         root = verify.ROOT / "construction" / "seeds"
         for name, (spec, _) in verify.SEED_VARIANTS.items():
-            self.assertEqual(verify.check(root / name, *spec), 9216)
+            self.assertEqual(verify.check(root / name, *spec), (spec[0]*spec[1]*spec[2])**2)
         with TemporaryDirectory() as folder:
             # Swapping two 73-product variants preserves the dimensions and rank.
             path = Path(folder) / "3x4x8_73_Lille.txt"
@@ -554,7 +571,7 @@ class CompressedTests(unittest.TestCase):
 
 class BlockTest(unittest.TestCase):
     def test_noncommuting_entries(self):
-        for spec in [(3, 8, 17, 296), (3, 10, 25, 542), *verify.BLOCK_SUMS, (8, 9, 22, 989), (8, 14, 24, 1645),
+        for spec in [*verify.TWO_FACTOR, (3, 8, 17, 296), (3, 10, 25, 542), *verify.BLOCK_SUMS, (8, 9, 22, 989), (8, 14, 24, 1645),
                      (4, 5, 25, 360), (4, 6, 36, 614), (4, 5, 27, 392),
                      (3, 4, 9, 80), (4, 4, 6, 72), (6, 6, 6, 151), (3, 6, 20, 265),
                      (3, 7, 16, 240), (7, 7, 15, 493), (3, 7, 26, 397),

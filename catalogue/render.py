@@ -1,0 +1,130 @@
+"""Generate both catalogue views and the README counts from results.csv."""
+import argparse
+import csv
+from collections import defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+# Each row belongs to one family, including descendants filed with their parent.
+# The last two fields describe the method and link to its construction notes.
+FAMILIES = [
+    ("Triangles", {"triangle"},
+     "Match incident triples, then correct the residual in 12 blocks", "CONSTRUCTION.md"),
+    ("Interpolation", {"interpolation"},
+     "Evaluate at projective points and interpolate", "INTERPOLATION.md"),
+    ("Cyclic schemes", {"cyclic"},
+     "Rotate a local construction and restrict columns", "CYCLIC.md"),
+    ("The 80-product grid", {"3×4×9 grid"},
+     "Solve for the missing factor in the 3×4×9 grid", "GRID.md"),
+    ("Rectangular grids", {"node grid"},
+     "Combine node, block and mixed terms for 4×5×25 and 4×6×36", "NODE_GRIDS.md"),
+    ("The 184-product family", {"two-factor nodes", "184 + 104", "184 + 115", "184 + 184", "7 × 184"},
+     "Change bases in 4×4×16, then form sums and a tensor product",
+     "construction/two_factor/README.md"),
+    ("Shortened blocks", {"shortened blocks"},
+     "Trim the last block along an axis", "SHORTENED.md"),
+    ("Unequal blocks", {"unequal blocks"},
+     "Choose different block sizes along several axes", "BLOCKS.md#earlier-block-plans"),
+    ("Folded blocks and subspaces", {"folded", "subspace"},
+     "Choose subspaces so that some inner products use smaller factors",
+     "BLOCKS.md#earlier-block-plans"),
+    ("Grouped products", {"grouped products", "grouped blocks"},
+     "Combine terms sharing a factor into a rectangular product", "GROUPED.md"),
+    ("Block sums", {"block sum", "earlier sum"},
+     "Split a dimension and add the costs of smaller products",
+     "BLOCKS.md#propagation-through-blocks"),
+    ("Linear elimination", {"elimination"},
+     "Remove a dependent term and redistribute its coefficients",
+     "BLOCKS.md#reductions-by-linear-dependence"),
+]
+
+
+def anchor(title):
+    return title.lower().replace(" ", "-")
+
+
+def table(entries):
+    lines = ["| Format | Lille | MMC | Here | Class | Method | Coefficients |",
+             "|---|---:|---:|---:|---|---|---|"]
+    for row in entries:
+        fmt = "⟨" + row["format"].replace("x", ",") + "⟩"
+        count = row["products"]
+        here = f"**{count}**"
+        status = row["status"]
+        if status == "matched":
+            here += f"<br>[Matched]({row['other_source']})"
+        elif status == "superseded":
+            here = f"~~{count}~~<br>[Superseded by {row['other_result']}]({row['other_source']})"
+        elif status:
+            raise ValueError(f"Unknown status for {fmt}")
+        links = (f"[JSON](../{row['json']}) · [TXT](../{row['txt']}) · "
+                 f"[Maple]({row['maple'].removeprefix('catalogue/')})")
+        lines.append(f"| {fmt} | {row['Lille']} | {row['MMC_Q']} | {here} | "
+                     f"{row['coefficient_class']} | {row['method']} | {links} |")
+    return "\n".join(lines)
+
+
+def views():
+    with (HERE / "results.csv").open(encoding="utf-8", newline="") as src:
+        rows = list(csv.DictReader(src))
+    dimensions = defaultdict(list)
+    families = defaultdict(list)
+    by_method = {m: title for title, methods, _, _ in FAMILIES for m in methods}
+    if len(by_method) != sum(len(m) for _, m, _, _ in FAMILIES):
+        raise ValueError("A method belongs to multiple families")
+    formats = [tuple(map(int, row["format"].split("x"))) for row in rows]
+    if formats != sorted(set(formats)):
+        raise ValueError("Expected distinct formats in numeric order")
+    for row, fmt in zip(rows, formats, strict=True):
+        families[by_method[row["method"]]].append(row)
+        dimensions[min(fmt)].append(row)
+
+    links = " · ".join(f"[{i} ({len(g)})](#dimension-{i})" for i, g in dimensions.items())
+    dims = ["## By smallest dimension", links]
+    for i, entries in dimensions.items():
+        dims.extend([f"### Dimension {i}", table(entries)])
+    yield HERE / "README.md", "## By smallest dimension", None, "\n\n".join(dims)
+
+    overview = ["| Construction family | Formats | Method |", "|---|---:|---|"]
+    groups = ["# Schemes by construction",
+              f"[All {len(rows)} formats by dimension](README.md) · [CSV](results.csv) · "
+              "[How the schemes are found](../README.md#how-the-schemes-are-found)",
+              "Each format appears once. A family can include sums and restrictions derived "
+              "from a common starting scheme. **Here** counts ordered products. "
+              "Lille and MMC are [snapshot comparisons](../SOURCES.md#comparison-snapshots). "
+              "Blank cells are outside the comparison range. "
+              "See [coefficient classes](../README.md#coefficient-conventions).",
+              " · ".join(f"[{t} ({len(families[t])})](#{anchor(t)})" for t, *_ in FAMILIES)]
+    for title, _, description, notes in FAMILIES:
+        entries = families[title]
+        if not entries:
+            raise ValueError(f"Empty family {title}")
+        overview.append(f"| [{title}](catalogue/by_method.md#{anchor(title)}) "
+                        f"| {len(entries)} | {description} · [Notes]({notes}) |")
+        groups.extend([f"## {title}", f"[Construction notes](../{notes}) · {len(entries)} "
+                       + ("format" if len(entries) == 1 else "formats"), table(entries)])
+    overview.append(f"| **[All formats](catalogue/README.md)** | **{len(rows)}** | "
+                    "[Download the full index](catalogue/results.csv) |")
+    yield HERE / "by_method.md", None, None, "\n\n".join(groups)
+    yield ROOT / "README.md", "| Construction family |", "\n\n## ", "\n".join(overview)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="update the tables in place")
+    args = parser.parse_args()
+    for path, start, end, output in views():
+        raw = path.read_text(encoding="utf-8") if path.exists() else ""
+        left = raw.index(start) if start else 0
+        right = raw.index(end, left) if end else len(raw)
+        expected = raw[:left] + output + (raw[right:] if end else "\n")
+        if args.write:
+            path.write_text(expected, encoding="utf-8")
+        elif raw != expected:
+            raise ValueError(f"{path.name} is stale. Run python3 catalogue/render.py --write")
+        print(path.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()

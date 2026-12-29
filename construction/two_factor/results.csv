@@ -1,0 +1,6 @@
+format,Lille,MMC_Q,GitHub,baseline,products,saved,status,equations,method
+4x4x16,188,188,187,187,184,3,updated,65536,given
+4x4x25,291,291,,291,288,3,new,160000,"sum 4x4x9=104,4x4x16=184"
+4x4x26,303,303,302,302,299,3,updated,173056,"sum 4x4x10=115,4x4x16=184"
+4x4x32,371,371,,371,368,3,new,262144,"sum 4x4x16=184,4x4x16=184"
+8x8x32,1309,1302,,1302,1288,14,new,4194304,"product 2x2x2=7,4x4x16=184"

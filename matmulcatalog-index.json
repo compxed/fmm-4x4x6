@@ -1,11 +1,11 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "Exact matrix multiplication schemes for 586 formats",
+  "name": "Exact matrix multiplication schemes for 589 formats",
   "authors": [
     "Bartosz Paprzycki"
   ],
   "licence": "none",
-  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 586 formats, 2026, https://github.com/compxed/fmm-4x4x6",
+  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 589 formats, 2026, https://github.com/compxed/fmm-4x4x6",
   "layout": "dense-rows",
   "c_order": "column-major",
   "schemes": [
@@ -2864,69 +2864,79 @@
       }
     },
     {
-      "path": "schemes/4x4x16_m187_Q.json",
+      "path": "schemes/4x4x16_m184_Q.json.gz",
       "format": [
         4,
         4,
         16
       ],
-      "rank": 187,
+      "rank": 184,
       "class": "Q",
-      "sha256": "d2a21e58e3aa5426e5a78382c042005cf28a4878d3e2dc1a17b3093be21de1bb",
-      "construction": "Column concatenation of the 72-product base and Andrew Perminov's 115-product scheme",
-      "blocks_per_axis": [
-        [
-          4
-        ],
-        [
-          4
-        ],
-        [
-          6,
-          10
-        ]
-      ],
-      "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/49e53b83493c3ffd8424a4236d8399a7ed3f7e5b/schemes/4x4x6_72.txt",
-        "https://github.com/dronperminov/FastMatrixMultiplication/blob/acc86862eef69fc63df4fdbf93be3dc3d5bf0b0c/schemes/results/ZT/4x4x10_m115_ZT.json"
-      ],
-      "note": "Exact over Z[1/2], with input order preserved. See SOURCES.md for Perminov's MIT notice.",
+      "sha256": "f3a006c12f18cfb17c87032de810aa1566c4ec7d9ead674577f0a10cb9880cfa",
+      "construction": "100 node, 60 block and 24 mixed products, basis change and rescaling",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 132.",
+      "json_sha256": "6e55d70aa78dcfacdc092b61ad51a3fff35556a637c8e459f54ec9d96450c274",
       "contribution": {
-        "published": "2026-12-27",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/49e53b83493c3ffd8424a4236d8399a7ed3f7e5b/schemes/4x4x16_187.txt"
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/d2b43a8ae5a02373fdc785b738da3c713a4db0c8/schemes/4x4x16_m184_Q.json.gz"
       }
     },
     {
-      "path": "schemes/4x4x26_m302_Q.json",
+      "path": "schemes/4x4x25_m288_Q.json.gz",
+      "format": [
+        4,
+        4,
+        25
+      ],
+      "rank": 288,
+      "class": "Q",
+      "sha256": "c413fa1f1c02f66916990317d0749cb7110c7b2fafd94e6ef8c0c5d45d480355",
+      "construction": "Column split 16+9, 184+104",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 1320.",
+      "json_sha256": "16546a5706b81775199f9dd50567c2a3d2b1ab65b677fa3c6935477f9af35267",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/d2b43a8ae5a02373fdc785b738da3c713a4db0c8/schemes/4x4x25_m288_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x4x26_m299_Q.json.gz",
       "format": [
         4,
         4,
         26
       ],
-      "rank": 302,
+      "rank": 299,
       "class": "Q",
-      "sha256": "689f747a69c285d83b805a4b706fe8843ed02b65fdd4a3c4a3de129ca86494b6",
-      "construction": "Column concatenation of the 187-product scheme and Andrew Perminov's 115-product scheme",
-      "blocks_per_axis": [
-        [
-          4
-        ],
-        [
-          4
-        ],
-        [
-          16,
-          10
-        ]
-      ],
-      "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/49e53b83493c3ffd8424a4236d8399a7ed3f7e5b/schemes/4x4x16_187.txt",
-        "https://github.com/dronperminov/FastMatrixMultiplication/blob/acc86862eef69fc63df4fdbf93be3dc3d5bf0b0c/schemes/results/ZT/4x4x10_m115_ZT.json"
-      ],
-      "note": "Exact over Z[1/2], with input order preserved. See SOURCES.md for Perminov's MIT notice.",
+      "sha256": "cfbf2eacc39bec0ad60683f4c817df471eff37e400e18f546ad286ff7eee0afe",
+      "construction": "Column split 16+10, 184+115",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 132.",
+      "json_sha256": "25e8d8ad6f1d5dd1af1832a724233802941c8ba1235ca5f5120a0ca86f6ecac9",
       "contribution": {
-        "published": "2026-12-27",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/49e53b83493c3ffd8424a4236d8399a7ed3f7e5b/schemes/4x4x26_302.txt"
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/d2b43a8ae5a02373fdc785b738da3c713a4db0c8/schemes/4x4x26_m299_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x4x32_m368_Q.json.gz",
+      "format": [
+        4,
+        4,
+        32
+      ],
+      "rank": 368,
+      "class": "Q",
+      "sha256": "9d97e0e8c3365cae2340b84040d39639dc8a28ab032c6389c51ce3dc0e89f77f",
+      "construction": "Column split 16+16, 184+184",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 132.",
+      "json_sha256": "379014f3fd96d8d50c83d4c17e8e8dcd5f070504f42196c72ae068cd148bc82c",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/d2b43a8ae5a02373fdc785b738da3c713a4db0c8/schemes/4x4x32_m368_Q.json.gz"
       }
     },
     {
@@ -6645,6 +6655,25 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/bfceaa04b993ba16452f3421a327309926d3e51b/schemes/8x8x31_m1265_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/8x8x32_m1288_Q.json.gz",
+      "format": [
+        8,
+        8,
+        32
+      ],
+      "rank": 1288,
+      "class": "Q",
+      "sha256": "c7671df349fedbadc50c1f658b922cb26434447bbbf6aceb02b59383f40317ec",
+      "construction": "Strassen tensor product, 7 times 184",
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 132.",
+      "json_sha256": "4f5ab0eb6a714582629910ebc8546ba799e36c07ea5b405dfd97f5255bb16998",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/d2b43a8ae5a02373fdc785b738da3c713a4db0c8/schemes/8x8x32_m1288_Q.json.gz"
       }
     },
     {

@@ -1,5 +1,5 @@
 diff --git a/fmm_sota.json b/fmm_sota.json
-index f637995..893b170 100644
+index f637995..4df38ec 100644
 --- a/fmm_sota.json
 +++ b/fmm_sota.json
 @@ -536,21 +536,21 @@
@@ -501,19 +501,28 @@ index f637995..893b170 100644
  		{ "format": [4,4,14], "rank": 163, "exponent": 2.823771 },
  		{ "format": [4,4,15], "rank": 176, "exponent": 2.830227 },
 -		{ "format": [4,4,16], "rank": 188, "exponent": 2.832971 },
-+		{ "format": [4,4,16], "rank": 187, "exponent": 2.830085 },
++		{ "format": [4,4,16], "rank": 184, "exponent": 2.821336 },
  		{ "format": [4,4,17], "rank": 199, "exponent": 2.832764 },
  		{ "format": [4,4,18], "rank": 208, "exponent": 2.827605 },
  		{ "format": [4,4,19], "rank": 219, "exponent": 2.827906 },
-@@ -988,7 +988,7 @@
+@@ -987,14 +987,14 @@
+ 		{ "format": [4,4,22], "rank": 256, "exponent": 2.837070 },
  		{ "format": [4,4,23], "rank": 267, "exponent": 2.837087 },
  		{ "format": [4,4,24], "rank": 278, "exponent": 2.837150 },
- 		{ "format": [4,4,25], "rank": 291, "exponent": 2.840703 },
+-		{ "format": [4,4,25], "rank": 291, "exponent": 2.840703 },
 -		{ "format": [4,4,26], "rank": 303, "exponent": 2.842330 },
-+		{ "format": [4,4,26], "rank": 302, "exponent": 2.840686 },
++		{ "format": [4,4,25], "rank": 288, "exponent": 2.835514 },
++		{ "format": [4,4,26], "rank": 299, "exponent": 2.835719 },
  		{ "format": [4,4,27], "rank": 312, "exponent": 2.839123 },
  		{ "format": [4,4,28], "rank": 323, "exponent": 2.839237 },
  		{ "format": [4,4,29], "rank": 334, "exponent": 2.839373 },
+ 		{ "format": [4,4,30], "rank": 345, "exponent": 2.839527 },
+ 		{ "format": [4,4,31], "rank": 359, "exponent": 2.843753 },
+-		{ "format": [4,4,32], "rank": 371, "exponent": 2.845092 },
++		{ "format": [4,4,32], "rank": 368, "exponent": 2.841187 },
+ 		{ "format": [4,5,5], "rank": 76, "exponent": 2.821220 },
+ 		{ "format": [4,5,6], "rank": 90, "exponent": 2.819729 },
+ 		{ "format": [4,5,7], "rank": 104, "exponent": 2.819543 },
 @@ -1015,14 +1015,14 @@
  		{ "format": [4,5,22], "rank": 320, "exponent": 2.843043 },
  		{ "format": [4,5,23], "rank": 334, "exponent": 2.843383 },
@@ -1309,15 +1318,17 @@ index f637995..893b170 100644
  		{ "format": [8,8,19], "rank": 772, "exponent": 2.808116 },
  		{ "format": [8,8,20], "rank": 805, "exponent": 2.805535 },
  		{ "format": [8,8,21], "rank": 861, "exponent": 2.814541 },
-@@ -2559,7 +2559,7 @@
+@@ -2559,8 +2559,8 @@
  		{ "format": [8,8,28], "rank": 1141, "exponent": 2.819214 },
  		{ "format": [8,8,29], "rank": 1193, "exponent": 2.823834 },
  		{ "format": [8,8,30], "rank": 1228, "exponent": 2.822645 },
 -		{ "format": [8,8,31], "rank": 1276, "exponent": 2.825606 },
+-		{ "format": [8,8,32], "rank": 1309, "exponent": 2.823886 },
 +		{ "format": [8,8,31], "rank": 1265, "exponent": 2.822185 },
- 		{ "format": [8,8,32], "rank": 1309, "exponent": 2.823886 },
++		{ "format": [8,8,32], "rank": 1288, "exponent": 2.817523 },
  		{ "format": [8,9,9], "rank": 430, "exponent": 2.809957 },
  		{ "format": [8,9,10], "rank": 482, "exponent": 2.817012 },
+ 		{ "format": [8,9,11], "rank": 521, "exponent": 2.811758 },
 @@ -2574,14 +2574,14 @@
  		{ "format": [8,9,19], "rank": 864, "exponent": 2.809088 },
  		{ "format": [8,9,20], "rank": 909, "exponent": 2.810219 },

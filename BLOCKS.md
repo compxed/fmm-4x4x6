@@ -32,13 +32,51 @@ Two stages contributed 25 certificates. Four schemes in the first batch lost 42 
 
 The survey uses exact fraction-free elimination for rank tests. For each of the three choices of common projective point it checks both remaining factors separately in every group with at least two members. A single dependence can be visible in several tests. A dependence can also disappear after using another one.
 
-The initial pass performed 286,308 tests on 504 schemes. Of those tests, 147 detected dependence. We tried all six orders of the factor roles and both directions of the product list for the affected schemes. The recorded order uses 0 for U, 1 for V and 2 for W. The final pass on all 586 selected coefficient sets performed 319,000 tests and found zero remaining dependencies of this type. This is a property of the specified decompositions. Other decompositions, basis changes followed by different restrictions, or transformations that first change individual summands may offer further improvements.
+The initial pass performed 286,308 tests on 504 schemes. Of those tests, 147 detected dependence. We tried all six orders of the factor roles and both directions of the product list for the affected schemes. The recorded order uses 0 for U, 1 for V and 2 for W. The current pass on all 589 selected coefficient sets performed 319,206 tests and found zero remaining dependencies of this type. This is a property of the specified decompositions. Other decompositions, basis changes followed by different restrictions, or transformations that first change individual summands may offer further improvements.
 
 ~~~sh
 python3 construction/dependencies/check.py
 python3 construction/dependencies/check.py --survey original --jobs 3
 python3 construction/dependencies/check.py --survey current --jobs 3
 ~~~
+
+## Reductions by linear dependence
+
+The largest reduction is **⟨20,28,32⟩ from 9652 to 9615**. Grouping proportional output factors first removes 28 products. Grouping proportional first-input factors next removes another 9. Reversing the order of the groups gives 9622. The final scheme uses only dyadic coefficients.
+
+We first reduced four schemes in a collection of 202. The subsequent [survey of 504 distinct schemes](construction/dependencies/survey.csv) detected removable terms in 21 other formats. Eliminating them removed 141 products. Reusing the shorter schemes in [90 block sums](construction/block_sums/plan.json) improved eight more counts by a total of 37 and produced 82 additional formats. That stage produced [586 formats](https://github.com/compxed/fmm-4x4x6/tree/8616837f882a5a307511fbe2b0f56703808bedaa). The [184-product family](construction/two_factor/README.md) later added three formats and improved two others. These are upper bounds. The rank survey does not prove optimality.
+
+[Current catalogue entries for these 25 formats](catalogue/by_method.md#linear-elimination) · [All 25 certificates](construction/dependencies/eliminations.json) · [Replay](construction/dependencies/check.py)
+
+| Format | Input | Result | Removed | Coefficients |
+|---|---:|---:|---:|---|
+| ⟨3,8,17⟩ | [298](schemes/3x8x17_m298_ZT.json) | **296** | 2 | [ZT JSON](schemes/3x8x17_m296_ZT.json.gz) |
+| ⟨3,8,26⟩ | [458](schemes/3x8x26_m458_Q.json) | **456** | 2 | [Q JSON](schemes/3x8x26_m456_Q.json.gz) |
+| ⟨3,8,31⟩ | [548](schemes/3x8x31_m548_Q.json) | **546** | 2 | [Q JSON](schemes/3x8x31_m546_Q.json.gz) |
+| ⟨3,10,23⟩ | [501](schemes/3x10x23_m501_ZT.json) | **492** | 9 | [ZT JSON](schemes/3x10x23_m492_ZT.json.gz) |
+| ⟨3,14,31⟩ | [925](schemes/3x14x31_m925_ZT.json) | **912** | 13 | [ZT JSON](schemes/3x14x31_m912_ZT.json.gz) |
+| ⟨3,19,26⟩ | [1065](schemes/3x19x26_m1065_Q.json) | **1063** | 2 | [Q JSON](schemes/3x19x26_m1063_Q.json.gz) |
+| ⟨4,8,19⟩ | [426](schemes/4x8x19_m426_ZT.json) | **419** | 7 | [ZT JSON](schemes/4x8x19_m419_ZT.json.gz) |
+| ⟨4,10,21⟩ | [573](schemes/4x10x21_m573_ZT.json) | **570** | 3 | [ZT JSON](schemes/4x10x21_m570_ZT.json.gz) |
+| ⟨5,6,13⟩ | [274](schemes/5x6x13_m274_ZT.json) | **270** · [matched](https://github.com/dronperminov/FastMatrixMultiplication/blob/91f7a3312282ef0bb24837ebad02420166f21bb6/schemes/results/ZT/5x6x13_m270_ZT.json) | 4 | [ZT JSON](schemes/5x6x13_m270_ZT.json.gz) |
+| ⟨5,10,23⟩ | [763](schemes/5x10x23_m763_ZT.json) | **754** | 9 | [ZT JSON](schemes/5x10x23_m754_ZT.json.gz) |
+| ⟨5,12,25⟩ | [976](schemes/5x12x25_m976_ZT.json) | **972** | 4 | [ZT JSON](schemes/5x12x25_m972_ZT.json.gz) |
+| ⟨5,13,26⟩ | [1122](schemes/5x13x26_m1122_ZT.json) | **1114** | 8 | [ZT JSON](schemes/5x13x26_m1114_ZT.json.gz) |
+| ⟨6,7,15⟩ | [425](schemes/6x7x15_m425_ZT.json) | **420** · [matched](https://github.com/dronperminov/FastMatrixMultiplication/blob/91f7a3312282ef0bb24837ebad02420166f21bb6/schemes/results/ZT/6x7x15_m420_ZT.json) | 5 | [ZT JSON](schemes/6x7x15_m420_ZT.json.gz) |
+| ⟨7,8,17⟩ | [622](schemes/7x8x17_m622_ZT.json) | **616** | 6 | [ZT JSON](schemes/7x8x17_m616_ZT.json.gz) |
+| ⟨7,14,31⟩ | [1881](schemes/7x14x31_m1881_ZT.json) | **1868** | 13 | [ZT JSON](schemes/7x14x31_m1868_ZT.json.gz) |
+| ⟨9,10,21⟩ | [1178](schemes/9x10x21_m1178_ZT.json) | **1170** | 8 | [ZT JSON](schemes/9x10x21_m1170_ZT.json.gz) |
+| ⟨10,11,23⟩ | [1549](schemes/10x11x23_m1549_ZT.json) | **1540** | 9 | [ZT JSON](schemes/10x11x23_m1540_ZT.json.gz) |
+| ⟨11,11,23⟩ | [1700](schemes/11x11x23_m1700_ZT.json) | **1683** | 17 | [ZT JSON](schemes/11x11x23_m1683_ZT.json.gz) |
+| ⟨13,13,31⟩ | [3073](construction/dependencies/inputs/13x13x31_m3073_Q.json.gz) | **3069** | 4 | [Q JSON](schemes/13x13x31_m3069_Q.json.gz) |
+| ⟨13,14,29⟩ | [3106](schemes/13x14x29_m3106_ZT.json) | **3094** | 12 | [ZT JSON](schemes/13x14x29_m3094_ZT.json.gz) |
+| ⟨13,16,25⟩ | [3058](construction/dependencies/inputs/13x16x25_m3058_Q.json.gz) | **3056** | 2 | [Q JSON](schemes/13x16x25_m3056_Q.json.gz) |
+| ⟨5,28,29⟩ | [2595](construction/dependencies/inputs/5x28x29_m2595_Q.json.gz) | **2594** | 1 | [Q JSON](schemes/5x28x29_m2594_Q.json.gz) |
+| ⟨7,26,27⟩ | [3030](construction/dependencies/inputs/7x26x27_m3030_Q.json.gz) | **3029** | 1 | [Q JSON](schemes/7x26x27_m3029_Q.json.gz) |
+| ⟨13,13,32⟩ | [3172](construction/dependencies/inputs/13x13x32_m3172_Q.json.gz) | **3169** | 3 | [Q JSON](schemes/13x13x32_m3169_Q.json.gz) |
+| ⟨20,28,32⟩ | [9652](construction/dependencies/inputs/20x28x32_m9652_Q.json.gz) | **9615** | 37 | [Q JSON](schemes/20x28x32_m9615_Q.json.gz) |
+
+The input column names the particular scheme that was reduced. For ⟨13,13,32⟩ the earlier collection also contained a 3170-product scheme. The new count of 3169 improves that bound by one.
 
 ## Propagation through blocks
 
@@ -68,4 +106,4 @@ The block data describe the outer and inner schemes before eliminating individua
 
 The [verifier](verify.py) has its own expected dimensions, product counts and common denominators. Each JSON gives all three dense arrays. The SHA-256 digest in the MMC index is computed on stored bytes. For the compressed files the additional json_sha256 is computed after decompression. Text uses row-major output, whereas Maple and MMC list the output by columns. The [exporter](construction/encode_blocks.py) implements the corresponding permutation.
 
-The [machine-readable table](catalogue/results.csv) has one row per selected format. The previous_github field is the earlier public cost. The previous_504 field is the cost just before the latest 504-file survey. The previous_reference column also accounts for known lower costs and their block consequences within the dimension limit. The older 493-product scheme for ⟨7,7,15⟩ is retained with a superseded flag. Its lower external cost of 483 is used in comparisons.
+The [machine-readable table](catalogue/results.csv) has one row per selected format. The previous_github field is the public cost in [bb89c26](https://github.com/compxed/fmm-4x4x6/tree/bb89c263f8e9908cbdce665dfc9e29af4e238a76). The previous_504 field is the cost just before the latest 504-file survey. The previous_reference column also accounts for known lower costs and their block consequences within the dimension limit. The older 493-product scheme for ⟨7,7,15⟩ is retained with a superseded flag. Its lower external cost of 483 is used in comparisons.

@@ -159,4 +159,4 @@ Thus a term vanishes if its V rows lie in the row space of $\Psi$ or its W rows 
 | (1,2,7) | ⟨3,8,36⟩ | 612 | 4 | 46 | ⟨3,8,32⟩ | 566 |
 | (1,3,4) | ⟨4,5,35⟩ | 490 | 3 | 27 | ⟨4,5,32⟩ | 463 |
 
-The [README](README.md#interpolation) lists the prime denominators required for the exported coefficients. The field-size bound in Section 1 concerns the full interpolation family. The four restrictions above are certified for the stated rational coefficients.
+The [earlier interpolation table](HISTORY.md#interpolation) lists the prime denominators required for the exported coefficients. The field-size bound in Section 1 concerns the full interpolation family. The four restrictions above are certified for the stated rational coefficients.

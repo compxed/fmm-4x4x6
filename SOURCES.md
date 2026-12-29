@@ -19,6 +19,10 @@ MMC comparison data are from [matmulcatalog (Benoit Chatain Lacelle and contribu
 
 The [index](matmulcatalog-index.json) cites the first public coefficient files as evidence of the publication date. Its `licence` value of `none` indicates that no repository-wide licence has been granted. The third-party licences and notices below continue to apply to the corresponding material.
 
+## The 184-product family
+
+Bartosz Paprzycki's [original 184 products](construction/seeds/scheme_4x4x16_rank184.txt) are preserved in their supplied order. The [basis change](construction/two_factor/basis.json) and term rescalings give a smaller common denominator. The [construction notes](construction/two_factor/README.md) give the proof, comparison snapshots and source links. The four consequences use column sums with the [104-product input](construction/seeds/4x4x9_104.txt) and [115-product input](construction/seeds/4x4x10_115.txt), a doubled column block and the tensor product with Strassen's seven products.
+
 ## Block schemes and eliminations
 
 The coefficient sets in this release combine work by Bartosz Paprzycki with identified earlier inputs. Links to collections indicate where a file was obtained. They do not assign authorship of every scheme to a collection maintainer. The date on a new index entry is the date the corresponding coefficients were published here. The initial reference was the [194-format release](https://github.com/compxed/fmm-4x4x6/tree/bb89c263f8e9908cbdce665dfc9e29af4e238a76).
@@ -160,6 +164,6 @@ PY
 
 ## Interpolation schemes
 
-The [earlier release](https://github.com/compxed/fmm-4x4x6/tree/a5a114fffe1da04ad22b81cd571095a23bf9050e) contained 15 interpolation schemes and restrictions. Three are superseded in the active index by the sums with 381, 397 and 548 products. The other [12](README.md#interpolation) retain their original files and [publication commit](https://github.com/compxed/fmm-4x4x6/commit/eb74a9eac0029d9fd395c8821b28e8983b54ef50). The [derivation](INTERPOLATION.md) explains the identity, the coefficient convention and the column restrictions.
+The [earlier release](https://github.com/compxed/fmm-4x4x6/tree/a5a114fffe1da04ad22b81cd571095a23bf9050e) contained 15 interpolation schemes and restrictions. Three were replaced by sums with 381, 397 and 548 products. The [12 remaining schemes](HISTORY.md#interpolation) retain their original files and [publication commit](https://github.com/compxed/fmm-4x4x6/commit/eb74a9eac0029d9fd395c8821b28e8983b54ef50). Later reductions gave 546 products for ⟨3,8,31⟩ and 564 for ⟨3,8,32⟩, leaving [11 interpolation entries](catalogue/by_method.md#interpolation) in the current index. The [derivation](INTERPOLATION.md) explains the identity, the coefficient convention and the column restrictions.
 
 The selection includes only explicit schemes that improve both comparisons. For example, the interpolation type (2,2,5) also gives 1631 products for ⟨6,21,21⟩. [Aviv Orly's earlier scheme](https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r18/6x21x21-r1618.json) uses 1618, so that format is excluded from this release.

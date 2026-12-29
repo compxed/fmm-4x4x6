@@ -1,6 +1,6 @@
 # Grouped products with unequal block lengths
 
-[36 upper bounds](README.md#grouped-products-and-three-sums) · [Block lengths and counts](catalogue/grouped.csv) · [Plan](construction/grouped_plan.json) · [Generator](construction/grouped.py) · [Input sources](SOURCES.md#grouped-products)
+[36 upper bounds](HISTORY.md#grouped-products-and-three-sums) · [Block lengths and counts](catalogue/grouped.csv) · [Plan](construction/grouped_plan.json) · [Generator](construction/grouped.py) · [Input sources](SOURCES.md#grouped-products)
 
 For ⟨8,13,18⟩, divide 18 into (6,6,6) and 13 into (3,3,4,3). With the 75-product scheme for ⟨3,4,8⟩ as the outer algorithm, the resulting cost is **1158 products**. Only 12 of the 30 groups need all four local columns.
 

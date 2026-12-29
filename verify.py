@@ -3,7 +3,8 @@
     python3 verify.py                       # all published coefficients
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
     python3 verify.py --mmc                 # current MMC JSON, including .gz
-    python3 verify.py --blocks              # the 434 new or revised schemes
+    python3 verify.py --blocks              # the 434 block release schemes
+    python3 verify.py --two-factor          # 184 products, its source and four consequences
     python3 verify.py --nodes              # 4x5x25, its five sums and 4x6x36
     python3 verify.py --block-sums         # four sums with first dimension 3
     python3 verify.py --grouped           # 33 grouped products and three sums
@@ -13,7 +14,7 @@
     python3 verify.py --cyclic              # all cyclic schemes, restrictions and sums
     python3 verify.py --restrictions        # 16 structured restrictions and one sum
     python3 verify.py --large               # seven cyclic schemes with n > 32
-    python3 verify.py --seeds               # also check the 66 auxiliary schemes
+    python3 verify.py --seeds               # also check the 67 auxiliary schemes
     python3 verify.py schemes/4x4x6_72.txt  # one or more named files
 
 This program imports no code from the construction and reads no metadata
@@ -281,9 +282,17 @@ SEEDS = {
     (3, 4, 7, 63): 2, (3, 7, 9, 141): 1, (3, 8, 14, 250): 64,
     (2, 9, 11, 147): 1, (2, 9, 16, 213): 3,
 }
-# Two additional encodings have the same dimensions and product counts as
-# existing seeds but different coefficients and denominators.
+# The file name distinguishes variants with identical dimensions and counts.
+TWO_FACTOR = {
+    (4, 4, 16, 184): 132,
+    (4, 4, 25, 288): 1320,
+    (4, 4, 26, 299): 132,
+    (4, 4, 32, 368): 132,
+    (8, 8, 32, 1288): 132,
+}
+TWO_FACTOR_INPUT = "scheme_4x4x16_rank184.txt"
 SEED_VARIANTS = {
+    TWO_FACTOR_INPUT: ((4, 4, 16, 184), 266112),
     "3x4x8_75_ZT.txt": ((3, 4, 8, 75), 1),
     "3x4x8_73_Lille.txt": ((3, 4, 8, 73), 784485),
 }
@@ -790,10 +799,11 @@ TERNARY = TERNARY.union({
     (20, 27, 31, 9078),
     (20, 30, 31, 10020),
 })
-DENOMINATORS.update(BLOCKS)
-_REPLACED = {s[:3] for s in BLOCKS}
+COMPRESSED = {**BLOCKS, **TWO_FACTOR}
+DENOMINATORS.update(COMPRESSED)
+_REPLACED = {s[:3] for s in COMPRESSED}
 HISTORY = tuple(s for s in ORIGINAL if s[:3] in _REPLACED)
-BOUNDS = tuple(sorted([s for s in ORIGINAL if s not in HISTORY] + list(BLOCKS)))
+BOUNDS = tuple(sorted([s for s in ORIGINAL if s not in HISTORY] + list(COMPRESSED)))
 
 
 def open_ascii(path):
@@ -821,6 +831,14 @@ def coefficient(token):
 def text_rows(path, a, b, c):
     with open_ascii(path) as f:
         for index, line in enumerate(f, 1):
+            if path.name == TWO_FACTOR_INPUT:
+                if line.startswith("#"):
+                    continue
+                groups = [part.split() for part in line.split("|")]
+                if [len(g) for g in groups] != [a, b, c]:
+                    raise ValueError(f"line {index}: expected three factors of sizes {a}, {b}, {c}")
+                yield tuple(groups)
+                continue
             fields = line.split()
             if len(fields) != a + b + c:
                 raise ValueError(f"line {index}: expected {a+b+c} values, got {len(fields)}")
@@ -1069,17 +1087,17 @@ def exact(terms,scales,m,k,n,column_major):
 
 
 def filename(m, k, n, r):
-    return f"{m}x{k}x{n}_{r}.txt" + (".gz" if (m,k,n,r) in BLOCKS else "")
+    return f"{m}x{k}x{n}_{r}.txt" + (".gz" if (m,k,n,r) in COMPRESSED else "")
 
 
 def mmc_filename(m, k, n, r):
     spec = m, k, n, r
     cls = "ZT" if spec in TERNARY else "Z" if DENOMINATORS[spec] == 1 else "Q"
-    return f"{m}x{k}x{n}_m{r}_{cls}.json" + (".gz" if spec in BLOCKS else "")
+    return f"{m}x{k}x{n}_m{r}_{cls}.json" + (".gz" if spec in COMPRESSED else "")
 
 
 def maple_filename(m, k, n, r):
-    return f"{m}x{k}x{n}_rank{r}_tensor.mpl" + (".gz" if (m,k,n,r) in BLOCKS else "")
+    return f"{m}x{k}x{n}_rank{r}_tensor.mpl" + (".gz" if (m,k,n,r) in COMPRESSED else "")
 
 
 def check_file(task):
@@ -1100,6 +1118,8 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--blocks", dest="group", action="store_const", const=BLOCKS,
                        help="all new and revised block schemes")
+    group.add_argument("--two-factor", dest="group", action="store_const", const=TWO_FACTOR,
+                       help="check the original 184 terms and all five two-factor outputs")
     group.add_argument("--history", dest="group", action="store_const", const=HISTORY,
                        help="check the predecessor files retained for reproducibility")
     group.add_argument("--nodes", dest="group", action="store_const", const=NODES,
@@ -1135,12 +1155,14 @@ def main():
             known[name] = spec
             files.append(ROOT / folder / name)
     files = args.files or files
-    for spec in BLOCKS:
+    for spec in COMPRESSED:
         # Files exported without compression can also be checked by name.
         for formatter in (filename, mmc_filename, maple_filename):
             known[formatter(*spec).removesuffix(".gz")] = spec
     known.update({filename(*s): s for s in SEEDS})
     known.update({name: spec for name, (spec, _) in SEED_VARIANTS.items()})
+    if args.group is TWO_FACTOR:
+        files.append(ROOT / "construction" / "seeds" / TWO_FACTOR_INPUT)
     if args.seeds:
         seed_dir = ROOT / "construction" / "seeds"
         files += [seed_dir / filename(*s) for s in SEEDS]
