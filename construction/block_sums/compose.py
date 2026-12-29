@@ -49,7 +49,17 @@ def read_leaf(fmt, record):
         out = []
         for h, width in zip('uvw', (k, n, m)):
             if h in doc:
-                entries = enumerate(doc[h][j])
+                row = doc[h][j]
+                if row and isinstance(row[0], dict):
+                    # Some inputs use explicit index/value pairs inside each row.
+                    indices = [item['index'] for item in row]
+                    size = {'u':m*k, 'v':k*n, 'w':m*n}[h]
+                    if len(set(indices)) != len(indices) or any(
+                            type(i) is not int or not 0 <= i < size for i in indices):
+                        raise ValueError(f'Invalid sparse index in {fmt}')
+                    entries = ((item['index'], item['value']) for item in row)
+                else:
+                    entries = enumerate(row)
             else:
                 row = doc[h+'_sparse'][str(j)]
                 entries = zip(row['i'], row['c'], strict=True)

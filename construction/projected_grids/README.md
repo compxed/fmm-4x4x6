@@ -1,6 +1,8 @@
 # Sharing products on two and three axes
 
-[43 results](results.csv) · [Latin cube coefficients](../../catalogue/by_method.md#latin-cube) · [Projected grid coefficients](../../catalogue/by_method.md#projected-grids) · [Inputs](sources.csv) · [Verification](#reproduction)
+[43 results](results.csv) · [Latin cube coefficients](https://github.com/compxed/fmm-4x4x6/blob/9d60757dd4a55c0b4b15505dc378fc6de74e6bf5/catalogue/by_method.md#latin-cube) · [Projected grid coefficients](../../catalogue/by_method.md#projected-grids) · [Inputs](sources.csv) · [Verification](#reproduction)
+
+The [grid quotients and restrictions](../quotients/README.md) subsequently improved 15 of these entries. The counts and commands below reproduce the earlier release.
 
 These constructions lower 26 product counts from the [589-format release](https://github.com/compxed/fmm-4x4x6/tree/766d6f2a2ea765d284d0eaa424226e7ffe74d35b) and add 17 formats. Four starting schemes give 462 products for ⟨3,8,27⟩, 182 for ⟨4,4,16⟩, 350 for ⟨4,5,25⟩ and 592 for ⟨4,6,36⟩. The counts measure ordered bilinear products. They exclude additions and scalar multiplications.
 

@@ -1,0 +1,3 @@
+Subcubes per cube 216 histogram [(0, 648), (8, 1620), (24, 36)]
+Maximal count 24 attained by precisely the 36 XOR relabellings
+Both selected subcubes 1 unique XOR True

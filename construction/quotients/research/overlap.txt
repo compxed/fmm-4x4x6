@@ -1,0 +1,12 @@
+3x8x21 U-W ranks 336 344 cross 160 rectangle 8 joint 168 intersection 0
+3x8x22 U-W ranks 336 352 cross 160 rectangle 16 joint 176 intersection 0
+3x8x23 U-W ranks 336 360 cross 160 rectangle 24 joint 184 intersection 0
+4x5x22 U-W ranks 300 304 cross 84 rectangle 4 joint 88 intersection 0
+4x5x23 U-W ranks 300 308 cross 84 rectangle 8 joint 92 intersection 0
+4x6x30 U-W ranks 504 505 cross 119 rectangle 1 joint 120 intersection 0
+4x6x31 U-W ranks 504 509 cross 119 rectangle 5 joint 124 intersection 0
+4x6x32 U-W ranks 504 513 cross 119 rectangle 9 joint 128 intersection 0
+4x7x41 U-W ranks 784 788 cross 160 rectangle 4 joint 164 intersection 0
+4x7x42 U-W ranks 784 792 cross 160 rectangle 8 joint 168 intersection 0
+4x7x43 U-W ranks 784 796 cross 160 rectangle 12 joint 172 intersection 0
+4x7x44 U-W ranks 784 800 cross 160 rectangle 16 joint 176 intersection 0

@@ -1,0 +1,19 @@
+NumPy 2.3.5
+0 3 (False, 1, 32768, np.int64(33))
+4 7 (False, 1, 262144, np.int64(34))
+0 1 (True, 3, 1572864, np.int64(28))
+3 7 (False, 1, 131072, np.int64(34))
+7 23 (False, 1, 8192, np.int64(49))
+15 23 (True, 3, 98304, np.int64(33))
+5 23 (False, 1, 4096, np.int64(35))
+1 3 (False, 1, 33554432, np.int64(33))
+6 7 (False, 1, 8192, np.int64(33))
+10 22 (True, 3, 1572864, np.int64(40))
+0 4 (True, 27, 884736, np.int64(30))
+Exact 56 by 56 determinant 4096 same witness True
+found 6 (False, 1, 64, 17)
+Columns 21 same witness True
+found 5 (False, 1, 8192, 32)
+Columns 22 same witness True
+found 4 (False, 1, 32768, 38)
+Columns 23 same witness True

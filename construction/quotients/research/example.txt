@@ -1,0 +1,2 @@
+4x4x16 grid 55 rectangle 8 independent additions 6 intersection 2
+Pair overlap 8 direct matches 8
