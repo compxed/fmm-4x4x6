@@ -18,13 +18,13 @@ The patches update rank bounds and exponents in the [16 December 2026 digest](ht
 
 The digest and the [Lille website](https://fmm.univ-lille.fr/) differed in [five of these formats](../SOURCES.md#comparison-snapshots) on 29 December 2026. Below, the reference column uses the digest. The main README uses the website. Each proposed value improves both. The exponent is `3 log(r) / log(mkn)`, rounded to six decimal places, for product count r and dimensions m, k, n.
 
-For the December 29 grids use [nodes.patch](nodes.patch) on its own. The historical patches include three formats with [stronger subsequent bounds by Perminov](https://github.com/dronperminov/FastMatrixMultiplication/blob/bb85115ce90fbe1c11597a5a035ff69c70957aab/CHANGELOG.md), namely ⟨5,6,13⟩, ⟨6,7,15⟩ and ⟨7,7,15⟩.
+For the 29 December grids use [nodes.patch](nodes.patch) on its own. Struck-through counts and their exponents describe the historical patches. The lower count in each marked row links to the stronger scheme from [Perminov’s 29 December update](https://github.com/dronperminov/FastMatrixMultiplication/blob/bb85115ce90fbe1c11597a5a035ff69c70957aab/CHANGELOG.md).
 
 ## Coefficients and digest values
 
 Each Maple file contains U, V and the transpose of W in each triad, followed by a check expression. The independent Python verifier parses them as data and checks the exact coefficient identities without installing Maple.
 
-| Format and Maple file | Digest | Proposed | Exponent |
+| Format and Maple file | Digest | In patch | Patch exponent |
 |---|---:|---:|---:|
 | [⟨3,4,9⟩](maple/3x4x9_rank82_tensor.mpl) | 83 | **82** | 2.823534 |
 | [⟨3,4,10⟩](maple/3x4x10_rank90_tensor.mpl) | 92 | **90** | 2.819729 |
@@ -62,7 +62,7 @@ Each Maple file contains U, V and the transpose of W in each triad, followed by 
 | [⟨4,9,23⟩](maple/4x9x23_rank562_tensor.mpl) | 575 | **562** | 2.826978 |
 | [⟨4,10,21⟩](maple/4x10x21_rank573_tensor.mpl) | 579 | **573** | 2.829574 |
 | [⟨4,14,30⟩](maple/4x14x30_rank1095_tensor.mpl) | 1114 | **1095** | 2.827091 |
-| [⟨5,6,13⟩](maple/5x6x13_rank274_tensor.mpl) | 278 | **274** | 2.822489 |
+| [⟨5,6,13⟩](maple/5x6x13_rank274_tensor.mpl)<br>**Superseded**<br>[**270** by Perminov](https://github.com/dronperminov/FastMatrixMultiplication/blob/bb85115ce90fbe1c11597a5a035ff69c70957aab/schemes/results/ZT/5x6x13_m270_ZT.json) | 278 | ~~274~~ | 2.822489 |
 | [⟨5,10,23⟩](maple/5x10x23_rank763_tensor.mpl) | 787 | **763** | 2.825360 |
 | [⟨5,11,23⟩](maple/5x11x23_rank837_tensor.mpl) | 864 | **837** | 2.826538 |
 | [⟨5,11,24⟩](maple/5x11x24_rank840_tensor.mpl) | 891 | **840** | 2.811290 |
@@ -70,11 +70,11 @@ Each Maple file contains U, V and the transpose of W in each triad, followed by 
 | [⟨5,13,26⟩](maple/5x13x26_rank1122_tensor.mpl) | 1134 | **1122** | 2.834665 |
 | [⟨6,6,6⟩](maple/6x6x6_rank151_tensor.mpl) | 153 | **151** | 2.800197 |
 | [⟨6,6,14⟩](maple/6x6x14_rank329_tensor.mpl) | 336 | **329** | 2.794369 |
-| [⟨6,7,15⟩](maple/6x7x15_rank425_tensor.mpl) | 430 | **425** | 2.816794 |
+| [⟨6,7,15⟩](maple/6x7x15_rank425_tensor.mpl)<br>**Superseded**<br>[**420** by Perminov](https://github.com/dronperminov/FastMatrixMultiplication/blob/bb85115ce90fbe1c11597a5a035ff69c70957aab/schemes/results/ZT/6x7x15_m420_ZT.json) | 430 | ~~425~~ | 2.816794 |
 | [⟨6,10,10⟩](maple/6x10x10_rank395_tensor.mpl) | 406 | **395** | 2.803948 |
 | [⟨6,13,28⟩](maple/6x13x28_rank1344_tensor.mpl) | 1379 | **1344** | 2.810568 |
 | [⟨6,15,15⟩](maple/6x15x15_rank855_tensor.mpl) | 859 | **855** | 2.809892 |
-| [⟨7,7,15⟩](maple/7x7x15_rank493_tensor.mpl) | 507 | **493** | 2.818469 |
+| [⟨7,7,15⟩](maple/7x7x15_rank493_tensor.mpl)<br>**Superseded**<br>[**483** by Perminov](https://github.com/dronperminov/FastMatrixMultiplication/blob/bb85115ce90fbe1c11597a5a035ff69c70957aab/schemes/results/ZT/7x7x15_m483_ZT.json) | 507 | ~~493~~ | 2.818469 |
 | [⟨7,7,16⟩](maple/7x7x16_rank496_tensor.mpl) | 537 | **496** | 2.793905 |
 | [⟨7,8,17⟩](maple/7x8x17_rank622_tensor.mpl) | 635 | **622** | 2.813828 |
 | [⟨7,14,31⟩](maple/7x14x31_rank1881_tensor.mpl) | 1958 | **1881** | 2.820651 |
