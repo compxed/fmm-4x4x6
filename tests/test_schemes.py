@@ -1,6 +1,7 @@
 """Regression tests. Run with python3 -m unittest discover -s tests."""
 from fractions import Fraction
 from math import lcm
+import csv
 import hashlib
 import os
 import json
@@ -53,7 +54,7 @@ class VerifierTests(unittest.TestCase):
             for spec in verify.BOUNDS:
                 file = verify.ROOT / "schemes" / name(*spec)
                 total += verify.check(file, *spec, kernel=KERNEL)
-            self.assertEqual(total, 1977383211)
+            self.assertEqual(total, 2614241915)
 
 
 class MMCTests(unittest.TestCase):
@@ -65,8 +66,9 @@ class MMCTests(unittest.TestCase):
         self.assertTrue(index["citation"] and index["licence"])
         specs = [(*s["format"], s["rank"]) for s in index["schemes"]]
         self.assertCountEqual(specs, verify.BOUNDS)
-        self.assertEqual(len(set(s[:3] for s in specs)), 154)
+        self.assertEqual(len(set(s[:3] for s in specs)), 190)
         self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 48)
+        self.assertEqual(sum(e["class"] == "Z" for e in index["schemes"]), 7)
         for folder, ext, name in (("schemes", "*.json", verify.mmc_filename),
                                   ("schemes", "*.txt", verify.filename),
                                   ("catalogue/maple", "*.mpl", verify.maple_filename)):
@@ -74,7 +76,15 @@ class MMCTests(unittest.TestCase):
             self.assertEqual(actual, {name(*s) for s in specs})
         for entry, spec in zip(index["schemes"], specs):
             m, k, n, rank = spec
-            self.assertEqual(entry["class"], "ZT" if spec in verify.TERNARY else "Q")
+            cls = "ZT" if spec in verify.TERNARY else "Z" if verify.DENOMINATORS[spec] == 1 else "Q"
+            self.assertEqual(entry["class"], cls)
+            if spec in verify.GROUPED:
+                sizes = entry["blocks_per_axis"]
+                self.assertEqual(list(map(sum, sizes)), entry["format"])
+                if "outer_scheme" in entry:
+                    outer = ",".join(str(len(axis)) for axis in sizes)
+                    self.assertEqual(entry["outer_scheme"], f"<{outer}>:75")
+                self.assertTrue(entry["built_from"])
             self.assertRegex(entry["contribution"]["published"], r"^\d{4}-\d{2}-\d{2}$")
             self.assertRegex(entry["contribution"]["evidence"], r"/blob/[a-f0-9]{40}/schemes/")
             self.assertEqual(entry["path"], "schemes/" + verify.mmc_filename(*spec))
@@ -90,6 +100,8 @@ class MMCTests(unittest.TestCase):
                 values = u + v + output
                 if spec in verify.TERNARY:
                     self.assertTrue(all(x in (-1, 0, 1) for x in values))
+                if entry["class"] == "Z":
+                    self.assertTrue(all(type(x) is int for x in values))
                 self.assertEqual(list(map(str, values)), line.split())
 
     def setUp(self):
@@ -144,7 +156,7 @@ class EncodingTests(unittest.TestCase):
                 for factors, values in zip(lines, rows, strict=True):
                     for factor, row in zip(factors, values, strict=True):
                         self.assertEqual(factor, list(map(str, row)))
-        self.assertEqual(total, 1977383211)
+        self.assertEqual(total, 2614241915)
 
     def test_node_grids(self):
         self.assertEqual(len(verify.NODES), 7)
@@ -238,6 +250,64 @@ class EncodingTests(unittest.TestCase):
             else:
                 self.assertEqual(op, "restrict")
                 self.assertEqual(counts, [rank])
+
+    def test_grouped_plan(self):
+        plan = json.loads((verify.ROOT / "construction" / "grouped_plan.json").read_bytes())
+        expected = {f"{m}x{k}x{n}": rank for m, k, n, rank in verify.GROUPED}
+        self.assertEqual(len(expected), 36)
+        self.assertEqual(sum((m*k*n)**2 for m, k, n, _ in verify.GROUPED), 636858704)
+        self.assertEqual(len(plan["blocks"]), 33)
+        self.assertEqual(plan["inputs"]["3x4x8"], 73)
+        self.assertEqual(plan["outer"], "3x4x8_75_ZT.txt")
+        seen = {}
+        for name, spec in plan["blocks"].items():
+            rows, cols = spec["rows"], spec["cols"]
+            self.assertEqual((len(rows), len(cols)), (3, 4))
+            self.assertGreater(min(rows+cols), 0)
+            dims = sorted([sum(rows), 8, sum(cols)])
+            self.assertEqual(name, "x".join(map(str, dims)))
+            seen[name] = spec["rank"]
+            if "append" in spec:
+                extra = spec["append"]
+                other = sorted([extra["width"], *dims[1:]])
+                cost = plan["inputs"]["x".join(map(str, other))]
+                self.assertEqual(extra["rank"], spec["rank"]+cost)
+                target = dims[1:] + [8+extra["width"]]
+                self.assertEqual(extra["format"], "x".join(map(str, target)))
+                seen[extra["format"]] = extra["rank"]
+        self.assertEqual(seen, expected)
+        with (verify.ROOT / "catalogue" / "grouped.csv").open() as fp:
+            rows = list(csv.DictReader(fp))
+        self.assertEqual({r["format"]: int(r["products"]) for r in rows}, expected)
+        self.assertEqual(sum(int(r["saving"]) for r in rows), 270)
+        for row in rows:
+            self.assertEqual(int(row["before"]) - int(row["products"]), int(row["saving"]))
+            self.assertLess(int(row["products"]), min(int(row["Lille"]), int(row["MMC_Q"])))
+
+    def test_grouped_variants(self):
+        root = verify.ROOT / "construction" / "seeds"
+        for name, (spec, _) in verify.SEED_VARIANTS.items():
+            self.assertEqual(verify.check(root / name, *spec), 9216)
+        with TemporaryDirectory() as folder:
+            # Swapping two 73-product variants preserves the dimensions and rank.
+            path = Path(folder) / "3x4x8_73_Lille.txt"
+            path.write_bytes((root / "3x4x8_73.txt").read_bytes())
+            with self.assertRaisesRegex(ValueError, "common denominator"):
+                verify.check(path, 3, 4, 8, 73)
+
+    def test_grouped_corruption(self):
+        spec = (8, 14, 24, 1645)
+        name = verify.mmc_filename(*spec)
+        self.assertTrue(name.endswith("_Z.json"))
+        obj = json.loads((verify.ROOT / "schemes" / name).read_bytes())
+        i = next(i for i, value in enumerate(obj["u"][0]) if value)
+        obj["u"][0][i] *= -1
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / name
+            path.write_text(json.dumps(obj))
+            for kernel in {None, KERNEL}:
+                with self.assertRaisesRegex(ValueError, "Brent residual"):
+                    verify.check(path, *spec, kernel=kernel)
 
     def test_shortened_blocks(self):
         plan = json.loads((verify.ROOT / "construction" / "shortened_plan.json").read_bytes())
@@ -392,7 +462,8 @@ def linear(weights, blocks):
 
 class BlockTest(unittest.TestCase):
     def test_noncommuting_entries(self):
-        for spec in [(4, 5, 25, 360), (4, 6, 36, 614), (4, 5, 27, 392),
+        for spec in [(8, 9, 22, 989), (8, 14, 24, 1645),
+                     (4, 5, 25, 360), (4, 6, 36, 614), (4, 5, 27, 392),
                      (3, 4, 9, 80), (4, 4, 6, 72), (6, 6, 6, 151), (3, 6, 20, 265),
                      (3, 7, 16, 240), (7, 7, 15, 493), (3, 7, 26, 397),
                      (3, 6, 56, 728), (3, 8, 17, 298), (3, 8, 31, 548), (7, 9, 27, 1098)]:

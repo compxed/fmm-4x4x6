@@ -1,20 +1,71 @@
-# Exact matrix multiplication schemes for 154 formats
+# Exact matrix multiplication schemes for 190 formats
 
-This repository gives complete coefficients and an [independent verifier](verify.py) for 154 bilinear matrix multiplication schemes. Each scheme preserves the order of the two inputs, so it also works on matrix blocks. The format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Counts include products of input forms and exclude additions and scalar multiplications by constants.
+This repository gives complete coefficients and an [independent verifier](verify.py) for 190 bilinear matrix multiplication schemes. Each scheme preserves the order of the two inputs, so it also works on matrix blocks. The format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Counts include products of input forms and exclude additions and scalar multiplications by constants.
 
 [MMC index](matmulcatalog-index.json) · [JSON and text files](schemes/) · [Maple tensors and Lille patches](catalogue/) · [Verification](#verification) · [Sources](SOURCES.md)
 
-**29 December 2026.** The latest update adds **18 formats** and lowers **three earlier bounds**. Each of the 21 schemes has full TXT, MMC JSON and Maple coefficients. The [construction](SHORTENED.md) uses dual bases to identify blocks that can be multiplied at a smaller size. For ⟨9,24,26⟩ six of the 80 blocks cost 30 products each instead of 40, bringing the total to **3140**.
+**29 December 2026.** This update adds [36 formats](#grouped-products-and-three-sums). The largest decreases are 20 products each for ⟨8,13,17⟩ (1142 to **1122**) and ⟨8,13,18⟩ (1178 to **1158**). Seven of the 36 schemes have integer coefficients. All 36 are exact over ℚ.
 
-[Three revisions](#three-revised-bounds) · [18 additions](#eighteen-additional-formats) · [21 results as CSV](catalogue/shortened.csv) · [Construction plan](construction/shortened_plan.json) · [Lille patch](catalogue/shortened.patch)
+[36 results as CSV](catalogue/grouped.csv) · [Construction](GROUPED.md) · [Block lengths](construction/grouped_plan.json) · [Lille patch](catalogue/grouped.patch) · [Verify the new files](GROUPED.md#verification)
 
 The Lille and MMC columns use the [Lille website](https://fmm.univ-lille.fr/) read on 29 December 2026 and [MMC](https://github.com/solven-eu/matmulcatalog/tree/89514bcbd31d706e2e5df185ba8dbf8b131cb302/docs/catalog) filtered to verified exact noncommutative schemes over ℚ. These values are upper bounds. The comparisons do not establish priority or optimality. See [the precise selection and dates](SOURCES.md#comparison-snapshots).
 
 Struck-through counts mark superseded schemes. The lower counts link to the [three improved schemes in FastMatrixMultiplication](https://github.com/dronperminov/FastMatrixMultiplication/commit/91f7a3312282ef0bb24837ebad02420166f21bb6). The JSON, TXT and Maple links in the last column point to our original coefficients.
 
+## Grouped products and three sums
+
+The [75-product scheme for ⟨3,4,8⟩](construction/seeds/3x4x8_75_ZT.txt) gives 15 pairs and 15 triples of proportional factors. Each group multiplies two smaller matrices sized to its active rows and columns. For ⟨8,16,23⟩, eleven groups use the [73-product scheme](construction/seeds/3x4x8_73.txt) inside the 75-product construction.
+
+The first 33 rows use this grouping directly. The last three append another product along the dimension of length eight. **Before** is the lowest count in the [comparison](SOURCES.md#grouped-products) after taking sums, tensor products and restrictions through dimension 32. The [CSV](catalogue/grouped.csv) gives the arithmetic and denominator for each row. Here Z marks integer coefficients and Q marks schemes with fractions.
+
+| Format | Lille | MMC | Before | Here | Saved | Class | Coefficients |
+|---|---:|---:|---:|---:|---:|:---:|---|
+| ⟨8,9,22⟩ | 1005 | 994 | 994 | **989** | 5 | Q | [JSON](schemes/8x9x22_m989_Q.json) · [TXT](schemes/8x9x22_989.txt) · [Maple](catalogue/maple/8x9x22_rank989_tensor.mpl) |
+| ⟨8,9,23⟩ | 1052 | 1029 | 1029 | **1020** | 9 | Q | [JSON](schemes/8x9x23_m1020_Q.json) · [TXT](schemes/8x9x23_1020.txt) · [Maple](catalogue/maple/8x9x23_rank1020_tensor.mpl) |
+| ⟨8,9,25⟩ | 1134 | 1134 | 1122 | **1110** | 12 | Q | [JSON](schemes/8x9x25_m1110_Q.json) · [TXT](schemes/8x9x25_1110.txt) · [Maple](catalogue/maple/8x9x25_rank1110_tensor.mpl) |
+| ⟨8,10,23⟩ | 1176 | 1168 | 1168 | **1163** | 5 | Q | [JSON](schemes/8x10x23_m1163_Q.json) · [TXT](schemes/8x10x23_1163.txt) · [Maple](catalogue/maple/8x10x23_rank1163_tensor.mpl) |
+| ⟨8,13,17⟩ | 1143 | 1142 | 1142 | **1122** | 20 | Q | [JSON](schemes/8x13x17_m1122_Q.json) · [TXT](schemes/8x13x17_1122.txt) · [Maple](catalogue/maple/8x13x17_rank1122_tensor.mpl) |
+| ⟨8,13,18⟩ | 1195 | 1178 | 1178 | **1158** | 20 | Q | [JSON](schemes/8x13x18_m1158_Q.json) · [TXT](schemes/8x13x18_1158.txt) · [Maple](catalogue/maple/8x13x18_rank1158_tensor.mpl) |
+| ⟨8,13,19⟩ | 1273 | 1269 | 1269 | **1251** | 18 | Q | [JSON](schemes/8x13x19_m1251_Q.json) · [TXT](schemes/8x13x19_1251.txt) · [Maple](catalogue/maple/8x13x19_rank1251_tensor.mpl) |
+| ⟨8,13,20⟩ | 1330 | 1316 | 1316 | **1307** | 9 | Q | [JSON](schemes/8x13x20_m1307_Q.json) · [TXT](schemes/8x13x20_1307.txt) · [Maple](catalogue/maple/8x13x20_rank1307_tensor.mpl) |
+| ⟨8,14,18⟩ | 1274 | 1258 | 1258 | **1254** | 4 | Q | [JSON](schemes/8x14x18_m1254_Q.json) · [TXT](schemes/8x14x18_1254.txt) · [Maple](catalogue/maple/8x14x18_rank1254_tensor.mpl) |
+| ⟨8,14,23⟩ | 1626 | 1610 | 1610 | **1603** | 7 | Q | [JSON](schemes/8x14x23_m1603_Q.json) · [TXT](schemes/8x14x23_1603.txt) · [Maple](catalogue/maple/8x14x23_rank1603_tensor.mpl) |
+| ⟨8,14,24⟩ | 1678 | 1653 | 1653 | **1645** | 8 | Z | [JSON](schemes/8x14x24_m1645_Z.json) · [TXT](schemes/8x14x24_1645.txt) · [Maple](catalogue/maple/8x14x24_rank1645_tensor.mpl) |
+| ⟨8,14,28⟩ | 1946 | 1920 | 1920 | **1916** | 4 | Q | [JSON](schemes/8x14x28_m1916_Q.json) · [TXT](schemes/8x14x28_1916.txt) · [Maple](catalogue/maple/8x14x28_rank1916_tensor.mpl) |
+| ⟨8,15,17⟩ | 1294 | 1284 | 1284 | **1275** | 9 | Q | [JSON](schemes/8x15x17_m1275_Q.json) · [TXT](schemes/8x15x17_1275.txt) · [Maple](catalogue/maple/8x15x17_rank1275_tensor.mpl) |
+| ⟨8,15,19⟩ | 1434 | 1427 | 1427 | **1422** | 5 | Q | [JSON](schemes/8x15x19_m1422_Q.json) · [TXT](schemes/8x15x19_1422.txt) · [Maple](catalogue/maple/8x15x19_rank1422_tensor.mpl) |
+| ⟨8,15,22⟩ | 1644 | 1623 | 1623 | **1622** | 1 | Z | [JSON](schemes/8x15x22_m1622_Z.json) · [TXT](schemes/8x15x22_1622.txt) · [Maple](catalogue/maple/8x15x22_rank1622_tensor.mpl) |
+| ⟨8,15,23⟩ | 1713 | 1686 | 1686 | **1683** | 3 | Z | [JSON](schemes/8x15x23_m1683_Z.json) · [TXT](schemes/8x15x23_1683.txt) · [Maple](catalogue/maple/8x15x23_rank1683_tensor.mpl) |
+| ⟨8,15,25⟩ | 1846 | 1818 | 1818 | **1815** | 3 | Z | [JSON](schemes/8x15x25_m1815_Z.json) · [TXT](schemes/8x15x25_1815.txt) · [Maple](catalogue/maple/8x15x25_rank1815_tensor.mpl) |
+| ⟨8,16,17⟩ | 1358 | 1352 | 1352 | **1346** | 6 | Q | [JSON](schemes/8x16x17_m1346_Q.json) · [TXT](schemes/8x16x17_1346.txt) · [Maple](catalogue/maple/8x16x17_rank1346_tensor.mpl) |
+| ⟨8,16,23⟩ | 1823 | 1803 | 1803 | **1802** | 1 | Q | [JSON](schemes/8x16x23_m1802_Q.json) · [TXT](schemes/8x16x23_1802.txt) · [Maple](catalogue/maple/8x16x23_rank1802_tensor.mpl) |
+| ⟨8,16,27⟩ | 2072 | 2072 | 2072 | **2070** | 2 | Q | [JSON](schemes/8x16x27_m2070_Q.json) · [TXT](schemes/8x16x27_2070.txt) · [Maple](catalogue/maple/8x16x27_rank2070_tensor.mpl) |
+| ⟨8,17,20⟩ | 1672 | 1666 | 1666 | **1664** | 2 | Z | [JSON](schemes/8x17x20_m1664_Z.json) · [TXT](schemes/8x17x20_1664.txt) · [Maple](catalogue/maple/8x17x20_rank1664_tensor.mpl) |
+| ⟨8,17,21⟩ | 1769 | 1757 | 1757 | **1740** | 17 | Q | [JSON](schemes/8x17x21_m1740_Q.json) · [TXT](schemes/8x17x21_1740.txt) · [Maple](catalogue/maple/8x17x21_rank1740_tensor.mpl) |
+| ⟨8,17,23⟩ | 1946 | 1923 | 1923 | **1915** | 8 | Q | [JSON](schemes/8x17x23_m1915_Q.json) · [TXT](schemes/8x17x23_1915.txt) · [Maple](catalogue/maple/8x17x23_rank1915_tensor.mpl) |
+| ⟨8,17,27⟩ | 2277 | 2241 | 2241 | **2226** | 15 | Q | [JSON](schemes/8x17x27_m2226_Q.json) · [TXT](schemes/8x17x27_2226.txt) · [Maple](catalogue/maple/8x17x27_rank2226_tensor.mpl) |
+| ⟨8,17,28⟩ | 2345 | 2311 | 2311 | **2295** | 16 | Q | [JSON](schemes/8x17x28_m2295_Q.json) · [TXT](schemes/8x17x28_2295.txt) · [Maple](catalogue/maple/8x17x28_rank2295_tensor.mpl) |
+| ⟨8,18,22⟩ | 1925 | 1924 | 1914 | **1911** | 3 | Q | [JSON](schemes/8x18x22_m1911_Q.json) · [TXT](schemes/8x18x22_1911.txt) · [Maple](catalogue/maple/8x18x22_rank1911_tensor.mpl) |
+| ⟨8,19,20⟩ | 1870 | 1850 | 1848 | **1847** | 1 | Z | [JSON](schemes/8x19x20_m1847_Z.json) · [TXT](schemes/8x19x20_1847.txt) · [Maple](catalogue/maple/8x19x20_rank1847_tensor.mpl) |
+| ⟨8,19,32⟩ | 2958 | 2916 | 2916 | **2915** | 1 | Q | [JSON](schemes/8x19x32_m2915_Q.json) · [TXT](schemes/8x19x32_2915.txt) · [Maple](catalogue/maple/8x19x32_rank2915_tensor.mpl) |
+| ⟨8,21,21⟩ | 2156 | 2142 | 2142 | **2130** | 12 | Q | [JSON](schemes/8x21x21_m2130_Q.json) · [TXT](schemes/8x21x21_2130.txt) · [Maple](catalogue/maple/8x21x21_rank2130_tensor.mpl) |
+| ⟨8,21,28⟩ | 2823 | 2793 | 2793 | **2790** | 3 | Z | [JSON](schemes/8x21x28_m2790_Z.json) · [TXT](schemes/8x21x28_2790.txt) · [Maple](catalogue/maple/8x21x28_rank2790_tensor.mpl) |
+| ⟨8,21,32⟩ | 3210 | 3179 | 3179 | **3165** | 14 | Q | [JSON](schemes/8x21x32_m3165_Q.json) · [TXT](schemes/8x21x32_3165.txt) · [Maple](catalogue/maple/8x21x32_rank3165_tensor.mpl) |
+| ⟨8,24,27⟩ | 3074 | 3057 | 3057 | **3045** | 12 | Q | [JSON](schemes/8x24x27_m3045_Q.json) · [TXT](schemes/8x24x27_3045.txt) · [Maple](catalogue/maple/8x24x27_rank3045_tensor.mpl) |
+| ⟨8,25,27⟩ | 3204 | 3204 | 3204 | **3201** | 3 | Q | [JSON](schemes/8x25x27_m3201_Q.json) · [TXT](schemes/8x25x27_3201.txt) · [Maple](catalogue/maple/8x25x27_rank3201_tensor.mpl) |
+| ⟨16,17,24⟩ | 3750 | 3752 | 3737 | **3731** | 6 | Q | [JSON](schemes/16x17x24_m3731_Q.json) · [TXT](schemes/16x17x24_3731.txt) · [Maple](catalogue/maple/16x17x24_rank3731_tensor.mpl) |
+| ⟨19,20,28⟩ | 5834 | 5855 | 5762 | **5761** | 1 | Q | [JSON](schemes/19x20x28_m5761_Q.json) · [TXT](schemes/19x20x28_5761.txt) · [Maple](catalogue/maple/19x20x28_rank5761_tensor.mpl) |
+| ⟨21,21,28⟩ | 6685 | 6685 | 6597 | **6592** | 5 | Q | [JSON](schemes/21x21x28_m6592_Q.json) · [TXT](schemes/21x21x28_6592.txt) · [Maple](catalogue/maple/21x21x28_rank6592_tensor.mpl) |
+
+For ⟨8,24,27⟩ the [3027-product entry](https://github.com/solven-eu/matmulcatalog_schemes/blob/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/known/section27/8x24x27-r3027-metaflip_2026-1563230.json) is specific to the field with two elements. The comparison over ℚ is 3057 to **3045**.
+
 ## Three revised bounds
 
-The [earlier release](https://github.com/compxed/fmm-4x4x6/tree/a275ea506180f52ed01badd5bd4354420a3bb2f1/schemes) used 3200 products for each of these formats. The **Before** column in the first two tables gives the best count from the [comparison data](SOURCES.md#shortened-blocks) before the new construction.
+The [154-format release](https://github.com/compxed/fmm-4x4x6/tree/1ce33e0f60624e3b8111c04b0cba498095faa308) added **18 formats** and lowered **three earlier bounds**. Each of the 21 schemes has full TXT, MMC JSON and Maple coefficients. The [construction](SHORTENED.md) uses dual bases to identify blocks that can be multiplied at a smaller size. For ⟨9,24,26⟩ six of the 80 blocks cost 30 products each instead of 40, bringing the total to **3140**.
+
+[Three revisions](#three-revised-bounds) · [18 additions](#eighteen-additional-formats) · [21 results as CSV](catalogue/shortened.csv) · [Construction plan](construction/shortened_plan.json) · [Lille patch](catalogue/shortened.patch)
+
+The [earlier release](https://github.com/compxed/fmm-4x4x6/tree/a275ea506180f52ed01badd5bd4354420a3bb2f1/schemes) used 3200 products for each of these formats. The **Before** column in this table and the next gives the best count from the [comparison data](SOURCES.md#shortened-blocks) before the shortened block construction.
 
 | Format | Lille | MMC | Before | Here | Products | Coefficients |
 |---|---:|---:|---:|---:|---|---|
@@ -296,6 +347,7 @@ FMM_TEST_KERNEL=/tmp/fmm-check python3 -m unittest discover -s tests -v
 The following selections also work without a compiler. Large tensor products can take substantially longer in pure Python.
 
 ```sh
+python3 verify.py --grouped
 python3 verify.py --shortened
 python3 verify.py --nodes
 python3 verify.py --grid
@@ -310,22 +362,24 @@ sha256sum --check SHA256SUMS
 
 | Selection | Files | Exact coefficient checks |
 |---|---:|---:|
+| Grouped products and three sums in all encodings (`--grouped`) | 108 | 1,910,576,112 |
 | Two node grids and five column sums in all encodings (`--nodes`) | 21 | 8,047,488 |
 | Shortened blocks and three sums in all encodings (`--shortened`) | 63 | 2,068,392,273 |
 | 80-product grid and 62 derived bounds in all encodings (`--grid`) | 189 | 3,129,902,481 |
 | Structured restrictions and the 548-product sum in all encodings (`--restrictions`) | 51 | 199,965,867 |
 | Seven larger cyclic formats in all encodings (`--large`) | 21 | 124,789,440 |
-| All MMC JSON files | 154 | 1,977,383,211 |
+| All MMC JSON files | 190 | 2,614,241,915 |
 | Cyclic schemes, cuts and sums in all encodings (`--cyclic`) | 144 | 700,364,001 |
 | Interpolation schemes in all encodings (`--interpolation`) | 36 | 24,699,966 |
-| All 154 schemes in TXT, MMC JSON and Maple | 462 | 5,932,149,633 |
-| All 462 files plus 40 auxiliary TXT files (`--seeds`) | 502 | 6,071,382,491 |
+| All 190 schemes in TXT, MMC JSON and Maple | 570 | 7,842,725,745 |
+| All 570 files plus 64 auxiliary TXT files (`--seeds`) | 634 | 8,136,617,287 |
 
 For each basis matrix A = Eᵢⱼ, [verify.py](verify.py) checks that the induced map from B to C copies row j of B into row i of C and zeros the other rows. It clears denominators and uses arbitrary-precision integers by default. The [optional kernel](verify_kernel.cpp) computes residues modulo a power of two strictly larger than the [proved absolute bound](GRID.md#exact-verification) for every residual. It imports no generator code and takes expected dimensions, product counts and denominators independently of the files and index. It parses Maple matrices as data. The tests also cross-check the encodings, exercise noncommuting blocks and reject corrupted inputs.
 
 To verify a single scheme, pass its file path.
 
 ```sh
+python3 verify.py schemes/8x16x23_m1802_Q.json
 python3 verify.py schemes/7x9x27_m1098_Q.json
 python3 verify.py schemes/4x6x36_m614_Q.json
 python3 verify.py schemes/3x4x9_m80_Q.json
@@ -335,9 +389,10 @@ python3 verify.py catalogue/maple/6x6x14_rank329_tensor.mpl
 
 ## Reproduction
 
-The following commands compare the generated coefficients with the published files byte for byte. The first six support `--out DIR` to recreate the directory structure elsewhere. The triangle generator writes its nine files directly into the specified output directory and by default reads the base text file for ⟨4,4,6⟩.
+The following commands compare the generated coefficients with the published files byte for byte. The first seven support `--out DIR` to recreate the directory structure elsewhere. The triangle generator writes its nine files directly into the specified output directory and by default reads the base text file for ⟨4,4,6⟩.
 
 ```sh
+python3 construction/grouped.py
 python3 construction/shortened.py
 python3 construction/nodes.py
 python3 construction/grid.py
@@ -366,7 +421,7 @@ C_{i\ell} \mathrel{+}= W_{i\ell}
 \left(\sum_{c,d} V_{cd} B_{cd}\right).
 $$
 
-[MMC JSON](https://github.com/solven-eu/matmulcatalog/blob/89514bcbd31d706e2e5df185ba8dbf8b131cb302/PUBLISHING_SCHEMES.md) uses dense rows. The index lists 48 ternary schemes (`ZT`) and 106 rational schemes (`Q`). The key `n` holds the dimension triple and `m` holds the number of products. Arrays `u`, `v` and `w` each contain one full row per product. Integers are JSON integers. Other rationals are strings such as `"-1/8"`. The offsets below start at zero.
+[MMC JSON](https://github.com/solven-eu/matmulcatalog/blob/89514bcbd31d706e2e5df185ba8dbf8b131cb302/PUBLISHING_SCHEMES.md) uses dense rows. The index lists 48 ternary schemes (`ZT`), 7 other integer schemes (`Z`) and 135 schemes with rational fractions (`Q`). The key `n` holds the dimension triple and `m` holds the number of products. Arrays `u`, `v` and `w` each contain one full row per product. Integers are JSON integers. Other rationals are strings such as `"-1/8"`. The offsets below start at zero.
 
 | Factor | Shape | MMC JSON | Text |
 |---|---|---|---|

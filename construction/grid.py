@@ -113,13 +113,19 @@ def grouped(small, three, four):
                          {2: two, 3: three, 4: four}, {4: 15, 3: 14, 2: 1})
 
 
-def grouped_terms(source, inner, expected):
-    """Expand proportional W groups using a <3,s,6> scheme per size s."""
+def proportional_groups(source):
+    """Collect proportional W factors and transfer their scales to V."""
     groups = defaultdict(list)
     for u, v, w in source:
         k = w[min(w)]
         weights = tuple(sorted((ij, Fraction(x, k)) for ij, x in w.items()))
         groups[weights].append((u, {ij: x*k for ij, x in v.items()}))
+    return groups
+
+
+def grouped_terms(source, inner, expected):
+    """Expand proportional W groups using a <3,s,6> scheme per size s."""
+    groups = proportional_groups(source)
     if Counter(map(len, groups.values())) != expected:
         raise ValueError("unexpected multiplicities of W")
     out = []

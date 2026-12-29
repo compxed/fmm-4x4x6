@@ -29,7 +29,8 @@ class Scheme:
     @property
     def mmc_name(self):
         ternary = all(x in (-1, 0, 1) for t in self.terms for row in t for x in row)
-        cls = "ZT" if ternary else "Q"
+        integral = ternary or all(x.denominator == 1 for t in self.terms for row in t for x in row)
+        cls = "ZT" if ternary else "Z" if integral else "Q"
         return f"{self.m}x{self.k}x{self.n}_m{len(self.terms)}_{cls}.json"
 
     def append(self, other):
@@ -55,8 +56,9 @@ def number(token):
     return Fraction(token) if "/" in token else int(token)
 
 
-def read(folder, m, k, n, rank):
-    path = folder / f"{m}x{k}x{n}_{rank}.txt"
+def read(folder, m, k, n, rank, *, variant=""):
+    suffix = f"_{variant}" if variant else ""
+    path = folder / f"{m}x{k}x{n}_{rank}{suffix}.txt"
     rows = []
     a, b = m*k, m*k + k*n
     for line in path.read_text(encoding="ascii").splitlines():

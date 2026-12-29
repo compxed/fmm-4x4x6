@@ -1,9 +1,9 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "Exact matrix multiplication schemes for 154 formats",
+  "name": "Exact matrix multiplication schemes for 190 formats",
   "authors": ["Bartosz Paprzycki"],
   "licence": "none",
-  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 154 formats, 2026, https://github.com/compxed/fmm-4x4x6",
+  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 190 formats, 2026, https://github.com/compxed/fmm-4x4x6",
   "layout": "dense-rows",
   "c_order": "column-major",
   "schemes": [
@@ -3392,6 +3392,1579 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/16x24x29_m6078_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x9x22_m989_Q.json",
+      "format": [8, 9, 22],
+      "rank": 989,
+      "sha256": "b8b84bd48e784da3387efe6a19c3ab913477f3f232fbb7855fadaee986acb3d0",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          6,
+          6,
+          5,
+          5
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x3x3_15.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x3x5_25.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x3x5_36.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 8. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x9x22_m989_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x9x23_m1020_Q.json",
+      "format": [8, 9, 23],
+      "rank": 1020,
+      "sha256": "8c01ba04ae6b9e20a18d8d0c79038e97f6bd74438b80c5eaea8abd4d9dfa6265",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          6,
+          6,
+          5,
+          6
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x3x3_15.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x3x5_25.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 8. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x9x23_m1020_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x9x25_m1110_Q.json",
+      "format": [8, 9, 25],
+      "rank": 1110,
+      "sha256": "b6f253b31704daffc7244d1c18c02b8f8d113db8e48cc8aadc67c34cf0227c12",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          6,
+          6,
+          7,
+          6
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x3x3_15.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x3x4_20.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 8. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x9x25_m1110_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x10x23_m1163_Q.json",
+      "format": [8, 10, 23],
+      "rank": 1163,
+      "sha256": "4bbdbe6a967d1c2d221d57bdb3a27c6db4d9d221a7b7b371d5097c6a1829f330",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          3,
+          3
+        ],
+        [
+          6,
+          6,
+          5,
+          6
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x6_54.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x6_39.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x5_32.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x3x5_25.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x3x3_15.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 8. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x10x23_m1163_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x13x17_m1122_Q.json",
+      "format": [8, 13, 17],
+      "rank": 1122,
+      "sha256": "464d1c563f611f6e9e212be9de711f87c6b180ee8336a1edb20478f9d26e4552",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,4,3>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          4,
+          3,
+          3
+        ],
+        [
+          6,
+          6,
+          5
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x6_54.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x3x3_15.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x3x5_25.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x5_32.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x5_47.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x3x5_36.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x6_39.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 8. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x13x17_m1122_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x13x18_m1158_Q.json",
+      "format": [8, 13, 18],
+      "rank": 1158,
+      "sha256": "04b36dd69832fb038a98059ceb7c00515b6514040fd794ba443e9b76b2fb4787",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,4,3>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          4,
+          3
+        ],
+        [
+          6,
+          6,
+          6
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x6_39.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x3x3_15.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 8. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x13x18_m1158_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x13x19_m1251_Q.json",
+      "format": [8, 13, 19],
+      "rank": 1251,
+      "sha256": "4b54dac2a1b5cac21d7cd212b6e3f5e357ef24ef4f3f25c99456a949b4963979",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,4,3>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          3,
+          3,
+          3
+        ],
+        [
+          7,
+          6,
+          6
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x3x7_49.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x7_45.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x3x3_15.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x3x4_20.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x6_54.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x7_63.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x6_39.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 8. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x13x19_m1251_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x13x20_m1307_Q.json",
+      "format": [8, 13, 20],
+      "rank": 1307,
+      "sha256": "d1d44bb57d508b44fec80aaeb457000afca5326470c890c29ad3c18ff7e65b48",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          5,
+          4,
+          4
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x5_58.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x5_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x5_47.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x5_32.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 2. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x13x20_m1307_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x14x18_m1254_Q.json",
+      "format": [8, 14, 18],
+      "rank": 1254,
+      "sha256": "e5e2047f94c8f30ed4624a5947a19b79192f143929b556221ae94156242664fc",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,4,3>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          5,
+          3
+        ],
+        [
+          6,
+          6,
+          6
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x6_47.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x3x3_15.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 8. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x14x18_m1254_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x14x23_m1603_Q.json",
+      "format": [8, 14, 23],
+      "rank": 1603,
+      "sha256": "1a61030f1092e1d864de0d27b917311217bc5a043225728ca268701b74397477",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          6,
+          6,
+          5,
+          6
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x6_68.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x6_47.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x5_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x5_32.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x6_39.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x6_54.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 2. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x14x23_m1603_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x14x24_m1645_Z.json",
+      "format": [8, 14, 24],
+      "rank": 1645,
+      "sha256": "7c5711f17620355358ce69ade1cd6db2cac77be795a25e43af7dafc750662ee0",
+      "class": "Z",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          6,
+          6,
+          6,
+          6
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x6_68.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x6_47.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x6_39.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x6_54.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x14x24_m1645_Z.json"
+      }
+    },
+    {
+      "path": "schemes/8x14x28_m1916_Q.json",
+      "format": [8, 14, 28],
+      "rank": 1916,
+      "sha256": "4b0e06279886691445bb0f6d80eabcc46bb5888851f32a2fd57693055c1dca6d",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          7,
+          7,
+          7,
+          7
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x7_79.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x7_55.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x7_45.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x7_63.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 2. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x14x28_m1916_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x15x17_m1275_Q.json",
+      "format": [8, 15, 17],
+      "rank": 1275,
+      "sha256": "b5fbe8816532dfb833eaf7bb3289c9d6c64bcb5770095f1a2d2ef4f854ee07ca",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          4,
+          4,
+          4
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x5_47.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x5_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x5_32.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x5_58.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 2. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x15x17_m1275_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x15x19_m1422_Q.json",
+      "format": [8, 15, 19],
+      "rank": 1422,
+      "sha256": "1a115e52f3741ec3d1f642ac2f7eb674e0994568c13c85b8ee12ded539df4878",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          4,
+          5
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x5_58.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x5_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x5_32.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 2. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x15x19_m1422_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x15x22_m1622_Z.json",
+      "format": [8, 15, 22],
+      "rank": 1622,
+      "sha256": "6627253c666ec0ab75bc584f96514b25dae4ecdbbdabc83ca7dad2ad55d12cd6",
+      "class": "Z",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          6,
+          6,
+          5,
+          5
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x6_68.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x6_47.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x5_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x5_58.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x15x22_m1622_Z.json"
+      }
+    },
+    {
+      "path": "schemes/8x15x23_m1683_Z.json",
+      "format": [8, 15, 23],
+      "rank": 1683,
+      "sha256": "acc96f6823438bbb6b95b1246adc65e9c6b84cdd86324c8a4176c5e4cc8280ca",
+      "class": "Z",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          6,
+          6,
+          5,
+          6
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x6_68.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x6_47.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x5_40.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x15x23_m1683_Z.json"
+      }
+    },
+    {
+      "path": "schemes/8x15x25_m1815_Z.json",
+      "format": [8, 15, 25],
+      "rank": 1815,
+      "sha256": "1f0229a635fd947a4cbf725be9ac6110ca5dfaa02f244ccd6ba9287213362d82",
+      "class": "Z",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          7,
+          6,
+          6,
+          6
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x6_68.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x7_55.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x6_47.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x7_79.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x15x25_m1815_Z.json"
+      }
+    },
+    {
+      "path": "schemes/8x16x17_m1346_Q.json",
+      "format": [8, 16, 17],
+      "rank": 1346,
+      "sha256": "1085e032fbcddfbb0e4c53db338cd3f95db99bddaaf02a9b283693663d7a5e6b",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,4,3>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          6,
+          6,
+          5
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x6_54.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x6_39.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x5_32.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x5_47.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 2. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x16x17_m1346_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x16x23_m1802_Q.json",
+      "format": [8, 16, 23],
+      "rank": 1802,
+      "sha256": "c91577a5ab39e277f2f1d206321dd5f327316097d0dc99daac9fad0f3041bfd4",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,4,3>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          8,
+          8,
+          7
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_73.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x8_51.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x7_45.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x7_63.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 2. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x16x23_m1802_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x16x27_m2070_Q.json",
+      "format": [8, 16, 27],
+      "rank": 2070,
+      "sha256": "2f0850744d6e604883fb09680c201744dba44447726d7abaa22eaf70dc7ad998",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,4,3>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          9,
+          9,
+          9
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/3x4x9_80.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x9_58.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 468720. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x16x27_m2070_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x17x20_m1664_Z.json",
+      "format": [8, 17, 20],
+      "rank": 1664,
+      "sha256": "56c3624089597ef66ce29e9e7346ff86447e78d052dae134554c781eb2cd6af6",
+      "class": "Z",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          6,
+          6,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x6_68.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x6_47.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x5_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x5_58.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x17x20_m1664_Z.json"
+      }
+    },
+    {
+      "path": "schemes/8x17x21_m1740_Q.json",
+      "format": [8, 17, 21],
+      "rank": 1740,
+      "sha256": "88b2dc46c77464718f6c480a16f94d83030ffa6546cd535de8ffb7dff229bb1f",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,4,3>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          4,
+          5,
+          4
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x7_63.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x7_55.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x7_45.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 2. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x17x21_m1740_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x17x23_m1915_Q.json",
+      "format": [8, 17, 23],
+      "rank": 1915,
+      "sha256": "e31de23aac0c0ca5563e30b55c5bfad21043057d808be2315391a92284ca04e4",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          6,
+          6,
+          5
+        ],
+        [
+          6,
+          6,
+          5,
+          6
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x6x6_56.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x6_47.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x5_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x6_68.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 8. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x17x23_m1915_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x17x27_m2226_Q.json",
+      "format": [8, 17, 27],
+      "rank": 2226,
+      "sha256": "fe9b55250cc1eabb8870e80fbb92b9a44a7fc5701d687c97f5c3ba1623f9cf35",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,4,3>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          4,
+          5,
+          4
+        ],
+        [
+          9,
+          9,
+          9
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/3x4x9_80.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x9_71.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x9_58.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 468720. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x17x27_m2226_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x17x28_m2295_Q.json",
+      "format": [8, 17, 28],
+      "rank": 2295,
+      "sha256": "14acf4c11ec9167b904f351d9c049b9a12bab5e3b5fa641553870c418fc76a30",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          6,
+          6,
+          5
+        ],
+        [
+          7,
+          7,
+          7,
+          7
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x6_54.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x6x7_65.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x7_55.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x7_79.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 8. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x17x28_m2295_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x18x22_m1911_Q.json",
+      "format": [8, 18, 22],
+      "rank": 1911,
+      "sha256": "f41dff617299e7670a0a5ac60e0d6f9a59c1ad87fac72f3c01be66e41f4fd4c1",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          6,
+          6,
+          6
+        ],
+        [
+          6,
+          6,
+          5,
+          5
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x6x6_56.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x6_47.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x6_68.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 8. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x18x22_m1911_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x19x20_m1847_Z.json",
+      "format": [8, 19, 20],
+      "rank": 1847,
+      "sha256": "0b0465d43ad4751ecd366d3214b6d099533dfa10a3ccc19ffe3e69d678b80736",
+      "class": "Z",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          7,
+          6,
+          6
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x7_79.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x7_55.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x6_68.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x6_47.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x19x20_m1847_Z.json"
+      }
+    },
+    {
+      "path": "schemes/8x19x32_m2915_Q.json",
+      "format": [8, 19, 32],
+      "rank": 2915,
+      "sha256": "487ebec8d86196af43e2f2642f39cfef9fb7b767f36f47369d2e84e096b7b0e0",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          7,
+          6,
+          6
+        ],
+        [
+          8,
+          8,
+          8,
+          8
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x7_63.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x7x8_85.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x6_54.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x6x8_74.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 2. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x19x32_m2915_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x21x21_m2130_Q.json",
+      "format": [8, 21, 21],
+      "rank": 2130,
+      "sha256": "ef45b7b57be263506db26c580b4b0bb4e5fb6b66506adf0a652af10e937dac86",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          6,
+          5,
+          5,
+          5
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x5x7_79.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x6x7_65.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x5x7_55.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x6_54.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 8. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x21x21_m2130_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x21x28_m2790_Z.json",
+      "format": [8, 21, 28],
+      "rank": 2790,
+      "sha256": "fdd0a9749f4c3761d60db29899503b4b6a892447800660f5337f275212641207",
+      "class": "Z",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7,
+          7
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x7x7_111.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x7x7_75.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Z. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x21x28_m2790_Z.json"
+      }
+    },
+    {
+      "path": "schemes/8x21x32_m3165_Q.json",
+      "format": [8, 21, 32],
+      "rank": 3165,
+      "sha256": "d1346ef9f1caf3218e6aea895667f9205470f176874613376197f5aa26a2a6dc",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,3,4>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          8,
+          8,
+          8,
+          8
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x7_63.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x7x8_85.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 2. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x21x32_m3165_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x24x27_m3045_Q.json",
+      "format": [8, 24, 27],
+      "rank": 3045,
+      "sha256": "9153cf8a35a1fcb144cb4599b2618c546a5c6916f4f00b4e9478781b2603995a",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,4,3>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          6,
+          6,
+          6,
+          6
+        ],
+        [
+          9,
+          9,
+          9
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x6x9_83.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 40. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x24x27_m3045_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x25x27_m3201_Q.json",
+      "format": [8, 25, 27],
+      "rank": 3201,
+      "sha256": "ff5e2932436d663cf7dd7cf777eede3c22940ddb4f9ac51f2dfbb4b03ee28a61",
+      "class": "Q",
+      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
+      "outer_scheme": "<8,4,3>:75",
+      "blocks_per_axis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          6,
+          6,
+          7,
+          6
+        ],
+        [
+          9,
+          9,
+          9
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x7x9_96.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x6x9_83.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 120. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x25x27_m3201_Q.json"
+      }
+    },
+    {
+      "path": "schemes/16x17x24_m3731_Q.json",
+      "format": [16, 17, 24],
+      "rank": 3731,
+      "sha256": "3eaa0b4bf86af3251fc91e858ef05669dfa017f06cf0bb0efee0e66e219bcab4",
+      "class": "Q",
+      "construction": "Column split 8+16 into 8x16x17 and 16x16x17 after permuting the axes",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x16x17_m1346_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/16x16x17_2385.txt"
+      ],
+      "blocks_per_axis": [
+        [
+          16
+        ],
+        [
+          17
+        ],
+        [
+          8,
+          16
+        ]
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 50400. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/16x17x24_m3731_Q.json"
+      }
+    },
+    {
+      "path": "schemes/19x20x28_m5761_Q.json",
+      "format": [19, 20, 28],
+      "rank": 5761,
+      "sha256": "22361da16f2982f2f9ba785ff7a82969dd7c670137ff84e7faa196f29237fbca",
+      "class": "Q",
+      "construction": "Column split 8+20 into 8x19x20 and 19x20x20 after permuting the axes",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x19x20_m1847_Z.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/19x20x20_3914.txt"
+      ],
+      "blocks_per_axis": [
+        [
+          19
+        ],
+        [
+          20
+        ],
+        [
+          8,
+          20
+        ]
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 311040. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/19x20x28_m5761_Q.json"
+      }
+    },
+    {
+      "path": "schemes/21x21x28_m6592_Q.json",
+      "format": [21, 21, 28],
+      "rank": 6592,
+      "sha256": "b2355245d05e48b1c4a1cb335df114813c3a4833126e4dfcd84b2b4d3e6f7f6d",
+      "class": "Q",
+      "construction": "Column split 8+20 into 8x21x21 and 20x21x21 after permuting the axes",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x21x21_m2130_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/20x21x21_4462.txt"
+      ],
+      "blocks_per_axis": [
+        [
+          21
+        ],
+        [
+          21
+        ],
+        [
+          8,
+          20
+        ]
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Least common denominator 5820416. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-29",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/21x21x28_m6592_Q.json"
       }
     }
   ]

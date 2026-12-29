@@ -4,13 +4,14 @@
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
     python3 verify.py schemes/*.json        # only MMC dense rows
     python3 verify.py --nodes              # 4x5x25, its five sums and 4x6x36
+    python3 verify.py --grouped           # 33 grouped products and three sums
     python3 verify.py --shortened         # shortened blocks and three sums
     python3 verify.py --grid               # 3x4x9 and its 62 consequences
     python3 verify.py --interpolation       # only the 12 interpolation and restriction schemes
     python3 verify.py --cyclic              # all cyclic schemes, restrictions and sums
     python3 verify.py --restrictions        # 16 structured restrictions and one sum
     python3 verify.py --large               # seven cyclic schemes with n > 32
-    python3 verify.py --seeds               # also check the 40 auxiliary schemes
+    python3 verify.py --seeds               # also check the 64 auxiliary schemes
     python3 verify.py schemes/4x4x6_72.txt  # one or more named files
 
 This program imports no code from the construction and reads no metadata
@@ -40,6 +41,44 @@ NODES = {
     (4, 5, 30, 436): 230400,
     (4, 5, 31, 450): 230400,
     (4, 6, 36, 614): 11059200,
+}
+GROUPED = {
+    (8, 9, 22, 989): 8,
+    (8, 9, 23, 1020): 8,
+    (8, 9, 25, 1110): 8,
+    (8, 10, 23, 1163): 8,
+    (8, 13, 17, 1122): 8,
+    (8, 13, 18, 1158): 8,
+    (8, 13, 19, 1251): 8,
+    (8, 13, 20, 1307): 2,
+    (8, 14, 18, 1254): 8,
+    (8, 14, 23, 1603): 2,
+    (8, 14, 24, 1645): 1,
+    (8, 14, 28, 1916): 2,
+    (8, 15, 17, 1275): 2,
+    (8, 15, 19, 1422): 2,
+    (8, 15, 22, 1622): 1,
+    (8, 15, 23, 1683): 1,
+    (8, 15, 25, 1815): 1,
+    (8, 16, 17, 1346): 2,
+    (8, 16, 23, 1802): 2,
+    (8, 16, 27, 2070): 468720,
+    (8, 17, 20, 1664): 1,
+    (8, 17, 21, 1740): 2,
+    (8, 17, 23, 1915): 8,
+    (8, 17, 27, 2226): 468720,
+    (8, 17, 28, 2295): 8,
+    (8, 18, 22, 1911): 8,
+    (8, 19, 20, 1847): 1,
+    (8, 19, 32, 2915): 2,
+    (8, 21, 21, 2130): 8,
+    (8, 21, 28, 2790): 1,
+    (8, 21, 32, 3165): 2,
+    (8, 24, 27, 3045): 40,
+    (8, 25, 27, 3201): 120,
+    (16, 17, 24, 3731): 50400,
+    (19, 20, 28, 5761): 311040,
+    (21, 21, 28, 6592): 5820416,
 }
 SHORTENED = {
     (5, 28, 30, 2660): 16,
@@ -173,8 +212,30 @@ SUMS = {(3, 7, 25, 381): 1, (3, 7, 26, 397): 8, COLUMN_SUM: 64}
 CYCLIC = CYCLIC_BASE + COLUMN_CUTS + STRUCTURED_CUTS + tuple(SUMS)
 TERNARY = frozenset(CYCLIC_BASE + COLUMN_CUTS + STRUCTURED_CUTS + ((3, 7, 25, 381),))
 TERNARY = TERNARY.union({(13, 14, 32, 3403), (14, 14, 31, 3463)})
-BOUNDS = TRIANGLES + tuple(INTERPOLATION) + CYCLIC + tuple(GRID) + tuple(NODES) + tuple(SHORTENED)
+BOUNDS = TRIANGLES + tuple(INTERPOLATION) + CYCLIC + tuple(GRID) + tuple(NODES) + tuple(SHORTENED) + tuple(GROUPED)
 SEEDS = {
+    (16, 16, 17, 2385): 50400,
+    (19, 20, 20, 3914): 311040,
+    (20, 21, 21, 4462): 5820416,
+    (2, 3, 5, 25): 1,
+    (2, 4, 7, 45): 1,
+    (2, 4, 8, 51): 1,
+    (2, 4, 9, 58): 1,
+    (2, 5, 5, 40): 1,
+    (2, 5, 6, 47): 1,
+    (2, 5, 7, 55): 1,
+    (2, 5, 9, 71): 1,
+    (2, 6, 6, 56): 1,
+    (2, 6, 8, 74): 1,
+    (2, 6, 9, 83): 10,
+    (2, 7, 7, 75): 1,
+    (2, 7, 8, 85): 1,
+    (2, 7, 9, 96): 3,
+    (3, 3, 7, 49): 1,
+    (3, 4, 8, 73): 1,
+    (3, 5, 5, 58): 1,
+    (3, 5, 7, 79): 1,
+    (3, 7, 7, 111): 1,
     (2, 4, 6, 39): 1,
     (2, 6, 7, 65): 1,
     (2, 8, 9, 108): 2,
@@ -208,7 +269,13 @@ SEEDS = {
     (3, 4, 7, 63): 2, (3, 7, 9, 141): 1, (3, 8, 14, 250): 64,
     (2, 9, 11, 147): 1, (2, 9, 16, 213): 3,
 }
-DENOMINATORS = {**dict.fromkeys(TRIANGLES, 4), **INTERPOLATION, **GRID, **NODES, **SHORTENED, **SEEDS,
+# Two additional encodings have the same dimensions and product counts as
+# existing seeds but different coefficients and denominators.
+SEED_VARIANTS = {
+    "3x4x8_75_ZT.txt": ((3, 4, 8, 75), 1),
+    "3x4x8_73_Lille.txt": ((3, 4, 8, 73), 784485),
+}
+DENOMINATORS = {**dict.fromkeys(TRIANGLES, 4), **INTERPOLATION, **GRID, **NODES, **SHORTENED, **GROUPED, **SEEDS,
                 **dict.fromkeys(TERNARY, 1), **SUMS}
 
 
@@ -317,9 +384,14 @@ def parse(path, m, k, n, rank):
     if len(terms) != rank:
         raise ValueError(f"expected {rank} terms, got {len(terms)}")
     spec = (m, k, n, rank)
-    if spec in TERNARY and any(abs(x) != 1 for term in terms for row in term for _, x in row):
+    ternary = spec in TERNARY or path.name == "3x4x8_75_ZT.txt"
+    if ternary and any(abs(x) != 1 for term in terms for row in term for _, x in row):
         raise ValueError("coefficient outside the ternary class ZT")
     expected = DENOMINATORS[spec]
+    if path.name in SEED_VARIANTS:
+        variant_spec, expected = SEED_VARIANTS[path.name]
+        if spec != variant_spec:
+            raise ValueError("unexpected variant dimensions or rank")
     if lcm(*scales) != expected:
         raise ValueError(f"expected common denominator {expected}, got {lcm(*scales)}")
     return terms, scales
@@ -412,7 +484,8 @@ def filename(m, k, n, r):
 
 
 def mmc_filename(m, k, n, r):
-    cls = "ZT" if (m, k, n, r) in TERNARY else "Q"
+    spec = m, k, n, r
+    cls = "ZT" if spec in TERNARY else "Z" if DENOMINATORS[spec] == 1 else "Q"
     return f"{m}x{k}x{n}_m{r}_{cls}.json"
 
 
@@ -437,6 +510,8 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--nodes", dest="group", action="store_const", const=NODES,
                        help="check the two node grids (360 and 614 products) and five sums")
+    group.add_argument("--grouped", dest="group", action="store_const", const=GROUPED,
+                       help="check the 33 grouped products and their three sums")
     group.add_argument("--shortened", dest="group", action="store_const", const=SHORTENED,
                        help="check the 18 shortened block constructions and three sums")
     group.add_argument("--grid", dest="group", action="store_const", const=GRID,
@@ -463,8 +538,11 @@ def main():
             files.append(ROOT / folder / name)
     files = args.files or files
     known.update({filename(*s): s for s in SEEDS})
+    known.update({name: spec for name, (spec, _) in SEED_VARIANTS.items()})
     if args.seeds:
-        files += [ROOT / "construction" / "seeds" / filename(*s) for s in SEEDS]
+        seed_dir = ROOT / "construction" / "seeds"
+        files += [seed_dir / filename(*s) for s in SEEDS]
+        files += [seed_dir / name for name in SEED_VARIANTS]
     if args.jobs < 1:
         parser.error("--jobs must be positive")
     kernel = args.kernel.resolve() if args.kernel else None
