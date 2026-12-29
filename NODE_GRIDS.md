@@ -18,7 +18,7 @@ The counts in these two cases are
 $$
 n(n+1)^2+n(n+1)(n-1)+n^2(n-1)/2+\binom{n}{3}.
 $$
-The [earlier grid](GRID.md) attains 82 at $n=3$. The certificates here establish the cases $n=5,6$. They give upper bounds and leave open both optimality and the general case.
+At $n=3$ the [earlier grid](https://github.com/compxed/fmm-4x4x6/blob/a6a3cb75a05fdd479d8e7360484fb706c9d9c8b2/GRID.md) attains 82 and the [updated grid](GRID.md) attains 80. The certificates here establish the cases $n=5,6$. They give upper bounds and leave open both optimality and the general case.
 
 ## Coordinates and nodes
 

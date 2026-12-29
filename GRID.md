@@ -1,59 +1,39 @@
-# An 82-product scheme for ⟨3,4,9⟩
+# An 80-product scheme for ⟨3,4,9⟩
 
-The [base generator](construction/grid_349.py) constructs 48 node products, 24 block products and 10 mixed products. It computes the block corrections and mixed output coefficients together in one rational linear system. The [independent verifier](verify.py) checks the complete tensor identity without using that system. Both programs use the Python standard library.
+The [generator](construction/grid_349.py) constructs 48 node pairs and 24 block pairs of factors $(U,W)$. It reads [eight additional pairs](construction/mixed_349.txt) and determines all 80 factors $V$ by exact elimination over the rationals. This gives a bilinear algorithm for multiplying a 3 × 4 matrix by a 4 × 9 matrix. It takes the product of the form in A and the form in B in that order.
+
+The [previous construction](https://github.com/compxed/fmm-4x4x6/blob/a6a3cb75a05fdd479d8e7360484fb706c9d9c8b2/GRID.md) used ten mixed products. The new scheme keeps the 72 structured pairs after conversion to monomial coordinates and a common normalization. It changes the mixed pairs and recomputes the forms in B.
 
 ## Reproduce the result
 
 Run the following commands at the repository root with Python 3.10 or later.
 
-```sh
+~~~sh
 python3 construction/grid_349.py
-python3 verify.py schemes/3x4x9_m82_Q.json
+python3 verify.py schemes/3x4x9_m80_Q.json
 python3 construction/grid.py
-python3 verify.py --grid
-```
+g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check
+python3 verify.py --grid --kernel /tmp/fmm-check --jobs 3
+~~~
 
-The first two commands reproduce the three encodings of the base scheme and verify the JSON. The last two reproduce and verify all 18 coefficient files for the six formats. To write a separate copy, run `python3 construction/grid.py --out DIR`.
+The first two commands reproduce the base files and independently check the JSON. The remaining commands reproduce and verify all 198 coefficient files. Use `python3 construction/grid.py --out DIR` to write a separate copy. The Python verifier can also check all three encodings without a compiler using `python3 verify.py --grid`.
 
-## Interpolation coordinates
+## The 48 node pairs
 
-Split the inner dimension as $4=2\cdot 2$ and the output width as $9=3\cdot 3$. The nodes are $z=(0,1,-1,2)$. Use the coordinates
+Split the inner dimension as $4=2\cdot 2$ and the output width as $9=3\cdot 3$. The nodes are $z=(0,1,-1,2)$. Put $p_i=(1,z_i)$ and $q_i=(1,z_i,z_i^2)$. In each tensor product the last index runs fastest.
 
-$$
-p(x)=(1-x,x),\qquad q(x)=(1-x^2,(x^2+x)/2,(x^2-x)/2).
-$$
+Write $e_0,e_1,e_2$ for the standard basis of the three-dimensional row space and set $e_3=0$. Define $P_{ij}=e_i-e_j$ for $i<j$ and $Q_{ijk}=P_{ij}+P_{ik}$ for $i<j<k$. Sort the subscripts before evaluating either expression.
 
-Thus $p(0),p(1)$ and $q(0),q(1),q(-1)$ are the standard bases in their respective spaces. A polynomial $F(s,t)$ of degree at most one in $s$ and two in $t$ is represented by its $2\times3$ array of evaluations at these basis nodes. The Kronecker product of two such arrays is a $4\times9$ coefficient matrix for B. In every pair of indices the second index runs faster.
-
-For distinct labels $i,k$ set
+For each ordered node pair $(i,j)$ choose a basis of three vectors. If $i=j$, take the three $P_{im}$ with $m\ne i$. Otherwise take $P_{ij}$ and both $Q_{ijm}$ with $m$ outside the pair. For each column $f$ of the basis matrix, let $g$ be the corresponding row of its inverse. Each of the $16\cdot3$ pairs is
 
 $$
-D_i=\prod_{m\ne i}(z_i-z_m),\qquad
-L_{i,k}(s,t)=\frac{(s-z_k)\prod_{m\ne i,k}(t-z_m)}{D_i}.
+U=f\otimes p_i\otimes p_j,\qquad
+W=g\otimes q_i\otimes q_j.
 $$
 
-The value of $L_{i,k}(z_j,z_j)$ is $\delta_{ij}$. Adding a multiple of either $\theta_0=t-s$ or $\theta_1=t(t-s)$ preserves those four values.
+## The 24 block pairs
 
-## The 48 node products
-
-Use $e_0,e_1,e_2$ as the standard basis of the three-dimensional row space and set $e_3=0$. Define $P_{ij}=e_i-e_j$ for $i<j$ and $Q_{ijk}=P_{ij}+P_{ik}$ for $i<j<k$. Sort the subscripts of P and Q before evaluating them.
-
-For each ordered node pair $(i,j)$ choose a basis of three vectors. Each vector $f$ comes with two labels $(k,l)$.
-
-- If $i=j$, take $P_{im}$ with labels $(m,m)$ for each $m\ne i$.
-- If $i\ne j$, take $P_{ij}$ with labels $(j,i)$ and the two $Q_{ijm}$ with labels $(m,m)$ for $m$ outside the pair.
-
-Let $g$ be the corresponding dual vector, obtained from the appropriate row of the inverse basis matrix. Each of the $16\cdot3$ products has coefficient factors
-
-$$
-U=f\otimes p(z_i)\otimes p(z_j),\quad
-V=L_{i,k}\otimes L_{j,l},\quad
-W=g\otimes q(z_i)\otimes q(z_j).
-$$
-
-## The 24 block products
-
-Fix $i$, take an unordered pair $j<k$ among the other three labels and let $m$ be the remaining label. Write $f_j=P_{ij}$ and $g_j$ for its dual in the diagonal frame at $i$. Set $H=(t-s)(t-z_m)$ and
+Fix $i$, take an unordered pair $j<k$ among the other three labels and let $m$ be the remaining label. Write $f_j=P_{ij}$ and $g_j$ for its dual in the diagonal frame at $i$. Use $D_j=\prod_{h\ne j}(z_j-z_h)$ and define
 
 $$
 \mu=\frac{g_j Q_{ijk}}{g_k Q_{ijk}},\quad
@@ -62,34 +42,54 @@ $$
 \rho=\frac{1}{\beta(z_j-z_k)(z_j-z_m)}.
 $$
 
-With $p_h=p(z_h)$ and $q_h=q(z_h)$, the first twelve products are
+The first twelve pairs are
 
 $$
 \begin{aligned}
 U &= f_j\otimes p_i\otimes p_j+\rho f_k\otimes p_i\otimes p_k,\\
-V &= (L_{i,(i+1)\bmod 4}+x\theta_0+y\theta_1)\otimes H,\\
 W &= \alpha g_j\otimes q_i\otimes q_k+\beta g_k\otimes q_i\otimes q_j.
 \end{aligned}
 $$
 
-Exchange the two interpolation axes in U, V and W for the other twelve. Every block has its own two unknowns $x,y$.
+Exchange the two interpolation axes in both factors to obtain the other twelve.
 
-## The 10 mixed products and the linear system
+## The eight mixed pairs and the linear system
 
-The first pair uses $V=\theta_0\otimes\theta_1$ and $V=\theta_1\otimes\theta_0$. Their U matrices are specified in `mixed_inputs`. The second swaps the two inner axes of the first. The remaining eight products use $V=h\otimes h$ with $h$ chosen from $\theta_1,\theta_0+\theta_1,\theta_0-\theta_1,\theta_0$. For each choice the generator uses two row directions tensored with $(0,1,-1,0)$.
+Each line of [mixed_349.txt](construction/mixed_349.txt) gives 12 entries of U followed by 27 entries of W in row-major order. These exact rational values are inputs to the construction. The generator reconstructs the certificate from them without repeating the search that found them.
 
-In each mixed output, the nine columns in a row form a skew-symmetric $3\times3$ array. That leaves nine unknowns per product. The coefficients of the complete tensor identity are linear in the $24\cdot2+10\cdot9=138$ unknowns. The generator forms all $12\cdot36\cdot27=11{,}664$ equations, checks consistency and obtains 138 pivots. Uniqueness applies to this system with the chosen input factors.
+Form a matrix $M$ with 324 rows indexed by $((i,j),(h,\ell))$ and 80 columns indexed by the products $t$. Solve $MV=T$ with 36 right-hand sides, where
 
-Finally, each U and V is rescaled to a primitive integer vector with positive first nonzero entry, with the reciprocal scaling applied to W. The numbers of nonzero entries in the three factor lists are 348, 606 and 342. The largest denominator is 72 and the least common denominator is 144. The resulting upper bound holds over associative rings with identity in which 6 is invertible. No optimality claim is made.
+$$
+M_{((i,j),(h,\ell)),t}=U_t[i,j]W_t[h,\ell],\qquad
+T_{((i,j),(h,\ell)),(a,b)}=\delta_{ih}\delta_{ja}\delta_{\ell b}.
+$$
 
-## Five consequences
+Elimination gives 80 pivots and a consistent system. Thus the chosen pairs determine every coefficient of V uniquely. These equations match the coefficient of each ordered monomial $A_{ij}B_{ab}$ in each output $C_{h\ell}$. The [JSON](schemes/3x4x9_m80_Q.json), [text](schemes/3x4x9_80.txt) and [Maple](catalogue/maple/3x4x9_rank80_tensor.mpl) files each encode this identity. See the [storage conventions](README.md#coefficient-conventions) for the order of the W entries.
 
-The [composition code](construction/grid.py) permutes tensor indices, concatenates column blocks and takes Kronecker products. Each term multiplies a linear form in A by a linear form in B, in that order. The [sources](SOURCES.md#the-82-product-grid-and-its-consequences) identify the auxiliary files and their licences.
+U, V and W have 488, 1,670 and 1,001 nonzero entries. The largest denominator is 117,180. Their least common denominator is $468720=2^4\cdot3^3\cdot5\cdot7\cdot31$. This certificate works over any associative ring with identity where those primes are invertible. The earlier 82-product certificate only requires 2 and 3 to be invertible. Neither count implies optimality.
 
-- **⟨3,9,28⟩** splits the output width into 4 and 24. The 24-column block splits its inner dimension into 3 and 6. Four copies of ⟨3,3,6⟩ cost 160. Joining ⟨3,6,21⟩ to ⟨3,6,3⟩ costs 273 + 40. The total is 82 + 160 + 313 = **555**.
-- **⟨4,9,23⟩** combines ⟨4,9,3⟩ and ⟨4,9,20⟩. The count is 82 + 480 = **562**.
-- **⟨9,24,27⟩** uses the product of ⟨3,4,9⟩ with ⟨3,6,3⟩. The count is 82 × 40 = **3280**.
-- **⟨9,26,27⟩** splits the inner dimension into 24 and 2. A column split of ⟨2,9,27⟩ into widths 11 and 16 costs 147 + 213. After permuting the axes this supplies the last two inner coordinates. The total is 3280 + 360 = **3640**.
-- **⟨12,18,27⟩** uses the product of ⟨4,3,9⟩ with ⟨3,6,3⟩. The count is 82 × 40 = **3280**.
+## Derived schemes
 
-The least common denominator is 43,200 for ⟨3,9,28⟩, 1152 for ⟨12,18,27⟩ and 144 for each other format. Only ⟨3,9,28⟩ additionally requires 5 to be invertible.
+The [composition code](construction/grid.py) follows the [plan](construction/grid_plan.json). Each step lists its product count, operation and inputs. It permutes tensor axes as needed. The 65 derived outputs consist of 56 sums, six tensor products and three restrictions, classified by their final operation. The [comparison file](catalogue/grid.csv) gives counts, denominators and coefficient paths. The [sources](SOURCES.md#grid-inputs) identify the auxiliary schemes.
+
+The five revised consequences of the base scheme are as follows.
+
+* ⟨3,9,28⟩ splits the width into 4 and 24. The 24-column block splits its inner dimension into 3 and 6. Four copies of ⟨3,3,6⟩ cost 160. Joining ⟨3,6,21⟩ to ⟨3,6,3⟩ costs 273 + 40. The total is 80 + 160 + 313 = **553**.
+* ⟨4,9,23⟩ combines ⟨4,9,3⟩ and ⟨4,9,20⟩ for 80 + 480 = **560**.
+* ⟨9,24,27⟩ uses ⟨3,4,9⟩ and ⟨3,6,3⟩ for 80 × 40 = **3200**.
+* ⟨9,26,27⟩ splits the inner dimension into 2 and 24 for 147 + 213 + 3200 = **3560**.
+* ⟨12,18,27⟩ uses ⟨4,3,9⟩ and ⟨3,6,3⟩ for 80 × 40 = **3200**.
+
+One intermediate step constructs ⟨9,11,24⟩ from the [104-product input](construction/seeds/3x4x11_104.txt) for ⟨3,4,11⟩. Orient this input as ⟨3,11,4⟩ and group proportional output factors. Each group of size $s$ supplies the inner coordinates of a ⟨3,s,6⟩ product. There are 15 groups of size 4, 14 of size 3 and one of size 2. They cost $15\cdot54+14\cdot40+30=1400$ products. The new [100-product output](schemes/3x4x11_m100_Q.json) is a separate scheme for ⟨3,4,11⟩.
+
+## Exact verification
+
+[verify.py](verify.py) independently parses each file, checks dimensions, term count and denominator, then tests all $(mkn)^2$ tensor coefficients. For the base case there are 11,664 equations. The default path uses unbounded integers after clearing denominators.
+
+The optional [C++ kernel](verify_kernel.cpp) uses unsigned arithmetic. For each term $t$, clear denominators separately in its three vectors. Let $d_t$ be the product of those three scaling factors and $h_t$ the product of the three maximum absolute entries after scaling. Put $D=\operatorname{lcm}_t d_t$. The absolute value of any residual multiplied by $D$ is at most
+
+$$
+D+\sum_t h_t(D/d_t).
+$$
+
+The verifier chooses 64 or 128 bits so that the modulus strictly exceeds this bound. A zero residue then proves that the integer residual is zero. The kernel checks every coordinate. If the bound is too large, use the Python path. Neither path depends on the construction or the MMC index.

@@ -1,26 +1,30 @@
-"""Verify every coefficient of a bilinear matrix product using only Python.
+"""Verify every coefficient of a bilinear matrix product using exact arithmetic.
 
     python3 verify.py                       # all published coefficients
+    python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
     python3 verify.py schemes/*.json        # only MMC dense rows
     python3 verify.py --nodes              # 4x5x25, its five sums and 4x6x36
-    python3 verify.py --grid               # 3x4x9 and its five consequences
+    python3 verify.py --grid               # 3x4x9 and its 65 consequences
     python3 verify.py --interpolation       # only the 12 interpolation and restriction schemes
     python3 verify.py --cyclic              # all cyclic schemes, restrictions and sums
     python3 verify.py --restrictions        # 16 structured restrictions and one sum
     python3 verify.py --large               # seven cyclic schemes with n > 32
-    python3 verify.py --seeds               # also check the thirteen auxiliary schemes
+    python3 verify.py --seeds               # also check the 34 auxiliary schemes
     python3 verify.py schemes/4x4x6_72.txt  # one or more named files
 
 This program imports no code from the construction and reads no metadata
 from the generator. The expected dimensions and term counts are fixed here.
 """
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction
 from functools import lru_cache
 import json
 from math import lcm, prod
 from pathlib import Path
 import re
+import struct
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
@@ -37,12 +41,72 @@ NODES = {
     (4, 6, 36, 614): 11059200,
 }
 GRID = {
-    (3, 4, 9, 82): 144,
-    (3, 9, 28, 555): 43200,
-    (4, 9, 23, 562): 144,
-    (9, 24, 27, 3280): 144,
-    (9, 26, 27, 3640): 144,
-    (12, 18, 27, 3280): 1152,
+    (3, 4, 9, 80): 468720,
+    (3, 4, 11, 100): 468720,
+    (3, 4, 15, 134): 468720,
+    (3, 4, 16, 143): 468720,
+    (3, 4, 19, 170): 468720,
+    (3, 4, 21, 188): 468720,
+    (3, 4, 22, 197): 468720,
+    (3, 4, 23, 206): 468720,
+    (3, 8, 9, 160): 468720,
+    (3, 8, 26, 458): 468720,
+    (3, 9, 9, 182): 468720,
+    (3, 9, 11, 221): 468720,
+    (3, 9, 15, 299): 468720,
+    (3, 9, 19, 379): 468720,
+    (3, 9, 28, 553): 9374400,
+    (3, 9, 32, 633): 9374400,
+    (3, 10, 21, 461): 9374400,
+    (3, 11, 16, 383): 468720,
+    (3, 11, 19, 459): 468720,
+    (3, 11, 22, 531): 468720,
+    (3, 11, 28, 652): 468720,
+    (3, 14, 15, 464): 468720,
+    (3, 15, 23, 755): 468720,
+    (3, 15, 28, 900): 468720,
+    (3, 16, 18, 623): 468720,
+    (3, 16, 25, 863): 468720,
+    (3, 16, 28, 959): 468720,
+    (3, 18, 19, 743): 468720,
+    (3, 18, 20, 783): 468720,
+    (3, 18, 22, 863): 468720,
+    (3, 18, 23, 898): 468720,
+    (3, 18, 28, 1072): 46872000,
+    (3, 18, 31, 1192): 46872000,
+    (3, 19, 26, 1065): 468720,
+    (3, 19, 28, 1146): 468720,
+    (3, 20, 21, 908): 468720,
+    (3, 22, 28, 1301): 468720,
+    (3, 23, 28, 1379): 46872000,
+    (3, 24, 32, 1625): 9374400,
+    (4, 7, 9, 184): 2812320,
+    (4, 7, 17, 345): 2812320,
+    (4, 9, 23, 560): 468720,
+    (4, 9, 27, 664): 2812320,
+    (4, 15, 23, 902): 468720,
+    (4, 19, 27, 1318): 468720,
+    (4, 21, 27, 1437): 668863440,
+    (8, 9, 27, 1200): 468720,
+    (9, 11, 27, 1621): 468720,
+    (9, 23, 27, 3200): 3749760,
+    (9, 24, 26, 3200): 3749760,
+    (9, 24, 27, 3200): 3749760,
+    (9, 24, 29, 3520): 79483662720,
+    (9, 25, 27, 3443): 3749760,
+    (9, 26, 27, 3560): 3749760,
+    (9, 27, 27, 3736): 18748800,
+    (9, 27, 29, 4018): 3749760,
+    (9, 27, 32, 4400): 3749760,
+    (12, 17, 27, 3200): 1874880,
+    (12, 18, 27, 3200): 1874880,
+    (12, 18, 29, 3515): 6413964480,
+    (12, 20, 27, 3668): 1874880,
+    (14, 18, 27, 3884): 94806319256113359948480,
+    (16, 18, 27, 4320): 468720,
+    (16, 21, 27, 5040): 937440,
+    (16, 27, 27, 6400): 3543523200,
+    (21, 27, 27, 8248): 8358117546240,
 }
 INTERPOLATION = {
     (3, 4, 10, 90): 144,
@@ -89,6 +153,27 @@ CYCLIC = CYCLIC_BASE + COLUMN_CUTS + STRUCTURED_CUTS + tuple(SUMS)
 TERNARY = frozenset(CYCLIC_BASE + COLUMN_CUTS + STRUCTURED_CUTS + ((3, 7, 25, 381),))
 BOUNDS = TRIANGLES + tuple(INTERPOLATION) + CYCLIC + tuple(GRID) + tuple(NODES)
 SEEDS = {
+    (2, 3, 3, 15): 1,
+    (2, 3, 4, 20): 1,
+    (2, 3, 11, 55): 1,
+    (2, 9, 24, 320): 6783040,
+    (2, 11, 12, 193): 2,
+    (2, 12, 16, 275): 1,
+    (2, 12, 18, 315): 212102,
+    (2, 18, 27, 684): 6270259210060407404,
+    (3, 3, 9, 63): 1,
+    (3, 3, 11, 76): 1,
+    (3, 4, 11, 104): 1,
+    (3, 5, 6, 68): 1,
+    (3, 5, 9, 102): 1,
+    (4, 4, 9, 104): 12960,
+    (4, 7, 8, 161): 1,
+    (4, 15, 20, 768): 8,
+    (4, 19, 24, 1148): 1,
+    (4, 21, 23, 1211): 497,
+    (4, 21, 24, 1249): 1427,
+    (5, 9, 24, 716): 64,
+    (21, 23, 23, 5600): 25344,
     (2, 4, 5, 32): 2, (3, 4, 5, 47): 1, (4, 4, 5, 61): 1,
     (4, 5, 5, 76): 1, (4, 5, 6, 90): 1,
     (4, 4, 10, 115): 1, (3, 3, 6, 40): 8, (3, 4, 6, 54): 1,
@@ -212,8 +297,51 @@ def parse(path, m, k, n, rank):
     return terms, scales
 
 
-def check(path, m, k, n, rank):
+def accelerated_check(kernel, terms, m, k, n, column_major):
+    """Clear denominators per term, then bound the absolute residual.
+
+    A zero residue modulo a power of two greater than this bound implies
+    equality over the integers. No inversion modulo a power of two is used.
+    """
+    if sys.byteorder != "little":
+        raise ValueError("the optional C++ verifier requires a little-endian host")
+    denominators = []
+    maxima = []
+    for term in terms:
+        scales = [lcm(*(x.denominator for _, x in row)) for row in term]
+        denominators.append(prod(scales))
+        maxima.append(prod(max(abs(x.numerator)*(d//x.denominator) for _, x in row)
+                           for row, d in zip(term, scales)))
+    unit = lcm(*denominators)
+    bound = unit + sum(h*(unit//d) for h, d in zip(maxima, denominators))
+    bits = 64 if bound < 2**64 else 128
+    if bound >= 2**bits:
+        raise ValueError("bound too large for kernel, run without --kernel")
+    mask = 2**bits - 1
+    buf = bytearray(struct.pack("<5I", m, k, n, len(terms), bits))
+    buf.extend(unit.to_bytes(bits//8, "little"))
+    for term, den in zip(terms, denominators):
+        for f, row in enumerate(term):
+            scale = lcm(*(x.denominator for _, x in row))
+            if f == 0:
+                scale *= unit//den
+            buf.extend(struct.pack("<I", len(row)))
+            for i, x in row:
+                if f == 2 and not column_major:
+                    i = (i % n)*m + i//n
+                val = x.numerator*(scale//x.denominator)
+                buf.extend(struct.pack("<I", i))
+                buf.extend((val & mask).to_bytes(bits//8, "little"))
+    result = subprocess.run([kernel], input=buf, stderr=subprocess.PIPE)
+    if result.returncode:
+        raise ValueError("kernel rejected input: " + result.stderr.decode(errors="replace").strip())
+    return (m*k*n)**2
+
+
+def check(path, m, k, n, rank, *, kernel=None):
     terms, scales = parse(path, m, k, n, rank)
+    if kernel:
+        return accelerated_check(kernel, terms, m, k, n, path.suffix in (".json", ".mpl"))
 
     def integers(entries, scale):
         return [(index, x.numerator * (scale // x.denominator))
@@ -264,15 +392,25 @@ def maple_filename(m, k, n, r):
     return f"{m}x{k}x{n}_rank{r}_tensor.mpl"
 
 
+def check_file(task):
+    path, spec, kernel = task
+    try:
+        return path, check(path, *spec, kernel=kernel)
+    except (ValueError, OSError) as exc:
+        raise ValueError(f"{path}: {exc}") from exc
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("files", nargs="*", type=Path)
     parser.add_argument("--seeds", action="store_true", help="also check input schemes")
+    parser.add_argument("--kernel", type=Path, help="path to the optional compiled verify_kernel.cpp")
+    parser.add_argument("--jobs", type=int, default=1, help="number of files to verify concurrently")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--nodes", dest="group", action="store_const", const=NODES,
                        help="check the two node grids (360 and 614 products) and five sums")
     group.add_argument("--grid", dest="group", action="store_const", const=GRID,
-                       help="check the 82-product grid scheme and its five consequences")
+                       help="check the 80-product grid and its 65 consequences")
     group.add_argument("--interpolation", dest="group", action="store_const", const=INTERPOLATION,
                        help="check the 12 interpolation and restriction schemes")
     group.add_argument("--cyclic", dest="group", action="store_const", const=CYCLIC,
@@ -297,17 +435,27 @@ def main():
     known.update({filename(*s): s for s in SEEDS})
     if args.seeds:
         files += [ROOT / "construction" / "seeds" / filename(*s) for s in SEEDS]
-    total = 0
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    kernel = args.kernel.resolve() if args.kernel else None
+    tasks = []
     for path in files:
         if path.name not in known:
             parser.error(f"unexpected file name: {path.name}")
-        try:
-            count = check(path, *known[path.name])
-        except (ValueError, OSError) as exc:
-            print(f"FAIL {path}: {exc}", file=sys.stderr)
-            return 1
-        print(f"PASS {path.name}: {count:,} exact equations")
-        total += count
+        tasks.append((path, known[path.name], kernel))
+    total = 0
+    pool = ProcessPoolExecutor(max_workers=args.jobs) if args.jobs > 1 else None
+    try:
+        results = pool.map(check_file, tasks) if pool else map(check_file, tasks)
+        for path, count in results:
+            print(f"PASS {path.name}: {count:,} exact equations", flush=True)
+            total += count
+    except ValueError as exc:
+        print(f"FAIL {exc}", file=sys.stderr)
+        return 1
+    finally:
+        if pool:
+            pool.shutdown(cancel_futures=True)
     print(f"Verified {len(files)} files and {total:,} equations.")
     return 0
 

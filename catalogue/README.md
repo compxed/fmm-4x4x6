@@ -1,16 +1,16 @@
 # Proposed Lille catalogue updates
 
-[All 76 Maple tensors](maple/) · [Coefficient tables](../README.md) · [Verification](../README.md#verification)
+[All 136 Maple tensors](maple/) · [Coefficient tables](../README.md) · [Verification](../README.md#verification)
 
-The [seven larger cyclic formats](../README.md#seven-larger-cyclic-schemes) and [⟨4,6,36⟩](maple/4x6x36_rank614_tensor.mpl) have Maple files here. These eight formats exceed the dimension limit of 32. The patches cover the 68 formats that have existing entries.
+The [seven larger cyclic formats](../README.md#seven-larger-cyclic-schemes) and [⟨4,6,36⟩](maple/4x6x36_rank614_tensor.mpl) have Maple files here. These eight formats exceed the dimension limit of 32. The patches cover the 128 formats that have existing entries.
 
 The patches update rank bounds and exponents in the [16 December 2026 digest](https://github.com/sedoglavic/fmm_digest/blob/292ac448da19ffbcaa4df8a9a425dc78834e2d5a/fmm_sota.json). Each patch applies to that original snapshot. Use [all.patch](all.patch) for the full set, or select a smaller patch to review a single group.
 
 | Patch | Formats |
 |---|---:|
-| [All bounds in the digest range](all.patch) | 68 |
+| [All bounds in the digest range](all.patch) | 128 |
 | [360-product grid and five column sums](nodes.patch) | 6 |
-| [82-product grid and five derived bounds](grid.patch) | 6 |
+| [80-product grid and 65 derived bounds](grid.patch) | 66 |
 | [Structured restrictions and the 548-product sum](restrictions.patch) | 17 |
 | [Cyclic schemes, single-column restrictions and two sums](cyclic.patch) | 24 |
 | [Interpolation schemes and restrictions](interpolation.patch) | 12 |
@@ -18,7 +18,7 @@ The patches update rank bounds and exponents in the [16 December 2026 digest](ht
 
 The digest and the [Lille website](https://fmm.univ-lille.fr/) differed in [five of these formats](../SOURCES.md#comparison-snapshots) on 29 December 2026. Below, the reference column uses the digest. The main README uses the website. Each proposed value improves both. The exponent is `3 log(r) / log(mkn)`, rounded to six decimal places, for product count r and dimensions m, k, n.
 
-For the 29 December grids use [nodes.patch](nodes.patch) on its own. Struck-through counts and their exponents describe the historical patches. The lower counts link to the [three improved schemes in FastMatrixMultiplication](https://github.com/dronperminov/FastMatrixMultiplication/commit/91f7a3312282ef0bb24837ebad02420166f21bb6).
+Use [grid.patch](grid.patch) for the 66 results related to ⟨3,4,9⟩. The [comparison file](grid.csv) gives each construction and denominator. For the earlier ⟨4,5,25⟩ family use [nodes.patch](nodes.patch). Struck-through counts and their exponents describe the historical patches. The lower counts link to the [three improved schemes in FastMatrixMultiplication](https://github.com/dronperminov/FastMatrixMultiplication/commit/91f7a3312282ef0bb24837ebad02420166f21bb6).
 
 ## Coefficients and digest values
 
@@ -26,8 +26,15 @@ Each Maple file contains U, V and the transpose of W in each triad, followed by 
 
 | Format and Maple file | Digest | In patch | Patch exponent |
 |---|---:|---:|---:|
-| [⟨3,4,9⟩](maple/3x4x9_rank82_tensor.mpl) | 83 | **82** | 2.823534 |
+| [⟨3,4,9⟩](maple/3x4x9_rank80_tensor.mpl) | 83 | **80** | 2.807713 |
 | [⟨3,4,10⟩](maple/3x4x10_rank90_tensor.mpl) | 92 | **90** | 2.819729 |
+| [⟨3,4,11⟩](maple/3x4x11_rank100_tensor.mpl) | 101 | **100** | 2.829423 |
+| [⟨3,4,15⟩](maple/3x4x15_rank134_tensor.mpl) | 136 | **134** | 2.829509 |
+| [⟨3,4,16⟩](maple/3x4x16_rank143_tensor.mpl) | 146 | **143** | 2.831868 |
+| [⟨3,4,19⟩](maple/3x4x19_rank170_tensor.mpl) | 171 | **170** | 2.837800 |
+| [⟨3,4,21⟩](maple/3x4x21_rank188_tensor.mpl) | 189 | **188** | 2.841039 |
+| [⟨3,4,22⟩](maple/3x4x22_rank197_tensor.mpl) | 199 | **197** | 2.842496 |
+| [⟨3,4,23⟩](maple/3x4x23_rank206_tensor.mpl) | 209 | **206** | 2.843859 |
 | [⟨3,5,15⟩](maple/3x5x15_rank165_tensor.mpl) | 169 | **165** | 2.828204 |
 | [⟨3,5,24⟩](maple/3x5x24_rank264_tensor.mpl) | 268 | **264** | 2.841922 |
 | [⟨3,6,20⟩](maple/3x6x20_rank265_tensor.mpl) | 268 | **265** | 2.843849 |
@@ -37,16 +44,46 @@ Each Maple file contains U, V and the transpose of W in each triad, followed by 
 | [⟨3,7,26⟩](maple/3x7x26_rank397_tensor.mpl) | 407 | **397** | 2.848309 |
 | [⟨3,7,27⟩](maple/3x7x27_rank411_tensor.mpl) | 423 | **411** | 2.847753 |
 | [⟨3,7,28⟩](maple/3x7x28_rank420_tensor.mpl) | 438 | **420** | 2.841703 |
+| [⟨3,8,9⟩](maple/3x8x9_rank160_tensor.mpl) | 162 | **160** | 2.832508 |
 | [⟨3,8,17⟩](maple/3x8x17_rank298_tensor.mpl) | 304 | **298** | 2.843208 |
+| [⟨3,8,26⟩](maple/3x8x26_rank458_tensor.mpl) | 466 | **458** | 2.855839 |
 | [⟨3,8,31⟩](maple/3x8x31_rank548_tensor.mpl) | 554 | **548** | 2.861269 |
 | [⟨3,8,32⟩](maple/3x8x32_rank566_tensor.mpl) | 573 | **566** | 2.862189 |
-| [⟨3,9,28⟩](maple/3x9x28_rank555_tensor.mpl) | 560 | **555** | 2.860107 |
+| [⟨3,9,9⟩](maple/3x9x9_rank182_tensor.mpl) | 183 | **182** | 2.842135 |
+| [⟨3,9,11⟩](maple/3x9x11_rank221_tensor.mpl) | 222 | **221** | 2.844266 |
+| [⟨3,9,15⟩](maple/3x9x15_rank299_tensor.mpl) | 302 | **299** | 2.848376 |
+| [⟨3,9,19⟩](maple/3x9x19_rank379_tensor.mpl) | 381 | **379** | 2.854459 |
+| [⟨3,9,28⟩](maple/3x9x28_rank553_tensor.mpl) | 560 | **553** | 2.858473 |
+| [⟨3,9,32⟩](maple/3x9x32_rank633_tensor.mpl) | 640 | **633** | 2.861969 |
+| [⟨3,10,21⟩](maple/3x10x21_rank461_tensor.mpl) | 468 | **461** | 2.854638 |
 | [⟨3,10,23⟩](maple/3x10x23_rank501_tensor.mpl) | 512 | **501** | 2.853097 |
+| [⟨3,11,16⟩](maple/3x11x16_rank383_tensor.mpl) | 394 | **383** | 2.846360 |
+| [⟨3,11,19⟩](maple/3x11x19_rank459_tensor.mpl) | 467 | **459** | 2.854728 |
+| [⟨3,11,22⟩](maple/3x11x22_rank531_tensor.mpl) | 542 | **531** | 2.857555 |
 | [⟨3,11,23⟩](maple/3x11x23_rank549_tensor.mpl) | 567 | **549** | 2.853482 |
 | [⟨3,11,24⟩](maple/3x11x24_rank552_tensor.mpl) | 588 | **552** | 2.837736 |
+| [⟨3,11,28⟩](maple/3x11x28_rank652_tensor.mpl) | 688 | **652** | 2.846823 |
+| [⟨3,14,15⟩](maple/3x14x15_rank464_tensor.mpl) | 469 | **464** | 2.857657 |
 | [⟨3,14,31⟩](maple/3x14x31_rank925_tensor.mpl) | 967 | **925** | 2.856994 |
+| [⟨3,15,23⟩](maple/3x15x23_rank755_tensor.mpl) | 769 | **755** | 2.863685 |
+| [⟨3,15,28⟩](maple/3x15x28_rank900_tensor.mpl) | 934 | **900** | 2.858603 |
 | [⟨3,15,31⟩](maple/3x15x31_rank989_tensor.mpl) | 1035 | **989** | 2.857490 |
 | [⟨3,15,32⟩](maple/3x15x32_rank992_tensor.mpl) | 1068 | **992** | 2.846264 |
+| [⟨3,16,18⟩](maple/3x16x18_rank623_tensor.mpl) | 640 | **623** | 2.854904 |
+| [⟨3,16,25⟩](maple/3x16x25_rank863_tensor.mpl) | 889 | **863** | 2.860511 |
+| [⟨3,16,28⟩](maple/3x16x28_rank959_tensor.mpl) | 995 | **959** | 2.859435 |
+| [⟨3,18,19⟩](maple/3x18x19_rank743_tensor.mpl) | 760 | **743** | 2.860360 |
+| [⟨3,18,20⟩](maple/3x18x20_rank783_tensor.mpl) | 800 | **783** | 2.861877 |
+| [⟨3,18,22⟩](maple/3x18x22_rank863_tensor.mpl) | 880 | **863** | 2.864572 |
+| [⟨3,18,23⟩](maple/3x18x23_rank898_tensor.mpl) | 920 | **898** | 2.863439 |
+| [⟨3,18,28⟩](maple/3x18x28_rank1072_tensor.mpl) | 1120 | **1072** | 2.859077 |
+| [⟨3,18,31⟩](maple/3x18x31_rank1192_tensor.mpl) | 1240 | **1192** | 2.862757 |
+| [⟨3,19,26⟩](maple/3x19x26_rank1065_tensor.mpl) | 1098 | **1065** | 2.864233 |
+| [⟨3,19,28⟩](maple/3x19x28_rank1146_tensor.mpl) | 1183 | **1146** | 2.865270 |
+| [⟨3,20,21⟩](maple/3x20x21_rank908_tensor.mpl) | 934 | **908** | 2.862322 |
+| [⟨3,22,28⟩](maple/3x22x28_rank1301_tensor.mpl) | 1365 | **1301** | 2.860020 |
+| [⟨3,23,28⟩](maple/3x23x28_rank1379_tensor.mpl) | 1419 | **1379** | 2.866303 |
+| [⟨3,24,32⟩](maple/3x24x32_rank1625_tensor.mpl) | 1672 | **1625** | 2.864717 |
 | [⟨4,4,6⟩](maple/4x4x6_rank72_tensor.mpl) | 73 | **72** | 2.810916 |
 | [⟨4,4,16⟩](maple/4x4x16_rank187_tensor.mpl) | 188 | **187** | 2.830085 |
 | [⟨4,4,26⟩](maple/4x4x26_rank302_tensor.mpl) | 303 | **302** | 2.840686 |
@@ -57,11 +94,17 @@ Each Maple file contains U, V and the transpose of W in each triad, followed by 
 | [⟨4,5,30⟩](maple/4x5x30_rank436_tensor.mpl) | 438 | **436** | 2.850262 |
 | [⟨4,5,31⟩](maple/4x5x31_rank450_tensor.mpl) | 452 | **450** | 2.850473 |
 | [⟨4,5,32⟩](maple/4x5x32_rank463_tensor.mpl) | 466 | **463** | 2.849690 |
+| [⟨4,7,9⟩](maple/4x7x9_rank184_tensor.mpl) | 185 | **184** | 2.829371 |
+| [⟨4,7,17⟩](maple/4x7x17_rank345_tensor.mpl) | 346 | **345** | 2.843381 |
 | [⟨4,8,19⟩](maple/4x8x19_rank426_tensor.mpl) | 430 | **426** | 2.833514 |
 | [⟨4,9,20⟩](maple/4x9x20_rank480_tensor.mpl) | 500 | **480** | 2.815116 |
-| [⟨4,9,23⟩](maple/4x9x23_rank562_tensor.mpl) | 575 | **562** | 2.826978 |
+| [⟨4,9,23⟩](maple/4x9x23_rank560_tensor.mpl) | 575 | **560** | 2.825387 |
+| [⟨4,9,27⟩](maple/4x9x27_rank664_tensor.mpl) | 673 | **664** | 2.833819 |
 | [⟨4,10,21⟩](maple/4x10x21_rank573_tensor.mpl) | 579 | **573** | 2.829574 |
 | [⟨4,14,30⟩](maple/4x14x30_rank1095_tensor.mpl) | 1114 | **1095** | 2.827091 |
+| [⟨4,15,23⟩](maple/4x15x23_rank902_tensor.mpl) | 912 | **902** | 2.823554 |
+| [⟨4,19,27⟩](maple/4x19x27_rank1318_tensor.mpl) | 1353 | **1318** | 2.825859 |
+| [⟨4,21,27⟩](maple/4x21x27_rank1437_tensor.mpl) | 1440 | **1437** | 2.822818 |
 | [⟨5,6,13⟩](maple/5x6x13_rank274_tensor.mpl)<br>**Superseded**<br>[**270** products](https://github.com/dronperminov/FastMatrixMultiplication/blob/91f7a3312282ef0bb24837ebad02420166f21bb6/schemes/results/ZT/5x6x13_m270_ZT.json) | 278 | ~~274~~ | 2.822489 |
 | [⟨5,10,23⟩](maple/5x10x23_rank763_tensor.mpl) | 787 | **763** | 2.825360 |
 | [⟨5,11,23⟩](maple/5x11x23_rank837_tensor.mpl) | 864 | **837** | 2.826538 |
@@ -80,20 +123,37 @@ Each Maple file contains U, V and the transpose of W in each triad, followed by 
 | [⟨7,14,31⟩](maple/7x14x31_rank1881_tensor.mpl) | 1958 | **1881** | 2.820651 |
 | [⟨7,15,32⟩](maple/7x15x32_rank2016_tensor.mpl) | 2110 | **2016** | 2.811264 |
 | [⟨8,8,18⟩](maple/8x8x18_rank711_tensor.mpl) | 728 | **711** | 2.794624 |
+| [⟨8,9,27⟩](maple/8x9x27_rank1200_tensor.mpl) | 1224 | **1200** | 2.808877 |
 | [⟨9,9,20⟩](maple/9x9x20_rank980_tensor.mpl) | 1028 | **980** | 2.795961 |
 | [⟨9,10,21⟩](maple/9x10x21_rank1178_tensor.mpl) | 1184 | **1178** | 2.812008 |
-| [⟨9,24,27⟩](maple/9x24x27_rank3280_tensor.mpl) | 3320 | **3280** | 2.800885 |
-| [⟨9,26,27⟩](maple/9x26x27_rank3640_tensor.mpl) | 3683 | **3640** | 2.810967 |
+| [⟨9,11,27⟩](maple/9x11x27_rank1621_tensor.mpl) | 1672 | **1621** | 2.809849 |
+| [⟨9,23,27⟩](maple/9x23x27_rank3200_tensor.mpl) | 3280 | **3200** | 2.806115 |
+| [⟨9,24,26⟩](maple/9x24x26_rank3200_tensor.mpl) | 3240 | **3200** | 2.804548 |
+| [⟨9,24,27⟩](maple/9x24x27_rank3200_tensor.mpl) | 3320 | **3200** | 2.792342 |
+| [⟨9,24,29⟩](maple/9x24x29_rank3520_tensor.mpl) | 3576 | **3520** | 2.802224 |
+| [⟨9,25,27⟩](maple/9x25x27_rank3443_tensor.mpl) | 3563 | **3443** | 2.804462 |
+| [⟨9,26,27⟩](maple/9x26x27_rank3560_tensor.mpl) | 3683 | **3560** | 2.803349 |
+| [⟨9,27,27⟩](maple/9x27x27_rank3736_tensor.mpl) | 3861 | **3736** | 2.807782 |
+| [⟨9,27,29⟩](maple/9x27x29_rank4018_tensor.mpl) | 4053 | **4018** | 2.809776 |
+| [⟨9,27,32⟩](maple/9x27x32_rank4400_tensor.mpl) | 4443 | **4400** | 2.809315 |
 | [⟨10,10,20⟩](maple/10x10x20_rank1220_tensor.mpl) | 1246 | **1220** | 2.804906 |
 | [⟨10,10,22⟩](maple/10x10x22_rank1309_tensor.mpl) | 1365 | **1309** | 2.797617 |
 | [⟨10,11,23⟩](maple/10x11x23_rank1549_tensor.mpl) | 1575 | **1549** | 2.812170 |
 | [⟨11,11,23⟩](maple/11x11x23_rank1700_tensor.mpl) | 1708 | **1700** | 2.813561 |
 | [⟨11,11,24⟩](maple/11x11x24_rank1704_tensor.mpl) | 1748 | **1704** | 2.799428 |
-| [⟨12,18,27⟩](maple/12x18x27_rank3280_tensor.mpl) | 3320 | **3280** | 2.800885 |
+| [⟨12,17,27⟩](maple/12x17x27_rank3200_tensor.mpl) | 3219 | **3200** | 2.810871 |
+| [⟨12,18,27⟩](maple/12x18x27_rank3200_tensor.mpl) | 3320 | **3200** | 2.792342 |
+| [⟨12,18,29⟩](maple/12x18x29_rank3515_tensor.mpl) | 3588 | **3515** | 2.801736 |
+| [⟨12,20,27⟩](maple/12x20x27_rank3668_tensor.mpl) | 3740 | **3668** | 2.805478 |
 | [⟨13,13,27⟩](maple/13x13x27_rank2713_tensor.mpl) | 2790 | **2713** | 2.814880 |
 | [⟨13,13,28⟩](maple/13x13x28_rank2716_tensor.mpl) | 2874 | **2716** | 2.803174 |
 | [⟨13,14,29⟩](maple/13x14x29_rank3106_tensor.mpl) | 3181 | **3106** | 2.814423 |
 | [⟨14,14,30⟩](maple/14x14x30_rank3345_tensor.mpl) | 3418 | **3345** | 2.805023 |
+| [⟨14,18,27⟩](maple/14x18x27_rank3884_tensor.mpl) | 3960 | **3884** | 2.809418 |
+| [⟨16,18,27⟩](maple/16x18x27_rank4320_tensor.mpl) | 4420 | **4320** | 2.803170 |
+| [⟨16,21,27⟩](maple/16x21x27_rank5040_tensor.mpl) | 5205 | **5040** | 2.806500 |
+| [⟨16,27,27⟩](maple/16x27x27_rank6400_tensor.mpl) | 6450 | **6400** | 2.807713 |
+| [⟨21,27,27⟩](maple/21x27x27_rank8248_tensor.mpl) | 8316 | **8248** | 2.807454 |
 
 ## Verify and inspect the update
 
@@ -117,4 +177,4 @@ git diff --stat
 git diff -- fmm_sota.json
 ```
 
-The combined patch makes 68 insertions and 68 deletions in one file and leaves the release metadata unchanged. For newer snapshots, retain any stronger bounds already present. To undo the change in the temporary checkout, run `git apply --reverse "$patch_file"`.
+The combined patch makes 128 insertions and 128 deletions in one file and leaves the release metadata unchanged. For newer snapshots, retain any stronger bounds already present. To undo the change in the temporary checkout, run `git apply --reverse "$patch_file"`.

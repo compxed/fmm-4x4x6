@@ -2,12 +2,17 @@
 from fractions import Fraction
 from math import lcm
 import hashlib
+import os
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 import verify
+
+# Explicit opt-in for the three full-catalogue passes. Unit tests for invalid
+# inputs also exercise the pure Python verifier.
+KERNEL = os.environ.get("FMM_TEST_KERNEL")
 
 
 class VerifierTests(unittest.TestCase):
@@ -47,8 +52,8 @@ class VerifierTests(unittest.TestCase):
             total = 0
             for spec in verify.BOUNDS:
                 file = verify.ROOT / "schemes" / name(*spec)
-                total += verify.check(file, *spec)
-            self.assertEqual(total, 353828649)
+                total += verify.check(file, *spec, kernel=KERNEL)
+            self.assertEqual(total, 1381033561)
 
 
 class MMCTests(unittest.TestCase):
@@ -60,7 +65,7 @@ class MMCTests(unittest.TestCase):
         self.assertTrue(index["citation"] and index["licence"])
         specs = [(*s["format"], s["rank"]) for s in index["schemes"]]
         self.assertCountEqual(specs, verify.BOUNDS)
-        self.assertEqual(len(set(s[:3] for s in specs)), 76)
+        self.assertEqual(len(set(s[:3] for s in specs)), 136)
         self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 46)
         for folder, ext, name in (("schemes", "*.json", verify.mmc_filename),
                                   ("schemes", "*.txt", verify.filename),
@@ -133,13 +138,13 @@ class EncodingTests(unittest.TestCase):
             maple = verify.ROOT / "catalogue" / "maple" / verify.maple_filename(*spec)
             mmc = verify.ROOT / "schemes" / verify.mmc_filename(*spec)
             with self.subTest(format=spec):
-                total += verify.check(maple, *spec)
+                total += verify.check(maple, *spec, kernel=KERNEL)
                 lines = verify.maple_rows(maple, *spec)
                 rows = verify.mmc_rows(mmc, *spec)
                 for factors, values in zip(lines, rows, strict=True):
                     for factor, row in zip(factors, values, strict=True):
                         self.assertEqual(factor, list(map(str, row)))
-        self.assertEqual(total, 353828649)
+        self.assertEqual(total, 1381033561)
 
     def test_node_grids(self):
         self.assertEqual(len(verify.NODES), 7)
@@ -176,32 +181,63 @@ class EncodingTests(unittest.TestCase):
                                     for i, x in enumerate(vec) if x != "0"))
 
     def test_grid_specifications(self):
-        self.assertEqual(len(verify.GRID), 6)
+        self.assertEqual(len(verify.GRID), 66)
         self.assertTrue(set(verify.GRID) <= set(verify.BOUNDS))
-        self.assertEqual(sum((m*k*n)**2 for m, k, n, _ in verify.GRID), 109210356)
-        spec = (3, 4, 9, 82)
+        self.assertEqual(sum((m*k*n)**2 for m, k, n, _ in verify.GRID), 1136415268)
+        spec = (3, 4, 9, 80)
         path = verify.ROOT / "schemes" / verify.filename(*spec)
         terms, scales = verify.parse(path, *spec)
-        self.assertEqual(scales, [1, 1, 144])
-        self.assertEqual([sum(map(len, rows)) for rows in zip(*terms)], [348, 606, 342])
-        self.assertEqual(max(x.denominator for t in terms for row in t for _, x in row), 72)
-        self.assertEqual(verify.GRID[3, 9, 28, 555], 43200)
+        self.assertEqual(scales, [24, 468720, 7560])
+        self.assertEqual([sum(map(len, rows)) for rows in zip(*terms)], [488, 1670, 1001])
+        self.assertEqual(max(x.denominator for t in terms for row in t for _, x in row), 117180)
+        self.assertEqual(verify.GRID[3, 9, 28, 553], 9374400)
 
-    def test_3640_inner_split(self):
-        # The first block uses the inner coordinates 0..23. The two
-        # remaining blocks use 24..25 and split the output after column 11.
-        path = verify.ROOT / "schemes" / "9x26x27_3640.txt"
+    def test_3560_inner_split(self):
+        # The first two blocks use inner coordinates 0 and 1, with a split
+        # after column 11. The final product occupies coordinates 2..25.
+        path = verify.ROOT / "schemes" / "9x26x27_3560.txt"
         counts = [0, 0, 0]
         for i, (u, v, w) in enumerate(verify.text_rows(path, 9*26, 26*27, 9*27)):
-            block = 0 if i < 3280 else 1 if i < 3280+147 else 2
+            block = 0 if i < 147 else 1 if i < 360 else 2
             counts[block] += 1
-            inner = range(24) if not block else range(24, 26)
-            cols = (range(27), range(11), range(11, 27))[block]
+            inner = range(2) if block < 2 else range(2, 26)
+            cols = (range(11), range(11, 27), range(27))[block]
             self.assertTrue(all(j % 26 in inner for j, x in enumerate(u) if x != "0"))
             self.assertTrue(all(j // 27 in inner and j % 27 in cols
                                 for j, x in enumerate(v) if x != "0"))
             self.assertTrue(all(j % 27 in cols for j, x in enumerate(w) if x != "0"))
-        self.assertEqual(counts, [3280, 147, 213])
+        self.assertEqual(counts, [147, 213, 3200])
+
+    def test_grid_corruption(self):
+        spec = (3, 4, 9, 80)
+        name = verify.mmc_filename(*spec)
+        data = json.loads((verify.ROOT / "schemes" / name).read_bytes())
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / name
+            data["u"][0][0] += 1
+            path.write_text(json.dumps(data))
+            for kernel in {None, KERNEL}:
+                with self.assertRaisesRegex(ValueError, "Brent residual"):
+                    verify.check(path, *spec, kernel=kernel)
+
+    def test_grid_closure(self):
+        plan = json.loads((verify.ROOT / "construction" / "grid_plan.json").read_bytes())
+        grid = {f"{m}x{k}x{n}": r for m, k, n, r in verify.GRID}
+        self.assertCountEqual(plan["outputs"], grid.keys())
+        self.assertEqual(len(grid), 66)
+        for label, rank in grid.items():
+            value, op, *parts = plan["steps"][label]
+            self.assertEqual(value, rank)
+            counts = [plan["steps"][p][0] for p in parts]
+            if op == "base":
+                self.assertEqual((label, value), ("3x4x9", 80))
+            elif op == "sum":
+                self.assertEqual(rank, sum(counts))
+            elif op == "product":
+                self.assertEqual(rank, counts[0]*counts[1])
+            else:
+                self.assertEqual(op, "restrict")
+                self.assertEqual(counts, [rank])
 
     def test_large_cyclic_parameters(self):
         self.assertCountEqual([s for s in verify.CYCLIC if max(s[:3]) > 32], verify.LARGE)
@@ -311,7 +347,7 @@ def linear(weights, blocks):
 class BlockTest(unittest.TestCase):
     def test_noncommuting_entries(self):
         for spec in [(4, 5, 25, 360), (4, 6, 36, 614), (4, 5, 27, 392),
-                     (3, 4, 9, 82), (4, 4, 6, 72), (6, 6, 6, 151), (3, 6, 20, 265),
+                     (3, 4, 9, 80), (4, 4, 6, 72), (6, 6, 6, 151), (3, 6, 20, 265),
                      (3, 7, 16, 240), (7, 7, 15, 493), (3, 7, 26, 397),
                      (3, 6, 56, 728), (3, 8, 17, 298), (3, 8, 31, 548)]:
             with self.subTest(format=spec):
