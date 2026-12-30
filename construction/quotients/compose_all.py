@@ -38,6 +38,8 @@ def run(out):
             files = [(props['json'], raw)] + export(raw)
             for label, (name, data) in zip(('json', 'txt', 'maple'), files, strict=True):
                 target = name + '.gz'
+                if record[label].startswith('construction/quotients/original/'):
+                    target = 'construction/quotients/original/' + target
                 if (record[label] != target
                         or hashlib.sha256(data).hexdigest() != record[label+'_sha256']):
                     raise ValueError(f'Unexpected file or checksum for {target}')

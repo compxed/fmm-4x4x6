@@ -1,10 +1,12 @@
 # Projecting the column space before completing a grid
 
-[154 results](results.csv) · [26 geometric schemes](../../catalogue/by_method.md#grid-quotients-and-restrictions) · [128 block sums](../../catalogue/by_method.md#sums-from-grid-quotients) · [Sources](../../SOURCES.md#grid-quotients-and-restrictions) · [Verification](#reproduction)
+[154 results](results.csv) · [26 geometric schemes](../../catalogue/by_method.md#grid-quotients-and-restrictions) · [128 original block sums](plan.json) · [Sources](../../SOURCES.md#grid-quotients-and-restrictions) · [Verification](#reproduction)
 
 A grid for ⟨3,8,27⟩ needs 192 node products, 144 line products and 126 more to handle the remaining directions. Choosing a quotient of the column space first gives **⟨3,8,20⟩ in 336 products**. Only the nodes and lines remain. Two further restrictions give ⟨3,8,19⟩ in 324 and ⟨3,8,18⟩ in 312. The coefficient files for these three schemes have common denominator 4.
 
 The release covers 154 formats. All schemes multiply the form in A by the form in B, in that order. The bounds hold over ℚ and for blocks with central scalars where the stated denominators are invertible.
+
+The [current catalogue](../../catalogue/README.md) uses [new coefficients](../grid_variants/README.md#equal-product-counts) for 25 of the sums at the same product count. The [original files](original/) stay available. The release CSV, reconstruction command and `--quotients` verifier use those originals.
 
 ## Quotient criterion
 

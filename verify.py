@@ -4,6 +4,7 @@
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
     python3 verify.py --mmc                 # current MMC JSON, including .gz
     python3 verify.py --blocks              # the 434 block release schemes
+    python3 verify.py --grid-variants       # 13 lower counts and 25 equal-count replacements
     python3 verify.py --edge-groups         # projections on eight and nine points
     python3 verify.py --derived             # 58 block constructions, sums and tensor products
     python3 verify.py --quotients           # 154 grid quotients, restrictions and sums
@@ -1079,7 +1080,52 @@ EDGE_GROUPS = {
     (4, 8, 64, 1375): 30240,
     (4, 9, 81, 1944): 241920,
 }
-COMPRESSED = {**BLOCKS, **TWO_FACTOR, **PROJECTED, **QUOTIENTS, **DERIVED, **EDGE_GROUPS}
+# Fixed reference values for the practical 3x4x9 and XOR 3x8x20 constructions.
+GRID_VARIANTS = {
+    (3, 8, 24, 408): 6,
+    (3, 8, 25, 426): 2,
+    (3, 8, 26, 444): 2,
+    (3, 8, 28, 480): 6,
+    (3, 8, 29, 496): 6,
+    (3, 8, 30, 516): 2,
+    (3, 8, 32, 550): 4,
+    (3, 9, 20, 396): 2,
+    (3, 10, 20, 436): 2,
+    (3, 11, 20, 471): 4,
+    (3, 12, 20, 516): 2,
+    (3, 15, 20, 639): 2,
+    (3, 16, 20, 672): 2,
+    (3, 17, 20, 732): 2,
+    (3, 18, 20, 772): 2,
+    (3, 19, 20, 807): 4,
+    (3, 20, 20, 852): 2,
+    (3, 20, 23, 975): 2,
+    (3, 20, 24, 1008): 2,
+    (3, 20, 25, 1068): 2,
+    (3, 20, 26, 1108): 2,
+    (3, 20, 27, 1143): 4,
+    (3, 20, 28, 1188): 2,
+    (3, 20, 31, 1311): 2,
+    (3, 20, 32, 1344): 2,
+    (9, 23, 26, 3101): 24,
+    (9, 23, 27, 3164): 24,
+    (9, 24, 25, 3064): 24,
+    (9, 24, 26, 3138): 24,
+    (9, 26, 26, 3485): 24,
+    (9, 26, 32, 4296): 24,
+    (12, 17, 26, 3077): 48,
+    (12, 17, 27, 3140): 48,
+    (12, 18, 26, 3138): 24,
+    (16, 18, 26, 4224): 6,
+    (16, 18, 27, 4314): 6,
+    (16, 21, 27, 5034): 12,
+    (16, 27, 27, 6398): 12,
+}
+# The 25 equal-count replacements use the same file names as their predecessors.
+# Retain the old denominators exclusively in the original quotient directory.
+ORIGINAL_QUOTIENTS = ROOT / "construction" / "quotients" / "original"
+REPLACED_QUOTIENTS = tuple(s for s in QUOTIENTS if s in GRID_VARIANTS)
+COMPRESSED = {**BLOCKS, **TWO_FACTOR, **PROJECTED, **QUOTIENTS, **DERIVED, **EDGE_GROUPS, **GRID_VARIANTS}
 DENOMINATORS.update(COMPRESSED)
 DENOMINATORS[(2, 8, 8, 97)] = 2  # Worked example, outside the index.
 # A dimension can have several predecessors. Keep the lowest count in the index.
@@ -1223,6 +1269,8 @@ def parse(path, m, k, n, rank):
     if ternary and any(abs(x) != 1 for term in terms for row in term for _, x in row):
         raise ValueError("coefficient outside the ternary class ZT")
     expected = DENOMINATORS[spec]
+    if spec in REPLACED_QUOTIENTS and path.resolve().is_relative_to(ORIGINAL_QUOTIENTS):
+        expected = QUOTIENTS[spec]
     if path.name in SEED_VARIANTS:
         variant_spec, expected = SEED_VARIANTS[path.name]
         if spec != variant_spec:
@@ -1403,12 +1451,14 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--blocks", dest="group", action="store_const", const=BLOCKS,
                        help="all new and revised block schemes")
+    group.add_argument("--grid-variants", dest="group", action="store_const", const=GRID_VARIANTS,
+                       help="check the 38 selected grid variants in TXT, MMC JSON and Maple")
     group.add_argument("--edge-groups", dest="group", action="store_const", const=EDGE_GROUPS,
                        help="check the five projected products in TXT, MMC JSON and Maple")
     group.add_argument("--derived", dest="group", action="store_const", const=DERIVED,
                        help="check the 58 derived schemes in TXT, MMC JSON and Maple")
     group.add_argument("--quotients", dest="group", action="store_const", const=QUOTIENTS,
-                       help="check the 154 grid quotients, restrictions and sums in all three encodings")
+                       help="check the original 154 grid quotients, restrictions and sums")
     group.add_argument("--projected", dest="group", action="store_const", const=PROJECTED,
                        help="check the 43 projected grid schemes in all three encodings")
     group.add_argument("--two-factor", dest="group", action="store_const", const=TWO_FACTOR,
@@ -1439,14 +1489,19 @@ def main():
     specs = args.group or BOUNDS
     known = {}
     files = []
+    if args.group is HISTORY:
+        specs = HISTORY + REPLACED_QUOTIENTS
     for spec in (specs + HISTORY if args.files else specs):
+        root = ROOT
+        if (args.group is QUOTIENTS or args.group is HISTORY) and spec in REPLACED_QUOTIENTS:
+            root = ORIGINAL_QUOTIENTS
         for folder, formatter in (("schemes", filename), ("schemes", mmc_filename),
                                   ("catalogue/maple", maple_filename)):
             if args.mmc and formatter is not mmc_filename:
                 continue
             name = formatter(*spec)
             known[name] = spec
-            files.append(ROOT / folder / name)
+            files.append(root / folder / name)
     files = args.files or files
     for spec in COMPRESSED:
         # Files exported without compression can also be checked by name.

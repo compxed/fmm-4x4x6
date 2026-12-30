@@ -79,8 +79,8 @@ The [154-format release](https://github.com/compxed/fmm-4x4x6/tree/1ce33e0f60624
 | Format | Products | Construction | Coefficients |
 |---|---:|---|---|
 | ⟨9,23,27⟩<br>[Current file](schemes/9x23x27_m3168_Q.json.gz) | **3172** | 73 × 40 + 7 × 36 | [JSON](schemes/9x23x27_m3172_Q.json) · [TXT](schemes/9x23x27_3172.txt) · [Maple](catalogue/maple/9x23x27_rank3172_tensor.mpl) |
-| ⟨9,24,26⟩ | **3140** | 74 × 40 + 6 × 30 | [JSON](schemes/9x24x26_m3140_Q.json) · [TXT](schemes/9x24x26_3140.txt) · [Maple](catalogue/maple/9x24x26_rank3140_tensor.mpl) |
-| ⟨12,17,27⟩ | **3144** | 66 × 40 + 14 × 36 | [JSON](schemes/12x17x27_m3144_Q.json) · [TXT](schemes/12x17x27_3144.txt) · [Maple](catalogue/maple/12x17x27_rank3144_tensor.mpl) |
+| ⟨9,24,26⟩<br>[Current file](schemes/9x24x26_m3138_Q.json.gz) | **3140** | 74 × 40 + 6 × 30 | [JSON](schemes/9x24x26_m3140_Q.json) · [TXT](schemes/9x24x26_3140.txt) · [Maple](catalogue/maple/9x24x26_rank3140_tensor.mpl) |
+| ⟨12,17,27⟩<br>[Current file](schemes/12x17x27_m3140_Q.json.gz) | **3144** | 66 × 40 + 14 × 36 | [JSON](schemes/12x17x27_m3144_Q.json) · [TXT](schemes/12x17x27_3144.txt) · [Maple](catalogue/maple/12x17x27_rank3144_tensor.mpl) |
 
 ## Eighteen additional formats
 
@@ -94,17 +94,17 @@ Fifteen use shortened blocks directly. The other three extend ⟨9,24,26⟩ by a
 | ⟨7,16,27⟩<br>[Current file](schemes/7x16x27_m1884_Q.json.gz) | **1888** | 12 × 104 + 8 × 80 | [JSON](schemes/7x16x27_m1888_Q.json) · [TXT](schemes/7x16x27_1888.txt) · [Maple](catalogue/maple/7x16x27_rank1888_tensor.mpl) |
 | ⟨7,27,27⟩ | **3117** | 9 × 225 + 6 × 182 | [JSON](schemes/7x27x27_m3117_Q.json) · [TXT](schemes/7x27x27_3117.txt) · [Maple](catalogue/maple/7x27x27_rank3117_tensor.mpl) |
 | ⟨8,11,27⟩ | **1464** | 11 × 104 + 4 × 80 | [JSON](schemes/8x11x27_m1464_Q.json) · [TXT](schemes/8x11x27_1464.txt) · [Maple](catalogue/maple/8x11x27_rank1464_tensor.mpl) |
-| ⟨9,24,25⟩ | **3068** | 74 × 40 + 6 × 18 | [JSON](schemes/9x24x25_m3068_Q.json) · [TXT](schemes/9x24x25_3068.txt) · [Maple](catalogue/maple/9x24x25_rank3068_tensor.mpl) |
+| ⟨9,24,25⟩<br>[Current file](schemes/9x24x25_m3064_Q.json.gz) | **3068** | 74 × 40 + 6 × 18 | [JSON](schemes/9x24x25_m3068_Q.json) · [TXT](schemes/9x24x25_3068.txt) · [Maple](catalogue/maple/9x24x25_rank3068_tensor.mpl) |
 | ⟨9,25,26⟩<br>[Current file](schemes/9x25x26_m3354_Q.json.gz) | **3374** | 3140 + 234 | [JSON](schemes/9x25x26_m3374_Q.json) · [TXT](schemes/9x25x26_3374.txt) · [Maple](catalogue/maple/9x25x26_rank3374_tensor.mpl) |
-| ⟨9,26,26⟩ | **3487** | 3140 + 347 | [JSON](schemes/9x26x26_m3487_Q.json) · [TXT](schemes/9x26x26_3487.txt) · [Maple](catalogue/maple/9x26x26_rank3487_tensor.mpl) |
-| ⟨9,26,32⟩ | **4298** | 3140 + 1158 | [JSON](schemes/9x26x32_m4298_Q.json) · [TXT](schemes/9x26x32_4298.txt) · [Maple](catalogue/maple/9x26x32_rank4298_tensor.mpl) |
+| ⟨9,26,26⟩<br>[Current file](schemes/9x26x26_m3485_Q.json.gz) | **3487** | 3140 + 347 | [JSON](schemes/9x26x26_m3487_Q.json) · [TXT](schemes/9x26x26_3487.txt) · [Maple](catalogue/maple/9x26x26_rank3487_tensor.mpl) |
+| ⟨9,26,32⟩<br>[Current file](schemes/9x26x32_m4296_Q.json.gz) | **4298** | 3140 + 1158 | [JSON](schemes/9x26x32_m4298_Q.json) · [TXT](schemes/9x26x32_4298.txt) · [Maple](catalogue/maple/9x26x32_rank4298_tensor.mpl) |
 | ⟨11,18,27⟩<br>[Current file](schemes/11x18x27_m3120_Q.json.gz) | **3130** | 73 × 40 + 7 × 30 | [JSON](schemes/11x18x27_m3130_Q.json) · [TXT](schemes/11x18x27_3130.txt) · [Maple](catalogue/maple/11x18x27_rank3130_tensor.mpl) |
 | ⟨12,18,25⟩<br>[Current file](schemes/12x18x25_m3042_Q.json.gz) | **3068** | 74 × 40 + 6 × 18 | [JSON](schemes/12x18x25_m3068_Q.json) · [TXT](schemes/12x18x25_3068.txt) · [Maple](catalogue/maple/12x18x25_rank3068_tensor.mpl) |
-| ⟨12,18,26⟩ | **3140** | 74 × 40 + 6 × 30 | [JSON](schemes/12x18x26_m3140_Q.json) · [TXT](schemes/12x18x26_3140.txt) · [Maple](catalogue/maple/12x18x26_rank3140_tensor.mpl) |
+| ⟨12,18,26⟩<br>[Current file](schemes/12x18x26_m3138_Q.json.gz) | **3140** | 74 × 40 + 6 × 30 | [JSON](schemes/12x18x26_m3140_Q.json) · [TXT](schemes/12x18x26_3140.txt) · [Maple](catalogue/maple/12x18x26_rank3140_tensor.mpl) |
 | ⟨13,14,32⟩<br>[Current file](schemes/13x14x32_m3343_Q.json.gz) | **3403** | 473 × 7 + 23 × 4 | [JSON](schemes/13x14x32_m3403_ZT.json) · [TXT](schemes/13x14x32_3403.txt) · [Maple](catalogue/maple/13x14x32_rank3403_tensor.mpl) |
 | ⟨14,14,31⟩<br>[Current file](schemes/14x14x31_m3433_ZT.json.gz) | **3463** | 493 × 7 + 3 × 4 | [JSON](schemes/14x14x31_m3463_ZT.json) · [TXT](schemes/14x14x31_3463.txt) · [Maple](catalogue/maple/14x14x31_rank3463_tensor.mpl) |
 | ⟨16,18,20⟩ | **3294** | 42 × 63 + 12 × 54 | [JSON](schemes/16x18x20_m3294_Q.json) · [TXT](schemes/16x18x20_3294.txt) · [Maple](catalogue/maple/16x18x20_rank3294_tensor.mpl) |
-| ⟨16,18,26⟩ | **4230** | 74 × 54 + 6 × 39 | [JSON](schemes/16x18x26_m4230_Q.json) · [TXT](schemes/16x18x26_4230.txt) · [Maple](catalogue/maple/16x18x26_rank4230_tensor.mpl) |
+| ⟨16,18,26⟩<br>[Current file](schemes/16x18x26_m4224_Q.json.gz) | **4230** | 74 × 54 + 6 × 39 | [JSON](schemes/16x18x26_m4230_Q.json) · [TXT](schemes/16x18x26_4230.txt) · [Maple](catalogue/maple/16x18x26_rank4230_tensor.mpl) |
 | ⟨16,24,29⟩ | **6078** | 42 × 115 + 12 × 104 | [JSON](schemes/16x24x29_m6078_Q.json) · [TXT](schemes/16x24x29_6078.txt) · [Maple](catalogue/maple/16x24x29_rank6078_tensor.mpl) |
 
 ## The 80-product grid and its consequences
@@ -193,9 +193,9 @@ The 80-product scheme works over ℚ and over rings where 2, 3, 5, 7 and 31 are 
 | ⟨12,18,29⟩ | **3515** | 315 + 3200 | [JSON](schemes/12x18x29_m3515_Q.json) · [TXT](schemes/12x18x29_3515.txt) · [Maple](catalogue/maple/12x18x29_rank3515_tensor.mpl) |
 | ⟨12,20,27⟩ | **3668** | 468 + 3200 | [JSON](schemes/12x20x27_m3668_Q.json) · [TXT](schemes/12x20x27_3668.txt) · [Maple](catalogue/maple/12x20x27_rank3668_tensor.mpl) |
 | ⟨14,18,27⟩ | **3884** | 684 + 3200 | [JSON](schemes/14x18x27_m3884_Q.json) · [TXT](schemes/14x18x27_3884.txt) · [Maple](catalogue/maple/14x18x27_rank3884_tensor.mpl) |
-| ⟨16,18,27⟩ | **4320** | 54 × 80 | [JSON](schemes/16x18x27_m4320_Q.json) · [TXT](schemes/16x18x27_4320.txt) · [Maple](catalogue/maple/16x18x27_rank4320_tensor.mpl) |
-| ⟨16,21,27⟩ | **5040** | 63 × 80 | [JSON](schemes/16x21x27_m5040_Q.json) · [TXT](schemes/16x21x27_5040.txt) · [Maple](catalogue/maple/16x21x27_rank5040_tensor.mpl) |
-| ⟨16,27,27⟩ | **6400** | 80 × 80 | [JSON](schemes/16x27x27_m6400_Q.json) · [TXT](schemes/16x27x27_6400.txt) · [Maple](catalogue/maple/16x27x27_rank6400_tensor.mpl) |
+| ⟨16,18,27⟩<br>[Current file](schemes/16x18x27_m4314_Q.json.gz) | **4320** | 54 × 80 | [JSON](schemes/16x18x27_m4320_Q.json) · [TXT](schemes/16x18x27_4320.txt) · [Maple](catalogue/maple/16x18x27_rank4320_tensor.mpl) |
+| ⟨16,21,27⟩<br>[Current file](schemes/16x21x27_m5034_Q.json.gz) | **5040** | 63 × 80 | [JSON](schemes/16x21x27_m5040_Q.json) · [TXT](schemes/16x21x27_5040.txt) · [Maple](catalogue/maple/16x21x27_rank5040_tensor.mpl) |
+| ⟨16,27,27⟩<br>[Current file](schemes/16x27x27_m6398_Q.json.gz) | **6400** | 80 × 80 | [JSON](schemes/16x27x27_m6400_Q.json) · [TXT](schemes/16x27x27_6400.txt) · [Maple](catalogue/maple/16x27x27_rank6400_tensor.mpl) |
 | ⟨21,27,27⟩ | **8248** | 1437 + 6811 | [JSON](schemes/21x27x27_m8248_Q.json) · [TXT](schemes/21x27x27_8248.txt) · [Maple](catalogue/maple/21x27x27_rank8248_tensor.mpl) |
 
 ## Two node grids and five column sums

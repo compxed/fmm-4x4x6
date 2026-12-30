@@ -708,14 +708,18 @@
       ],
       "rank": 408,
       "class": "Q",
-      "sha256": "9c5da8f07e117c23b614e8f79df6295b51db2b20c01f95628a3a65c4ff54951a",
-      "json_sha256": "9a2b3823780db7e100b81a29e6872daf1252ebdd86004c5d0418aa1e2ca07b1d",
-      "construction": "Block sum of 3x4x8 (72) + 3x8x20 (336)",
+      "sha256": "fff3e130c9340555a730b54681d2be3938048579be3427498af440bbe8928944",
+      "json_sha256": "1d6e56884b9300187f49cc543cc4b33e7db8454d5acdc1d5d3b9ded768bed661",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 336 + 72.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 12.",
+      "note": "Ordered bilinear products. Least common denominator 6. Equal product count with a new coefficient set. 9305 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x8x24_m408_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x8x24_m408_Q.json.gz"
       }
     },
     {
@@ -727,14 +731,18 @@
       ],
       "rank": 426,
       "class": "Q",
-      "sha256": "e93ccfa2851173dc797579090b27a5736da07215cac8d2d6417e41e4c011f924",
-      "json_sha256": "6568508e5c4603e110daac90b5273323011cd837734bd67bfbea3164fdf3fe99",
-      "construction": "Block sum of 3x5x8 (90) + 3x8x20 (336)",
+      "sha256": "68eb98cf3d4197e276c3221598df4852dc3404c86427022aa4b7ad494f456f8a",
+      "json_sha256": "c23d664061893eb0f6c246ab9cae691c46761db5828505ca57bd7ed1d225ba1d",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 336 + 90.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 4.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 7920 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x8x25_m426_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x8x25_m426_Q.json.gz"
       }
     },
     {
@@ -746,14 +754,18 @@
       ],
       "rank": 444,
       "class": "Q",
-      "sha256": "fff027ac21783cc52f30a86ed100d55007a92edbb459330f2abc5311810b37bc",
-      "json_sha256": "97c7f9830b7f5aed3e860c68b8b16ab8b1aeaa5d0bc4f8704dfc029edb7951d8",
-      "construction": "Block sum of 3x6x8 (108) + 3x8x20 (336)",
+      "sha256": "04bc741a4999c595984a541860c70751836fe603be4ad128a4cab0c796db94b1",
+      "json_sha256": "7ad6155fcffddb08088c5bf9cebd6d14f87f20eb65a542f7877314657d2a9668",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 336 + 108.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 8.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 8656 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x8x26_m444_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x8x26_m444_Q.json.gz"
       }
     },
     {
@@ -784,14 +796,18 @@
       ],
       "rank": 480,
       "class": "Q",
-      "sha256": "45d0efc93c49dde56f0e09835eea0d066d7bf6eafa6f6f7208078dbd01d6e0cf",
-      "json_sha256": "1c5bed14b1bd16a64f9f8d75b61715f0125e1b9fbed2d439567c42067358e6bc",
-      "construction": "Block sum of 3x4x8 (72) + 3x8x24 (408)",
+      "sha256": "2b8164be4ef41527963035195eb10a59441059d544ec45a03bcae44e13df8d17",
+      "json_sha256": "253d7ab6f94e3b65724e8d23f381c0e82bbf249ccf91515a6b22d4001e302380",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 336 + 72 + 72.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 12.",
+      "note": "Ordered bilinear products. Least common denominator 6. Equal product count with a new coefficient set. 11606 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x8x28_m480_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x8x28_m480_Q.json.gz"
       }
     },
     {
@@ -803,14 +819,18 @@
       ],
       "rank": 496,
       "class": "Q",
-      "sha256": "260749b3f6fe860bd58aca1d64e5bc31fbed545e976224ff54c04d16d8dfda31",
-      "json_sha256": "0781de0fd5306b42cee97621bf7cb03cf848a673873b6ee2dbb57d245a4a99f6",
-      "construction": "Block sum of 3x8x9 (160) + 3x8x20 (336)",
+      "sha256": "c0447109e2dce4438ae99c92a86874f4b35693671e6f560a320753ebbde7f2e8",
+      "json_sha256": "213bc767579a2a5e5cf263bf0dcfb8124bfab65f10a87976ec5bcf0b7ed13aea",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 336 + 2 * 80.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "note": "Ordered bilinear products. Least common denominator 6. Equal product count with a new coefficient set. 9834 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x8x29_m496_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x8x29_m496_Q.json.gz"
       }
     },
     {
@@ -822,14 +842,18 @@
       ],
       "rank": 516,
       "class": "Q",
-      "sha256": "22d283425a6246b3480986f15c54d1f5e6b65609b236981ac8266214eb02e65a",
-      "json_sha256": "ee98717f2cbb89f4dcc49962348a4d8661231c7ee4588537e96d887caf7b6427",
-      "construction": "Block sum of 3x4x8 (72) + 3x8x26 (444)",
+      "sha256": "1662f80c1f0e878257165f9e26e52cc1bd6f23a49fc7b33ba9bc3eaafa96cabc",
+      "json_sha256": "3194223d11edae734ccdc578a3a4dd572e7cfd61027a183abead3f76f2e84405",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 336 + 90 + 90.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 24.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 8836 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x8x30_m516_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x8x30_m516_Q.json.gz"
       }
     },
     {
@@ -860,14 +884,18 @@
       ],
       "rank": 550,
       "class": "Q",
-      "sha256": "9e90fe588bd56797e0cb45b1f89fb8f4072435e545825505790fd6a61a85e6c7",
-      "json_sha256": "0d877b17e3725295170d56c4cd2c39900d8d77dd7355da1ba42e83066b464724",
-      "construction": "Block sum of 3x8x9 (160) + 3x8x23 (390)",
+      "sha256": "2c5c6c31a70e41abb3f6341a939da6a8f980061c4717f92700d149ee842fedef",
+      "json_sha256": "8017f3bde15d17672585ab902475afb8adb4995e97556577fcb722e6631c0797",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 336 + 214.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "note": "Ordered bilinear products. Least common denominator 4. Equal product count with a new coefficient set. 11982 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x8x32_m550_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x8x32_m550_Q.json.gz"
       }
     },
     {
@@ -1015,14 +1043,18 @@
       ],
       "rank": 396,
       "class": "Q",
-      "sha256": "35aa1f28dcdd8670d15c1a15e46a7c5d0e36018c0cccd56f750a4a3f80d22f9d",
-      "json_sha256": "edf3fe2deeea680bda70b6ee0457ac66f59e8801bc219de669761cf02c30150e",
-      "construction": "Block sum of 1x3x20 (60) + 3x8x20 (336)",
+      "sha256": "6a023f3676a530eda9e4c5c1192145ebf30d3afaf95edd9332a6e63d62f17ebc",
+      "json_sha256": "f604444d47960f8b6f28689e3263fece5f160df169ac447d70f8f1fdc12f882c",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 1 * 336 + 60.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 4.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 7184 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x9x20_m396_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x9x20_m396_Q.json.gz"
       }
     },
     {
@@ -1138,14 +1170,18 @@
       ],
       "rank": 436,
       "class": "Q",
-      "sha256": "0c1e74f5770cabf36a91ed9cf9618c8ff689cde38f487354d96d8cf7d7bd41d7",
-      "json_sha256": "9a016fa22f813fa9ddecc51f8d4344891e080802dabb121674712cac84e8bb1f",
-      "construction": "Block sum of 2x3x20 (100) + 3x8x20 (336)",
+      "sha256": "c2412817eddb3231beef2cb4584c55e2094064f007982991d2e4d2d0b207764a",
+      "json_sha256": "01edcd044321f1941000cc7993be5bcd175d4727ea7cb6d98dc61bd759982882",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 1 * 336 + 100.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 4.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 7668 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x10x20_m436_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x10x20_m436_Q.json.gz"
       }
     },
     {
@@ -1472,14 +1508,18 @@
       ],
       "rank": 471,
       "class": "Q",
-      "sha256": "291ad71d54d584ea00001d6394f7a7d586b7322db47efe6fb62a84a39f53f76b",
-      "json_sha256": "ed519327573f5f5aebf9f02529b416d50951183a0e23ea242305e2801c8bcebd",
-      "construction": "Block sum of 3x3x20 (135) + 3x8x20 (336)",
+      "sha256": "c9f144024d6df9fe0fd9a5243d483aa512a8a024469addda9efb9e304f38787e",
+      "json_sha256": "a0f470b4e4bac969c86b4941b0b959a6e45111d0fce619651cec7419ce55a667",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 1 * 336 + 135.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 8.",
+      "note": "Ordered bilinear products. Least common denominator 4. Equal product count with a new coefficient set. 9978 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x11x20_m471_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x11x20_m471_Q.json.gz"
       }
     },
     {
@@ -1705,14 +1745,18 @@
       ],
       "rank": 516,
       "class": "Q",
-      "sha256": "e69b622e233f7f19e59677cfd155f30bfdf669f8164dad7feab1ed327f80a217",
-      "json_sha256": "53e8dcf020ba1628c5e249274000f2d50f5b7e7c26e68c4774b685b3ac71d77b",
-      "construction": "Block sum of 3x4x20 (180) + 3x8x20 (336)",
+      "sha256": "f8a50fb5f16c611fb42832bfa63cb43aa44bc76c2596184f65587e2271426d60",
+      "json_sha256": "a21562b17a47ff08750ad3a986dbef5d605e64232cbb35eeb348c8efb3a82341",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 1 * 336 + 180.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 9300 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x12x20_m516_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x12x20_m516_Q.json.gz"
       }
     },
     {
@@ -2328,14 +2372,18 @@
       ],
       "rank": 639,
       "class": "Q",
-      "sha256": "718810dcf1af101b12b9418ffc0b5c42706a3fb4634145cda3c003b85aa98ced",
-      "json_sha256": "08ea7270b4790533dbddd2f60c9f9734061038752be8f77d78b09e98fbf0a154",
-      "construction": "Block sum of 3x7x20 (303) + 3x8x20 (336)",
+      "sha256": "d79e0b2148d618bb585ba1cba0ad40b8a9949d11461795c501307533deb3265b",
+      "json_sha256": "34b9936b7ca88d1b5359c765130140537df565d3c79017f49eec8b6c927d25ef",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 1 * 336 + 303.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 4.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 13419 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x15x20_m639_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x15x20_m639_Q.json.gz"
       }
     },
     {
@@ -2584,14 +2632,18 @@
       ],
       "rank": 672,
       "class": "Q",
-      "sha256": "7fa8de9afd13794ad62924581bd7b252551e2747c9d416aff77ba923c470e6f1",
-      "json_sha256": "06911a164e6f44cd6581b193a4bd3ae3e161ece4a38cfefcbe8f711d4819290d",
-      "construction": "Block sum of 3x8x20 (336) + 3x8x20 (336)",
+      "sha256": "08639040db8858ae3feb02de1063a65be21bbff24066c875cdb8a8e024528acb",
+      "json_sha256": "1449c252c0a4b5ce5a6a5b9616dd1803fee88d9096987bb700bc26e60d071752",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 2 * 336.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 4.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 14008 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x16x20_m672_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x16x20_m672_Q.json.gz"
       }
     },
     {
@@ -2850,14 +2902,18 @@
       ],
       "rank": 732,
       "class": "Q",
-      "sha256": "3417810c9785f2cb9c7b176824956b49b23370d44309057bbfc36a4f9193ca3f",
-      "json_sha256": "4f1e2e071431c52317899d4ca0c1c2cb05934b50d88992ebed46904e0e29643f",
-      "construction": "Block sum of 1x3x20 (60) + 3x16x20 (672)",
+      "sha256": "2bcf9482f93164170aa9633ad7f06fd4e52c16e671d8dfc8884f0a08e8f0e9cd",
+      "json_sha256": "29101d62491f47c52d19be5e6fd914b5081e14089ede7a9743aa043dca391b55",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 2 * 336 + 60.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 4.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 14188 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x17x20_m732_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x17x20_m732_Q.json.gz"
       }
     },
     {
@@ -3018,14 +3074,18 @@
       ],
       "rank": 772,
       "class": "Q",
-      "sha256": "8544bceb43c7b5579058373f4e30d509d63593e10e8d55250c6b5b04eb6d4d55",
-      "json_sha256": "ab825d1411e7443612a2e95ae97b04cbefb4754b99b0fc1a8b0853f150b37628",
-      "construction": "Block sum of 2x3x20 (100) + 3x16x20 (672)",
+      "sha256": "3b1fc07966f86ff5762e66bea80035c9e5418f9aa88bb5ec3b472befe9f2f60a",
+      "json_sha256": "a1e4569af8e34df5dc68158eeff85cbbc494c82c0acecad2cd3cec6fcf22ea80",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 2 * 336 + 100.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 4.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 14672 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x18x20_m772_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x18x20_m772_Q.json.gz"
       }
     },
     {
@@ -3185,14 +3245,18 @@
       ],
       "rank": 807,
       "class": "Q",
-      "sha256": "83a4796c3687a7c2dd27dfbe4e42f1790c5798ac39efc5cdbac01769bfc1be66",
-      "json_sha256": "5b6d2b79b3ce61b0dc0cf3f8c85d5ae6ba37ffbce9718911a20ccdab96e74d34",
-      "construction": "Block sum of 3x3x20 (135) + 3x16x20 (672)",
+      "sha256": "7d85c9108c6d91ef0c05aa142baef5f62fcc3a7bcd47f708a578340c0260c06d",
+      "json_sha256": "04f0860994ab92699772cc72dc8b8ff4091760059afc30105f2262d674308041",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 2 * 336 + 135.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 8.",
+      "note": "Ordered bilinear products. Least common denominator 4. Equal product count with a new coefficient set. 16982 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x19x20_m807_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x19x20_m807_Q.json.gz"
       }
     },
     {
@@ -3413,14 +3477,18 @@
       ],
       "rank": 852,
       "class": "Q",
-      "sha256": "de2a6de76b8bf009468a8c2b5f1b3175c3e2ea3c855f6839b42f6f493f6ad556",
-      "json_sha256": "a0ae99b6af9ece4dcc9cd262d355978cccb3def7aa25759282e97b08fc3c8ad4",
-      "construction": "Block sum of 3x4x20 (180) + 3x16x20 (672)",
+      "sha256": "63208f380b20753f24d06d80fd52df6675dc4d72b8fa6da67a665c8ef4aed13d",
+      "json_sha256": "dd9f6c84db0d6b1c91541f03b70c9ed17b738518f05a0de04b73aac6d5de958d",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 2 * 336 + 180.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 16304 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x20x20_m852_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x20x20_m852_Q.json.gz"
       }
     },
     {
@@ -3470,14 +3538,18 @@
       ],
       "rank": 975,
       "class": "Q",
-      "sha256": "ecc72667b141af0936a44f8e89b597d26abe660f982a2bef6b6f4bb03e9196d7",
-      "json_sha256": "688d538ef3c25b1c42e904904cfc042d2ff562237f06df20e28fa1e74a13c2e7",
-      "construction": "Block sum of 3x7x20 (303) + 3x16x20 (672)",
+      "sha256": "f49ebc45c51c0dbf609205efffc8b1256fe64ce50fabd978bba2dcf322e089ad",
+      "json_sha256": "e87ee23005a85fb2d9bd8fcb19efc03fca260e1e6d04483664c78f1ab38be3db",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 2 * 336 + 303.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 4.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 20423 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x20x23_m975_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x20x23_m975_Q.json.gz"
       }
     },
     {
@@ -3489,14 +3561,18 @@
       ],
       "rank": 1008,
       "class": "Q",
-      "sha256": "1bc4bcf8cbb9087699c679a8b055ca8ec7aec5580320ba4948d73a67ff576d5f",
-      "json_sha256": "8bff1e05d742620dac18ae127e9f502f3282bace24fc02e1c5073960e9efb2e0",
-      "construction": "Block sum of 3x8x20 (336) + 3x16x20 (672)",
+      "sha256": "69ed8938eac8d43542d74af7c8ca7b7dd27ee0155be8cbb968b640fcd799a4e0",
+      "json_sha256": "05d812210dab3cb7ae6b42f459e8055170a3b9daa752a8ee8ab07c21bcae229a",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 3 * 336.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 4.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 21012 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x20x24_m1008_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x20x24_m1008_Q.json.gz"
       }
     },
     {
@@ -3508,14 +3584,18 @@
       ],
       "rank": 1068,
       "class": "Q",
-      "sha256": "ff0ba786cc05bcb833217a6f05462b49308e303381a25c944819cd2317336ee6",
-      "json_sha256": "bfce5fad6b768ca77b53ac40e7c83cabf26c654aee8eb2a3dae261dda6f852b4",
-      "construction": "Block sum of 1x3x20 (60) + 3x20x24 (1008)",
+      "sha256": "2977b2167276e6a131d6ec2066fe8f739362ae0409c6e38d24707c2a8079f869",
+      "json_sha256": "7c704bc5e5644052abf2cdde50441761efccbbc0496aa83f145444bbc82b42e6",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 3 * 336 + 60.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 4.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 21192 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x20x25_m1068_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x20x25_m1068_Q.json.gz"
       }
     },
     {
@@ -3527,14 +3607,18 @@
       ],
       "rank": 1108,
       "class": "Q",
-      "sha256": "a809f41d608f72ac5709a5726202149d976467c798669456b5b7a168cda61ccd",
-      "json_sha256": "e93301fd9df75704209443dcb598feb35dd98cdfdeb5c0716974ff59da70b15e",
-      "construction": "Block sum of 2x3x20 (100) + 3x20x24 (1008)",
+      "sha256": "d453ffe7fd4c468065a1698e04c1fb83404d436bb3e65d1ef4368715147b03ea",
+      "json_sha256": "cfb1efdea0bf9f4530537b59ee21abfa2f41244874deb39fa1be027d0e8b6237",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 3 * 336 + 100.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 4.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 21676 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x20x26_m1108_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x20x26_m1108_Q.json.gz"
       }
     },
     {
@@ -3546,14 +3630,18 @@
       ],
       "rank": 1143,
       "class": "Q",
-      "sha256": "e3980c5a272e3055a694106fdf58274247837399c986bf33435bac123656e4c3",
-      "json_sha256": "e362c33cfd8f90f449092108d36b62ea2444fbb3807c1df512f1405577192cb6",
-      "construction": "Block sum of 3x3x20 (135) + 3x20x24 (1008)",
+      "sha256": "226fa7c44dfeafa6770b1fc439edb80a9a6b9a96f890410a0ab45627063f0801",
+      "json_sha256": "e1f8b7a792aa7d144c2a5764a50b7a8c0b8c5b3e04d032da4cca0a277fb3ca4c",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 3 * 336 + 135.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 8.",
+      "note": "Ordered bilinear products. Least common denominator 4. Equal product count with a new coefficient set. 23986 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x20x27_m1143_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x20x27_m1143_Q.json.gz"
       }
     },
     {
@@ -3565,14 +3653,18 @@
       ],
       "rank": 1188,
       "class": "Q",
-      "sha256": "8a5c447aa9772c8827ad409956c81eb12392ee2c4613750a784788bb2c0dcd31",
-      "json_sha256": "d2d469a1b824402e5ae36884b267da7c22e25685e9d18c24016c31b3848720f5",
-      "construction": "Block sum of 3x4x20 (180) + 3x20x24 (1008)",
+      "sha256": "ed0d1ff0f99c9a1b7d60a29b6be7c8ceafd4d2fadd295c330fd63d7340a0da97",
+      "json_sha256": "3370cffb12c2d8084e96c33d5a5a965ee19c52a3478d87dd936749a2df32e970",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 3 * 336 + 180.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 23308 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x20x28_m1188_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x20x28_m1188_Q.json.gz"
       }
     },
     {
@@ -3622,14 +3714,18 @@
       ],
       "rank": 1311,
       "class": "Q",
-      "sha256": "3f7c4c51e9cc0118eec23185af9643d35a185ee62ccb6f5ee90d2198af6804b4",
-      "json_sha256": "9dd0a0359fc577acd7c87f74b3af25f7f9c140d09801a7e8b1991b96c1c0a6e9",
-      "construction": "Block sum of 3x7x20 (303) + 3x20x24 (1008)",
+      "sha256": "7aeac782cd46666090f17b3662d78954fc2910ccaff7c3b18301f9b65f9b7af7",
+      "json_sha256": "1b81f876eb3ec8388d881dfd22af2957e94341e57873198c11c1304e2e63f4df",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 3 * 336 + 303.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 4.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 27427 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x20x31_m1311_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x20x31_m1311_Q.json.gz"
       }
     },
     {
@@ -3641,14 +3737,18 @@
       ],
       "rank": 1344,
       "class": "Q",
-      "sha256": "a3072b7dfb0f8fb06d3705cfb1fbe9ba43cf122206ee7cecc9f79ac44488d886",
-      "json_sha256": "5e943dd4cf7cb7d2ce7c442280ee0020175ebdf3559bca926f8f7ca82fe9e048",
-      "construction": "Block sum of 3x8x20 (336) + 3x20x24 (1008)",
+      "sha256": "6afd801fd91ce29888a30c6425beb77754f2a24d2e561b1fdc6f180ce5e2890c",
+      "json_sha256": "79f4f1677592edda02c297076a4d76933317ab7683c7c5893220c1cc9abe421b",
+      "construction": "Split the inner dimension or the columns using the 336-product XOR variant of 3x8x20. 4 * 336.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x8x20_m336_xor.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 4.",
+      "note": "Ordered bilinear products. Least common denominator 2. Equal product count with a new coefficient set. 28016 nonzero entries.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8f81dcbfc431acc5aec1618f8e1536ea40e6acae/schemes/3x20x32_m1344_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/3x20x32_m1344_Q.json.gz"
       }
     },
     {
@@ -11666,41 +11766,49 @@
       }
     },
     {
+      "path": "schemes/9x23x26_m3101_Q.json.gz",
       "format": [
         9,
         23,
         26
       ],
-      "rank": 3107,
+      "rank": 3101,
       "class": "Q",
-      "path": "schemes/9x23x26_m3107_Q.json.gz",
-      "sha256": "93be8e7c886cd7bfbda00210a1dd4db8c21b6b943883fa74987506ab7c8d35ec",
-      "json_sha256": "679ca88741412710c1f0ec19ea81e420314625082b5d7f5b8ec6178dabca5da2",
-      "construction": "Grouped products inside 3x4x9 using an outer scheme of length 80.",
+      "sha256": "2e32bad438e1eeceee8b6c19fb699ba24dbf62d28c030857f957311a85fd0aa7",
+      "json_sha256": "28fe35e2baa4e7f4e0fd960b99eb6305d61647684f9b1fbc5e211d15311e95c7",
+      "construction": "Use the practical 80-product grid for 3x4x9 with compatible cuts, grouped factors or both. 66 * 40 + 5 * 36 + 4 * 30 + 2 * 68 + 25.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x4x9_m80_practical.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 14999040.",
+      "note": "Ordered bilinear products. Least common denominator 24. Block dimensions and groups in construction/grid_variants/plan.json.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/bfceaa04b993ba16452f3421a327309926d3e51b/schemes/9x23x26_m3107_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/9x23x26_m3101_Q.json.gz"
       }
     },
     {
+      "path": "schemes/9x23x27_m3164_Q.json.gz",
       "format": [
         9,
         23,
         27
       ],
-      "rank": 3168,
+      "rank": 3164,
       "class": "Q",
-      "path": "schemes/9x23x27_m3168_Q.json.gz",
-      "sha256": "e75c1b1a2a905e943630f67ba77a3bcb15cf43310a392dae6a0f1c239df07fa1",
-      "json_sha256": "01232b12d1d8d243180f0619c12f0168090954f0f8c190834eb4c53056d7ca38",
-      "construction": "Grouped products inside 3x4x9 using an outer scheme of length 80.",
+      "sha256": "e9030b564ef277805d4c66eec32221ae51a5f7688ff1aa5cd74f00f9e6e0de1d",
+      "json_sha256": "30bb47c984f61036c9a19bce96531025b17e438446612005f90cef3828a89740",
+      "construction": "Use the practical 80-product grid for 3x4x9 with compatible cuts, grouped factors or both. 72 * 40 + 6 * 36 + 68.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x4x9_m80_practical.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 14999040.",
+      "note": "Ordered bilinear products. Least common denominator 24. Block dimensions and groups in construction/grid_variants/plan.json.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/bfceaa04b993ba16452f3421a327309926d3e51b/schemes/9x23x27_m3168_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/9x23x27_m3164_Q.json.gz"
       }
     },
     {
@@ -11727,48 +11835,49 @@
       }
     },
     {
-      "path": "schemes/9x24x25_m3068_Q.json",
+      "path": "schemes/9x24x25_m3064_Q.json.gz",
       "format": [
         9,
         24,
         25
       ],
-      "rank": 3068,
-      "sha256": "3861361f7de3a2f33529bdd0582b6c07f296e4fff6ac2e3271540bbdf3010935",
+      "rank": 3064,
       "class": "Q",
-      "construction": "Outer 3x4x9, shorten axis 3 by 2 before sorting. 74 blocks of 3x6x3 and 6 blocks of 3x6x1.",
+      "sha256": "3fb3fa2f97f9c22640e154608b909703363189af91357de123025d1af8b5f6b4",
+      "json_sha256": "4cf11af0a7389bf8ebcd3bb2a578d3ee37fd4b020baadfe921571979628f383b",
+      "construction": "Use the practical 80-product grid for 3x4x9 with compatible cuts, grouped factors or both. 73 * 40 + 5 * 18 + 54.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x4x9_m80_Q.json",
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x6_40.txt"
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x4x9_m80_practical.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
       ],
       "claim": "unknown",
-      "note": "Exact over Q. Least common denominator 3749760. Input order preserved.",
+      "note": "Ordered bilinear products. Least common denominator 24. Block dimensions and groups in construction/grid_variants/plan.json.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/9x24x25_m3068_Q.json"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/9x24x25_m3064_Q.json.gz"
       }
     },
     {
-      "path": "schemes/9x24x26_m3140_Q.json",
+      "path": "schemes/9x24x26_m3138_Q.json.gz",
       "format": [
         9,
         24,
         26
       ],
-      "rank": 3140,
-      "sha256": "60b044457ac864ffa843086928e200818e7561026d7164b2fe21cde2dea7a325",
+      "rank": 3138,
       "class": "Q",
-      "construction": "Outer 3x4x9, shorten axis 3 by 1 before sorting. 74 blocks of 3x6x3 and 6 blocks of 3x6x2.",
+      "sha256": "8232e91a7d943072a200df59838ee42cb38e142c2bd80adecee3eb8a21227dcc",
+      "json_sha256": "0ef2c3cf5cdb1dcf31e0c7bba97c96bb4e35ea06840df7d173e1ecc92f80deaa",
+      "construction": "Use the practical 80-product grid for 3x4x9 with compatible cuts, grouped factors or both. 73 * 40 + 5 * 30 + 68.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x4x9_m80_Q.json",
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x6_40.txt",
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x3x3_15.txt"
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x4x9_m80_practical.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
       ],
       "claim": "unknown",
-      "note": "Exact over Q. Least common denominator 3749760. Input order preserved.",
+      "note": "Ordered bilinear products. Least common denominator 24. Block dimensions and groups in construction/grid_variants/plan.json.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/9x24x26_m3140_Q.json"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/9x24x26_m3138_Q.json.gz"
       }
     },
     {
@@ -11935,38 +12044,26 @@
       }
     },
     {
-      "path": "schemes/9x26x26_m3487_Q.json",
+      "path": "schemes/9x26x26_m3485_Q.json.gz",
       "format": [
         9,
         26,
         26
       ],
-      "rank": 3487,
-      "sha256": "55b1547b2adc7ace9de4fa1eea12096bf8578b09f18cef8b33ba6e00068e2856",
+      "rank": 3485,
       "class": "Q",
-      "construction": "Inner split 24+2 into 9x24x26 and 2x9x26 after permuting the axes",
+      "sha256": "6386eb4672a9fa2fcce11ce4f71c66b4ea739e20f1782051c6aa92d244666873",
+      "json_sha256": "22a9bac16d9cc982d6aba4193f2647c9c55b935c8d2fd7e7a5612415bdf98693",
+      "construction": "Use the 3138-product 9x24x26 scheme and append a rectangular block. 3138 + 347.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/9x24x26_m3140_Q.json",
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x9x10_134.txt",
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x9x16_213.txt"
-      ],
-      "blocks_per_axis": [
-        [
-          9
-        ],
-        [
-          24,
-          2
-        ],
-        [
-          26
-        ]
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/9x24x26_m3138_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
       ],
       "claim": "unknown",
-      "note": "Exact over Q. Least common denominator 3749760. Input order preserved.",
+      "note": "Ordered bilinear products. Least common denominator 24. Block dimensions and groups in construction/grid_variants/plan.json.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/9x26x26_m3487_Q.json"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/9x26x26_m3485_Q.json.gz"
       }
     },
     {
@@ -12005,41 +12102,26 @@
       }
     },
     {
-      "path": "schemes/9x26x32_m4298_Q.json",
+      "path": "schemes/9x26x32_m4296_Q.json.gz",
       "format": [
         9,
         26,
         32
       ],
-      "rank": 4298,
-      "sha256": "93043934cd3332ebaf250e957f40fd0d76a2d79293486a144a7523a890885acf",
+      "rank": 4296,
       "class": "Q",
-      "construction": "Column split 24+8 into 9x24x26 and 8x9x26 after permuting the axes",
+      "sha256": "7294574096855914f9dbb904e69cb8054e73e12b91e544bfe72da4cd609d8240",
+      "json_sha256": "37d1fad6d06a702720adf7dc6b75d0592df6f8eca1a3073949e83bcd930210a0",
+      "construction": "Use the 3138-product 9x24x26 scheme and append a rectangular block. 3138 + 1158.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/9x24x26_m3140_Q.json",
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x8x9_108.txt",
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x4x8_75.txt",
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x3x3_15.txt",
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x3x3_15.txt",
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x6_40.txt"
-      ],
-      "blocks_per_axis": [
-        [
-          9
-        ],
-        [
-          26
-        ],
-        [
-          24,
-          8
-        ]
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/9x24x26_m3138_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
       ],
       "claim": "unknown",
-      "note": "Exact over Q. Least common denominator 3749760. Input order preserved.",
+      "note": "Ordered bilinear products. Least common denominator 24. Block dimensions and groups in construction/grid_variants/plan.json.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/9x26x32_m4298_Q.json"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/9x26x32_m4296_Q.json.gz"
       }
     },
     {
@@ -13428,69 +13510,49 @@
       }
     },
     {
+      "path": "schemes/12x17x26_m3077_Q.json.gz",
       "format": [
         12,
         17,
         26
       ],
-      "rank": 3080,
+      "rank": 3077,
       "class": "Q",
-      "blocks_per_axis": [
-        [
-          3,
-          3,
-          3,
-          3
-        ],
-        [
-          6,
-          6,
-          5
-        ],
-        [
-          3,
-          3,
-          3,
-          3,
-          3,
-          3,
-          3,
-          3,
-          2
-        ]
+      "sha256": "3d38d3a180c70ec5511f7bb9c2a59db7fb09e94a41b6d94baf3916fb658c0409",
+      "json_sha256": "04a5c80ce5590d46572c8220cd41e33c917f3d240adc83f7cb6c26e18010d0e3",
+      "construction": "Use the practical 80-product grid for 3x4x9 with compatible cuts, grouped factors or both. 59 * 40 + 14 * 36 + 4 * 30 + 68 + 25.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x4x9_m80_practical.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
       ],
-      "path": "schemes/12x17x26_m3080_Q.json.gz",
-      "sha256": "306ab5773208c0bafaaff5d6eaa816cd88c2c7a28f6cdd39e30b2895eb3f4011",
-      "json_sha256": "b18ba1dd38ab55b239d25a137638c748f61b3f20552189cc668b2c156f72fcf1",
-      "construction": "Outer 3x4x9, full block 6x3x3 before axis permutation. Cost 64 × 40 + 10 × 36 + 2 × 30 + 4 × 25.",
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 1874880.",
+      "note": "Ordered bilinear products. Least common denominator 48. Block dimensions and groups in construction/grid_variants/plan.json.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/6e3406d65b2fe7316312f2daa7ca14238843248b/schemes/12x17x26_m3080_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/12x17x26_m3077_Q.json.gz"
       }
     },
     {
-      "path": "schemes/12x17x27_m3144_Q.json",
+      "path": "schemes/12x17x27_m3140_Q.json.gz",
       "format": [
         12,
         17,
         27
       ],
-      "rank": 3144,
-      "sha256": "49141cd05877c2fcbd04358eea20ee6dc24f97b2095d27a86916f257b98d0963",
+      "rank": 3140,
       "class": "Q",
-      "construction": "Outer 3x4x9, shorten axis 1 by 1 before sorting. 66 blocks of 6x3x3 and 14 blocks of 5x3x3.",
+      "sha256": "824f6f711addae763e4e5efd37800f59443cbac51655ff90d00b80d6bf787124",
+      "json_sha256": "84c8d4e976b801e20a50a7bbea4f9a6ec8a024055be9af58acbc992a35e8792a",
+      "construction": "Use the practical 80-product grid for 3x4x9 with compatible cuts, grouped factors or both. 65 * 40 + 15 * 36.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x4x9_m80_Q.json",
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x6_40.txt",
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x5_36.txt"
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x4x9_m80_practical.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
       ],
       "claim": "unknown",
-      "note": "Exact over Q. Least common denominator 1874880. Input order preserved.",
+      "note": "Ordered bilinear products. Least common denominator 48. Block dimensions and groups in construction/grid_variants/plan.json.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/12x17x27_m3144_Q.json"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/12x17x27_m3140_Q.json.gz"
       }
     },
     {
@@ -13589,26 +13651,26 @@
       }
     },
     {
-      "path": "schemes/12x18x26_m3140_Q.json",
+      "path": "schemes/12x18x26_m3138_Q.json.gz",
       "format": [
         12,
         18,
         26
       ],
-      "rank": 3140,
-      "sha256": "eba393f9677c5d6e6422803dca5390eeb603032bd5467f031163ccb5250831fd",
+      "rank": 3138,
       "class": "Q",
-      "construction": "Outer 3x4x9, shorten axis 3 by 1 before sorting. 74 blocks of 6x3x3 and 6 blocks of 6x3x2.",
+      "sha256": "163da6d14d83260dec36154ab2c88fff5e29b7e844f97497f6b57412d404bd42",
+      "json_sha256": "a06e7f95efc767b79ca3c5156fe6d2585f241ec61a982eab1a4e9d39916b4aa4",
+      "construction": "Use the practical 80-product grid for 3x4x9 with compatible cuts, grouped factors or both. 73 * 40 + 5 * 30 + 68.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x4x9_m80_Q.json",
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x3x6_40.txt",
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x3x3_15.txt"
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x4x9_m80_practical.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
       ],
       "claim": "unknown",
-      "note": "Exact over Q. Least common denominator 1874880. Input order preserved.",
+      "note": "Ordered bilinear products. Least common denominator 24. Block dimensions and groups in construction/grid_variants/plan.json.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/12x18x26_m3140_Q.json"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/12x18x26_m3138_Q.json.gz"
       }
     },
     {
@@ -15205,48 +15267,49 @@
       }
     },
     {
-      "path": "schemes/16x18x26_m4230_Q.json",
+      "path": "schemes/16x18x26_m4224_Q.json.gz",
       "format": [
         16,
         18,
         26
       ],
-      "rank": 4230,
-      "sha256": "f16b918e99158c2246ec35cbfc3951b045930d251d93e529e49ee9e56faee61f",
+      "rank": 4224,
       "class": "Q",
-      "construction": "Outer 3x4x9, shorten axis 3 by 1 before sorting. 74 blocks of 6x4x3 and 6 blocks of 6x4x2.",
+      "sha256": "c30e35449e9d0b88bbac9b0a0d90f471f770993f03a24c3817025d53293a214c",
+      "json_sha256": "c796b3b7183380bf3f728e3d606057bd908b913f9f73de508111c2d49d99b328",
+      "construction": "Use the practical 80-product grid for 3x4x9 with compatible cuts, grouped factors or both. 70 * 54 + 6 * 39 + 2 * 105.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/3x4x9_m80_Q.json",
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/3x4x6_54.txt",
-        "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/construction/seeds/2x4x6_39.txt"
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x4x9_m80_practical.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
       ],
       "claim": "unknown",
-      "note": "Exact over Q. Least common denominator 468720. Input order preserved.",
+      "note": "Ordered bilinear products. Least common denominator 6. Block dimensions and groups in construction/grid_variants/plan.json.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/16x18x26_m4230_Q.json"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/16x18x26_m4224_Q.json.gz"
       }
     },
     {
-      "path": "schemes/16x18x27_m4320_Q.json",
+      "path": "schemes/16x18x27_m4314_Q.json.gz",
       "format": [
         16,
         18,
         27
       ],
-      "rank": 4320,
+      "rank": 4314,
       "class": "Q",
-      "sha256": "c3b14f699cdfe0038ab5896536afc92f90f7bd4b92e1bfd494a2f597cde0e894",
-      "construction": "Kronecker product of 3x4x6 and 3x4x9 in compatible orientations (54 x 80 products)",
+      "sha256": "fef06acf7b16847291af50072ed0d41468861e93644354802285a69507089ae7",
+      "json_sha256": "f947f35c779338d28f55893bbf807d77eb3e8a17e0077b78b4ea8ae43d7ef921",
+      "construction": "Use the practical 80-product grid for 3x4x9 with compatible cuts, grouped factors or both. 76 * 54 + 2 * 105.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/5bdd98827a520ad5c45f38f121f663263a0317f3/construction/seeds/3x4x6_54.txt",
-        "https://github.com/compxed/fmm-4x4x6/blob/5bdd98827a520ad5c45f38f121f663263a0317f3/schemes/3x4x9_m80_Q.json"
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x4x9_m80_practical.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
       ],
       "claim": "unknown",
-      "note": "Exact over Q. Input order preserved. Least common denominator 468720.",
+      "note": "Ordered bilinear products. Least common denominator 6. Block dimensions and groups in construction/grid_variants/plan.json.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5bdd98827a520ad5c45f38f121f663263a0317f3/schemes/16x18x27_m4320_Q.json"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/16x18x27_m4314_Q.json.gz"
       }
     },
     {
@@ -15388,25 +15451,26 @@
       }
     },
     {
-      "path": "schemes/16x21x27_m5040_Q.json",
+      "path": "schemes/16x21x27_m5034_Q.json.gz",
       "format": [
         16,
         21,
         27
       ],
-      "rank": 5040,
+      "rank": 5034,
       "class": "Q",
-      "sha256": "10ebfbadc047eeaf4479a864625110a51499f32d28f76ca9f2834c004958319c",
-      "construction": "Kronecker product of 3x4x7 and 3x4x9 in compatible orientations (63 x 80 products)",
+      "sha256": "3982e2d2159c4043b04d0cb033230d5d29e52d4800c31d1b61c3addfade2636f",
+      "json_sha256": "a3deeec8d2fd95c8d0472d867a0bcbb438b9bbb5a205a28a8b7590af07486f82",
+      "construction": "Use the practical 80-product grid for 3x4x9 with compatible cuts, grouped factors or both. 76 * 63 + 2 * 123.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/5bdd98827a520ad5c45f38f121f663263a0317f3/construction/seeds/3x4x7_63.txt",
-        "https://github.com/compxed/fmm-4x4x6/blob/5bdd98827a520ad5c45f38f121f663263a0317f3/schemes/3x4x9_m80_Q.json"
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x4x9_m80_practical.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
       ],
       "claim": "unknown",
-      "note": "Exact over Q. Input order preserved. Least common denominator 937440.",
+      "note": "Ordered bilinear products. Least common denominator 12. Block dimensions and groups in construction/grid_variants/plan.json.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5bdd98827a520ad5c45f38f121f663263a0317f3/schemes/16x21x27_m5040_Q.json"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/16x21x27_m5034_Q.json.gz"
       }
     },
     {
@@ -15654,24 +15718,26 @@
       }
     },
     {
-      "path": "schemes/16x27x27_m6400_Q.json",
+      "path": "schemes/16x27x27_m6398_Q.json.gz",
       "format": [
         16,
         27,
         27
       ],
-      "rank": 6400,
+      "rank": 6398,
       "class": "Q",
-      "sha256": "5877863d7729c9b328b9d860462c3719126d7a54145225d429e4e31f55941a8c",
-      "construction": "Kronecker product of 3x4x9 and 3x4x9 in compatible orientations (80 x 80 products)",
+      "sha256": "873f9831f208d615bba5bf33f43080f4c0e6ff051517ee997405557df47534e8",
+      "json_sha256": "fc0257254eafb7793342aec3313f4e768a912ab5d1ed317bcaf3c01c501190aa",
+      "construction": "Use the practical 80-product grid for 3x4x9 with compatible cuts, grouped factors or both. 76 * 80 + 2 * 159.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/5bdd98827a520ad5c45f38f121f663263a0317f3/schemes/3x4x9_m80_Q.json"
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs/3x4x9_m80_practical.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/construction/grid_variants/inputs.csv"
       ],
       "claim": "unknown",
-      "note": "Exact over Q. Input order preserved. Least common denominator 3543523200.",
+      "note": "Ordered bilinear products. Least common denominator 12. Block dimensions and groups in construction/grid_variants/plan.json.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5bdd98827a520ad5c45f38f121f663263a0317f3/schemes/16x27x27_m6400_Q.json"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8d5a3f579af01d7d8a49f4821c421c1681cae826/schemes/16x27x27_m6398_Q.json.gz"
       }
     },
     {

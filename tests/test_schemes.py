@@ -68,7 +68,7 @@ class MMCTests(unittest.TestCase):
         self.assertTrue(index["citation"] and index["licence"])
         specs = [(*s["format"], s["rank"]) for s in index["schemes"]]
         self.assertCountEqual(specs, verify.BOUNDS)
-        self.assertEqual(len(verify.HISTORY), 142)
+        self.assertEqual(len(verify.HISTORY), 155)
         self.assertEqual(len(verify.BLOCKS), 434)
         current = {s[:3]: s[3] for s in specs}
         for old in verify.HISTORY:
@@ -153,6 +153,59 @@ class MMCTests(unittest.TestCase):
 
 
 class EncodingTests(unittest.TestCase):
+    def test_grid_variants(self):
+        directory = verify.ROOT / "construction" / "grid_variants"
+        with (directory / "results.csv").open(encoding="utf-8") as src:
+            results = list(csv.DictReader(src))
+        with (directory / "inputs.csv").open(encoding="utf-8") as src:
+            inputs = list(csv.DictReader(src))
+        self.assertEqual(len(inputs), 19)
+        for row in inputs:
+            data = (verify.ROOT / row["path"]).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), row["sha256"])
+        self.assertEqual(len(results), 38)
+        self.assertEqual(sum(int(r["equations"]) for r in results), 671547213)
+        plans = json.loads((directory / "plan.json").read_bytes())
+        self.assertEqual(len(plans), 13)
+        self.assertEqual(len(verify.REPLACED_QUOTIENTS), 25)
+        specs = {}
+        for r in results:
+            fmt = r["format"]
+            spec = (*map(int, fmt.split("x")), int(r["products"]))
+            specs[spec] = int(r["denominator_lcm"])
+            self.assertEqual(int(r["equations"]), (spec[0]*spec[1]*spec[2])**2)
+            if fmt in plans:
+                self.assertEqual(r["kind"], "lower count")
+                self.assertEqual(plans[fmt]["cost"], spec[-1])
+                self.assertTrue(any(s[:3] == spec[:3] and s[-1] > spec[-1] for s in verify.HISTORY))
+            else:
+                self.assertEqual(r["kind"], "same count")
+                self.assertIn(spec, verify.REPLACED_QUOTIENTS)
+                self.assertLess(specs[spec], verify.QUOTIENTS[spec])
+            for label, fn in (("txt",verify.filename), ("json",verify.mmc_filename),
+                              ("maple",verify.maple_filename)):
+                self.assertEqual(Path(r[label]).name, fn(*spec))
+                data = (verify.ROOT / r[label]).read_bytes()
+                if label == "json":
+                    self.assertEqual(hashlib.sha256(data).hexdigest(), r["sha256"])
+                digest = hashlib.sha256(gzip.decompress(data)).hexdigest()
+                self.assertEqual(digest, r[label + "_sha256"])
+        self.assertEqual(specs, verify.GRID_VARIANTS)
+        self.assertTrue(set(specs) <= set(verify.BOUNDS))
+
+    def test_original_and_current_quotient(self):
+        spec = (3, 8, 24, 408)
+        name = verify.mmc_filename(*spec)
+        current = verify.ROOT / "schemes" / name
+        prior = verify.ORIGINAL_QUOTIENTS / "schemes" / name
+        for path, denominator in ((current, 6), (prior, 12)):
+            self.assertEqual(lcm(*verify.parse(path, *spec)[1]), denominator)
+        with TemporaryDirectory() as d:
+            wrong = Path(d) / name
+            wrong.write_bytes(prior.read_bytes())
+            with self.assertRaisesRegex(ValueError, "common denominator"):
+                verify.parse(wrong, *spec)
+
     def test_edge_groups(self):
         directory = verify.ROOT / "construction" / "edge_groups"
         with (directory / "results.csv").open(encoding="utf-8") as src:

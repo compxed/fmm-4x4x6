@@ -1,5 +1,18 @@
 # Sources and data provenance
 
+## Two grid variants
+
+Bartosz Paprzycki supplied the [practical 3×4×9 and XOR 3×8×20 schemes](construction/grid_variants/README.md), geometric parameters, block plans and coefficients for the 38 products. The [input list](construction/grid_variants/inputs.csv) pins the exact files and hashes. The 3×4×9 construction uses the [80-product grid](GRID.md) and a specialization of the [polynomial family](construction/grid_variants/geometry/family.json). The XOR construction uses the [Latin cube](construction/quotients/README.md#the-latin-cube). The 3×7×16 component comes from the [cyclic construction](CYCLIC.md). The existing text inputs retain their original source notices below.
+
+The following files come from Andrew Perminov's FastMatrixMultiplication collection under its [MIT licence](construction/seeds/Perminov-LICENSE.txt). The collection hosts contributions by multiple authors.
+
+* [2×3×5, 25 products](https://github.com/dronperminov/FastMatrixMultiplication/blob/fc12bd2757a0b997804e3c03f2ca405115c5c188/schemes/results/naive_addition_reduced_ZT/2x3x5_m25_c106_ZT.json)
+* [4×6×7, 123 products](https://github.com/dronperminov/FastMatrixMultiplication/blob/fc12bd2757a0b997804e3c03f2ca405115c5c188/schemes/results/naive_addition_reduced_ZT/4x6x7_m123_c1562_ZT.json)
+* [3×4×8, 72 products](https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/3x4x8_m72_Q.json)
+* [3×8×12, 214 products, by avivorly](https://github.com/dronperminov/FastMatrixMultiplication/blob/9ba3be6133e66af6b6525135516a3768f25a1938/schemes/known/avivorly/3x8x12_m214_Q.json)
+
+The construction code reads these files, permutes factors, assembles blocks and distributes scalar factors among U, V and W. [Earlier sums](construction/quotients/results.csv) retain their original inputs and coefficients.
+
 ## Projections by edge partitions
 
 The [eight-point and nine-point grids](construction/edge_groups/README.md) build on the [symmetric projection](construction/quotients/research/symmetric.py). The [input notes and licence](construction/edge_groups/inputs/README.md) identify the exact 2×8×14 scheme from avivorly and the 3×4×9 variant used to reconstruct the coefficients. [File digests and formulas](construction/edge_groups/results.csv) accompany the five schemes.
