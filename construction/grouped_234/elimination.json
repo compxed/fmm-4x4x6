@@ -1,0 +1,218 @@
+[
+  {
+    "common": "V",
+    "terms": [
+      3464,
+      3842,
+      4598
+    ],
+    "proportionality": [
+      "1",
+      "1",
+      "1"
+    ],
+    "relation_on_U": [
+      "-1",
+      "-1",
+      "1"
+    ]
+  },
+  {
+    "common": "V",
+    "terms": [
+      3497,
+      3875,
+      4631
+    ],
+    "proportionality": [
+      "1",
+      "1",
+      "1"
+    ],
+    "relation_on_U": [
+      "-1",
+      "-1",
+      "1"
+    ]
+  },
+  {
+    "common": "V",
+    "terms": [
+      3518,
+      3896,
+      4652
+    ],
+    "proportionality": [
+      "1",
+      "1",
+      "1"
+    ],
+    "relation_on_U": [
+      "-1",
+      "-1",
+      "1"
+    ]
+  },
+  {
+    "common": "V",
+    "terms": [
+      3551,
+      3929,
+      4685
+    ],
+    "proportionality": [
+      "1",
+      "1",
+      "1"
+    ],
+    "relation_on_U": [
+      "-1",
+      "-1",
+      "1"
+    ]
+  },
+  {
+    "common": "W",
+    "terms": [
+      3643,
+      4021,
+      6289
+    ],
+    "proportionality": [
+      "1",
+      "1",
+      "1"
+    ],
+    "relation_on_U": [
+      "1",
+      "1",
+      "1"
+    ]
+  },
+  {
+    "common": "W",
+    "terms": [
+      3658,
+      4036,
+      6304
+    ],
+    "proportionality": [
+      "1",
+      "1",
+      "1"
+    ],
+    "relation_on_U": [
+      "1",
+      "1",
+      "1"
+    ]
+  },
+  {
+    "common": "W",
+    "terms": [
+      3859,
+      4237,
+      6505
+    ],
+    "proportionality": [
+      "1",
+      "1",
+      "1"
+    ],
+    "relation_on_U": [
+      "1",
+      "1",
+      "1"
+    ]
+  },
+  {
+    "common": "W",
+    "terms": [
+      3874,
+      4252,
+      6520
+    ],
+    "proportionality": [
+      "1",
+      "1",
+      "1"
+    ],
+    "relation_on_U": [
+      "1",
+      "1",
+      "1"
+    ]
+  },
+  {
+    "common": "W",
+    "terms": [
+      4399,
+      4777,
+      7045
+    ],
+    "proportionality": [
+      "1",
+      "-1",
+      "-1"
+    ],
+    "relation_on_U": [
+      "1",
+      "1",
+      "1"
+    ]
+  },
+  {
+    "common": "W",
+    "terms": [
+      4414,
+      4792,
+      7060
+    ],
+    "proportionality": [
+      "1",
+      "-1",
+      "-1"
+    ],
+    "relation_on_U": [
+      "1",
+      "1",
+      "1"
+    ]
+  },
+  {
+    "common": "W",
+    "terms": [
+      4615,
+      4993,
+      7261
+    ],
+    "proportionality": [
+      "1",
+      "-1",
+      "-1"
+    ],
+    "relation_on_U": [
+      "1",
+      "1",
+      "1"
+    ]
+  },
+  {
+    "common": "W",
+    "terms": [
+      4630,
+      5008,
+      7276
+    ],
+    "proportionality": [
+      "1",
+      "-1",
+      "-1"
+    ],
+    "relation_on_U": [
+      "1",
+      "1",
+      "1"
+    ]
+  }
+]

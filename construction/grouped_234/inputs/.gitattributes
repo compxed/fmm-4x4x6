@@ -1,0 +1,2 @@
+# The source digest includes the original CRLF line endings.
+3x3x3_m23_Z.json -text whitespace=cr-at-eol
