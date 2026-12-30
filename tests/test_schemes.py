@@ -56,7 +56,7 @@ class VerifierTests(unittest.TestCase):
             for spec in verify.BOUNDS:
                 file = verify.ROOT / "schemes" / verify.selected_name(spec, name)
                 total += verify.check(file, *spec, kernel=KERNEL)
-            self.assertEqual(total, 38413031082)
+            self.assertEqual(total, 41233181916)
 
 
 class MMCTests(unittest.TestCase):
@@ -68,12 +68,12 @@ class MMCTests(unittest.TestCase):
         self.assertTrue(index["citation"] and index["licence"])
         specs = [(*s["format"], s["rank"]) for s in index["schemes"]]
         self.assertCountEqual(specs, verify.BOUNDS)
-        self.assertEqual(len(verify.HISTORY), 244)
+        self.assertEqual(len(verify.HISTORY), 274)
         self.assertEqual(len(verify.BLOCKS), 434)
         current = {s[:3]: s[3] for s in specs}
         for old in verify.HISTORY:
             self.assertLess(current[old[:3]], old[3])
-        self.assertEqual(len(set(s[:3] for s in specs)), 874)
+        self.assertEqual(len(set(s[:3] for s in specs)), 908)
         self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 155)
         self.assertEqual(sum(e["class"] == "Z" for e in index["schemes"]), 24)
         for folder, ext, name in (("schemes", "*.json", verify.mmc_filename),
@@ -186,10 +186,10 @@ class EncodingTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(gzip.decompress(data)).hexdigest(), r[key+"_sha256"])
         self.assertEqual(counts, verify.COORDINATES)
         earlier = set(counts) - set(verify.BOUNDS)
-        self.assertEqual(len(earlier), 22)
+        self.assertEqual(len(earlier), 27)
         self.assertTrue(earlier <= set(verify.HISTORY))
         self.assertTrue({s[:3] for s in verify.GROUPED_234} <= {s[:3] for s in earlier})
-        self.assertTrue({s[:3] for s in earlier} <= {s[:3] for s in (*verify.GROUPED_234, *verify.FAMILY_349, *verify.REBUILT, *verify.TWO_PERIODS)})
+        self.assertTrue({s[:3] for s in earlier} <= {s[:3] for s in (*verify.GROUPED_234, *verify.FAMILY_349, *verify.REBUILT, *verify.TWO_PERIODS, *verify.PAIR_REDUCTIONS)})
         with (root / "alternatives.csv").open() as stream:
             alternatives = list(csv.DictReader(stream))
         self.assertEqual(len(alternatives), 41)
@@ -239,29 +239,47 @@ class EncodingTests(unittest.TestCase):
         self.assertTrue((family - current) <= collect("--history"))
         rebuilt = collect("--rebuilt")
         self.assertEqual(len(rebuilt), 215 * 3)
-        self.assertEqual(len(rebuilt - current), 13 * 3)
+        self.assertEqual(len(rebuilt - current), 21 * 3)
         self.assertTrue((rebuilt - current) <= collect("--history"))
         cycles = collect("--two-periods")
         self.assertEqual(len(cycles), 51 * 3)
         self.assertEqual(len(cycles - current), 3)
         self.assertTrue((cycles - current) <= collect("--history"))
-        newest = collect("--cyclic-families")
-        self.assertEqual(len(newest), 9)
-        self.assertTrue(newest <= current)
-        self.assertEqual(collect("--cyclic-families-mmc"), {p for p in newest if ".json" in p.suffixes})
+        for flag, size in (("--cyclic-families", 3), ("--pair-reductions", 64)):
+            paths = collect(flag)
+            self.assertEqual(len(paths), size * 3)
+            self.assertTrue(paths <= current)
+            self.assertEqual(collect(flag + "-mmc"), {p for p in paths if ".json" in p.suffixes})
         self.assertEqual(collect("--two-periods-mmc"), {p for p in cycles if ".json" in p.suffixes})
         self.assertEqual(collect("--family-312"), {verify.ROOT / p for p in verify.FAMILY_312})
         self.assertEqual(collect("--rebuilt-mmc"), {p for p in rebuilt if ".json" in p.suffixes})
         self.assertEqual(collect("--family-349-mmc"), {p for p in family if ".json" in p.suffixes})
         self.assertEqual(collect("--grouped-234-mmc"), {p for p in grouped if ".json" in p.suffixes})
         self.assertEqual(collect("--grouped-234-extras"), {verify.ROOT / p for p in verify.GROUPED_234_EXTRAS})
-        self.assertEqual(len(release - current), 35 * 3)
+        self.assertEqual(len(release - current), 40 * 3)
         self.assertTrue((release - current) <= collect("--history"))
         self.assertEqual(collect("--coordinates-mmc"), {p for p in release if ".json" in p.suffixes})
         history = collect("--history")
-        self.assertEqual(len(history), (244 + 74 + 25 + 57 + 206) * 3)
+        self.assertEqual(len(history), (274 + 74 + 25 + 57 + 206) * 3)
         self.assertFalse(history & current)
         self.assertEqual(collect("--alternatives"), {verify.ROOT / r for r in verify.ALTERNATIVES})
+
+    def test_pair_reductions(self):
+        from construction.pair_reductions import rebuild
+
+        index = json.loads((verify.ROOT / "matmulcatalog-index.json").read_bytes())
+        part = json.loads((rebuild.HERE / "matmulcatalog-index.json").read_bytes())
+        self.assertEqual(part["schemes"], [e for e in index["schemes"]
+                                           if (*e["format"], e["rank"]) in verify.PAIR_REDUCTIONS])
+        rows = rebuild.RESULTS
+        self.assertEqual(sum(int(r["equations"]) for r in rows.values()), 7002256326)
+        for entry in part["schemes"]:
+            name = "x".join(map(str, entry["format"]))
+            row = rows[name]
+            spec = (*entry["format"], entry["rank"])
+            self.assertEqual(int(row["denominator_lcm"]), verify.PAIR_REDUCTIONS[spec])
+            self.assertEqual((row["json"], row["sha256"]), (entry["path"], entry["sha256"]))
+        self.assertEqual(rebuild.rebuild("3x9x20"), ("3x9x20", 394))
 
     def test_cyclic_families(self):
         from construction.cyclic_families import family
@@ -446,7 +464,7 @@ class EncodingTests(unittest.TestCase):
                 digest = hashlib.sha256(gzip.decompress(data)).hexdigest()
                 self.assertEqual(digest, r[label + "_sha256"])
         self.assertEqual(specs, verify.GRID_VARIANTS)
-        self.assertEqual(len(set(specs) - set(verify.BOUNDS)), 5)
+        self.assertEqual(len(set(specs) - set(verify.BOUNDS)), 7)
         self.assertTrue(set(specs) <= set(verify.BOUNDS + verify.HISTORY))
 
     def test_original_and_current_quotient(self):
@@ -500,7 +518,7 @@ class EncodingTests(unittest.TestCase):
                 for factors, values in zip(lines, rows, strict=True):
                     for factor, row in zip(factors, values, strict=True):
                         self.assertEqual(factor, list(map(str, row)))
-        self.assertEqual(total, 38413031082)
+        self.assertEqual(total, 41233181916)
 
     def test_node_grids(self):
         self.assertEqual(len(verify.NODES), 7)

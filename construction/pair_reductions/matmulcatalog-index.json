@@ -1,0 +1,1680 @@
+{
+  "spec": "matmulcatalog-index/1",
+  "name": "64 exact matrix multiplication schemes from pair elimination and block constructions",
+  "authors": [
+    "Bartosz Paprzycki"
+  ],
+  "licence": "CC-BY-4.0",
+  "citation": "Bartosz Paprzycki, 64 exact matrix multiplication schemes from pair elimination and block constructions, 2026, https://github.com/compxed/fmm-4x4x6",
+  "layout": "dense-rows",
+  "c_order": "column-major",
+  "schemes": [
+    {
+      "path": "schemes/3x9x20_m394_ZT.json.gz",
+      "format": [
+        3,
+        9,
+        20
+      ],
+      "rank": 394,
+      "class": "ZT",
+      "sha256": "2302be4c9acb05343be8d2dec332a96cb93a5c6d47f2446dbb42b09869784324",
+      "json_sha256": "0b0021e89e0279a6e2fc7d22f9a3dd6cf91d5df4f5bec9d43b7bb316231c0d0a",
+      "construction": "2 flips, then 2 UV relations.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/variants/3x9x20_m396_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/3x9x20_m394_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x13x28_m778_ZT.json.gz",
+      "format": [
+        3,
+        13,
+        28
+      ],
+      "rank": 778,
+      "class": "ZT",
+      "sha256": "d76f360ceb2ba57196c1ec0e7e381e58b0104a9bf72bdbaa554ec96a520a63e7",
+      "json_sha256": "fe8dd6d08d8c5a0f176c3c72309db9c0b4c34a0f52e7f275f78a38be30d317fc",
+      "construction": "2 flips, then 2 UV relations.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/3x13x28_m780_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/3x13x28_m778_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x13x31_m867_Q.json.gz",
+      "format": [
+        3,
+        13,
+        31
+      ],
+      "rank": 867,
+      "class": "Q",
+      "sha256": "f21b0960d405123c2eb9added859729c9017b9ae5cfef42d945eefe6cf01bacb",
+      "json_sha256": "e994885f97d4c442cbca19c39e2074276103990aa2bf707fd14ccdee589dcabc",
+      "construction": "2 flips, then 2 UV relations.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/3x13x31_m869_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/3x13x31_m867_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x13x32_m895_Q.json.gz",
+      "format": [
+        3,
+        13,
+        32
+      ],
+      "rank": 895,
+      "class": "Q",
+      "sha256": "1a7e068e9a3e1f1a0dfbfc02f8fd85d921eea9d5149df96b5eaa1ba31c771122",
+      "json_sha256": "efc6f73178ad92371f9d6d912bb0c80602ab9fac2c19f8688558b8aaebc56275",
+      "construction": "Append a 4-column strip to 3x13x28 using 3x6x4 and 3x7x4. 778 + 54 + 63 = 895.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/3x13x28_m778_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/coordinates/cuts/inputs/3x4x6_m54_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/coordinates/cuts/inputs/3x4x7_m63_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 2.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/3x13x32_m895_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x17x20_m730_Q.json.gz",
+      "format": [
+        3,
+        17,
+        20
+      ],
+      "rank": 730,
+      "class": "Q",
+      "sha256": "943a83a3b3c341b78c68c84c816515296cb5a9d5fd019c7ce8282e0e3c5c5e12",
+      "json_sha256": "1b49846d0eb78ed9e883e5a06cc7a64ff3f18f476b44fa58f3e859afc994f039",
+      "construction": "2 flips, then 2 UV relations.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/rebuilt/3x17x20_m732_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 2.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/3x17x20_m730_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x12x19_m763_Q.json.gz",
+      "format": [
+        5,
+        12,
+        19
+      ],
+      "rank": 763,
+      "class": "Q",
+      "sha256": "296f3c2bd5306c13dd9df4fab9c945f04d4ffd36c7203435f9b032ed62857d39",
+      "json_sha256": "8d155e0a73a037d8a4d54027c697e491d89b88de27360d5f4644032915c3dc4f",
+      "construction": "Group terms of 2x3x4 on an unequal block grid with maximum block shape 3x7x3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/coordinates/blocks/pencils/2x3x4_m20_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x12x19_m763_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x16x19_m1011_Q.json.gz",
+      "format": [
+        5,
+        16,
+        19
+      ],
+      "rank": 1011,
+      "class": "Q",
+      "sha256": "37985dbebd675055125c65a57c2494f51882d2ac464d7585f6005074ae15a11f",
+      "json_sha256": "b5f65ccee708ace3f8b5a19cd9a215497f10364c1b4d3479834c91b77673dd20",
+      "construction": "Group terms of 2x3x4 on an unequal block grid with maximum block shape 3x7x4.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/coordinates/blocks/pencils/2x3x4_m20_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 2.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x16x19_m1011_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x18x21_m1230_Q.json.gz",
+      "format": [
+        5,
+        18,
+        21
+      ],
+      "rank": 1230,
+      "class": "Q",
+      "sha256": "410f63693eefeb280aaac8dea367ea2ec24c1f90ce002d7148e011daaa17c361",
+      "json_sha256": "76084cb2f605497f421447fb8b854d9659dd709c5c6e4d92d5a22621a360181c",
+      "construction": "Group terms of 2x3x7 on an unequal block grid with maximum block shape 3x6x3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/2x3x7_35.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 20.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x18x21_m1230_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x18x30_m1706_Q.json.gz",
+      "format": [
+        5,
+        18,
+        30
+      ],
+      "rank": 1706,
+      "class": "Q",
+      "sha256": "7deee92328259e17f548ab0b005783a864873dfdfe5463c6760ec42f6d8303b1",
+      "json_sha256": "b334acb6e11ad2a9bdb4a372acbc93307419e186f6b91b90021fccb20475f5ff",
+      "construction": "Group terms of 2x5x6 on an unequal block grid with maximum block shape 3x6x3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/2x5x6_47.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x18x30_m1706_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x19x20_m1260_Q.json.gz",
+      "format": [
+        5,
+        19,
+        20
+      ],
+      "rank": 1260,
+      "class": "Q",
+      "sha256": "2b4eb50c5a83e64fd780f757d0aa4fe34d42d20f9de69242ee38a9752f3264fb",
+      "json_sha256": "2e138e907b28d312ed92ac490866d9ba96cb00c45e0d633708e62987dc401a95",
+      "construction": "Group terms of 2x3x4 on an unequal block grid with maximum block shape 3x7x5.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/coordinates/blocks/pencils/2x3x4_m20_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x19x20_m1260_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x21x24_m1609_Q.json.gz",
+      "format": [
+        5,
+        21,
+        24
+      ],
+      "rank": 1609,
+      "class": "Q",
+      "sha256": "d31b1a3cc25148327caf77e7950ace03ace55c61b19e1f30bfd6bc38724fd3bc",
+      "json_sha256": "6e269785cd677b1e52a8b195c3a5ace7b7ad1dae616fa23c2b113ead58ced17c",
+      "construction": "Group terms of 2x4x7 on an unequal block grid with maximum block shape 3x6x3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/2x4x7_45.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 20.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x21x24_m1609_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x21x26_m1774_Q.json.gz",
+      "format": [
+        5,
+        21,
+        26
+      ],
+      "rank": 1774,
+      "class": "Q",
+      "sha256": "0ea720cc3b4c3e230248df4dc08dabd92624718e09d5630facf8d7b83beb0fdb",
+      "json_sha256": "3ffe22c31b126a9d4e1cf7a7bf59c6433cfd1e2171a7d1d5f232a63f87d9b2d1",
+      "construction": "Column sum of 5x21x2 and 5x21x24.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/2x5x21_m165_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x21x24_m1609_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 20.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x21x26_m1774_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x21x27_m1842_Q.json.gz",
+      "format": [
+        5,
+        21,
+        27
+      ],
+      "rank": 1842,
+      "class": "Q",
+      "sha256": "ac0f833806da4c63a1dcaa9ee372ff884606556be743160594946cf0afd72205",
+      "json_sha256": "863eb9c06742d55d50eb20e66b63f01ee19e3a664307f861743455195ee8c577",
+      "construction": "Column sum of 5x21x3 and 5x21x24.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/3x5x21_m233_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x21x24_m1609_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 60.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x21x27_m1842_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x24x24_m1814_Q.json.gz",
+      "format": [
+        5,
+        24,
+        24
+      ],
+      "rank": 1814,
+      "class": "Q",
+      "sha256": "99bee28e1d1ae8afa2700bda0dd88121eb5f71ee5e92f6f08242687403782f51",
+      "json_sha256": "8df46f27b59abb56de8b5c28ef7572f88f3513392da0a72b7a7783806c7bb958",
+      "construction": "Group terms of 2x4x8 on an unequal block grid with maximum block shape 3x6x3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/2x4x8_51.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x24x24_m1814_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x24x27_m2078_Q.json.gz",
+      "format": [
+        5,
+        24,
+        27
+      ],
+      "rank": 2078,
+      "class": "Q",
+      "sha256": "4c4173ee8c528fae043b850bf0b5c6a2e692ee751e5db4d56b35c50a4bc2b0ce",
+      "json_sha256": "b7e8bc6477a8ad8699c986635568ed147f92b2233558241e0c3dd98bbf86e8a8",
+      "construction": "Column sum of 5x24x3 and 5x24x24.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/variants/3x5x24_m264_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x24x24_m1814_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x24x27_m2078_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x24x30_m2267_Q.json.gz",
+      "format": [
+        5,
+        24,
+        30
+      ],
+      "rank": 2267,
+      "class": "Q",
+      "sha256": "7153d230df86ad4f96a7de7c1685f93e403abb0f222a7af53aa509be907b074d",
+      "json_sha256": "d41104a9ac077aacc2bf60733b08dc88271869783122eb7e63bc970d7cedd396",
+      "construction": "Group terms of 2x5x8 on an unequal block grid with maximum block shape 3x6x3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/2x5x8_63.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 20.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x24x30_m2267_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x28x29_m2592_Q.json.gz",
+      "format": [
+        5,
+        28,
+        29
+      ],
+      "rank": 2592,
+      "class": "Q",
+      "sha256": "d1e8640722fe1162e3b8689dce7a34cdf7493387653cb288b1cb9d7eaf9213bf",
+      "json_sha256": "3132be6ced8e653a4ffe0de7c8298aabb023e2f4f4cd390a93eeda9a133609f6",
+      "construction": "2 UV relations. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x28x29_m2594_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 48.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x28x29_m2592_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x28x32_m2826_Q.json.gz",
+      "format": [
+        5,
+        28,
+        32
+      ],
+      "rank": 2826,
+      "class": "Q",
+      "sha256": "6c9f5a2d1d735bbabf68250d2b9c2eff10b753062e53a227b5deffa84413c4f8",
+      "json_sha256": "aee2359cce13ad5ad6fbb5ddf2b1b4f9306a5f6e35409da3bd1f530e06d5a1de",
+      "construction": "Group terms of 2x4x8 on an unequal block grid with maximum block shape 3x7x4.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/2x4x8_51.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 2.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x28x32_m2826_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x30x30_m2837_Q.json.gz",
+      "format": [
+        5,
+        30,
+        30
+      ],
+      "rank": 2837,
+      "class": "Q",
+      "sha256": "efe8db16b3af7ec1afa2837bc98177235ffca98f8892030522f82eafdf517ee2",
+      "json_sha256": "dfc1d99feaa52e7a2abfbf7d602c264530e9652777e50be305634919130907ba",
+      "construction": "Group terms of 2x5x6 on an unequal block grid with maximum block shape 3x6x5.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/2x5x6_47.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/5x30x30_m2837_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/6x22x23_m1846_Q.json.gz",
+      "format": [
+        6,
+        22,
+        23
+      ],
+      "rank": 1846,
+      "class": "Q",
+      "sha256": "5d8bb92618d895667e8240a472fe289e6d19aee99313e216b89c2cab0b38bfa4",
+      "json_sha256": "bba4d49b8fb10cd1d6c43a0f1d7f01c561cb8086629f5a28cef1851545bf45c9",
+      "construction": "1 flip, then 1 WU relation.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/6x22x23_m1847_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 52836.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/6x22x23_m1846_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x11x19_m953_Q.json.gz",
+      "format": [
+        7,
+        11,
+        19
+      ],
+      "rank": 953,
+      "class": "Q",
+      "sha256": "e1f97d60664775e229a913c53d7fe4d3e34ea808dea2a0e9520caec3353601e1",
+      "json_sha256": "181f2aaef51ffc0500b0af71b0e0ce69f63def8692cab3089bb92792bac903ce",
+      "construction": "1 UV relation. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/7x11x19_m954_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/7x11x19_m953_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x12x17_m930_Q.json.gz",
+      "format": [
+        7,
+        12,
+        17
+      ],
+      "rank": 930,
+      "class": "Q",
+      "sha256": "f5414dbaddaeb77865d28691e61f9e0a7642253422a55684c7b591a5e94e6cc3",
+      "json_sha256": "33dd0a805af973d5a84cbdbff8740651939d35dd771ca0cd99e0aac017edf8eb",
+      "construction": "Group terms of 2x3x4 on an unequal block grid with maximum block shape 4x6x3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/coordinates/blocks/pencils/2x3x4_m20_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/7x12x17_m930_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x16x17_m1230_Q.json.gz",
+      "format": [
+        7,
+        16,
+        17
+      ],
+      "rank": 1230,
+      "class": "Q",
+      "sha256": "95f16570cb63846f1522930cef7241363ba5d69b48c18dc0ac5df24bec8e95bf",
+      "json_sha256": "5eb00470808ac76030ed8730d5de256418c3284f344fe80d3696bebd224b08af",
+      "construction": "Group terms of 3x4x8 on an unequal block grid with maximum block shape 3x5x2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/3x4x8_75.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 2.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/7x16x17_m1230_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x26x27_m3026_Q.json.gz",
+      "format": [
+        7,
+        26,
+        27
+      ],
+      "rank": 3026,
+      "class": "Q",
+      "sha256": "2814904edfbe50664bbe6ab1f7629f43e1ec4ae4ab818350793b9560e34e7069",
+      "json_sha256": "b58eec49557c095dff489125c05741579215642f491b03bf271df71569f3a311",
+      "construction": "2 VW relations, then 1 flip, then 1 UV relation. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/7x26x27_m3029_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 39060.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/7x26x27_m3026_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/9x10x23_m1293_Q.json.gz",
+      "format": [
+        9,
+        10,
+        23
+      ],
+      "rank": 1293,
+      "class": "Q",
+      "sha256": "54d48c7ac8b4752bf493a91bdcfce0c0a33af9202c1278f79d05a36add1b48a8",
+      "json_sha256": "59e2c3b128d2772272711d1360220771934c18787075f9a58e1316b6b7ee1982",
+      "construction": "Group terms of 3x3x4 on an unequal block grid with maximum block shape 3x4x6.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/3x3x4_29.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/9x10x23_m1293_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/9x13x16_m1143_Q.json.gz",
+      "format": [
+        9,
+        13,
+        16
+      ],
+      "rank": 1143,
+      "class": "Q",
+      "sha256": "3fa29a7761dde5fbfa78023bd6ff008d35c74dd82c2d2887b63c191b902fd3cb",
+      "json_sha256": "277ca6974e03f98a4fcf7533e58b90d682eca01e82bcb7e51857e9c82dbcce99",
+      "construction": "Group terms of 3x4x8 on an unequal block grid with maximum block shape 3x4x2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/3x4x8_75.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/9x13x16_m1143_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/9x15x23_m1837_Q.json.gz",
+      "format": [
+        9,
+        15,
+        23
+      ],
+      "rank": 1837,
+      "class": "Q",
+      "sha256": "b070f3116d96ee227b0942328299764e6dfd0fcf7e4e93d61d66839bb854f51a",
+      "json_sha256": "c584efbe5aa404cf1c11467833c3bc4755e40bef2c8c6926cf0c3d8f30ee9a96",
+      "construction": "3 UV relations. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/9x15x23_m1840_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/9x15x23_m1837_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/9x25x26_m3319_Q.json.gz",
+      "format": [
+        9,
+        25,
+        26
+      ],
+      "rank": 3319,
+      "class": "Q",
+      "sha256": "a0e8b82699810bc5f3c5d41b9f8386340ce06f709572640a17cdc95294346939",
+      "json_sha256": "88808180ad956185af27f1bf900df81a3592999b0bbe95f692d4d8c83a9b7f0b",
+      "construction": "20 WU relations, then 15 vanishing terms. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/9x25x26_m3354_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 859320. Requires 11 to be invertible.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/9x25x26_m3319_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/9x26x29_m3882_Q.json.gz",
+      "format": [
+        9,
+        26,
+        29
+      ],
+      "rank": 3882,
+      "class": "Q",
+      "sha256": "9b867f167024e2556daf67c4d1b46401453afd9dad00db1c885e9a93b1ec4521",
+      "json_sha256": "b72db74f186a41195a9f4a8eed358e4d8f75356aa48abe5dd3328005c480c2e0",
+      "construction": "12 WU relations, then 4 vanishing terms. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/9x26x29_m3898_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/9x26x29_m3882_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/10x13x16_m1294_Q.json.gz",
+      "format": [
+        10,
+        13,
+        16
+      ],
+      "rank": 1294,
+      "class": "Q",
+      "sha256": "47b764f86d37dd7c47b7b81ac735dc65c4445ebf9a453bad35d6746ddcc4209b",
+      "json_sha256": "6e8a9892f634e59b3a2e9c214ed386095d1a96bb50127e29c22a0100a8fef47e",
+      "construction": "Group terms of 3x4x8 on an unequal block grid with maximum block shape 4x4x2. 2 VW relations.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/3x4x8_75.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/10x13x16_m1294_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/12x16x26_m2861_Q.json.gz",
+      "format": [
+        12,
+        16,
+        26
+      ],
+      "rank": 2861,
+      "class": "Q",
+      "sha256": "c3890370ebb6d74c5ce1428d9db60500ed2f79bec9754f03acbcc0f7dfc388a8",
+      "json_sha256": "ed963999663538c536557cb8b6c5b94286fca1673fa077a7f752506a5517153c",
+      "construction": "1 VW relation. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/12x16x26_m2862_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/12x16x26_m2861_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/12x19x26_m3356_Q.json.gz",
+      "format": [
+        12,
+        19,
+        26
+      ],
+      "rank": 3356,
+      "class": "Q",
+      "sha256": "a9b44b5f579eea8993ed9972459893f2b391473ee4816357291feeb40c4c042a",
+      "json_sha256": "de923665bab3c4658d5022966f3a4cb6b40d1cbcde5f391cb3838d84ad943f12",
+      "construction": "15 WU relations, then 10 vanishing terms. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/12x19x26_m3381_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 156240.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/12x19x26_m3356_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/13x13x16_m1669_Q.json.gz",
+      "format": [
+        13,
+        13,
+        16
+      ],
+      "rank": 1669,
+      "class": "Q",
+      "sha256": "987da32e443030d4b32a463a2b7dead955ad2608ce3e55d6a9f5afd249af7ed9",
+      "json_sha256": "e5d2eab6cd68ca9a3702e10b383757369e37d9967bab5d27a2372354551898ee",
+      "construction": "Group terms of 3x4x8 on an unequal block grid with maximum block shape 5x4x2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/3x4x8_75.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 2.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/13x13x16_m1669_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/13x13x32_m3161_Q.json.gz",
+      "format": [
+        13,
+        13,
+        32
+      ],
+      "rank": 3161,
+      "class": "Q",
+      "sha256": "4ecedc3c1deeb147c840d68d30dd6adc73dfdef8240973591ed7dd9c98add445",
+      "json_sha256": "00a572d765f34925b3d96322cdfb50f61b47aacc18ba703f0ce9ee947f5985c0",
+      "construction": "1 flip, then 1 UV relation. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/13x13x32_m3162_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/13x13x32_m3161_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/13x16x17_m2135_Q.json.gz",
+      "format": [
+        13,
+        16,
+        17
+      ],
+      "rank": 2135,
+      "class": "Q",
+      "sha256": "a7970e222781a777276c547f9182cc504626a1c6d248185a0f734f9c10beef1f",
+      "json_sha256": "c9c7ef010a7a0bf3e029b5b46aa633c00f2b27834e9a7eee0095aed5ae2d86d2",
+      "construction": "Group terms of 3x4x8 on an unequal block grid with maximum block shape 6x4x2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/3x4x8_75.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/13x16x17_m2135_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/13x16x18_m2214_Q.json.gz",
+      "format": [
+        13,
+        16,
+        18
+      ],
+      "rank": 2214,
+      "class": "Q",
+      "sha256": "95b7a4d22177d731df032bd97d5b30be983f3b600915dd0d4cecb7966d31f6da",
+      "json_sha256": "2c313ce61c165d75e8bcbcf8f151f08cfe06b7e45ee057f895ed397e54fdacfc",
+      "construction": "Group terms of 3x4x8 on an unequal block grid with maximum block shape 6x4x2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/3x4x8_75.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/13x16x18_m2214_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/13x16x19_m2373_Q.json.gz",
+      "format": [
+        13,
+        16,
+        19
+      ],
+      "rank": 2373,
+      "class": "Q",
+      "sha256": "4ff6394bcd539667bcf492f821831e59ac869ef968e76398043e204174084350",
+      "json_sha256": "5080b346a52a2bee66dd455ebf81cee54c92b29c5d05ff951a98906454d27c54",
+      "construction": "Group terms of 3x4x8 on an unequal block grid with maximum block shape 7x4x2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/3x4x8_75.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/13x16x19_m2373_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/14x16x24_m3131_Q.json.gz",
+      "format": [
+        14,
+        16,
+        24
+      ],
+      "rank": 3131,
+      "class": "Q",
+      "sha256": "99be7eff2a4329b415e68929849f9a03cdc64254d12f71b84d333ac47b0ab5a4",
+      "json_sha256": "126fcc76df0cc5cfdf66b1f27aebdf2bb022027b7157db40ec162b98cf36018e",
+      "construction": "1 WU relation. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/14x16x24_m3132_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/14x16x24_m3131_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/15x27x28_m6201_Q.json.gz",
+      "format": [
+        15,
+        27,
+        28
+      ],
+      "rank": 6201,
+      "class": "Q",
+      "sha256": "fcd1a15b3f65c512649b2776fce57067d3073de966121fbef896e6812b09853b",
+      "json_sha256": "ef7fc30c4eafea4b5f6443e8f02316169d4fe8c561125553ccefb71118fcb050",
+      "construction": "30 WU relations, then 10 vanishing terms. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/15x27x28_m6241_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/15x27x28_m6201_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/16x25x30_m6546_Q.json.gz",
+      "format": [
+        16,
+        25,
+        30
+      ],
+      "rank": 6546,
+      "class": "Q",
+      "sha256": "1c80895be38c607232f8870c1411ad57fc6674186b31e742c13e2ff462e862e1",
+      "json_sha256": "e429cfe7cb94554d1b6b0d00270b9b12871168e421393fdc8ff3c006999ce8e3",
+      "construction": "Group terms of 4x4x10 on an unequal block grid with maximum block shape 4x7x3. 3 UV relations, then 3 WU relations.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/coordinates/blocks/pencils/4x4x10_m115_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 2.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/16x25x30_m6546_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x25x26_m6186_Q.json.gz",
+      "format": [
+        17,
+        25,
+        26
+      ],
+      "rank": 6186,
+      "class": "Q",
+      "sha256": "51f7d06f3a1ccd2b137cf1667a00060d3e0b96799f007b50cf3bf24b0d2aff85",
+      "json_sha256": "bb74d1c7aaf329b73412c9ba28f4a82d93eaf5b4a94da8b0643f388af1457cff",
+      "construction": "1 VW relation. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/17x25x26_m6187_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/17x25x26_m6186_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x25x32_m7400_Q.json.gz",
+      "format": [
+        17,
+        25,
+        32
+      ],
+      "rank": 7400,
+      "class": "Q",
+      "sha256": "95c74cd959d9a5b1252dd0dd7cd0aa05f6b4e9b3f40659bdc581f0d4feabacc2",
+      "json_sha256": "d68f6d78a128d335706a34be818a05a671e166760f88843dec9963cd595be379",
+      "construction": "Strassen with unequal blocks of shapes 2 copies of 9x13x16, 2 copies of 9x12x16, 2 copies of 8x13x16, 8x12x16.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/9x13x16_m1143_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/9x12x16_m1035_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/8x13x16_m1044_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/8x12x16_m956_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 60.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/17x25x32_m7400_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x26x32_m7704_Q.json.gz",
+      "format": [
+        17,
+        26,
+        32
+      ],
+      "rank": 7704,
+      "class": "Q",
+      "sha256": "5120f5289f511fb42797b3350c17306b86a29b55d9d2cd64d28d8f66db394abe",
+      "json_sha256": "10db914dc038e6bf6c49a12a6ade5815db54242a2b7f169556ca52134825ee7b",
+      "construction": "Strassen with unequal blocks of shapes 4 copies of 9x13x16, 3 copies of 8x13x16.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/9x13x16_m1143_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/8x13x16_m1044_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/17x26x32_m7704_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x28x29_m7648_Q.json.gz",
+      "format": [
+        17,
+        28,
+        29
+      ],
+      "rank": 7648,
+      "class": "Q",
+      "sha256": "b5725035d4abecf8cc65af77e2ff357ee3a82eac05924762567a56460fdafc7c",
+      "json_sha256": "ba6411a5060ae56d0b90f1e7ac92e5296903a20c464e191fd6413fca98eb5180",
+      "construction": "Strassen with unequal blocks of shapes 9x16x16, 9x16x13, 2 copies of 9x12x16, 8x16x16, 8x16x13, 8x12x13.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/9x16x16_m1380_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/9x13x16_m1143_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/9x12x16_m1035_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/8x16x16_m1230_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/8x13x16_m1044_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/8x12x13_m781_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/17x28x29_m7648_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x29x32_m8550_Q.json.gz",
+      "format": [
+        17,
+        29,
+        32
+      ],
+      "rank": 8550,
+      "class": "Q",
+      "sha256": "dba3cbc53394e7914c1388815eab35f9d58c1886883dfd568576ee17346515a5",
+      "json_sha256": "fe62e856a0390abdf54664a49d23aa5e16a9ec8195a6e4f407c508440c045d46",
+      "construction": "Strassen with unequal blocks of shapes 2 copies of 9x16x16, 2 copies of 9x13x16, 2 copies of 8x16x16, 8x13x16.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/9x16x16_m1380_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/9x13x16_m1143_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/8x16x16_m1230_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/8x13x16_m1044_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/17x29x32_m8550_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/18x25x28_m6912_Q.json.gz",
+      "format": [
+        18,
+        25,
+        28
+      ],
+      "rank": 6912,
+      "class": "Q",
+      "sha256": "361a5acf9d4a98a7ebb3eeb40f72ee82f608b851be50b01f956065cdbf4e026d",
+      "json_sha256": "a9ed175aebe6f6a1a33d871c3d4cbe70852bbf5cfa6219391c0c87f4a564e6b4",
+      "construction": "Strassen with unequal blocks of shapes 2 copies of 9x13x16, 2 copies of 9x13x12, 2 copies of 9x12x16, 9x12x12.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/9x13x16_m1143_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/9x12x13_m878_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/9x12x16_m1035_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/9x12x12_m800_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/18x25x28_m6912_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/18x25x32_m7665_Q.json.gz",
+      "format": [
+        18,
+        25,
+        32
+      ],
+      "rank": 7665,
+      "class": "Q",
+      "sha256": "54240dd5f2691dbed7782176580ad4beee385fe4c42320d3b487faae46a2bc7c",
+      "json_sha256": "f6323a780437ab76cf09d4633f5cde7a40106cfe9f0eaf7191486722797e3cad",
+      "construction": "Group terms of 3x4x8 on an unequal block grid with maximum block shape 6x7x4.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/3x4x8_75.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/18x25x32_m7665_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/18x26x32_m8001_Q.json.gz",
+      "format": [
+        18,
+        26,
+        32
+      ],
+      "rank": 8001,
+      "class": "Q",
+      "sha256": "e2b0e6f37606a336ab4cd5fc17a9bcd7c47f965f3be513894d6fa281cdf71886",
+      "json_sha256": "e6b7b3c66267af29e1e1971f28530318a4b5828681744db92bc1f6195c2f6aa9",
+      "construction": "Group terms of 3x4x8 on an unequal block grid with maximum block shape 6x8x4.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/3x4x8_75.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/18x26x32_m8001_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/18x29x32_m8946_Q.json.gz",
+      "format": [
+        18,
+        29,
+        32
+      ],
+      "rank": 8946,
+      "class": "Q",
+      "sha256": "8f45099915ef185c70c59cfcf22d12c34e6c3a91151b0ae0a7d645cc3b875703",
+      "json_sha256": "0c771ece6dbe856910df73058e4eaa4e2731ba2f8b26a40d0c787ea80839b70d",
+      "construction": "Group terms of 3x4x8 on an unequal block grid with maximum block shape 6x8x4.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/3x4x8_75.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/18x29x32_m8946_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/18x31x32_m9433_Q.json.gz",
+      "format": [
+        18,
+        31,
+        32
+      ],
+      "rank": 9433,
+      "class": "Q",
+      "sha256": "44dfc5c9f18017e4dfba3c97794ff4eb18d17334dd815f23319d11fc3c0aa402",
+      "json_sha256": "388ef80306e106729e1c876770a60b472a27414922b43e4895bbfd800fdac79c",
+      "construction": "Strassen with unequal blocks of shapes 4 copies of 9x18x16, 3 copies of 9x13x16.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/9x16x18_m1501_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/9x13x16_m1143_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 16.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/18x31x32_m9433_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/19x25x31_m8099_Q.json.gz",
+      "format": [
+        19,
+        25,
+        31
+      ],
+      "rank": 8099,
+      "class": "Q",
+      "sha256": "9508d2467d6a65be2627c98747eff50a8a7efeac92f99820350fde7ef389a12f",
+      "json_sha256": "0d40407124063daddc2a356b9cf4c28bfc67a66d69ef167d8b8bf9f8c4f29ce4",
+      "construction": "Strassen with unequal blocks of shapes 10x13x16, 10x13x15, 10x12x16, 10x12x15, 9x13x16, 9x13x15, 9x12x16.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/10x13x16_m1294_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/10x13x15_m1230_Z.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/10x12x16_m1176_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/10x12x15_m1122_Z.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/9x13x16_m1143_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/9x13x15_m1099_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/9x12x16_m1035_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/19x25x31_m8099_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/19x25x32_m8249_Q.json.gz",
+      "format": [
+        19,
+        25,
+        32
+      ],
+      "rank": 8249,
+      "class": "Q",
+      "sha256": "1f29d1e4b7856184f68626a360fcfad1632b638abde2515c60cf26e4c97a70f9",
+      "json_sha256": "ac1d2f0764e78d4bddaa281fc91b1134c973661fde2bd3bbe8c9fe7bb60ecbe8",
+      "construction": "Group terms of 3x4x8 on an unequal block grid with maximum block shape 7x7x4. 1 VW relation.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/3x4x8_75.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/19x25x32_m8249_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/19x26x31_m8433_Q.json.gz",
+      "format": [
+        19,
+        26,
+        31
+      ],
+      "rank": 8433,
+      "class": "Q",
+      "sha256": "1a6a8b1a121f63e3e6d3dbba91ef595226ee5fdb2500e4b49acf964d10b0672c",
+      "json_sha256": "d18faacc7921c2ec72fd04723c46efc075525aaeeeb0d361107274dbcd0a410c",
+      "construction": "Strassen with unequal blocks of shapes 2 copies of 10x13x16, 2 copies of 10x13x15, 2 copies of 9x13x16, 9x13x15.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/10x13x16_m1294_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/10x13x15_m1230_Z.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/9x13x16_m1143_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inner/9x13x15_m1099_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/19x26x31_m8433_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/19x26x32_m8605_Q.json.gz",
+      "format": [
+        19,
+        26,
+        32
+      ],
+      "rank": 8605,
+      "class": "Q",
+      "sha256": "9a179a1fdc6302fc768dc479b0a81fad0f8651346b0c83dd5b5469d053baeb51",
+      "json_sha256": "332dc223ab4ae5e52b65192b5f38e23b06caf3e19bd753fcc92ea4cadf3282af",
+      "construction": "Strassen with unequal blocks of shapes 4 copies of 10x13x16, 3 copies of 9x13x16.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/10x13x16_m1294_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/9x13x16_m1143_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/19x26x32_m8605_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/19x29x32_m9602_Q.json.gz",
+      "format": [
+        19,
+        29,
+        32
+      ],
+      "rank": 9602,
+      "class": "Q",
+      "sha256": "58b186eac78ad120bd10c0ffecb88717c5a612edcfb63f657d25e03df6b14357",
+      "json_sha256": "5bb8682dcf8dc7468cd4dee9ab37aa07ea6781a2b23452b2add4336f581330e5",
+      "construction": "Group terms of 3x4x8 on an unequal block grid with maximum block shape 7x8x4.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/grids.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/outer/3x4x8_75.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/19x29x32_m9602_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/19x31x31_m9901_Q.json.gz",
+      "format": [
+        19,
+        31,
+        31
+      ],
+      "rank": 9901,
+      "class": "Q",
+      "sha256": "d6b2ecf38b00daac23ea6fc7d197a848ca3af4d3b72f1f714cda6b37c0beef21",
+      "json_sha256": "4436d34ec2061b643ab7b75ccb1a323348285d3949e5254bf8cda6c7ee3bec91",
+      "construction": "1 WU relation. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/19x31x31_m9902_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/19x31x31_m9901_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/20x28x32_m9604_Q.json.gz",
+      "format": [
+        20,
+        28,
+        32
+      ],
+      "rank": 9604,
+      "class": "Q",
+      "sha256": "2732d2ddfc37ab73c3a01ce67bb7a65f3d002cd7a59fded0553b017f80706bdb",
+      "json_sha256": "f81c63168d55efe8004725844753f8b01e128a7c7b8774d645c0d0e052759e82",
+      "construction": "11 UV relations. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/20x28x32_m9615_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/20x28x32_m9604_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/20x31x31_m10381_Q.json.gz",
+      "format": [
+        20,
+        31,
+        31
+      ],
+      "rank": 10381,
+      "class": "Q",
+      "sha256": "a5232ef73309e32982c6a7c10daafea7f51b994348935a29aabe0d9daf697c84",
+      "json_sha256": "60c409ecd15503b1885f4750fae1b0c0b48fd6f6fa1f19d7d929727353e88c44",
+      "construction": "1 WU relation. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/20x31x31_m10382_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/20x31x31_m10381_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/22x23x28_m7259_Q.json.gz",
+      "format": [
+        22,
+        23,
+        28
+      ],
+      "rank": 7259,
+      "class": "Q",
+      "sha256": "5b2f56f687f4c9c13e173eb7fcfea9d80e4cd410e83f4562e3ec6c82ff6547b8",
+      "json_sha256": "a2c0df430ae246a965201b90e728dd8a5fa48f965d98371978f4b28f5120b1d4",
+      "construction": "Substitute the 1846-product 6x22x23 block after permutation and translation. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/22x23x28_m7260_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/6x22x23_m1847_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/6x22x23_m1846_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 3487176.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/22x23x28_m7259_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/22x23x29_m7546_Q.json.gz",
+      "format": [
+        22,
+        23,
+        29
+      ],
+      "rank": 7546,
+      "class": "Q",
+      "sha256": "9d98acbb69dc8e06e823c7798b2cfc5d4012a946ade6112b7e6c3a55fd2bf523",
+      "json_sha256": "7107f5af8b027bef34fc9fe8bf12286db54b34fa3c0bed03286d3c8952115f65",
+      "construction": "Substitute the 1846-product 6x22x23 block after permutation and translation. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/22x23x29_m7547_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/6x22x23_m1847_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/6x22x23_m1846_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 3487176.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/22x23x29_m7546_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/22x28x29_m9483_Q.json.gz",
+      "format": [
+        22,
+        28,
+        29
+      ],
+      "rank": 9483,
+      "class": "Q",
+      "sha256": "7995249f286816c4ddbba6eedd94ef699a25fedca0bfd79b9f463cf75584df2f",
+      "json_sha256": "66aaa56a0d337c94b70c6ffbdb26e180c8e59e273b0aee26d4c14e4374b85752",
+      "construction": "Substitute the 1846-product 6x22x23 block after permutation and translation. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/22x28x29_m9484_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/6x22x23_m1847_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/6x22x23_m1846_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 3487176.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/22x28x29_m9483_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/22x28x32_m10451_Q.json.gz",
+      "format": [
+        22,
+        28,
+        32
+      ],
+      "rank": 10451,
+      "class": "Q",
+      "sha256": "c0b7c7d5d3fe97ed34fd647c8b9706f13bf1a7e3af0cac85a2e32a57e032768f",
+      "json_sha256": "31208236fee1cdc93a48664b936647e279d70db74cec02c110319390a44f936a",
+      "construction": "Substitute the 1846-product 6x22x23 block after permutation and translation. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/22x28x32_m10452_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/6x22x23_m1847_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/6x22x23_m1846_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 3487176.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/22x28x32_m10451_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/22x29x29_m9838_Q.json.gz",
+      "format": [
+        22,
+        29,
+        29
+      ],
+      "rank": 9838,
+      "class": "Q",
+      "sha256": "5d7c96c119b2613459611e4081365d3230e48901752ea3b2de752258c1bdbfee",
+      "json_sha256": "50357fd403423cc8b19d7c31372276eaea601107be592abfec2e8ca983e81de8",
+      "construction": "Substitute the 1846-product 6x22x23 block after permutation and translation. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/22x29x29_m9839_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/6x22x23_m1847_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/6x22x23_m1846_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 3487176.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/22x29x29_m9838_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/22x29x32_m10853_Q.json.gz",
+      "format": [
+        22,
+        29,
+        32
+      ],
+      "rank": 10853,
+      "class": "Q",
+      "sha256": "351e7592e8abea22678cf4cbb526c78c66f12531d1cc0dcb1af1284e65b464a4",
+      "json_sha256": "7a0896027466d44f057ca6eb2135d10603cb2572b3aeb0d3b641b3c86f76187f",
+      "construction": "Substitute the 1846-product 6x22x23 block after permutation and translation. Rescaled factors preserve each rank-one tensor.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/reductions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/22x29x32_m10854_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/6x22x23_m1847_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/6x22x23_m1846_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/balance.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/construction/pair_reductions/scaling.csv"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 3487176.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/8a82da3a216a803c2d2a324e9346e0679e990512/schemes/22x29x32_m10853_Q.json.gz"
+      }
+    }
+  ]
+}

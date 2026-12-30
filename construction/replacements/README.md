@@ -2,6 +2,8 @@
 
 [All 215 results](results.csv) · [MMC index](matmulcatalog-index.json) · [Block plan](plan.json) · [Relations](relations.json) · [Pair ranks](independence.csv) · [Independent verifier](../../verify.py)
 
+The [subsequent pair reductions](../pair_reductions/README.md#pair-elimination) include [⟨6,22,23⟩ in 1,846 products](../../schemes/6x22x23_m1846_Q.json.gz) and six blocks that use it. The files on this page reproduce the earlier release.
+
 The release contains four bases and 211 derived schemes. Nine formats use fewer products. At equal product count, 80 schemes have a smaller least common denominator and 126 further schemes have fewer nonzeros. In total, 214 schemes have fewer nonzeros. For ⟨3,13,19⟩ the number of nonzeros stays at 31,037 and the common denominator is 60.
 
 ## Two base selections

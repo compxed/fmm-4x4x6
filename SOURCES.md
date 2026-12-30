@@ -1,5 +1,15 @@
 # Sources and data provenance
 
+## Pair elimination and grouped blocks
+
+Bartosz Paprzycki's [64 schemes](construction/pair_reductions/README.md) combine pair relations, changes of basis and unequal block products. The [reduction certificates](construction/pair_reductions/reductions.json) identify the exact earlier coefficients and operations. The [grid plans](construction/pair_reductions/grids.json) and [block decompositions](construction/pair_reductions/blocks.json) use the [71 inputs](construction/pair_reductions/inputs.csv) listed by local path, SHA-256 and source. The [scaling data](construction/pair_reductions/scaling.csv) record changes to the factors after reduction.
+
+* The internal inputs include earlier schemes from this collection, sums and tensor products. The ⟨6,7,8⟩ block comes from the [Lille collection](https://fmm.univ-lille.fr/6x7x8.html) in [Maple format](https://fmm.univ-lille.fr/6x7x8_tensor.mpl.bz2).
+* [MatMulCatalog](https://github.com/solven-eu/matmulcatalog_schemes) and [FastMatrixMultiplication](https://github.com/dronperminov/FastMatrixMultiplication) collect schemes from several authors. The input file links identify the versions used. See the [MMC notice](construction/coordinates/notices/MMC-NOTICE.txt) and [FastMatrixMultiplication licence](construction/coordinates/notices/Perminov-LICENSE.txt).
+* Six inputs come from Aviv Orly's [matmul-explicit-schemes](https://github.com/avivorly/matmul-explicit-schemes). See the [licence](construction/coordinates/notices/LICENSE-Orly.txt) and [attribution notice](construction/cyclic_families/notices/Orly-NOTICE.txt).
+
+The local inputs use dense MMC rows. The reconstruction permutes dimensions, changes coordinates, restricts or groups blocks, eliminates dependent pairs and rescales factors as specified for each format.
+
 ## Four cyclic families
 
 Bartosz Paprzycki's [four families](construction/cyclic_families/README.md) use the [two-period generator](construction/two_periods/cycles.py) with a search over interval cuts and longer periods. The [plans](construction/cyclic_families/plans.json) specify 230 cyclic blocks and four classical width-one blocks. The [manifest of 43 other inputs](construction/cyclic_families/sources.csv) links each block to its sources and records the transformation.

@@ -7,4 +7,4 @@ These grants cover the author's own contributions to the extent that rights appl
 
 ## Suggested credit
 
-Bartosz Paprzycki (2026), [Exact matrix multiplication schemes for 874 formats](https://github.com/compxed/fmm-4x4x6), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the coefficient data. Use the [citation file](CITATION.cff) for bibliographic metadata. When reusing a particular scheme, include its format, product count and the file link from the index. Identify any changes you make.
+Bartosz Paprzycki (2026), [Exact matrix multiplication schemes for 908 formats](https://github.com/compxed/fmm-4x4x6), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the coefficient data. Use the [citation file](CITATION.cff) for bibliographic metadata. When reusing a particular scheme, include its format, product count and the file link from the index. Identify any changes you make.
