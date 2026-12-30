@@ -15,6 +15,8 @@ FAMILIES = [
      "Evaluate at projective points and interpolate", "INTERPOLATION.md"),
     ("Cyclic schemes", {"cyclic"},
      "Rotate a local construction and restrict columns", "CYCLIC.md"),
+    ("Two periods and paired cuts", {"two periods", "two-period cut", "paired cut", "two-period sum"},
+     "Match two cyclic periods, project column pairs and join blocks", "construction/two_periods/README.md"),
     ("The 80-product grid", {"3×4×9 grid"},
      "Solve for the missing factor in the 3×4×9 grid", "GRID.md"),
     ("Pair elimination", {"pair elimination"},

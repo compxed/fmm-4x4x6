@@ -2017,7 +2017,7 @@ def maple_rows(path, m, k, n, rank):
         yield factors
 
 
-def parse(path, m, k, n, rank):
+def parse(path, m, k, n, rank, *, family_312=False):
     if file_type(path) == ".json":
         rows = mmc_rows(path, m, k, n, rank)
     elif file_type(path) == ".mpl":
@@ -2043,6 +2043,10 @@ def parse(path, m, k, n, rank):
         terms.append(factors)
     if len(terms) != rank:
         raise ValueError(f"expected {rank} terms, got {len(terms)}")
+    if family_312:
+        if (m, k) != (3, 12) or n < 1 or rank > 25*n + 42 or 8 % lcm(*scales):
+            raise ValueError("outside the 3x12xn family bound or denominator limit")
+        return terms, scales
     spec = (m, k, n, rank)
     expected = DENOMINATORS.get(spec)
     ternary = spec in TERNARY or path.name == "3x4x8_75_ZT.txt"
@@ -2257,7 +2261,7 @@ def check_file(task):
         raise ValueError(f"{path}: {exc}") from exc
 
 
-def check_family_312_bound():
+def family_312_costs():
     """Verify the finite cost argument independently of the block generator."""
     costs = {}
     for (a, b, width, rank), scale, _ in FAMILY_312.values():
@@ -2273,7 +2277,11 @@ def check_family_312_bound():
             stop = start + width
             if stop < 104:
                 best[stop] = min(best[stop], best[start] + rank)
-    excess = max(cost - 25 * i for i, cost in enumerate(best))
+    return best
+
+
+def check_family_312_bound():
+    excess = max(cost - 25 * i for i, cost in enumerate(family_312_costs()))
     if excess > 42:
         raise ValueError(f"excess {excess} exceeds 42")
     return excess
@@ -2295,6 +2303,8 @@ def main():
                        help="verify the 51 two-period JSON files")
     group.add_argument("--family-312", dest="group", action="store_const", const=FAMILY_312,
                        help="verify 12 JSON blocks and the 3x12xn bound for all positive n")
+    group.add_argument("--family-312-output", nargs=2, metavar=("WIDTH", "FILE"),
+                       help="verify a generated 3x12xn JSON file at the specified width")
     group.add_argument("--rebuilt", dest="group", action="store_const", const=REBUILT,
                        help="verify the 215 rebuilt schemes in all three encodings")
     group.add_argument("--rebuilt-mmc", action="store_true",
@@ -2348,6 +2358,27 @@ def main():
     group.add_argument("--large", dest="group", action="store_const", const=LARGE,
                        help="check the seven cyclic schemes with final dimension above 32")
     args = parser.parse_args()
+    if args.family_312_output:
+        if args.files or args.seeds:
+            parser.error("--family-312-output selects its own file")
+        width, name = args.family_312_output
+        path = Path(name)
+        try:
+            n = int(width)
+            if n < 1 or file_type(path) != ".json":
+                raise ValueError("expected a positive width and a .json or .json.gz file")
+            q, j = divmod(n, 104)
+            rank = 2600*q + family_312_costs()[j]
+            terms, scales = parse(path, 3, 12, n, rank, family_312=True)
+            if args.kernel and n <= 112:
+                count = accelerated_check(args.kernel.resolve(), terms, 3, 12, n, True)
+            else:
+                count = exact(terms, scales, 3, 12, n, True)
+        except (ValueError, OSError, EOFError) as exc:
+            print(f"FAIL {exc}", file=sys.stderr)
+            return 1
+        print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
+        return 0
     if args.two_periods_mmc:
         args.group, args.mmc = TWO_PERIODS, True
     if args.rebuilt_mmc:

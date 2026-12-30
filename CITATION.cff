@@ -3,7 +3,7 @@ type: dataset
 message: >-
   Please cite the collection and credit the original authors of any inputs you use.
   The coefficients are available under CC BY 4.0 and the code under MIT.
-title: Exact matrix multiplication schemes for 850 formats
+title: Exact matrix multiplication schemes for 872 formats
 authors:
   - family-names: Paprzycki
     given-names: Bartosz

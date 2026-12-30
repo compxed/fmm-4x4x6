@@ -1,6 +1,6 @@
 # Earlier construction tables
 
-[All 850 formats](catalogue/README.md) · [Current schemes by construction](catalogue/by_method.md) · [Verification](README.md#verification)
+[All 872 formats](catalogue/README.md) · [Current schemes by construction](catalogue/by_method.md) · [Verification](README.md#verification)
 
 These tables document the 194-format release. Links marked **Current file** lead to the selected coefficients for that format. Construction notes and verification commands refer to the original files. The 187- and 302-product schemes remain available for rings in which only 2 is invertible.
 
@@ -142,9 +142,9 @@ The original 80-product scheme works over ℚ and over rings where 2, 3, 5, 7 an
 | ⟨3,9,9⟩<br>[Current file](schemes/variants/3x9x9_m182_Q.json.gz) | **182** | 80 + 102 | [JSON](schemes/3x9x9_m182_Q.json) · [TXT](schemes/3x9x9_182.txt) · [Maple](catalogue/maple/3x9x9_rank182_tensor.mpl) |
 | ⟨3,9,11⟩<br>[Current file](schemes/variants/3x9x11_m221_Q.json.gz) | **221** | 80 + 141 | [JSON](schemes/3x9x11_m221_Q.json) · [TXT](schemes/3x9x11_221.txt) · [Maple](catalogue/maple/3x9x11_rank221_tensor.mpl) |
 | ⟨3,9,15⟩<br>[Current file](schemes/variants/3x9x15_m299_Q.json.gz) | **299** | 134 + 165 | [JSON](schemes/3x9x15_m299_Q.json) · [TXT](schemes/3x9x15_299.txt) · [Maple](catalogue/maple/3x9x15_rank299_tensor.mpl) |
-| ⟨3,9,19⟩<br>[Current file](schemes/variants/3x9x19_m379_Q.json.gz) | **379** | 80 + 299 | [JSON](schemes/3x9x19_m379_Q.json) · [TXT](schemes/3x9x19_379.txt) · [Maple](catalogue/maple/3x9x19_rank379_tensor.mpl) |
+| ⟨3,9,19⟩<br>[Current file](schemes/3x9x19_m377_ZT.json.gz) | **379** | 80 + 299 | [JSON](schemes/3x9x19_m379_Q.json) · [TXT](schemes/3x9x19_379.txt) · [Maple](catalogue/maple/3x9x19_rank379_tensor.mpl) |
 | ⟨3,9,32⟩<br>[Current file](schemes/variants/3x9x32_m633_Q.json.gz) | **633** | 80 + 553 | [JSON](schemes/3x9x32_m633_Q.json) · [TXT](schemes/3x9x32_633.txt) · [Maple](catalogue/maple/3x9x32_rank633_tensor.mpl) |
-| ⟨3,10,21⟩<br>[Current file](schemes/variants/3x10x21_m461_Q.json.gz) | **461** | 188 + 273 | [JSON](schemes/3x10x21_m461_Q.json) · [TXT](schemes/3x10x21_461.txt) · [Maple](catalogue/maple/3x10x21_rank461_tensor.mpl) |
+| ⟨3,10,21⟩<br>[Current file](schemes/3x10x21_m459_ZT.json.gz) | **461** | 188 + 273 | [JSON](schemes/3x10x21_m461_Q.json) · [TXT](schemes/3x10x21_461.txt) · [Maple](catalogue/maple/3x10x21_rank461_tensor.mpl) |
 | ⟨3,11,16⟩<br>[Current file](schemes/variants/3x11x16_m383_Q.json.gz) | **383** | 143 + 240 | [JSON](schemes/3x11x16_m383_Q.json) · [TXT](schemes/3x11x16_383.txt) · [Maple](catalogue/maple/3x11x16_rank383_tensor.mpl) |
 | ⟨3,11,19⟩<br>[Current file](schemes/3x11x19_m453_Q.json.gz) | **459** | 76 + 383 | [JSON](schemes/3x11x19_m459_Q.json) · [TXT](schemes/3x11x19_459.txt) · [Maple](catalogue/maple/3x11x19_rank459_tensor.mpl) |
 | ⟨3,11,22⟩<br>[Current file](schemes/rebuilt/3x11x22_m523_Q.json.gz) | **531** | 148 + 383 | [JSON](schemes/3x11x22_m531_Q.json) · [TXT](schemes/3x11x22_531.txt) · [Maple](catalogue/maple/3x11x22_rank531_tensor.mpl) |

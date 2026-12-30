@@ -1,16 +1,23 @@
-# Exact matrix multiplication schemes for 850 formats
+# Exact matrix multiplication schemes for 872 formats
 
 Bartosz Paprzycki · **[Browse by dimension](catalogue/README.md)** · **[Browse by construction](catalogue/by_method.md)** · [CSV](catalogue/results.csv) · [JSON index](matmulcatalog-index.json) · [Verify a scheme](#verification)
 
 A format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Each scheme gives an explicit upper bound on the number of ordered bilinear products. Every format has a full set of coefficients in JSON, TXT and Maple.
 
-**30 December 2026.** The [block substitutions and pair eliminations](construction/replacements/README.md) update **215 formats**. Both [⟨3,8,20⟩ in 336 products](schemes/rebuilt/3x8x20_m336_Q.json.gz) and [⟨8,8,13⟩ in 554](schemes/rebuilt/8x8x13_m554_Q.json.gz) use a common denominator of **2**. Two rounds of elimination give [⟨6,19,22⟩ in **1,558**](schemes/6x19x22_m1558_Q.json.gz) and [⟨6,22,23⟩ in **1,847**](schemes/6x22x23_m1847_Q.json.gz). These shorter blocks reduce the counts in [seven larger formats](construction/replacements/README.md#shorter-products).
+**30 December 2026.** [Two periods and paired cuts](construction/two_periods/README.md) add **22 formats** and lower the product counts for **29 others**. Examples include [⟨4,7,31⟩ in **598** products](schemes/4x7x31_m598_ZT.json.gz) and [⟨3,12,25⟩ in **636**](schemes/3x12x25_m636_ZT.json.gz). Both use only 0 and ±1.
+
+**For every positive n, ⟨3,12,n⟩ takes at most 25n + 42 products over ℤ[1/2].** The [proof and twelve blocks](construction/two_periods/README.md#all-positive-widths) use only denominators dividing 8. The [generator](construction/two_periods/family.py) writes the coefficients for a specified width.
+
+[All 51 results](construction/two_periods/results.csv) · [MMC index for the 51 schemes](construction/two_periods/matmulcatalog-index.json) · [Reconstruction and verification](construction/two_periods/README.md#reproduction)
+
+<details>
+<summary>Earlier releases and construction notes</summary>
+
+The [block substitutions and pair eliminations](construction/replacements/README.md) cover **215 formats**. Both [⟨3,8,20⟩ in 336 products](schemes/rebuilt/3x8x20_m336_Q.json.gz) and [⟨8,8,13⟩ in 554](schemes/rebuilt/8x8x13_m554_Q.json.gz) use a common denominator of **2**. Two rounds of elimination give [⟨6,19,22⟩ in **1,558**](schemes/6x19x22_m1558_Q.json.gz) and [⟨6,22,23⟩ in **1,847**](schemes/6x22x23_m1847_Q.json.gz). These shorter blocks reduce the counts in [seven larger formats](construction/replacements/README.md#shorter-products).
 
 [All 215 results](construction/replacements/results.csv) · [MMC index for this release](construction/replacements/matmulcatalog-index.json) · [Reconstruction and verification](construction/replacements/README.md#reproduction)
 
 The [grid and elimination release](construction/family_349/README.md) covers 16 lower product counts, 57 sparser coefficient sets at equal counts and [⟨9,23,35⟩ in **4,167** products](schemes/9x23x35_m4167_Q.json.gz). The selected [⟨3,4,9⟩ scheme](schemes/variants/3x4x9_m80_Q.json.gz) has **80 products**, a least common denominator of **6** and **1,226 nonzero coefficients**. [All 74 results](construction/family_349/results.csv) · [JSON index](construction/family_349/matmulcatalog-index.json) · [Reconstruction](construction/family_349/README.md#reproduction)
-
-[Licence and attribution](NOTICE.md) · [CC BY 4.0 for coefficients](LICENSE) · [MIT for code](LICENSE-CODE) · [Cite this collection](CITATION.cff)
 
 The [earlier grouped 2×3×4 release](construction/grouped_234/README.md) contains eleven schemes with least common denominator 4. Its [coefficient files](construction/grouped_234/README.md#schemes), [JSON index](construction/grouped_234/matmulcatalog-index.json) and [reconstruction](construction/grouped_234/README.md#reproduction) preserve that release.
 
@@ -21,6 +28,10 @@ The [38 practical grid schemes](construction/grid_variants/README.md) include [1
 [Five schemes from edge partitions](construction/edge_groups/README.md) cover ⟨4,8,61⟩ through [⟨4,8,64⟩ in 1,375 products](schemes/4x8x64_m1375_Q.json.gz) and [⟨4,9,81⟩ in 1,944](schemes/4x9x81_m1944_Q.json.gz). For the nine-point grid, each line of the affine plane of order three groups three edges. The twelve lines let us use three copies of ⟨3,4,9⟩. [Results](construction/edge_groups/results.csv) · [Reconstruction](construction/edge_groups/rebuild.py)
 
 [58 derived schemes](construction/derived/README.md) add 43 formats and lower the product count for 15 others. They include [⟨13,16,32⟩ in 3,824 products](schemes/13x16x32_m3824_Q.json.gz) and [⟨8,8,31⟩ in 1,253](schemes/8x8x31_m1253_Q.json.gz). [All 58 results](construction/derived/results.csv) · [Construction plans](construction/derived/plan.json)
+
+</details>
+
+[Licence and attribution](NOTICE.md) · [CC BY 4.0 for coefficients](LICENSE) · [MIT for code](LICENSE-CODE) · [Cite this collection](CITATION.cff)
 
 ## How the schemes are found
 
@@ -44,6 +55,7 @@ The search is for triples of factors that make this identity hold for every A an
 10. **Align the coordinates of adjacent blocks.** In [⟨12,32,35⟩](construction/grouped_234/README.md#twelve-eliminations), four pairs of the 20 outer terms share a left factor. Expanding the grouped terms gives 7,352 products. A permutation in the twelve single blocks makes twelve signed dependencies visible.
 11. **Check pairs after changing the block coordinates.** In [⟨9,23,27⟩](construction/family_349/README.md#pair-elimination), 18 independent relations among the W and U pairs remove 21 terms after simplification. The resulting scheme uses 3,147 products.
 12. **Repeat the search with the updated factors.** In [⟨6,19,22⟩](construction/replacements/README.md#two-rounds-of-elimination), four relations among W and U pairs let us redistribute the V factors. The new V and W pairs then expose four more relations.
+13. **Let two cycles close separately.** For [⟨4,7,31⟩](construction/two_periods/README.md#two-periods), use periods 15 and 16. The cycles advance together 15 times at 38 products each. The last step takes 28, giving 598 in total.
 
 ## Catalogue by construction
 
@@ -54,29 +66,30 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 | [Triangles](catalogue/by_method.md#triangles) | 1 | Match incident triples, then correct the residual in 12 blocks · [Notes](CONSTRUCTION.md) |
 | [Interpolation](catalogue/by_method.md#interpolation) | 10 | Evaluate at projective points and interpolate · [Notes](INTERPOLATION.md) |
 | [Cyclic schemes](catalogue/by_method.md#cyclic-schemes) | 23 | Rotate a local construction and restrict columns · [Notes](CYCLIC.md) |
-| [The 80-product grid](catalogue/by_method.md#the-80-product-grid) | 36 | Solve for the missing factor in the 3×4×9 grid · [Notes](GRID.md) |
+| [Two periods and paired cuts](catalogue/by_method.md#two-periods-and-paired-cuts) | 51 | Match two cyclic periods, project column pairs and join blocks · [Notes](construction/two_periods/README.md) |
+| [The 80-product grid](catalogue/by_method.md#the-80-product-grid) | 34 | Solve for the missing factor in the 3×4×9 grid · [Notes](GRID.md) |
 | [Pair elimination](catalogue/by_method.md#pair-elimination) | 17 | Eliminate linear relations between tensor products of two factors · [Notes](construction/family_349/README.md#pair-elimination) |
 | [Projections and elimination](catalogue/by_method.md#projections-and-elimination) | 41 | Project a dimension and eliminate terms sharing one proportional factor · [Notes](construction/coordinates/README.md#projections-and-elimination) |
-| [Sums and corner blocks](catalogue/by_method.md#sums-and-corner-blocks) | 31 | Join projected schemes along an axis or fit them to seven Strassen blocks · [Notes](construction/coordinates/README.md#sums-and-corner-blocks) |
+| [Sums and corner blocks](catalogue/by_method.md#sums-and-corner-blocks) | 30 | Join projected schemes along an axis or fit them to seven Strassen blocks · [Notes](construction/coordinates/README.md#sums-and-corner-blocks) |
 | [Grouped 2x3x4 products](catalogue/by_method.md#grouped-2x3x4-products) | 7 | Group four pairs of outer terms and align the inner coordinates · [Notes](construction/grouped_234/README.md) |
 | [Grouped grid blocks](catalogue/by_method.md#grouped-grid-blocks) | 38 | Combine products with a shared factor before expanding a block grid · [Notes](construction/coordinates/README.md#grouped-grid-blocks) |
 | [Practical grid blocks](catalogue/by_method.md#practical-grid-blocks) | 9 | Shorten blocks and combine proportional factors of the 80-product grid · [Notes](construction/grid_variants/README.md#lower-product-counts) |
-| [XOR grid and sums](catalogue/by_method.md#xor-grid-and-sums) | 25 | Use XOR labels on 20 columns, then reuse the grid in larger sums · [Notes](construction/grid_variants/README.md#equal-product-counts) |
-| [Latin cube](catalogue/by_method.md#latin-cube) | 3 | Share node products across three axes in 3×8×27 · [Notes](construction/projected_grids/README.md#latin-cube) |
-| [Projected grids](catalogue/by_method.md#projected-grids) | 25 | Complete the 4×4×16, 4×5×25 and 4×6×36 grids using projections · [Notes](construction/projected_grids/README.md#projected-grids) |
+| [XOR grid and sums](catalogue/by_method.md#xor-grid-and-sums) | 24 | Use XOR labels on 20 columns, then reuse the grid in larger sums · [Notes](construction/grid_variants/README.md#equal-product-counts) |
+| [Latin cube](catalogue/by_method.md#latin-cube) | 1 | Share node products across three axes in 3×8×27 · [Notes](construction/projected_grids/README.md#latin-cube) |
+| [Projected grids](catalogue/by_method.md#projected-grids) | 24 | Complete the 4×4×16, 4×5×25 and 4×6×36 grids using projections · [Notes](construction/projected_grids/README.md#projected-grids) |
 | [Projections by edge partitions](catalogue/by_method.md#projections-by-edge-partitions) | 5 | Pair the edges of an eight-point grid or group nine points along affine lines · [Notes](construction/edge_groups/README.md) |
-| [Grid quotients and restrictions](catalogue/by_method.md#grid-quotients-and-restrictions) | 25 | Project the column space, then solve for the missing factor or restrict a symmetric grid · [Notes](construction/quotients/README.md) |
-| [Sums from grid quotients](catalogue/by_method.md#sums-from-grid-quotients) | 94 | Combine a smaller grid scheme with other known products · [Notes](construction/quotients/README.md#block-sums) |
+| [Grid quotients and restrictions](catalogue/by_method.md#grid-quotients-and-restrictions) | 14 | Project the column space, then solve for the missing factor or restrict a symmetric grid · [Notes](construction/quotients/README.md) |
+| [Sums from grid quotients](catalogue/by_method.md#sums-from-grid-quotients) | 84 | Combine a smaller grid scheme with other known products · [Notes](construction/quotients/README.md#block-sums) |
 | [Strassen on blocks](catalogue/by_method.md#strassen-on-blocks) | 25 | Choose rectangular blocks and adapt the seven products to their dimensions · [Notes](construction/derived/README.md#strassen-on-blocks) |
 | [Grouping and substitution](catalogue/by_method.md#grouping-and-substitution) | 8 | Combine proportional outputs or replace inner schemes within a fixed plan · [Notes](construction/derived/README.md#grouping-and-substitution) |
 | [Axis splits and tensor products](catalogue/by_method.md#axis-splits-and-tensor-products) | 33 | Join two schemes along one axis or multiply their dimensions coordinatewise · [Notes](construction/derived/README.md#axis-splits-and-tensor-products) |
 | [Shortened blocks](catalogue/by_method.md#shortened-blocks) | 5 | Trim the last block along an axis · [Notes](SHORTENED.md) |
 | [Unequal blocks](catalogue/by_method.md#unequal-blocks) | 105 | Choose different block sizes along several axes · [Notes](BLOCKS.md#earlier-block-plans) |
-| [Folded blocks and subspaces](catalogue/by_method.md#folded-blocks-and-subspaces) | 47 | Choose subspaces so that some inner products use smaller factors · [Notes](BLOCKS.md#earlier-block-plans) |
+| [Folded blocks and subspaces](catalogue/by_method.md#folded-blocks-and-subspaces) | 46 | Choose subspaces so that some inner products use smaller factors · [Notes](BLOCKS.md#earlier-block-plans) |
 | [Grouped products](catalogue/by_method.md#grouped-products) | 142 | Combine terms sharing a factor into a rectangular product · [Notes](GROUPED.md) |
 | [Block sums](catalogue/by_method.md#block-sums) | 78 | Split a dimension and add the costs of smaller products · [Notes](BLOCKS.md#propagation-through-blocks) |
 | [Linear elimination](catalogue/by_method.md#linear-elimination) | 17 | Remove a dependent term and redistribute its coefficients · [Notes](BLOCKS.md#reductions-by-linear-dependence) |
-| **[All formats](catalogue/README.md)** | **850** | [Download the full index](catalogue/results.csv) |
+| **[All formats](catalogue/README.md)** | **872** | [Download the full index](catalogue/results.csv) |
 
 ## Reading the results
 
@@ -100,8 +113,15 @@ Run the following from the repository root with Python 3.10 or later. The [indep
 # Check one file
 python3 verify.py schemes/rebuilt/3x8x20_m336_Q.json.gz
 
-# Check the 215 rebuilt schemes in JSON or in all three encodings
+# Check the 51 cyclic schemes and sums, then the bound for all positive widths
 g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check
+python3 verify.py --two-periods --kernel /tmp/fmm-check --jobs 3
+python3 verify.py --family-312 --kernel /tmp/fmm-check --jobs 3
+python3 construction/two_periods/rebuild.py
+python3 construction/two_periods/family.py 173 --out /tmp/3x12x173.json.gz
+python3 verify.py --family-312-output 173 /tmp/3x12x173.json.gz
+
+# Check the 215 rebuilt schemes in JSON or in all three encodings
 python3 verify.py --rebuilt-mmc --kernel /tmp/fmm-check --jobs 3
 python3 verify.py --rebuilt --kernel /tmp/fmm-check --jobs 3
 
@@ -143,6 +163,8 @@ python3 construction/edge_groups/rebuild.py
 python3 verify.py --derived --kernel /tmp/fmm-check --jobs 3
 ~~~
 
+The 51 cyclic schemes and sums account for **68,428,483** equations per encoding. Use `--two-periods-mmc` for JSON alone. The 12 family blocks account for **34,933,680** equations including the shared 25-column block. The independent verifier also checks the bound for all 104 residues.
+
 The 215 rebuilt schemes account for **9,939,320,549** equations per encoding. The 74 grid, sum and elimination schemes account for **3,314,363,850** equations per encoding. The eleven grouped 2×3×4 schemes account for **2,098,922,985** equations per encoding. The 193 coordinate and grid schemes account for **8,574,507,366** equations per encoding. Use `--coordinates-mmc` for their JSON files alone. The 38 revised schemes account for **671,547,213** equations per encoding. The five edge projections and restrictions account for **24,508,176** equations per encoding. The 58 derived schemes account for **5,968,773,377** equations per encoding. Omit `--kernel /tmp/fmm-check` for the slower Python implementation. The [release notes](construction/derived/README.md#verification) also give a JSON-only command.
 
 <details>
@@ -177,7 +199,7 @@ python3 construction/projected_grids/local18.py
 <details>
 <summary>Verify the entire catalogue and repeat the rank surveys</summary>
 
-There are **38,370,002,908** coefficient equations across the 850 selected schemes. For speed, use a little-endian host and a C++17 compiler with unsigned 128-bit integer support. The [kernel](verify_kernel.cpp) uses a modulus strictly larger than the [absolute bound](GRID.md#exact-verification) for each residual. For larger bounds the driver checks disjoint blocks or uses Python integers.
+There are **38,405,737,432** coefficient equations across the 872 selected schemes. For speed, use a little-endian host and a C++17 compiler with unsigned 128-bit integer support. The [kernel](verify_kernel.cpp) uses a modulus strictly larger than the [absolute bound](GRID.md#exact-verification) for each residual. For larger bounds the driver checks disjoint blocks or uses Python integers.
 
 ~~~sh
 g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check
@@ -188,7 +210,7 @@ FMM_TEST_KERNEL=/tmp/fmm-check python3 -m unittest discover -s tests -v
 sha256sum --quiet -c SHA256SUMS
 ~~~
 
-The three verifier commands check, respectively, the current JSON files, all three current encodings plus 70 auxiliary inputs, and the 214 higher-count predecessors plus 362 earlier equal-count coefficient sets. The Maple check parses literal arrays without invoking Maple.
+The three verifier commands check, respectively, the current JSON files, all three current encodings plus 70 auxiliary inputs, and the 243 higher-count predecessors plus 362 earlier equal-count coefficient sets. The Maple check parses literal arrays without invoking Maple.
 
 ~~~sh
 python3 construction/block_sums/compose.py
@@ -204,7 +226,7 @@ These commands reconstruct 90 block sums, replay 25 elimination certificates, re
 
 ## Coefficient conventions
 
-The index contains 117 ternary schemes (**ZT**, coefficients −1, 0, 1), 24 other integer schemes (**Z**) and 709 rational schemes (**Q**). For Q, the least common denominator in the [CSV](catalogue/results.csv) must be invertible. Scalar coefficients act centrally.
+The index contains 153 ternary schemes (**ZT**, coefficients −1, 0, 1), 24 other integer schemes (**Z**) and 695 rational schemes (**Q**). For Q, the least common denominator in the [CSV](catalogue/results.csv) must be invertible. Scalar coefficients act centrally.
 
 The [MMC format](https://github.com/solven-eu/matmulcatalog/blob/89514bcbd31d706e2e5df185ba8dbf8b131cb302/PUBLISHING_SCHEMES.md) stores the three dimensions in `n` and the product count in `m`. Each product has one row in each of `u`, `v` and `w`. Integers are JSON numbers and fractions are strings such as `"-1/8"`.
 

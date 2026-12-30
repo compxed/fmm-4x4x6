@@ -1,0 +1,1214 @@
+{
+  "spec": "matmulcatalog-index/1",
+  "name": "51 exact matrix multiplication schemes from two periods, paired cuts and block sums",
+  "authors": [
+    "Bartosz Paprzycki"
+  ],
+  "licence": "CC-BY-4.0",
+  "citation": "Bartosz Paprzycki, 51 exact matrix multiplication schemes from two periods, paired cuts and block sums, 2026, https://github.com/compxed/fmm-4x4x6",
+  "layout": "dense-rows",
+  "c_order": "column-major",
+  "schemes": [
+    {
+      "path": "schemes/3x9x18_m358_ZT.json.gz",
+      "format": [
+        3,
+        9,
+        18
+      ],
+      "rank": 358,
+      "class": "ZT",
+      "sha256": "9bd5e300eb89dea046af9551d333bf4b6adf6b6537773833289a3804ffe826f0",
+      "json_sha256": "59d9b096e9eb451d14e7bf61f6b5435e1bdc793090ea29bea3c8319e0fc36385",
+      "construction": "Full cyclic construction with periods 8 and 10 in orientation 3x9.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x9x18_m358_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x9x19_m377_ZT.json.gz",
+      "format": [
+        3,
+        9,
+        19
+      ],
+      "rank": 377,
+      "class": "ZT",
+      "sha256": "efe4d3859d804dcd45b5d17faaf906b12ae5f16ef81315d2cec7588a139ab324",
+      "json_sha256": "de18b5802bf5de3570916c541818dcdda55f08ad397b0c91536afcf13ccd6bff",
+      "construction": "Cyclic cut with periods 10 and 12 in orientation 9x3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x9x19_m377_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x9x23_m457_Q.json.gz",
+      "format": [
+        3,
+        9,
+        23
+      ],
+      "rank": 457,
+      "class": "Q",
+      "sha256": "edf4b245cd9e55e13165d1efcb66edd98a03f1200f6a9c1e3eb0abc8edd0cee9",
+      "json_sha256": "6cbbe6d34fa698837647167e83314170e7cb4a30320f0ce2a2e2f17460002390",
+      "construction": "3x9x4 + 3x9x19 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/variants/3x4x9_m80_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x9x19_m377_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x9x23_m457_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x10x21_m459_ZT.json.gz",
+      "format": [
+        3,
+        10,
+        21
+      ],
+      "rank": 459,
+      "class": "ZT",
+      "sha256": "5de01cd134fcfb409b304b05b89334220484d935334176f485d09ac5e6dea5c7",
+      "json_sha256": "e270b8c7113ec7638787e0c52bed613ca5922c99b1a36d5ce27f9f8c8f608e07",
+      "construction": "Cyclic cut with periods 11 and 12 in orientation 10x3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x10x21_m459_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x12x25_m636_ZT.json.gz",
+      "format": [
+        3,
+        12,
+        25
+      ],
+      "rank": 636,
+      "class": "ZT",
+      "sha256": "9cf25afc13ca1972663e785d218bbd9fcafceba35a8dce0a622b07485a29889a",
+      "json_sha256": "4051c34fdabe771aa349678aca7161c073f6dbdfe45e96121d689ceec752f34e",
+      "construction": "Full cyclic construction with periods 12 and 13 in orientation 3x12.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x25_m636_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x12x26_m672_ZT.json.gz",
+      "format": [
+        3,
+        12,
+        26
+      ],
+      "rank": 672,
+      "class": "ZT",
+      "sha256": "f8b5d79ff8f975d4bcad29ab7321ca1faab13dad80526d983f1c9738c37b3e1d",
+      "json_sha256": "f13653dfc90ccd3dbc0a8c16ff719ab7f4827b6973021ea73403842f4b01b6ad",
+      "construction": "Cyclic cut with periods 13 and 16 in orientation 12x3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x26_m672_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x12x27_m696_ZT.json.gz",
+      "format": [
+        3,
+        12,
+        27
+      ],
+      "rank": 696,
+      "class": "ZT",
+      "sha256": "9ab53b23e12c07e1568e668db542f98bf872364bd1b08d1764d2c65df6bceadd",
+      "json_sha256": "1e9a55c996fd0238d13b96c5d048ed958a71d597a726c1327792f21f6f2e83b1",
+      "construction": "3x12x2 + 3x12x25 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/inputs/2x3x12_m60_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x25_m636_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x27_m696_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x12x28_m716_Q.json.gz",
+      "format": [
+        3,
+        12,
+        28
+      ],
+      "rank": 716,
+      "class": "Q",
+      "sha256": "8543f8bbc8b2bc03c72aaf146db60223e3c47566850ed5ce4ad49267582efff5",
+      "json_sha256": "51051623fb5e164db1c52ad83e84ef04ef68dfb0964131c8d23e2774192601a1",
+      "construction": "3x12x3 + 3x12x25 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/inputs/3x3x12_m80_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x25_m636_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 8.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x28_m716_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x12x29_m744_ZT.json.gz",
+      "format": [
+        3,
+        12,
+        29
+      ],
+      "rank": 744,
+      "class": "ZT",
+      "sha256": "da082a493564b55b21dbde1a55213cdecfc83fe94766e7ddd3f636b90de1d440",
+      "json_sha256": "b5ab2694acf3572a61eae5ccd685dc7954694e9101993ee7bc5fce2eb315e64d",
+      "construction": "3x12x4 + 3x12x25 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/inputs/3x4x12_m108_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x25_m636_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x29_m744_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x12x30_m770_Q.json.gz",
+      "format": [
+        3,
+        12,
+        30
+      ],
+      "rank": 770,
+      "class": "Q",
+      "sha256": "7e0495263c9b6d274460de5bd30215a9197bdf5172488762e4e5e4f19121c9d5",
+      "json_sha256": "8e7a4fa45c9cb27965ddc0782dc0080b9d4248d97051afcdd96993657d7d90aa",
+      "construction": "3x12x5 + 3x12x25 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/inputs/3x5x12_m134_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x25_m636_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x30_m770_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x12x31_m796_Q.json.gz",
+      "format": [
+        3,
+        12,
+        31
+      ],
+      "rank": 796,
+      "class": "Q",
+      "sha256": "02f8abc51121e5e387c616ce615d65813dfe32cec49bd1f15f47358b68230875",
+      "json_sha256": "7295bf338239b50e3eccde6c2ed41e70be522627a2ca0ca1841dfdb623ec49ac",
+      "construction": "3x12x3 + 3x12x28 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/inputs/3x3x12_m80_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x28_m716_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 8.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x31_m796_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x12x32_m824_Q.json.gz",
+      "format": [
+        3,
+        12,
+        32
+      ],
+      "rank": 824,
+      "class": "Q",
+      "sha256": "f990482f1536e7a4d27c4f4f676f9c0ac29079add99f3e0efc75005f58b2cea1",
+      "json_sha256": "cf12e177caac0917d83800a386b7cdff2a7b5db9a64bd59140d6223ca02e7ea8",
+      "construction": "3x12x3 + 3x12x29 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/inputs/3x3x12_m80_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x29_m744_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 8.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x32_m824_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x13x26_m726_ZT.json.gz",
+      "format": [
+        3,
+        13,
+        26
+      ],
+      "rank": 726,
+      "class": "ZT",
+      "sha256": "7d2c39c3f10f7e4564403e028402d5365c31d3c4ef46fe9a65f97786c7e64131",
+      "json_sha256": "459ad14d5f11d48aa815b3966bb8223c95bfd9692fc56ee218d9922c3639826f",
+      "construction": "Full cyclic construction with periods 12 and 14 in orientation 3x13.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x13x26_m726_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x13x27_m753_ZT.json.gz",
+      "format": [
+        3,
+        13,
+        27
+      ],
+      "rank": 753,
+      "class": "ZT",
+      "sha256": "1faa61312d6a56b166e2469186a9038d1a8e201f10d3778c9b96716195cd10bd",
+      "json_sha256": "e380329a89985144bc4b0f592b4c5cb370d6ad82c9202d0f8da340ded42139a2",
+      "construction": "Cyclic cut with periods 14 and 16 in orientation 13x3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x13x27_m753_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x14x29_m867_ZT.json.gz",
+      "format": [
+        3,
+        14,
+        29
+      ],
+      "rank": 867,
+      "class": "ZT",
+      "sha256": "013041b5c8bdd16beeaef1c02aca87e382e09a7fcb574994758ef2e8484c1bc7",
+      "json_sha256": "ab84423e695fc805c74e2ef573f571a24852986b129ba7ecb147e893fcbefe21",
+      "construction": "Cyclic cut with periods 15 and 16 in orientation 14x3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x14x29_m867_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x16x32_m1086_ZT.json.gz",
+      "format": [
+        3,
+        16,
+        32
+      ],
+      "rank": 1086,
+      "class": "ZT",
+      "sha256": "d3fb072009f44ef7dae219f2c747860c180be6bb1f6b293fbf2e1cc29bb6e647",
+      "json_sha256": "8ce95175bb1615a59e4880433137bfeaff341d071ad351a1ab502156b6e41585",
+      "construction": "Cyclic cut with periods 16 and 17 in orientation 3x16.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x16x32_m1086_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x17x19_m701_Q.json.gz",
+      "format": [
+        3,
+        17,
+        19
+      ],
+      "rank": 701,
+      "class": "Q",
+      "sha256": "b78ba0f9bcf5b28bf1e449a9731b6fe73ea443519839ef35c6da0428cbb412fd",
+      "json_sha256": "b13d70d9d174a58069349787bb1f057defe252e6d4206051a6585563cb5ab1b7",
+      "construction": "3x8x19 + 3x9x19 along axis 2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/inputs/3x8x19_m324_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x9x19_m377_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x17x19_m701_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x18x21_m815_Q.json.gz",
+      "format": [
+        3,
+        18,
+        21
+      ],
+      "rank": 815,
+      "class": "Q",
+      "sha256": "505e88e5280b54195f163dd4499ae95c63065af881f4ae785d376331bccfebe1",
+      "json_sha256": "63d4609e3424b695426124b6913909ad880399da2218bb114b2b1d0b7338c6c4",
+      "construction": "3x8x21 + 3x10x21 along axis 2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/variants/3x8x21_m356_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x10x21_m459_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x18x21_m815_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x18x25_m963_Q.json.gz",
+      "format": [
+        3,
+        18,
+        25
+      ],
+      "rank": 963,
+      "class": "Q",
+      "sha256": "8f0a1f5dcce4f1528cc5e510b1ae0dd162a29f5591fa1167d9ddf7d6b6f0dd57",
+      "json_sha256": "2dece4664c77819dcfcbbef283e15f16e97ca26465e71b24c59e8b6e78f22c72",
+      "construction": "3x6x25 + 3x12x25 along axis 2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/inputs/3x6x25_m327_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x25_m636_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 60.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x18x25_m963_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x20x25_m1062_Q.json.gz",
+      "format": [
+        3,
+        20,
+        25
+      ],
+      "rank": 1062,
+      "class": "Q",
+      "sha256": "744c9f0e9452fa693a61f1649a81e4543a9da4f2549eceabb17460c03901fb3b",
+      "json_sha256": "1b6c4311a13f9231dad32aeef55e40a87cb7cf0bf17e5fc7aa9c2192523f2c22",
+      "construction": "3x8x25 + 3x12x25 along axis 2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x8x25_m426_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x25_m636_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 2.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x20x25_m1062_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x23x25_m1221_ZT.json.gz",
+      "format": [
+        3,
+        23,
+        25
+      ],
+      "rank": 1221,
+      "class": "ZT",
+      "sha256": "f26f5289d5b8f73697e7685f13ba5d13027832d3bb6ec7601967f24cbac35704",
+      "json_sha256": "32f145d15fab02a1baf9eb902ce4cf943dd9ba306133d64b8e73f2de966c72c7",
+      "construction": "3x11x25 + 3x12x25 along axis 2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/rebuilt/3x11x25_m585_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x25_m636_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x23x25_m1221_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x27x32_m1816_Q.json.gz",
+      "format": [
+        3,
+        27,
+        32
+      ],
+      "rank": 1816,
+      "class": "Q",
+      "sha256": "7a1252aca0a90adf8714210dfdae86d9e4b1dd7446c5d163401026bf07a0f56e",
+      "json_sha256": "941a1c4aaedb43cd209891517a42e1dba0d1cab690fa2a9364d04ddd699d04a2",
+      "construction": "3x12x32 + 3x15x32 along axis 2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x12x32_m824_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/variants/3x15x32_m992_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 8.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x27x32_m1816_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x31x32_m2078_ZT.json.gz",
+      "format": [
+        3,
+        31,
+        32
+      ],
+      "rank": 2078,
+      "class": "ZT",
+      "sha256": "174ae98e1c82ddf93ce952827be2229d184f9ac9f2697ac0791be78b8f001811",
+      "json_sha256": "06cd4aa0469d9ac509b98a22e32f58c554695e632ca19003eea1f7e6d3e6e592",
+      "construction": "3x15x32 + 3x16x32 along axis 2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/variants/3x15x32_m992_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x16x32_m1086_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/3x31x32_m2078_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x6x27_m463_ZT.json.gz",
+      "format": [
+        4,
+        6,
+        27
+      ],
+      "rank": 463,
+      "class": "ZT",
+      "sha256": "13fb5f70000f043a8135dc916be3d4677aa386ed9b5b581a02ceccb390428f01",
+      "json_sha256": "28a902fa68055f9c6a8bc83e732d49d2ef3825fd57e424aaec59d0386a6ef0e0",
+      "construction": "Cyclic cut with periods 14 and 15 in orientation 6x4.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x6x27_m463_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x6x28_m477_ZT.json.gz",
+      "format": [
+        4,
+        6,
+        28
+      ],
+      "rank": 477,
+      "class": "ZT",
+      "sha256": "f33dbca47cc4d6542444f2baa5a5f948c7c1094731366e040362017200971d3b",
+      "json_sha256": "4704121794d153c424b51aed0c01da25baed3a5244ed1c9b37c7077c7467db35",
+      "construction": "Cyclic cut with periods 14 and 15 in orientation 6x4.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x6x28_m477_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x6x29_m486_ZT.json.gz",
+      "format": [
+        4,
+        6,
+        29
+      ],
+      "rank": 486,
+      "class": "ZT",
+      "sha256": "a0b0ed50b1de93718b98495c8c81427b4303b0aeb5d0a74b1d7c33e9e14ed185",
+      "json_sha256": "c4fcd1c6291f6a83d81a27f86266ee1f095cefebbd2a56dc60d121b91934eaa6",
+      "construction": "Full cyclic construction with periods 14 and 15 in orientation 6x4.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x6x29_m486_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x6x31_m525_ZT.json.gz",
+      "format": [
+        4,
+        6,
+        31
+      ],
+      "rank": 525,
+      "class": "ZT",
+      "sha256": "370783a358fd48840b2d09898e8c7ea9ddc4ef774d21d3b7125c84dab69ab5ee",
+      "json_sha256": "f847bdccd82a7c01e5e495e8e378401a1cc397b3688a340170d0513cf613a2dd",
+      "construction": "4x6x2 + 4x6x29 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/inputs/2x4x6_m39_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x6x29_m486_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x6x31_m525_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x6x32_m540_ZT.json.gz",
+      "format": [
+        4,
+        6,
+        32
+      ],
+      "rank": 540,
+      "class": "ZT",
+      "sha256": "6014a5c1ced4800fe450fc0d8fbf1154ed55d67ee95c8a21c778d5738cf5cce9",
+      "json_sha256": "e12a8853f33d20fadd3816b342f7f157437c54374c69a9220ee05e9eee7a12d7",
+      "construction": "4x6x3 + 4x6x29 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/inputs/3x4x6_m54_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x6x29_m486_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x6x32_m540_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x6x33_m558_Q.json.gz",
+      "format": [
+        4,
+        6,
+        33
+      ],
+      "rank": 558,
+      "class": "Q",
+      "sha256": "f0881eef5e11870565cf4876ed1b02d14686823e9988ace10e7538bf9bc30555",
+      "json_sha256": "1610d93ed76420d72efa645c271c802e80a85b80685d1e20b1c42589939d2e7b",
+      "construction": "4x6x4 + 4x6x29 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/variants/4x4x6_m72_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x6x29_m486_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 2.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x6x33_m558_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x7x27_m541_ZT.json.gz",
+      "format": [
+        4,
+        7,
+        27
+      ],
+      "rank": 541,
+      "class": "ZT",
+      "sha256": "da2d6416ce589d8bde59968d29242353068d9ddbd82906c5b4814bb668a9c7ac",
+      "json_sha256": "7b7137ed790873ca656fac2129c5d6c43b4cb8a6fbce53a95fd040102fd089d3",
+      "construction": "Cyclic cut with periods 15 and 16 in orientation 4x7.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x27_m541_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x7x28_m558_ZT.json.gz",
+      "format": [
+        4,
+        7,
+        28
+      ],
+      "rank": 558,
+      "class": "ZT",
+      "sha256": "802705cf116bba22d03e802332a3b08bfe7ed48863870910d6dfc5daec48b623",
+      "json_sha256": "0e9368b8b23190ef54d8d8b9d0382de24cc36ce5663de62771d9b78844965b4a",
+      "construction": "Cyclic cut with periods 15 and 16 in orientation 4x7.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x28_m558_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x7x29_m574_ZT.json.gz",
+      "format": [
+        4,
+        7,
+        29
+      ],
+      "rank": 574,
+      "class": "ZT",
+      "sha256": "95744da49137575a464101874caeb5a6295f33447c987fa0db84655abb5b66f7",
+      "json_sha256": "fb686cdb359e8a3fdc989e2d9efdbc2b3de0e6748eaf1871d4ee53cd3aaaeb5c",
+      "construction": "Cyclic cut with periods 15 and 16 in orientation 4x7.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x29_m574_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x7x30_m588_ZT.json.gz",
+      "format": [
+        4,
+        7,
+        30
+      ],
+      "rank": 588,
+      "class": "ZT",
+      "sha256": "ebefe530269c30517d9284f1eb27846a0d8d0cd163718d71195146c6485dac3e",
+      "json_sha256": "58f29cd89116bf71767cfc8b59b641009eaf402a93de0550a30b48b9522be135",
+      "construction": "Cyclic cut with periods 15 and 16 in orientation 4x7.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x30_m588_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x7x31_m598_ZT.json.gz",
+      "format": [
+        4,
+        7,
+        31
+      ],
+      "rank": 598,
+      "class": "ZT",
+      "sha256": "711ad77f0ef900c2999ead55b641b52a42f2c5261499b37d619a4ef6a1bd93d8",
+      "json_sha256": "b21c8e7d70ec45a793889aa2a8d55ae6c0f425968edb7ff9aaf02c5256244c30",
+      "construction": "Full cyclic construction with periods 15 and 16 in orientation 4x7.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x31_m598_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x7x32_m626_ZT.json.gz",
+      "format": [
+        4,
+        7,
+        32
+      ],
+      "rank": 626,
+      "class": "ZT",
+      "sha256": "8325a9aa996e7cad26f4acab0a63644bc9078d32a57cab650543e4689fed3d86",
+      "json_sha256": "089a5761a3f740dbb806bd1030c328e2971dc2a1ec91b75c2428e7408c9d56af",
+      "construction": "4x7x1 + 4x7x31 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/inputs/1x4x7_m28_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x31_m598_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x32_m626_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x7x37_m721_ZT.json.gz",
+      "format": [
+        4,
+        7,
+        37
+      ],
+      "rank": 721,
+      "class": "ZT",
+      "sha256": "1ab0f26424f53bac8d5570fbcece13701836ce55f69d37c31b863bc5c05693eb",
+      "json_sha256": "70fe77936c865e7d890587c4a8aa606d5a8ee8bc85bd1dc3d7e235b97e570311",
+      "construction": "4x7x6 + 4x7x31 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/inputs/4x6x7_m123_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x31_m598_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x37_m721_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x7x38_m742_ZT.json.gz",
+      "format": [
+        4,
+        7,
+        38
+      ],
+      "rank": 742,
+      "class": "ZT",
+      "sha256": "134be9d214f348607f722de338f03387cefdf558e6fa8e5a6aee5cd46d19dd0c",
+      "json_sha256": "f1f7904618b3b6065be435b82ea0e07a64bfca34097e13c64788e146eb9988a7",
+      "construction": "4x7x7 + 4x7x31 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/inputs/4x7x7_m144_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x31_m598_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x38_m742_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x7x39_m759_ZT.json.gz",
+      "format": [
+        4,
+        7,
+        39
+      ],
+      "rank": 759,
+      "class": "ZT",
+      "sha256": "daedd066d0eff7ab0148a9f1bd3b45d37389b0ba37abebbaa1ad2fc5a1ea05d9",
+      "json_sha256": "d95056d5d0ccc0cdc7b0a653d31882a65af174bf206be92ec7e2270b31c163a1",
+      "construction": "4x7x8 + 4x7x31 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/inputs/4x7x8_m161_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x31_m598_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x39_m759_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x7x40_m782_Q.json.gz",
+      "format": [
+        4,
+        7,
+        40
+      ],
+      "rank": 782,
+      "class": "Q",
+      "sha256": "352abd1a39db79ac0e4d22fd1ecbb63a5cd731c29b57a67a64e1c1feff74f013",
+      "json_sha256": "6e6c05eada8045be33c2e70edde515813012690f3455fcfcbbb97605ad6db129",
+      "construction": "4x7x9 + 4x7x31 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/variants/4x7x9_m184_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x31_m598_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 120.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x40_m782_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x7x41_m801_Q.json.gz",
+      "format": [
+        4,
+        7,
+        41
+      ],
+      "rank": 801,
+      "class": "Q",
+      "sha256": "87b67faee04bd8cde04f01fcee2fa3b1bb6e6dff0141ebd704aef0bd2bfab6c1",
+      "json_sha256": "73b5743d2b8306378a8f66e0c487d4ed9e68225dcc68030bf612a4cf0cf4f556",
+      "construction": "4x7x10 + 4x7x31 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/inputs/4x7x10_m203_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x31_m598_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 2.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x41_m801_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x7x42_m822_Q.json.gz",
+      "format": [
+        4,
+        7,
+        42
+      ],
+      "rank": 822,
+      "class": "Q",
+      "sha256": "41ff1de27559b32fcc10b615fc8f20f7388a764f40c1c21ced79cb44a6dde068",
+      "json_sha256": "4a23fccf080e8ed49cb51ab1ee4aef699790d68c8315e192d21dcf9d4baccde3",
+      "construction": "4x7x3 + 4x7x39 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/inputs/3x4x7_m63_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x39_m759_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 2.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x42_m822_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x7x43_m840_ZT.json.gz",
+      "format": [
+        4,
+        7,
+        43
+      ],
+      "rank": 840,
+      "class": "ZT",
+      "sha256": "99495cd9a0046db4a32b3e066b9a3f866cbef3bc1a573c04e194fe34641bb6f9",
+      "json_sha256": "b070ae655af9e8a1fb7b9e9ab18cb4cd7d33cfb4d1cbb446bf97f658cdca4019",
+      "construction": "4x7x12 + 4x7x31 along axis 3.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/inputs/4x7x12_m242_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x31_m598_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x43_m840_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x7x44_m863_ZT.json.gz",
+      "format": [
+        4,
+        7,
+        44
+      ],
+      "rank": 863,
+      "class": "ZT",
+      "sha256": "a02c66efdf24f8a14f2e873a6a726e8db3f9b00a6a7975323ef540c6318eff13",
+      "json_sha256": "e4527bfc5328fe81c9bfb026603c97bf1ee09b8844e179c46e5fa94ab524a0c6",
+      "construction": "Cyclic cut with periods 24 and 25 in orientation 7x4.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x44_m863_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/4x7x45_m881_ZT.json.gz",
+      "format": [
+        4,
+        7,
+        45
+      ],
+      "rank": 881,
+      "class": "ZT",
+      "sha256": "8c5e787711df63eeb0e11791f9db428dc67cf765efdcd8ac44844caab8922408",
+      "json_sha256": "e0f877cd1d91c53269919343bacfb491364086255062420fc831d876a7d54a40",
+      "construction": "Cyclic cut with periods 24 and 25 in orientation 7x4.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x45_m881_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x7x28_m684_ZT.json.gz",
+      "format": [
+        5,
+        7,
+        28
+      ],
+      "rank": 684,
+      "class": "ZT",
+      "sha256": "1d2c9c1d8b935ab826954580a8e43963f4c112c10fa77a4ef83c05cbc62d003b",
+      "json_sha256": "93bf1b5c92867486f7e218a8179058ec237968789b32917da57ff4e275e0672b",
+      "construction": "Paired column cut of the cyclic scheme with period 24.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/cyclic.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/5x7x28_m684_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x7x29_m705_ZT.json.gz",
+      "format": [
+        5,
+        7,
+        29
+      ],
+      "rank": 705,
+      "class": "ZT",
+      "sha256": "ed55d7f310553e698fcdbf11e721856037c89fc98e87e194bc7d16e6b145f6e2",
+      "json_sha256": "84a7c4bcfd1919c64496a10b8429eeaeb18cd2c3f9c7c8c778000222d49942bd",
+      "construction": "Cyclic cut with periods 16 and 18 in orientation 7x5.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/5x7x29_m705_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x7x30_m726_ZT.json.gz",
+      "format": [
+        5,
+        7,
+        30
+      ],
+      "rank": 726,
+      "class": "ZT",
+      "sha256": "03c4209b62e9964d2a93fb85117292723bcde14d37c47876f1a125d616c2fde2",
+      "json_sha256": "7fc69e407253cec901295fe93c630946fc52cc8a099a92f247d15df696755932",
+      "construction": "Cyclic cut with periods 16 and 18 in orientation 7x5.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/5x7x30_m726_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x7x31_m749_ZT.json.gz",
+      "format": [
+        5,
+        7,
+        31
+      ],
+      "rank": 749,
+      "class": "ZT",
+      "sha256": "02ea94cca00cb6b629c2d839380a9481ecd489b48e5ec06a4d6fea9971c03260",
+      "json_sha256": "7f961f49db197f661515c111b913fd0e1b5418bfe9e5af1824aae7a8e307119c",
+      "construction": "Cyclic cut with periods 16 and 18 in orientation 7x5.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/5x7x31_m749_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x7x32_m772_ZT.json.gz",
+      "format": [
+        5,
+        7,
+        32
+      ],
+      "rank": 772,
+      "class": "ZT",
+      "sha256": "0db20a039dd1eda07e2390f64ab5a37a48a28faad8b216c0a46afc1e38e37614",
+      "json_sha256": "213f988fb38c0fa110920bf754d3041ba0301a8860007436d6f58e6c9e5cdf58",
+      "construction": "Cyclic cut with periods 16 and 18 in orientation 7x5.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/5x7x32_m772_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x8x31_m852_ZT.json.gz",
+      "format": [
+        5,
+        8,
+        31
+      ],
+      "rank": 852,
+      "class": "ZT",
+      "sha256": "531dcd19b0ac6e6a10184a93c269febda8021db794bf6cec42687564d445a977",
+      "json_sha256": "05136c2a9c33806583184c100fc3d6fe11f227e99c8b7fcd1f00e9db8b6efee6",
+      "construction": "Paired column cut of the cyclic scheme with period 18.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/cyclic.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/5x8x31_m852_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x8x32_m872_ZT.json.gz",
+      "format": [
+        5,
+        8,
+        32
+      ],
+      "rank": 872,
+      "class": "ZT",
+      "sha256": "d046ae8e165fba6dd6b6dd12150a4a72cd2bcd4a07804cf61afb5f432498c530",
+      "json_sha256": "f71029e0c76dcc337509a86ba3485aaf724bce71e6aa95d471fb4e0d416ba82f",
+      "construction": "Paired column cut of the cyclic scheme with period 18.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/cyclic.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/5x8x32_m872_ZT.json.gz"
+      }
+    }
+  ]
+}

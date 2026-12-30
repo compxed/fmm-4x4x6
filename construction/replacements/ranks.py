@@ -57,12 +57,15 @@ def main():
     parser.add_argument('formats', nargs='*')
     parser.add_argument('--jobs', type=int, default=2)
     parser.add_argument('--kernel', required=True, type=Path)
+    parser.add_argument('--two-periods', action='store_true', help='check the 51 cyclic schemes and sums')
     args = parser.parse_args()
-    with (HERE / 'results.csv').open() as f:
+    directory = HERE.parent / 'two_periods' if args.two_periods else HERE
+    count = 51 if args.two_periods else 215
+    with (directory / 'results.csv').open() as f:
         rows = {r['format']: r for r in csv.DictReader(f)}
-    with (HERE / 'independence.csv').open() as f:
+    with (directory / 'independence.csv').open() as f:
         certificates = {r['format']: r for r in csv.DictReader(f)}
-    if len(rows) != 215 or rows.keys() != certificates.keys():
+    if len(rows) != count or rows.keys() != certificates.keys():
         raise ValueError('Incomplete set of certificates')
     jobs = [(rows[n], certificates[n], args.kernel.resolve()) for n in args.formats or rows]
     print('format,UV,VW,WU')
