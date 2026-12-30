@@ -4,9 +4,11 @@ Bartosz Paprzycki · **[Browse by dimension](catalogue/README.md)** · **[Browse
 
 A format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Each scheme gives an explicit upper bound on the number of ordered bilinear products. Every format has a full set of coefficients in JSON, TXT and Maple.
 
-**30 December 2026.** [193 schemes](construction/coordinates/README.md) cover [98 additional formats](construction/coordinates/SCHEMES.md#new-formats), [21 lower product counts](construction/coordinates/SCHEMES.md#lower-counts) and [74 alternative coefficient sets at the same count](construction/coordinates/SCHEMES.md#same-count). The 849 rows in the catalogue each link to one selected scheme. The [release tables](construction/coordinates/SCHEMES.md) also link to earlier coefficients and [41 additional variants](construction/coordinates/SCHEMES.md#additional-variants). [Data and checksums](construction/coordinates/results.csv) · [Reconstruction](construction/coordinates/README.md#reproduction)
+**30 December 2026.** [Eleven grouped 2×3×4 constructions](construction/grouped_234/README.md) lower the product counts for eleven of the 849 formats. They include [⟨11,32,36⟩ in **7,118**](schemes/11x32x36_m7118_Q.json.gz) and [⟨12,32,35⟩ in **7,340**](schemes/12x32x35_m7340_Q.json.gz). For the latter, swapping two inner coordinates exposes twelve redundant products. The least common coefficient denominator is 4 in all eleven schemes. [Results and coefficients](construction/grouped_234/README.md#schemes) · [JSON index for the eleven](construction/grouped_234/matmulcatalog-index.json) · [Reconstruction](construction/grouped_234/README.md#reproduction)
 
-In the previous release, [38 revised schemes](construction/grid_variants/README.md) covered existing formats. [13 use fewer products](construction/grid_variants/README.md#lower-product-counts), including ⟨16,18,27⟩ in **4,314**. [25 keep the same count](construction/grid_variants/README.md#equal-product-counts) with fewer nonzero coefficients and smaller common denominators. [Coefficients and checksums](construction/grid_variants/results.csv) · [Reconstruction](construction/grid_variants/rebuild.py) · [Polynomial proof](construction/grid_variants/geometry/verify_family.py)
+The [coordinate and grid release](construction/coordinates/README.md) covered [98 additional formats](construction/coordinates/SCHEMES.md#new-formats), [21 lower product counts](construction/coordinates/SCHEMES.md#lower-counts) and [74 alternative coefficient sets at the same count](construction/coordinates/SCHEMES.md#same-count). The [release tables](construction/coordinates/SCHEMES.md) retain those files and [41 additional variants](construction/coordinates/SCHEMES.md#additional-variants). The two catalogue views above link to the current selections.
+
+The [38 practical grid schemes](construction/grid_variants/README.md) include [13 lower counts](construction/grid_variants/README.md#lower-product-counts) and [25 equal-count alternatives](construction/grid_variants/README.md#equal-product-counts) with fewer nonzero coefficients and smaller common denominators. [Reconstruction](construction/grid_variants/rebuild.py) · [Polynomial proof](construction/grid_variants/geometry/verify_family.py)
 
 [Five schemes from edge partitions](construction/edge_groups/README.md) cover ⟨4,8,61⟩ through [⟨4,8,64⟩ in 1,375 products](schemes/4x8x64_m1375_Q.json.gz) and [⟨4,9,81⟩ in 1,944](schemes/4x9x81_m1944_Q.json.gz). For the nine-point grid, each line of the affine plane of order three groups three edges. The twelve lines let us use three copies of ⟨3,4,9⟩. [Results](construction/edge_groups/results.csv) · [Reconstruction](construction/edge_groups/rebuild.py)
 
@@ -31,6 +33,7 @@ The search is for triples of factors that make this identity hold for every A an
 7. **Look for redundant products.** When several terms share a factor, a linear dependence among their other factors can let us remove a term and adjust the surviving weights. [The resulting scheme for ⟨20,28,32⟩](BLOCKS.md#reductions-by-linear-dependence) uses 9,615 products.
 8. **Choose the grid for the target product.** In the [practical 80-product grid](construction/grid_variants/README.md#why-the-grid-matters), two pairs of terms share a left factor up to scaling. When the blocks are 6 × 4 × 3, each pair costs 105 products together or 108 separately. This gives 76 × 54 + 2 × 105 = 4,314.
 9. **Change coordinates before restricting a dimension.** For [⟨13,13,27⟩](construction/coordinates/README.md#projections-and-elimination), start with 2,716 terms on 28 columns. Removing one direction leaves 2,712 products. Linear relations among the remaining terms bring the count to 2,691.
+10. **Align the coordinates of adjacent blocks.** In [⟨12,32,35⟩](construction/grouped_234/README.md#twelve-eliminations), four pairs of the 20 outer terms share a left factor. Expanding the grouped terms gives 7,352 products. A permutation in the twelve single blocks makes twelve signed dependencies visible.
 
 ## Catalogue by construction
 
@@ -44,7 +47,8 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 | [The 80-product grid](catalogue/by_method.md#the-80-product-grid) | 37 | Solve for the missing factor in the 3×4×9 grid · [Notes](GRID.md) |
 | [Projections and elimination](catalogue/by_method.md#projections-and-elimination) | 41 | Project a dimension and eliminate terms sharing one proportional factor · [Notes](construction/coordinates/README.md#projections-and-elimination) |
 | [Sums and corner blocks](catalogue/by_method.md#sums-and-corner-blocks) | 32 | Join projected schemes along an axis or fit them to seven Strassen blocks · [Notes](construction/coordinates/README.md#sums-and-corner-blocks) |
-| [Grouped grid blocks](catalogue/by_method.md#grouped-grid-blocks) | 56 | Combine products with a shared factor before expanding a block grid · [Notes](construction/coordinates/README.md#grouped-grid-blocks) |
+| [Grouped 2x3x4 products](catalogue/by_method.md#grouped-2x3x4-products) | 11 | Group four pairs of outer terms and align the inner coordinates · [Notes](construction/grouped_234/README.md) |
+| [Grouped grid blocks](catalogue/by_method.md#grouped-grid-blocks) | 45 | Combine products with a shared factor before expanding a block grid · [Notes](construction/coordinates/README.md#grouped-grid-blocks) |
 | [Practical grid blocks](catalogue/by_method.md#practical-grid-blocks) | 13 | Shorten blocks and combine proportional factors of the 80-product grid · [Notes](construction/grid_variants/README.md#lower-product-counts) |
 | [XOR grid sums](catalogue/by_method.md#xor-grid-sums) | 24 | Keep the product count and use sparser coefficients from the XOR grid · [Notes](construction/grid_variants/README.md#equal-product-counts) |
 | [Latin cube](catalogue/by_method.md#latin-cube) | 3 | Share node products across three axes in 3×8×27 · [Notes](construction/projected_grids/README.md#latin-cube) |
@@ -83,8 +87,16 @@ Run the following from the repository root with Python 3.10 or later. The [indep
 # Check one file
 python3 verify.py schemes/3x4x17_m152_Q.json.gz
 
-# Verify all three encodings of the 193 schemes, then the 41 separate variants
+# Check the eleven grouped 2x3x4 schemes in all three encodings
 g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check
+python3 verify.py --grouped-234 --kernel /tmp/fmm-check --jobs 3
+
+# Check just their JSON, or check the 24 inner schemes and the three alternatives
+python3 verify.py --grouped-234-mmc --kernel /tmp/fmm-check --jobs 3
+python3 verify.py --grouped-234-extras --kernel /tmp/fmm-check --jobs 3
+python3 construction/grouped_234/rebuild.py --jobs 3
+
+# Verify the original 193 coordinate and grid schemes, then their 41 separate variants
 python3 verify.py --coordinates --kernel /tmp/fmm-check --jobs 3
 python3 verify.py --alternatives --kernel /tmp/fmm-check --jobs 3
 
@@ -92,7 +104,7 @@ python3 verify.py --alternatives --kernel /tmp/fmm-check --jobs 3
 python3 construction/coordinates/cuts/rebuild.py
 python3 construction/coordinates/blocks/rebuild.py --jobs 2
 
-# Verify all three encodings of the previous 38 revised schemes
+# Verify all three encodings of the 38 practical grid schemes
 python3 verify.py --grid-variants --kernel /tmp/fmm-check --jobs 3
 
 # Recover both input grids, then all 38 schemes
@@ -109,7 +121,7 @@ python3 construction/edge_groups/rebuild.py
 python3 verify.py --derived --kernel /tmp/fmm-check --jobs 3
 ~~~
 
-The 193 schemes account for **8,574,507,366** equations per encoding. Use `--coordinates-mmc` for their JSON files alone. The 38 revised schemes account for **671,547,213** equations per encoding. The five edge projections and restrictions account for **24,508,176** equations per encoding. The 58 derived schemes account for **5,968,773,377** equations per encoding. Omit `--kernel /tmp/fmm-check` for the slower Python implementation. The [release notes](construction/derived/README.md#verification) also give a JSON-only command.
+The eleven grouped 2×3×4 schemes account for **2,098,922,985** equations per encoding. The 193 coordinate and grid schemes account for **8,574,507,366** equations per encoding. Use `--coordinates-mmc` for their JSON files alone. The 38 revised schemes account for **671,547,213** equations per encoding. The five edge projections and restrictions account for **24,508,176** equations per encoding. The 58 derived schemes account for **5,968,773,377** equations per encoding. Omit `--kernel /tmp/fmm-check` for the slower Python implementation. The [release notes](construction/derived/README.md#verification) also give a JSON-only command.
 
 <details>
 <summary>Reproduce the 154 grid quotients, restrictions and sums</summary>
@@ -154,7 +166,7 @@ FMM_TEST_KERNEL=/tmp/fmm-check python3 -m unittest discover -s tests -v
 sha256sum --quiet -c SHA256SUMS
 ~~~
 
-The three verifier commands check, respectively, the current JSON files, all three current encodings plus 70 auxiliary inputs, and the 178 higher-count predecessors plus 99 earlier equal-count coefficient sets. The Maple check parses literal arrays without invoking Maple.
+The three verifier commands check, respectively, the current JSON files, all three current encodings plus 70 auxiliary inputs, and the 189 higher-count predecessors plus 99 earlier equal-count coefficient sets. The Maple check parses literal arrays without invoking Maple.
 
 ~~~sh
 python3 construction/block_sums/compose.py

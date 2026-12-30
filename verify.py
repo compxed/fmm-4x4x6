@@ -4,7 +4,10 @@
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
     python3 verify.py --mmc                 # current MMC JSON, including .gz
     python3 verify.py --blocks              # the 434 block release schemes
-    python3 verify.py --coordinates         # 193 selected schemes in three encodings
+    python3 verify.py --grouped-234         # 11 grouped 2x3x4 products in three encodings
+    python3 verify.py --grouped-234-mmc     # JSON for these 11 products
+    python3 verify.py --grouped-234-extras  # 24 inner JSON files and three variants in three encodings
+    python3 verify.py --coordinates         # 193 schemes from the coordinate release
     python3 verify.py --coordinates-mmc     # JSON for the same 193 schemes
     python3 verify.py --alternatives        # 41 other JSON coefficient sets
     python3 verify.py --grid-variants       # 13 lower counts and 25 equal-count replacements
@@ -1457,6 +1460,62 @@ REPLACED_COORDINATES = tuple(s for s in COORDINATES if s in ORIGINAL or s in COM
 COMPRESSED.update({s: d for s, d in COORDINATES.items() if s not in REPLACED_COORDINATES})
 DENOMINATORS.update(COORDINATES)
 TERNARY = (TERNARY - set(REPLACED_COORDINATES)) | COORDINATE_TERNARY
+
+# Fixed counts for the grouped 2x3x4 constructions. The verifier never imports their plans.
+GROUPED_234 = {
+    (11, 32, 35, 7008): 4,
+    (11, 32, 36, 7118): 4,
+    (11, 34, 36, 7643): 4,
+    (11, 35, 35, 7684): 4,
+    (11, 35, 36, 7806): 4,
+    (11, 36, 36, 7944): 4,
+    (12, 32, 35, 7340): 4,
+    (12, 34, 35, 7899): 4,
+    (12, 34, 36, 8030): 4,
+    (12, 35, 35, 8070): 4,
+    (16, 26, 35, 8028): 4,
+}
+COMPRESSED.update(GROUPED_234)
+DENOMINATORS.update(GROUPED_234)
+
+# Files outside the main catalogue can share a shape or rank with unrelated inputs.
+GROUPED_234_EXTRAS = {
+    "construction/grouped_234/inner/5x7x12_m296_Q.json.gz": ((5, 7, 12, 296), 8, "Q"),
+    "construction/grouped_234/inner/5x8x11_m311_Q.json.gz": ((5, 8, 11, 311), 8, "Q"),
+    "construction/grouped_234/inner/5x8x12_m333_ZT.json.gz": ((5, 8, 12, 333), 1, "ZT"),
+    "construction/grouped_234/inner/5x9x12_m372_Q.json.gz": ((5, 9, 12, 372), 8, "Q"),
+    "construction/grouped_234/inner/5x11x18_m656_Q.json.gz": ((5, 11, 18, 656), 64, "Q"),
+    "construction/grouped_234/inner/5x12x16_m647_Q.json.gz": ((5, 12, 16, 647), 64, "Q"),
+    "construction/grouped_234/inner/5x12x18_m712_Q.json.gz": ((5, 12, 18, 712), 64, "Q"),
+    "construction/grouped_234/inner/6x7x12_m336_Q.json.gz": ((6, 7, 12, 336), 8, "Q"),
+    "construction/grouped_234/inner/6x8x10_m327_ZT.json.gz": ((6, 8, 10, 327), 1, "ZT"),
+    "construction/grouped_234/inner/6x8x11_m356_Z.json.gz": ((6, 8, 11, 356), 1, "Z"),
+    "construction/grouped_234/inner/6x8x12_m378_ZT.json.gz": ((6, 8, 12, 378), 1, "ZT"),
+    "construction/grouped_234/inner/6x9x10_m367_Q.json.gz": ((6, 9, 10, 367), 8, "Q"),
+    "construction/grouped_234/inner/6x9x12_m429_Q.json.gz": ((6, 9, 12, 429), 8, "Q"),
+    "construction/grouped_234/inner/6x11x16_m674_Q.json.gz": ((6, 11, 16, 674), 64, "Q"),
+    "construction/grouped_234/inner/6x11x17_m710_Q.json.gz": ((6, 11, 17, 710), 64, "Q"),
+    "construction/grouped_234/inner/6x11x18_m738_Q.json.gz": ((6, 11, 18, 738), 8, "Q"),
+    "construction/grouped_234/inner/6x12x16_m734_Q.json.gz": ((6, 12, 16, 734), 64, "Q"),
+    "construction/grouped_234/inner/6x12x17_m776_Q.json.gz": ((6, 12, 17, 776), 64, "Q"),
+    "construction/grouped_234/inner/6x12x18_m800_Q.json.gz": ((6, 12, 18, 800), 8, "Q"),
+    "construction/grouped_234/inner/8x8x8_m336_Q.json.gz": ((8, 8, 8, 336), 8, "Q"),
+    "construction/grouped_234/inner/8x8x9_m388_Q.json.gz": ((8, 8, 9, 388), 8, "Q"),
+    "construction/grouped_234/inner/8x9x9_m430_Q.json.gz": ((8, 9, 9, 430), 8, "Q"),
+    "construction/grouped_234/inner/8x9x17_m781_Z.json.gz": ((8, 9, 17, 781), 1, "Z"),
+    "construction/grouped_234/inner/8x9x18_m810_ZT.json.gz": ((8, 9, 18, 810), 1, "ZT"),
+    "construction/grouped_234/alternatives/12x32x35_m7352_Q.json.gz": ((12, 32, 35, 7352), 4, "Q"),
+    "construction/grouped_234/alternatives/12x32x35_7352.txt.gz": ((12, 32, 35, 7352), 4, "Q"),
+    "construction/grouped_234/alternatives/12x32x35_rank7352_tensor.mpl.gz": ((12, 32, 35, 7352), 4, "Q"),
+    "construction/grouped_234/alternatives/12x32x35_m7348_Q_simple.json.gz": ((12, 32, 35, 7348), 4, "Q"),
+    "construction/grouped_234/alternatives/12x32x35_7348_simple.txt.gz": ((12, 32, 35, 7348), 4, "Q"),
+    "construction/grouped_234/alternatives/12x32x35_rank7348_tensor_simple.mpl.gz": ((12, 32, 35, 7348), 4, "Q"),
+    "construction/grouped_234/alternatives/12x32x35_m7340_Q_swap6.json.gz": ((12, 32, 35, 7340), 4, "Q"),
+    "construction/grouped_234/alternatives/12x32x35_7340_swap6.txt.gz": ((12, 32, 35, 7340), 4, "Q"),
+    "construction/grouped_234/alternatives/12x32x35_rank7340_tensor_swap6.mpl.gz": ((12, 32, 35, 7340), 4, "Q"),
+}
+EXTRA_FILES = {**ALTERNATIVES, **GROUPED_234_EXTRAS}
+
 # A dimension can have several predecessors. Keep the lowest count in the index.
 _ALL = tuple(ORIGINAL) + tuple(COMPRESSED)
 _CURRENT = {}
@@ -1600,7 +1659,7 @@ def parse(path, m, k, n, rank):
         expected = PREVIOUS_DENOMINATORS[spec]
         ternary = spec in PREVIOUS_TERNARY
     if path.is_relative_to(ROOT):
-        alternative = ALTERNATIVES.get(path.relative_to(ROOT).as_posix())
+        alternative = EXTRA_FILES.get(path.relative_to(ROOT).as_posix())
         if alternative:
             variant_spec, expected, cls = alternative
             if spec != variant_spec:
@@ -1807,8 +1866,14 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--blocks", dest="group", action="store_const", const=BLOCKS,
                        help="all new and revised block schemes")
+    group.add_argument("--grouped-234", dest="group", action="store_const", const=GROUPED_234,
+                       help="verify 11 grouped 2x3x4 schemes in TXT, MMC JSON and Maple")
+    group.add_argument("--grouped-234-mmc", action="store_true",
+                       help="verify the 11 grouped 2x3x4 schemes in MMC JSON")
+    group.add_argument("--grouped-234-extras", dest="group", action="store_const", const=GROUPED_234_EXTRAS,
+                       help="verify the 24 inner schemes and the three variants of 12x32x35")
     group.add_argument("--coordinates", dest="group", action="store_const", const=COORDINATES,
-                       help="check the 193 selected schemes from coordinate changes and block constructions")
+                       help="check the 193 schemes from coordinate changes and block constructions")
     group.add_argument("--coordinates-mmc", action="store_true",
                        help="verify the 193 JSON files from this release")
     group.add_argument("--alternatives", dest="group", action="store_const", const=ALTERNATIVES,
@@ -1846,6 +1911,8 @@ def main():
     group.add_argument("--large", dest="group", action="store_const", const=LARGE,
                        help="check the seven cyclic schemes with final dimension above 32")
     args = parser.parse_args()
+    if args.grouped_234_mmc:
+        args.group, args.mmc = GROUPED_234, True
     if args.coordinates_mmc:
         args.group, args.mmc = COORDINATES, True
     if (args.group or args.mmc) and (args.files or args.seeds):
@@ -1862,9 +1929,9 @@ def main():
                 name = formatter(*spec)
                 known[name] = spec
                 files.append(ORIGINAL_QUOTIENTS / folder / name)
-    if args.group is ALTERNATIVES:
+    if args.group is ALTERNATIVES or args.group is GROUPED_234_EXTRAS:
         specs = ()
-        files = [ROOT / key for key in ALTERNATIVES]
+        files = [ROOT / key for key in args.group]
     for spec in (specs + HISTORY if args.files else specs):
         root = ROOT
         if args.group is QUOTIENTS and spec in REPLACED_QUOTIENTS:
@@ -1902,8 +1969,8 @@ def main():
         resolved = path.resolve()
         if resolved.is_relative_to(ROOT):
             label = resolved.relative_to(ROOT).as_posix()
-            if label in ALTERNATIVES:
-                tasks.append((resolved, ALTERNATIVES[label][0], kernel))
+            if label in EXTRA_FILES:
+                tasks.append((resolved, EXTRA_FILES[label][0], kernel))
                 continue
         if path.name not in known:
             parser.error(f"unexpected file name: {path.name}")

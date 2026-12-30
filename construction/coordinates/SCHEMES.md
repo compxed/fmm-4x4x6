@@ -2,6 +2,8 @@
 
 [Construction and checks](README.md) · [CSV with checksums](results.csv) · [Full catalogue](../../catalogue/README.md)
 
+This page preserves the original 193 schemes. [Eleven grouped 2×3×4 constructions](../grouped_234/README.md#schemes) now give lower counts for eleven of these formats. The [main catalogue](../../catalogue/README.md) lists the current selections.
+
 The three groups refer to the [previous repository revision](https://github.com/compxed/fmm-4x4x6/tree/f573466518bf2c55ae90da1123607c32a8da64f4). Each row links to one selected coefficient set. D is the least common denominator across all three factors. Nonzeros counts the entries across U, V and W.
 
 ## New formats

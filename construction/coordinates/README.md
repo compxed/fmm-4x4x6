@@ -2,7 +2,9 @@
 
 [All 193 selections](SCHEMES.md) · [Complete CSV](results.csv) · [Independent verifier](../../verify.py) · [Input credits](../../SOURCES.md#coordinate-changes-and-grouped-grid-products)
 
-The [main catalogue](../../catalogue/README.md) now includes [98 additional formats](SCHEMES.md#new-formats), [21 lower product counts](SCHEMES.md#lower-counts) and [74 new sets of coefficients at the same product count](SCHEMES.md#same-count). The counts describe this repository. Every selected scheme gives an explicit upper bound with ordered multiplication. Priority and optimality remain open.
+This page preserves the original 193 schemes. [Eleven grouped 2×3×4 constructions](../grouped_234/README.md#schemes) now give lower counts for eleven of these formats. The [main catalogue](../../catalogue/README.md) lists the current selections.
+
+This release covered [98 additional formats](SCHEMES.md#new-formats), [21 lower product counts](SCHEMES.md#lower-counts) and [74 new sets of coefficients at the same product count](SCHEMES.md#same-count). The counts describe this repository. Every selected scheme gives an explicit upper bound with ordered multiplication. Priority and optimality remain open.
 
 | Example | Products | Construction | Coefficients |
 |---|---:|---|---|

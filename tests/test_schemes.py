@@ -68,7 +68,7 @@ class MMCTests(unittest.TestCase):
         self.assertTrue(index["citation"] and index["licence"])
         specs = [(*s["format"], s["rank"]) for s in index["schemes"]]
         self.assertCountEqual(specs, verify.BOUNDS)
-        self.assertEqual(len(verify.HISTORY), 178)
+        self.assertEqual(len(verify.HISTORY), 189)
         self.assertEqual(len(verify.BLOCKS), 434)
         current = {s[:3]: s[3] for s in specs}
         for old in verify.HISTORY:
@@ -181,7 +181,10 @@ class EncodingTests(unittest.TestCase):
                     self.assertEqual(hashlib.sha256(data).hexdigest(), r["sha256"])
                 self.assertEqual(hashlib.sha256(gzip.decompress(data)).hexdigest(), r[key+"_sha256"])
         self.assertEqual(counts, verify.COORDINATES)
-        self.assertTrue(set(counts) <= set(verify.BOUNDS))
+        earlier = set(counts) - set(verify.BOUNDS)
+        self.assertEqual(len(earlier), 11)
+        self.assertTrue(earlier <= set(verify.HISTORY))
+        self.assertEqual({s[:3] for s in earlier}, {s[:3] for s in verify.GROUPED_234})
         with (root / "alternatives.csv").open() as stream:
             alternatives = list(csv.DictReader(stream))
         self.assertEqual(len(alternatives), 41)
@@ -221,12 +224,52 @@ class EncodingTests(unittest.TestCase):
         self.assertEqual(collect("--mmc"), {verify.ROOT / r["json"] for r in rows})
         release = collect("--coordinates")
         self.assertEqual(len(release), 193 * 3)
-        self.assertTrue(release <= current)
+        grouped = collect("--grouped-234")
+        self.assertEqual(len(grouped), 33)
+        self.assertTrue(grouped <= current)
+        self.assertEqual(collect("--grouped-234-mmc"), {p for p in grouped if ".json" in p.suffixes})
+        self.assertEqual(collect("--grouped-234-extras"), {verify.ROOT / p for p in verify.GROUPED_234_EXTRAS})
+        self.assertEqual(len(release - current), 33)
+        self.assertTrue((release - current) <= collect("--history"))
         self.assertEqual(collect("--coordinates-mmc"), {p for p in release if ".json" in p.suffixes})
         history = collect("--history")
-        self.assertEqual(len(history), (178 + 74 + 25) * 3)
+        self.assertEqual(len(history), (189 + 74 + 25) * 3)
         self.assertFalse(history & current)
         self.assertEqual(collect("--alternatives"), {verify.ROOT / r for r in verify.ALTERNATIVES})
+
+    def test_grouped_234(self):
+        root = verify.ROOT / "construction" / "grouped_234"
+        with (root / "results.csv").open() as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows), 11)
+        self.assertEqual(sum(int(r["equations"]) for r in rows), 2098922985)
+        specs = {(*map(int, r["format"].split("x")), int(r["products"])): int(r["denominator_lcm"])
+                 for r in rows}
+        self.assertEqual(specs, verify.GROUPED_234)
+        self.assertTrue(specs.keys() <= set(verify.BOUNDS))
+        old = {s[:3]: s[3] for s in verify.COORDINATES}
+        self.assertEqual(sum(old[s[:3]] - s[3] for s in specs), 521)
+        self.assertTrue(all(old[s[:3]] > s[3] and d == 4 for s, d in specs.items()))
+        index = json.loads((verify.ROOT / "matmulcatalog-index.json").read_bytes())
+        part = json.loads((root / "matmulcatalog-index.json").read_bytes())
+        self.assertEqual(part["schemes"], [s for s in index["schemes"] if (*s["format"], s["rank"]) in specs])
+        self.assertEqual([s["path"] for s in part["schemes"]], [r["json"] for r in rows])
+        for r in rows:
+            for field in ("json", "txt", "maple"):
+                raw = (verify.ROOT / r[field]).read_bytes()
+                if field == "json":
+                    self.assertEqual(hashlib.sha256(raw).hexdigest(), r["sha256"])
+                self.assertEqual(hashlib.sha256(gzip.decompress(raw)).hexdigest(), r[field + "_sha256"])
+        with (root / "inner.csv").open() as stream:
+            inner = list(csv.DictReader(stream))
+        with (root / "alternatives.csv").open() as stream:
+            alternatives = list(csv.DictReader(stream))
+        self.assertEqual(len(inner), 24)
+        self.assertCountEqual([int(a["products"]) for a in alternatives], [7352, 7348, 7340])
+        extra = {r[k] for r in inner + alternatives for k in ("json", "txt", "maple") if k in r}
+        self.assertEqual(extra, set(verify.GROUPED_234_EXTRAS))
+        for r in inner + alternatives:
+            self.assertEqual(hashlib.sha256((verify.ROOT / r["json"]).read_bytes()).hexdigest(), r["sha256"])
 
     def test_grid_variants(self):
         directory = verify.ROOT / "construction" / "grid_variants"
