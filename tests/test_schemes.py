@@ -56,7 +56,7 @@ class VerifierTests(unittest.TestCase):
             for spec in verify.BOUNDS:
                 file = verify.ROOT / "schemes" / name(*spec)
                 total += verify.check(file, *spec, kernel=KERNEL)
-            self.assertEqual(total, 30876048433)
+            self.assertEqual(total, 30900556609)
 
 
 class MMCTests(unittest.TestCase):
@@ -73,7 +73,7 @@ class MMCTests(unittest.TestCase):
         current = {s[:3]: s[3] for s in specs}
         for old in verify.HISTORY:
             self.assertLess(current[old[:3]], old[3])
-        self.assertEqual(len(set(s[:3] for s in specs)), 746)
+        self.assertEqual(len(set(s[:3] for s in specs)), 751)
         self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 82)
         self.assertEqual(sum(e["class"] == "Z" for e in index["schemes"]), 22)
         for folder, ext, name in (("schemes", "*.json", verify.mmc_filename),
@@ -153,6 +153,31 @@ class MMCTests(unittest.TestCase):
 
 
 class EncodingTests(unittest.TestCase):
+    def test_edge_groups(self):
+        directory = verify.ROOT / "construction" / "edge_groups"
+        with (directory / "results.csv").open(encoding="utf-8") as src:
+            results = list(csv.DictReader(src))
+        self.assertEqual(len(results), 5)
+        self.assertEqual(sum(int(r["equations"]) for r in results), 24508176)
+        specs = {}
+        for r in results:
+            spec = (*map(int, r["format"].split("x")), int(r["products"]))
+            m,k,n,rank = spec
+            self.assertEqual(int(r["equations"]), (m*k*n)**2)
+            self.assertEqual(rank, 1944 if k == 9 else 1375-11*(64-n))
+            specs[spec] = int(r["denominator_lcm"])
+            for key, name, folder in (("txt",verify.filename,"schemes"),
+                                      ("json",verify.mmc_filename,"schemes"),
+                                      ("maple",verify.maple_filename,"catalogue/maple")):
+                self.assertEqual(r[key], folder + "/" + name(*spec))
+                data = (verify.ROOT / r[key]).read_bytes()
+                if key == "json":
+                    self.assertEqual(hashlib.sha256(data).hexdigest(), r["sha256"])
+                digest = hashlib.sha256(gzip.decompress(data)).hexdigest()
+                self.assertEqual(digest, r[key + "_sha256"])
+        self.assertEqual(specs, verify.EDGE_GROUPS)
+        self.assertTrue(set(specs) <= set(verify.BOUNDS))
+
     def test_maple_order_and_equations(self):
         total = 0
         for spec in verify.BOUNDS:
@@ -166,7 +191,7 @@ class EncodingTests(unittest.TestCase):
                 for factors, values in zip(lines, rows, strict=True):
                     for factor, row in zip(factors, values, strict=True):
                         self.assertEqual(factor, list(map(str, row)))
-        self.assertEqual(total, 30876048433)
+        self.assertEqual(total, 30900556609)
 
     def test_node_grids(self):
         self.assertEqual(len(verify.NODES), 7)

@@ -1,10 +1,10 @@
 # Schemes by construction
 
-[All 746 formats by dimension](README.md) · [CSV](results.csv) · [How the schemes are found](../README.md#how-the-schemes-are-found)
+[All 751 formats by dimension](README.md) · [CSV](results.csv) · [How the schemes are found](../README.md#how-the-schemes-are-found)
 
 Each format appears once. Products count ordered bilinear multiplications. See [coefficient classes](../README.md#coefficient-conventions).
 
-[Triangles (1)](#triangles) · [Interpolation (10)](#interpolation) · [Cyclic schemes (30)](#cyclic-schemes) · [The 80-product grid (42)](#the-80-product-grid) · [Latin cube (3)](#latin-cube) · [Projected grids (25)](#projected-grids) · [Grid quotients and restrictions (26)](#grid-quotients-and-restrictions) · [Sums from grid quotients (128)](#sums-from-grid-quotients) · [Strassen on blocks (29)](#strassen-on-blocks) · [Grouping and substitution (8)](#grouping-and-substitution) · [Axis splits and tensor products (21)](#axis-splits-and-tensor-products) · [Shortened blocks (12)](#shortened-blocks) · [Unequal blocks (106)](#unequal-blocks) · [Folded blocks and subspaces (48)](#folded-blocks-and-subspaces) · [Grouped products (146)](#grouped-products) · [Block sums (90)](#block-sums) · [Linear elimination (21)](#linear-elimination)
+[Triangles (1)](#triangles) · [Interpolation (10)](#interpolation) · [Cyclic schemes (30)](#cyclic-schemes) · [The 80-product grid (42)](#the-80-product-grid) · [Latin cube (3)](#latin-cube) · [Projected grids (25)](#projected-grids) · [Projections by edge partitions (5)](#projections-by-edge-partitions) · [Grid quotients and restrictions (26)](#grid-quotients-and-restrictions) · [Sums from grid quotients (128)](#sums-from-grid-quotients) · [Strassen on blocks (29)](#strassen-on-blocks) · [Grouping and substitution (8)](#grouping-and-substitution) · [Axis splits and tensor products (21)](#axis-splits-and-tensor-products) · [Shortened blocks (12)](#shortened-blocks) · [Unequal blocks (106)](#unequal-blocks) · [Folded blocks and subspaces (48)](#folded-blocks-and-subspaces) · [Grouped products (146)](#grouped-products) · [Block sums (90)](#block-sums) · [Linear elimination (21)](#linear-elimination)
 
 ## Triangles
 
@@ -158,6 +158,18 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 | ⟨4,6,35⟩ | **583** | Q | projected grid | [JSON](../schemes/4x6x35_m583_Q.json.gz) · [TXT](../schemes/4x6x35_583.txt.gz) · [Maple](maple/4x6x35_rank583_tensor.mpl.gz) |
 | ⟨4,6,36⟩ | **592** | Q | projected grid | [JSON](../schemes/4x6x36_m592_Q.json.gz) · [TXT](../schemes/4x6x36_592.txt.gz) · [Maple](maple/4x6x36_rank592_tensor.mpl.gz) |
 | ⟨8,8,32⟩ | **1274** | Q | projected grid | [JSON](../schemes/8x8x32_m1274_Q.json.gz) · [TXT](../schemes/8x8x32_1274.txt.gz) · [Maple](maple/8x8x32_rank1274_tensor.mpl.gz) |
+
+## Projections by edge partitions
+
+[Construction notes](../construction/edge_groups/README.md) · 5 formats
+
+| Format | Products | Class | Method | Coefficients |
+|---|---:|---|---|---|
+| ⟨4,8,61⟩ | **1342** | Q | edge restriction | [JSON](../schemes/4x8x61_m1342_Q.json.gz) · [TXT](../schemes/4x8x61_1342.txt.gz) · [Maple](maple/4x8x61_rank1342_tensor.mpl.gz) |
+| ⟨4,8,62⟩ | **1353** | Q | edge restriction | [JSON](../schemes/4x8x62_m1353_Q.json.gz) · [TXT](../schemes/4x8x62_1353.txt.gz) · [Maple](maple/4x8x62_rank1353_tensor.mpl.gz) |
+| ⟨4,8,63⟩ | **1364** | Q | edge restriction | [JSON](../schemes/4x8x63_m1364_Q.json.gz) · [TXT](../schemes/4x8x63_1364.txt.gz) · [Maple](maple/4x8x63_rank1364_tensor.mpl.gz) |
+| ⟨4,8,64⟩ | **1375** | Q | edge partition | [JSON](../schemes/4x8x64_m1375_Q.json.gz) · [TXT](../schemes/4x8x64_1375.txt.gz) · [Maple](maple/4x8x64_rank1375_tensor.mpl.gz) |
+| ⟨4,9,81⟩ | **1944** | Q | edge partition | [JSON](../schemes/4x9x81_m1944_Q.json.gz) · [TXT](../schemes/4x9x81_1944.txt.gz) · [Maple](maple/4x9x81_rank1944_tensor.mpl.gz) |
 
 ## Grid quotients and restrictions
 

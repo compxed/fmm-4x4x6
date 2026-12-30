@@ -1,10 +1,12 @@
-# Exact matrix multiplication schemes for 746 formats
+# Exact matrix multiplication schemes for 751 formats
 
 Bartosz Paprzycki · **[Browse by dimension](catalogue/README.md)** · **[Browse by construction](catalogue/by_method.md)** · [CSV](catalogue/results.csv) · [JSON index](matmulcatalog-index.json) · [Verify a scheme](#verification)
 
 A format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Each scheme gives an explicit upper bound on the number of ordered bilinear products. Every format has a full set of coefficients in JSON, TXT and Maple.
 
-**30 December 2026.** [58 derived schemes](construction/derived/README.md) add 43 formats and lower the product count for 15 others. They include [⟨13,16,32⟩ in 3,824 products](schemes/13x16x32_m3824_Q.json.gz) and [⟨8,8,31⟩ in 1,253](schemes/8x8x31_m1253_Q.json.gz). [All 58 results](construction/derived/results.csv) · [Construction plans](construction/derived/plan.json)
+**30 December 2026.** [Five schemes from edge partitions](construction/edge_groups/README.md) cover ⟨4,8,61⟩ through [⟨4,8,64⟩ in 1,375 products](schemes/4x8x64_m1375_Q.json.gz) and [⟨4,9,81⟩ in 1,944](schemes/4x9x81_m1944_Q.json.gz). For the nine-point grid, each line of the affine plane of order three groups three edges. The twelve lines let us use three copies of ⟨3,4,9⟩. [Results](construction/edge_groups/results.csv) · [Reconstruction](construction/edge_groups/rebuild.py)
+
+[58 derived schemes](construction/derived/README.md) add 43 formats and lower the product count for 15 others. They include [⟨13,16,32⟩ in 3,824 products](schemes/13x16x32_m3824_Q.json.gz) and [⟨8,8,31⟩ in 1,253](schemes/8x8x31_m1253_Q.json.gz). [All 58 results](construction/derived/results.csv) · [Construction plans](construction/derived/plan.json)
 
 ## How the schemes are found
 
@@ -36,6 +38,7 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 | [The 80-product grid](catalogue/by_method.md#the-80-product-grid) | 42 | Solve for the missing factor in the 3×4×9 grid · [Notes](GRID.md) |
 | [Latin cube](catalogue/by_method.md#latin-cube) | 3 | Share node products across three axes in 3×8×27 · [Notes](construction/projected_grids/README.md#latin-cube) |
 | [Projected grids](catalogue/by_method.md#projected-grids) | 25 | Complete the 4×4×16, 4×5×25 and 4×6×36 grids using projections · [Notes](construction/projected_grids/README.md#projected-grids) |
+| [Projections by edge partitions](catalogue/by_method.md#projections-by-edge-partitions) | 5 | Pair the edges of an eight-point grid or group nine points along affine lines · [Notes](construction/edge_groups/README.md) |
 | [Grid quotients and restrictions](catalogue/by_method.md#grid-quotients-and-restrictions) | 26 | Project the column space, then solve for the missing factor or restrict a symmetric grid · [Notes](construction/quotients/README.md) |
 | [Sums from grid quotients](catalogue/by_method.md#sums-from-grid-quotients) | 128 | Combine a smaller grid scheme with other known products · [Notes](construction/quotients/README.md#block-sums) |
 | [Strassen on blocks](catalogue/by_method.md#strassen-on-blocks) | 29 | Choose rectangular blocks and adapt the seven products to their dimensions · [Notes](construction/derived/README.md#strassen-on-blocks) |
@@ -47,7 +50,7 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 | [Grouped products](catalogue/by_method.md#grouped-products) | 146 | Combine terms sharing a factor into a rectangular product · [Notes](GROUPED.md) |
 | [Block sums](catalogue/by_method.md#block-sums) | 90 | Split a dimension and add the costs of smaller products · [Notes](BLOCKS.md#propagation-through-blocks) |
 | [Linear elimination](catalogue/by_method.md#linear-elimination) | 21 | Remove a dependent term and redistribute its coefficients · [Notes](BLOCKS.md#reductions-by-linear-dependence) |
-| **[All formats](catalogue/README.md)** | **746** | [Download the full index](catalogue/results.csv) |
+| **[All formats](catalogue/README.md)** | **751** | [Download the full index](catalogue/results.csv) |
 
 ## Reading the results
 
@@ -65,12 +68,18 @@ Run the following from the repository root with Python 3.10 or later. The [indep
 # Check one file
 python3 verify.py schemes/3x4x17_m152_Q.json.gz
 
-# Check all 58 derived schemes in TXT, MMC JSON and Maple
+# Check the five edge partitions and restrictions in all three encodings
 g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check
+python3 verify.py --edge-groups --kernel /tmp/fmm-check --jobs 3
+
+# Rebuild the five schemes and compare their coefficients
+python3 construction/edge_groups/rebuild.py
+
+# Check all 58 derived schemes in TXT, MMC JSON and Maple
 python3 verify.py --derived --kernel /tmp/fmm-check --jobs 3
 ~~~
 
-The 58 schemes account for **5,968,773,377** equations per encoding. Omit `--kernel /tmp/fmm-check` for the slower Python implementation. The [release notes](construction/derived/README.md#verification) also give a JSON-only command.
+The five new schemes account for **24,508,176** equations per encoding. The 58 derived schemes account for **5,968,773,377** equations per encoding. Omit `--kernel /tmp/fmm-check` for the slower Python implementation. The [release notes](construction/derived/README.md#verification) also give a JSON-only command.
 
 <details>
 <summary>Reproduce the 154 grid quotients, restrictions and sums</summary>
@@ -104,7 +113,7 @@ python3 construction/projected_grids/local18.py
 <details>
 <summary>Verify the entire catalogue and repeat the rank surveys</summary>
 
-There are **30,876,048,433** coefficient equations across the 746 selected schemes. For speed, use a little-endian host and a C++17 compiler with unsigned 128-bit integer support. The [kernel](verify_kernel.cpp) uses a modulus strictly larger than the [absolute bound](GRID.md#exact-verification) for each residual. For larger bounds the driver checks disjoint blocks or uses Python integers.
+There are **30,900,556,609** coefficient equations across the 751 selected schemes. For speed, use a little-endian host and a C++17 compiler with unsigned 128-bit integer support. The [kernel](verify_kernel.cpp) uses a modulus strictly larger than the [absolute bound](GRID.md#exact-verification) for each residual. For larger bounds the driver checks disjoint blocks or uses Python integers.
 
 ~~~sh
 g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check

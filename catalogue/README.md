@@ -1,12 +1,12 @@
 # Catalogue of exact matrix products
 
-[By construction](by_method.md) · [All 746 schemes as CSV](results.csv) · [JSON index](../matmulcatalog-index.json) · [Verification](../README.md#verification)
+[By construction](by_method.md) · [All 751 schemes as CSV](results.csv) · [JSON index](../matmulcatalog-index.json) · [Verification](../README.md#verification)
 
 Each row gives the product count, coefficient class, method and [three encodings](../README.md#coefficient-conventions) of one scheme. Download compressed files with the raw download button. The verifier reads them directly. The [exporter](../construction/encode_blocks.py) writes plain text and Maple files.
 
 ## By smallest dimension
 
-[3 (208)](#dimension-3) · [4 (70)](#dimension-4) · [5 (43)](#dimension-5) · [6 (33)](#dimension-6) · [7 (56)](#dimension-7) · [8 (69)](#dimension-8) · [9 (35)](#dimension-9) · [10 (15)](#dimension-10) · [11 (35)](#dimension-11) · [12 (33)](#dimension-12) · [13 (27)](#dimension-13) · [14 (13)](#dimension-14) · [15 (5)](#dimension-15) · [16 (31)](#dimension-16) · [17 (15)](#dimension-17) · [18 (5)](#dimension-18) · [19 (17)](#dimension-19) · [20 (9)](#dimension-20) · [21 (6)](#dimension-21) · [22 (11)](#dimension-22) · [23 (2)](#dimension-23) · [24 (3)](#dimension-24) · [25 (3)](#dimension-25) · [26 (2)](#dimension-26)
+[3 (208)](#dimension-3) · [4 (75)](#dimension-4) · [5 (43)](#dimension-5) · [6 (33)](#dimension-6) · [7 (56)](#dimension-7) · [8 (69)](#dimension-8) · [9 (35)](#dimension-9) · [10 (15)](#dimension-10) · [11 (35)](#dimension-11) · [12 (33)](#dimension-12) · [13 (27)](#dimension-13) · [14 (13)](#dimension-14) · [15 (5)](#dimension-15) · [16 (31)](#dimension-16) · [17 (15)](#dimension-17) · [18 (5)](#dimension-18) · [19 (17)](#dimension-19) · [20 (9)](#dimension-20) · [21 (6)](#dimension-21) · [22 (11)](#dimension-22) · [23 (2)](#dimension-23) · [24 (3)](#dimension-24) · [25 (3)](#dimension-25) · [26 (2)](#dimension-26)
 
 ### Dimension 3
 
@@ -283,9 +283,14 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨4,8,27⟩ | **599** | ZT | block sum | [JSON](../schemes/4x8x27_m599_ZT.json.gz) · [TXT](../schemes/4x8x27_599.txt.gz) · [Maple](maple/4x8x27_rank599_tensor.mpl.gz) |
 | ⟨4,8,29⟩ | **643** | Q | block sum | [JSON](../schemes/4x8x29_m643_Q.json.gz) · [TXT](../schemes/4x8x29_643.txt.gz) · [Maple](maple/4x8x29_rank643_tensor.mpl.gz) |
 | ⟨4,8,31⟩ | **691** | ZT | block sum | [JSON](../schemes/4x8x31_m691_ZT.json.gz) · [TXT](../schemes/4x8x31_691.txt.gz) · [Maple](maple/4x8x31_rank691_tensor.mpl.gz) |
+| ⟨4,8,61⟩ | **1342** | Q | edge restriction | [JSON](../schemes/4x8x61_m1342_Q.json.gz) · [TXT](../schemes/4x8x61_1342.txt.gz) · [Maple](maple/4x8x61_rank1342_tensor.mpl.gz) |
+| ⟨4,8,62⟩ | **1353** | Q | edge restriction | [JSON](../schemes/4x8x62_m1353_Q.json.gz) · [TXT](../schemes/4x8x62_1353.txt.gz) · [Maple](maple/4x8x62_rank1353_tensor.mpl.gz) |
+| ⟨4,8,63⟩ | **1364** | Q | edge restriction | [JSON](../schemes/4x8x63_m1364_Q.json.gz) · [TXT](../schemes/4x8x63_1364.txt.gz) · [Maple](maple/4x8x63_rank1364_tensor.mpl.gz) |
+| ⟨4,8,64⟩ | **1375** | Q | edge partition | [JSON](../schemes/4x8x64_m1375_Q.json.gz) · [TXT](../schemes/4x8x64_1375.txt.gz) · [Maple](maple/4x8x64_rank1375_tensor.mpl.gz) |
 | ⟨4,9,20⟩ | **480** | ZT | cyclic | [JSON](../schemes/4x9x20_m480_ZT.json) · [TXT](../schemes/4x9x20_480.txt) · [Maple](maple/4x9x20_rank480_tensor.mpl) |
 | ⟨4,9,23⟩ | **560** | Q | 3×4×9 grid | [JSON](../schemes/4x9x23_m560_Q.json) · [TXT](../schemes/4x9x23_560.txt) · [Maple](maple/4x9x23_rank560_tensor.mpl) |
 | ⟨4,9,27⟩ | **664** | Q | 3×4×9 grid | [JSON](../schemes/4x9x27_m664_Q.json) · [TXT](../schemes/4x9x27_664.txt) · [Maple](maple/4x9x27_rank664_tensor.mpl) |
+| ⟨4,9,81⟩ | **1944** | Q | edge partition | [JSON](../schemes/4x9x81_m1944_Q.json.gz) · [TXT](../schemes/4x9x81_1944.txt.gz) · [Maple](maple/4x9x81_rank1944_tensor.mpl.gz) |
 | ⟨4,10,21⟩ | **570** | ZT | elimination | [JSON](../schemes/4x10x21_m570_ZT.json.gz) · [TXT](../schemes/4x10x21_570.txt.gz) · [Maple](maple/4x10x21_rank570_tensor.mpl.gz) |
 | ⟨4,10,25⟩ | **685** | ZT | block sum | [JSON](../schemes/4x10x25_m685_ZT.json.gz) · [TXT](../schemes/4x10x25_685.txt.gz) · [Maple](maple/4x10x25_rank685_tensor.mpl.gz) |
 | ⟨4,10,29⟩ | **794** | Q | block sum | [JSON](../schemes/4x10x29_m794_Q.json.gz) · [TXT](../schemes/4x10x29_794.txt.gz) · [Maple](maple/4x10x29_rank794_tensor.mpl.gz) |

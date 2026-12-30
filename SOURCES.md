@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Projections by edge partitions
+
+The [eight-point and nine-point grids](construction/edge_groups/README.md) build on the [symmetric projection](construction/quotients/research/symmetric.py). The [input notes and licence](construction/edge_groups/inputs/README.md) identify the exact 2×8×14 scheme from avivorly and the 3×4×9 variant used to reconstruct the coefficients. [File digests and formulas](construction/edge_groups/results.csv) accompany the five schemes.
+
 ## Base scheme and comparison
 
 The sign matrices, parameter locations and triangle and pair rules for ⟨4,4,6⟩ are in [check_446.py](construction/check_446.py). The 96 block weights are given there in factored form. The 72-product coefficient file is obtained by specializing the reconstructed family at t = 1. Its factors have 366, 411 and 352 nonzeros respectively.

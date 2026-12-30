@@ -4,6 +4,7 @@
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
     python3 verify.py --mmc                 # current MMC JSON, including .gz
     python3 verify.py --blocks              # the 434 block release schemes
+    python3 verify.py --edge-groups         # projections on eight and nine points
     python3 verify.py --derived             # 58 block constructions, sums and tensor products
     python3 verify.py --quotients           # 154 grid quotients, restrictions and sums
     python3 verify.py --projected           # all 43 projected grid schemes
@@ -1070,7 +1071,15 @@ DERIVED = {
     (23, 31, 32, 12033): 24,
 }
 TERNARY = TERNARY.union({(7, 7, 29, 932), (7, 7, 30, 958), (14, 14, 29, 3292)})
-COMPRESSED = {**BLOCKS, **TWO_FACTOR, **PROJECTED, **QUOTIENTS, **DERIVED}
+# Group edges of K8 in pairs and edges of K9 in triples.
+EDGE_GROUPS = {
+    (4, 8, 61, 1342): 30240,
+    (4, 8, 62, 1353): 30240,
+    (4, 8, 63, 1364): 30240,
+    (4, 8, 64, 1375): 30240,
+    (4, 9, 81, 1944): 241920,
+}
+COMPRESSED = {**BLOCKS, **TWO_FACTOR, **PROJECTED, **QUOTIENTS, **DERIVED, **EDGE_GROUPS}
 DENOMINATORS.update(COMPRESSED)
 DENOMINATORS[(2, 8, 8, 97)] = 2  # Worked example, outside the index.
 # A dimension can have several predecessors. Keep the lowest count in the index.
@@ -1394,6 +1403,8 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--blocks", dest="group", action="store_const", const=BLOCKS,
                        help="all new and revised block schemes")
+    group.add_argument("--edge-groups", dest="group", action="store_const", const=EDGE_GROUPS,
+                       help="check the five projected products in TXT, MMC JSON and Maple")
     group.add_argument("--derived", dest="group", action="store_const", const=DERIVED,
                        help="check the 58 derived schemes in TXT, MMC JSON and Maple")
     group.add_argument("--quotients", dest="group", action="store_const", const=QUOTIENTS,
