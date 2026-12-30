@@ -13,6 +13,9 @@ FAMILIES = [
      "Match incident triples, then correct the residual in 12 blocks", "CONSTRUCTION.md"),
     ("Interpolation", {"interpolation"},
      "Evaluate at projective points and interpolate", "INTERPOLATION.md"),
+    ("Six shared pairs", {"interpolation and VW merging"},
+     "Align two interpolation blocks and merge six equal V and W pairs",
+     "construction/six_pairs/README.md"),
     ("Cyclic schemes", {"cyclic"},
      "Rotate a local construction and restrict columns", "CYCLIC.md"),
     ("Two periods and paired cuts", {"two periods", "two-period cut", "paired cut", "two-period sum"},
@@ -93,6 +96,8 @@ def table(entries):
         fmt = "⟨" + row["format"].replace("x", ",") + "⟩"
         links = (f"[JSON](../{row['json']}) · [TXT](../{row['txt']}) · "
                  f"[Maple]({row['maple'].removeprefix('catalogue/')})")
+        if row["method"] == "interpolation and VW merging":
+            links += " · [Both variants](../construction/six_pairs/README.md)"
         lines.append(f"| {fmt} | **{row['products']}** | "
                      f"{row['coefficient_class']} | {row['method']} | {links} |")
     return "\n".join(lines)

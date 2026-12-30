@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Six shared pairs for 7×11×12
+
+Bartosz Paprzycki's [two 615-product schemes](construction/six_pairs/README.md) use a seven-block layout adapted from a construction attributed to Aviv Orly. The last two blocks combine Strassen's scheme with a 15-product interpolation scheme. The [input credits and notices](construction/six_pairs/SOURCES.md) identify all five inputs and the changes made to them. The [manifest](construction/six_pairs/inputs.csv) records their paths and SHA-256 digests.
+
 ## Pair elimination and grouped blocks
 
 Bartosz Paprzycki's [64 schemes](construction/pair_reductions/README.md) combine pair relations, changes of basis and unequal block products. The [reduction certificates](construction/pair_reductions/reductions.json) identify the exact earlier coefficients and operations. The [grid plans](construction/pair_reductions/grids.json) and [block decompositions](construction/pair_reductions/blocks.json) use the [71 inputs](construction/pair_reductions/inputs.csv) listed by local path, SHA-256 and source. The [scaling data](construction/pair_reductions/scaling.csv) record changes to the factors after reduction.

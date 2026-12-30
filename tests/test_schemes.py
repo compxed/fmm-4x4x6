@@ -56,7 +56,7 @@ class VerifierTests(unittest.TestCase):
             for spec in verify.BOUNDS:
                 file = verify.ROOT / "schemes" / verify.selected_name(spec, name)
                 total += verify.check(file, *spec, kernel=KERNEL)
-            self.assertEqual(total, 41233181916)
+            self.assertEqual(total, 41234035692)
 
 
 class MMCTests(unittest.TestCase):
@@ -73,7 +73,7 @@ class MMCTests(unittest.TestCase):
         current = {s[:3]: s[3] for s in specs}
         for old in verify.HISTORY:
             self.assertLess(current[old[:3]], old[3])
-        self.assertEqual(len(set(s[:3] for s in specs)), 908)
+        self.assertEqual(len(set(s[:3] for s in specs)), 909)
         self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 155)
         self.assertEqual(sum(e["class"] == "Z" for e in index["schemes"]), 24)
         for folder, ext, name in (("schemes", "*.json", verify.mmc_filename),
@@ -227,6 +227,10 @@ class EncodingTests(unittest.TestCase):
         current = collect()
         self.assertEqual(current, {verify.ROOT / r[k] for r in rows for k in ("txt", "json", "maple")})
         self.assertEqual(collect("--mmc"), {verify.ROOT / r["json"] for r in rows})
+        pairs = collect("--six-pairs")
+        self.assertEqual(len(pairs), 6)
+        self.assertEqual(len(pairs & current), 3)
+        self.assertEqual(collect("--six-pairs-mmc"), {p for p in pairs if ".json" in p.suffixes})
         release = collect("--coordinates")
         self.assertEqual(len(release), 193 * 3)
         grouped = collect("--grouped-234")
@@ -518,7 +522,7 @@ class EncodingTests(unittest.TestCase):
                 for factors, values in zip(lines, rows, strict=True):
                     for factor, row in zip(factors, values, strict=True):
                         self.assertEqual(factor, list(map(str, row)))
-        self.assertEqual(total, 41233181916)
+        self.assertEqual(total, 41234035692)
 
     def test_node_grids(self):
         self.assertEqual(len(verify.NODES), 7)
@@ -692,6 +696,25 @@ class EncodingTests(unittest.TestCase):
         for row in rows:
             self.assertEqual(int(row["before"]) - int(row["products"]), int(row["saving"]))
             self.assertLess(int(row["products"]), min(int(row["Lille"]), int(row["MMC_Q"])))
+
+    def test_six_pairs(self):
+        from construction.six_pairs import sumy
+
+        folder = verify.ROOT / "construction" / "six_pairs"
+        index = "matmulcatalog-index.json"
+        current = json.loads((verify.ROOT / index).read_bytes())["schemes"]
+        variants = json.loads((folder / index).read_bytes())["schemes"]
+        self.assertEqual([e for e in current if e["format"] == [7, 11, 12]], variants[:1])
+        a = [(i*i + 7*i) % 31 - 13 for i in range(77)]
+        b = [(i**3 + 3*i) % 37 - 16 for i in range(132)]
+        expected = [sum(a[i*11+h] * b[h*12+j] for h in range(11))
+                    for i in range(7) for j in range(12)]
+        for name, entry in zip(("shared", "direct"), variants, strict=True):
+            self.assertEqual(verify.ROOT / entry["path"], sumy.coefficients(name))
+            raw = sumy.coefficients(name).read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["sha256"])
+            self.assertEqual(hashlib.sha256(gzip.decompress(raw)).hexdigest(), entry["json_sha256"])
+            self.assertEqual(sumy.multiply(a, b, sumy.load_plan(name)), expected)
 
     def test_public_results(self):
         public = verify.ROOT / "catalogue" / "results.csv"

@@ -1,10 +1,10 @@
 # Schemes by construction
 
-[All 908 formats by dimension](README.md) · [CSV](results.csv) · [How the schemes are found](../README.md#how-the-schemes-are-found)
+[All 909 formats by dimension](README.md) · [CSV](results.csv) · [How the schemes are found](../README.md#how-the-schemes-are-found)
 
 Each format appears once. Products count ordered bilinear multiplications. See [coefficient classes](../README.md#coefficient-conventions).
 
-[Triangles (1)](#triangles) · [Interpolation (10)](#interpolation) · [Cyclic schemes (23)](#cyclic-schemes) · [Two periods and paired cuts (53)](#two-periods-and-paired-cuts) · [The 80-product grid (34)](#the-80-product-grid) · [Pair elimination (42)](#pair-elimination) · [Projections and elimination (39)](#projections-and-elimination) · [Sums and corner blocks (28)](#sums-and-corner-blocks) · [Grouped 2x3x4 products (7)](#grouped-2x3x4-products) · [Grouped grid blocks (62)](#grouped-grid-blocks) · [Practical grid blocks (9)](#practical-grid-blocks) · [XOR grid and sums (23)](#xor-grid-and-sums) · [Latin cube (1)](#latin-cube) · [Projected grids (24)](#projected-grids) · [Projections by edge partitions (5)](#projections-by-edge-partitions) · [Grid quotients and restrictions (14)](#grid-quotients-and-restrictions) · [Sums from grid quotients (84)](#sums-from-grid-quotients) · [Strassen on blocks (29)](#strassen-on-blocks) · [Grouping and substitution (5)](#grouping-and-substitution) · [Axis splits and tensor products (27)](#axis-splits-and-tensor-products) · [Shortened blocks (5)](#shortened-blocks) · [Unequal blocks (102)](#unequal-blocks) · [Folded blocks and subspaces (46)](#folded-blocks-and-subspaces) · [Grouped products (139)](#grouped-products) · [Block sums (82)](#block-sums) · [Linear elimination (14)](#linear-elimination)
+[Triangles (1)](#triangles) · [Interpolation (10)](#interpolation) · [Six shared pairs (1)](#six-shared-pairs) · [Cyclic schemes (23)](#cyclic-schemes) · [Two periods and paired cuts (53)](#two-periods-and-paired-cuts) · [The 80-product grid (34)](#the-80-product-grid) · [Pair elimination (42)](#pair-elimination) · [Projections and elimination (39)](#projections-and-elimination) · [Sums and corner blocks (28)](#sums-and-corner-blocks) · [Grouped 2x3x4 products (7)](#grouped-2x3x4-products) · [Grouped grid blocks (62)](#grouped-grid-blocks) · [Practical grid blocks (9)](#practical-grid-blocks) · [XOR grid and sums (23)](#xor-grid-and-sums) · [Latin cube (1)](#latin-cube) · [Projected grids (24)](#projected-grids) · [Projections by edge partitions (5)](#projections-by-edge-partitions) · [Grid quotients and restrictions (14)](#grid-quotients-and-restrictions) · [Sums from grid quotients (84)](#sums-from-grid-quotients) · [Strassen on blocks (29)](#strassen-on-blocks) · [Grouping and substitution (5)](#grouping-and-substitution) · [Axis splits and tensor products (27)](#axis-splits-and-tensor-products) · [Shortened blocks (5)](#shortened-blocks) · [Unequal blocks (102)](#unequal-blocks) · [Folded blocks and subspaces (46)](#folded-blocks-and-subspaces) · [Grouped products (139)](#grouped-products) · [Block sums (82)](#block-sums) · [Linear elimination (14)](#linear-elimination)
 
 ## Triangles
 
@@ -30,6 +30,14 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 | ⟨6,10,10⟩ | **395** | Q | interpolation | [JSON](../schemes/6x10x10_m395_Q.json) · [TXT](../schemes/6x10x10_395.txt) · [Maple](maple/6x10x10_rank395_tensor.mpl) |
 | ⟨6,15,15⟩ | **855** | Q | interpolation | [JSON](../schemes/6x15x15_m855_Q.json) · [TXT](../schemes/6x15x15_855.txt) · [Maple](maple/6x15x15_rank855_tensor.mpl) |
 | ⟨10,10,20⟩ | **1220** | Q | interpolation | [JSON](../schemes/10x10x20_m1220_Q.json) · [TXT](../schemes/10x10x20_1220.txt) · [Maple](maple/10x10x20_rank1220_tensor.mpl) |
+
+## Six shared pairs
+
+[Construction notes](../construction/six_pairs/README.md) · 1 format
+
+| Format | Products | Class | Method | Coefficients |
+|---|---:|---|---|---|
+| ⟨7,11,12⟩ | **615** | Q | interpolation and VW merging | [JSON](../schemes/7x11x12_m615_Q.json.gz) · [TXT](../schemes/7x11x12_615.txt.gz) · [Maple](maple/7x11x12_rank615_tensor.mpl.gz) · [Both variants](../construction/six_pairs/README.md) |
 
 ## Cyclic schemes
 

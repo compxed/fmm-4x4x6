@@ -1,12 +1,12 @@
 # Catalogue of exact matrix products
 
-[By construction](by_method.md) · [All 908 schemes as CSV](results.csv) · [JSON index](../matmulcatalog-index.json) · [Verification](../README.md#verification)
+[By construction](by_method.md) · [All 909 schemes as CSV](results.csv) · [JSON index](../matmulcatalog-index.json) · [Verification](../README.md#verification)
 
 Each row gives the product count, coefficient class, method and [three encodings](../README.md#coefficient-conventions) of one scheme. Download compressed files with the raw download button. The verifier reads them directly. The [exporter](../construction/encode_blocks.py) writes plain text and Maple files.
 
 ## By smallest dimension
 
-[3 (237)](#dimension-3) · [4 (90)](#dimension-4) · [5 (68)](#dimension-5) · [6 (38)](#dimension-6) · [7 (61)](#dimension-7) · [8 (74)](#dimension-8) · [9 (53)](#dimension-9) · [10 (18)](#dimension-10) · [11 (43)](#dimension-11) · [12 (43)](#dimension-12) · [13 (31)](#dimension-13) · [14 (13)](#dimension-14) · [15 (6)](#dimension-15) · [16 (45)](#dimension-16) · [17 (18)](#dimension-17) · [18 (10)](#dimension-18) · [19 (24)](#dimension-19) · [20 (9)](#dimension-20) · [21 (6)](#dimension-21) · [22 (11)](#dimension-22) · [23 (2)](#dimension-23) · [24 (3)](#dimension-24) · [25 (3)](#dimension-25) · [26 (2)](#dimension-26)
+[3 (237)](#dimension-3) · [4 (90)](#dimension-4) · [5 (68)](#dimension-5) · [6 (38)](#dimension-6) · [7 (62)](#dimension-7) · [8 (74)](#dimension-8) · [9 (53)](#dimension-9) · [10 (18)](#dimension-10) · [11 (43)](#dimension-11) · [12 (43)](#dimension-12) · [13 (31)](#dimension-13) · [14 (13)](#dimension-14) · [15 (6)](#dimension-15) · [16 (45)](#dimension-16) · [17 (18)](#dimension-17) · [18 (10)](#dimension-18) · [19 (24)](#dimension-19) · [20 (9)](#dimension-20) · [21 (6)](#dimension-21) · [22 (11)](#dimension-22) · [23 (2)](#dimension-23) · [24 (3)](#dimension-24) · [25 (3)](#dimension-25) · [26 (2)](#dimension-26)
 
 ### Dimension 3
 
@@ -490,6 +490,7 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨7,10,22⟩ | **1007** | Q | grouped blocks | [JSON](../schemes/7x10x22_m1007_Q.json.gz) · [TXT](../schemes/7x10x22_1007.txt.gz) · [Maple](maple/7x10x22_rank1007_tensor.mpl.gz) |
 | ⟨7,10,27⟩ | **1221** | Q | subspace | [JSON](../schemes/7x10x27_m1221_Q.json.gz) · [TXT](../schemes/7x10x27_1221.txt.gz) · [Maple](maple/7x10x27_rank1221_tensor.mpl.gz) |
 | ⟨7,10,29⟩ | **1321** | Q | unequal blocks | [JSON](../schemes/7x10x29_m1321_Q.json.gz) · [TXT](../schemes/7x10x29_1321.txt.gz) · [Maple](maple/7x10x29_rank1321_tensor.mpl.gz) |
+| ⟨7,11,12⟩ | **615** | Q | interpolation and VW merging | [JSON](../schemes/7x11x12_m615_Q.json.gz) · [TXT](../schemes/7x11x12_615.txt.gz) · [Maple](maple/7x11x12_rank615_tensor.mpl.gz) · [Both variants](../construction/six_pairs/README.md) |
 | ⟨7,11,16⟩ | **816** | Z | grouped blocks | [JSON](../schemes/7x11x16_m816_Z.json.gz) · [TXT](../schemes/7x11x16_816.txt.gz) · [Maple](maple/7x11x16_rank816_tensor.mpl.gz) |
 | ⟨7,11,18⟩ | **893** | Q | grouped blocks | [JSON](../schemes/7x11x18_m893_Q.json.gz) · [TXT](../schemes/7x11x18_893.txt.gz) · [Maple](maple/7x11x18_rank893_tensor.mpl.gz) |
 | ⟨7,11,19⟩ | **953** | Q | pair elimination | [JSON](../schemes/7x11x19_m953_Q.json.gz) · [TXT](../schemes/7x11x19_953.txt.gz) · [Maple](maple/7x11x19_rank953_tensor.mpl.gz) |

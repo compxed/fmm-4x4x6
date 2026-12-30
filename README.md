@@ -1,17 +1,21 @@
-# Exact matrix multiplication schemes for 908 formats
+# Exact matrix multiplication schemes for 909 formats
 
 Bartosz Paprzycki · **[Browse by dimension](catalogue/README.md)** · **[Browse by construction](catalogue/by_method.md)** · [CSV](catalogue/results.csv) · [JSON index](matmulcatalog-index.json) · [Verify a scheme](#verification)
 
 A format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Each scheme gives an explicit upper bound on the number of ordered bilinear products. Every format has a full set of coefficients in JSON, TXT and Maple.
+
+**30 December 2026.** [Two schemes for ⟨7,11,12⟩](construction/six_pairs/README.md) each use **615 products** over ℤ[1/2]. The catalogue selects [`shared`](schemes/7x11x12_m615_Q.json.gz) with **3,213 additions and 118 scalings**. The [`direct` variant](schemes/direct/7x11x12_m615_Q.json.gz) uses **3,209 additions and 142 scalings**. These counts include subtractions.
+
+[Coefficients and addition plans](construction/six_pairs/README.md#files) · [How six pairs save six products](construction/six_pairs/README.md#six-matching-pairs) · [MMC index for both variants](construction/six_pairs/matmulcatalog-index.json)
+
+<details>
+<summary>Earlier releases and construction notes</summary>
 
 **30 December 2026.** [Pair elimination and grouped blocks](construction/pair_reductions/README.md) add **34 formats** and reduce the product counts for **30 others**. The schemes for [⟨3,9,20⟩ in **394** products](schemes/3x9x20_m394_ZT.json.gz) and [⟨3,13,28⟩ in **778**](schemes/3x13x28_m778_ZT.json.gz) use only 0 and ±1. Grouping and elimination give [⟨19,25,32⟩ in **8,249**](schemes/19x25x32_m8249_Q.json.gz) with a common denominator of 4.
 
 [All 64 schemes](construction/pair_reductions/README.md#schemes) · [MMC index for this release](construction/pair_reductions/matmulcatalog-index.json) · [21 coefficient simplifications](construction/pair_reductions/scaling.csv) · [Reconstruction and verification](construction/pair_reductions/README.md#reproduction)
 
 For ⟨9,25,26⟩, the [3,319-product scheme](schemes/9x25x26_m3319_Q.json.gz) requires 11 to be invertible. The [3,354-product scheme](schemes/9x25x26_m3354_Q.json.gz) remains available in characteristic 11.
-
-<details>
-<summary>Earlier releases and construction notes</summary>
 
 **30 December 2026.** [Four cyclic families](construction/cyclic_families/README.md) give bounds for every positive width n. Two cuts give [⟨4,7,27⟩ in **540** products](schemes/4x7x27_m540_ZT.json.gz) and [⟨5,7,25⟩ in **616**](schemes/5x7x25_m616_ZT.json.gz). Appending a full period to the latter gives [⟨5,7,73⟩ in **1,720**](schemes/5x7x73_m1720_ZT.json.gz). All three use only −1, 0 and 1.
 
@@ -75,6 +79,7 @@ The search is for triples of factors that make this identity hold for every A an
 13. **Let two cycles close separately.** For [⟨4,7,31⟩](construction/two_periods/README.md#two-periods), use periods 15 and 16. The cycles advance together 15 times at 38 products each. The last step takes 28, giving 598 in total.
 14. **Extend a cut to every width.** Keep 13 positions from a 16-cycle and 12 from an 18-cycle to get [⟨5,7,25⟩ in 616 products](construction/cyclic_families/README.md#how-the-cuts-work). Each additional 48 columns costs 1,104 products. A finite list of decompositions covers the other residues.
 15. **Change a pair to expose a relation.** Two terms sharing a proportional factor admit opposite changes to their other factors. For [⟨3,9,20⟩](construction/pair_reductions/README.md#pair-elimination), two such changes reveal two independent relations among the U and V pairs. Removing both terms preserves ternary coefficients.
+16. **Align the boundary rows.** For [⟨7,11,12⟩](construction/six_pairs/README.md#six-matching-pairs), two interpolation blocks meet on six terms whose V and W factors are identical. Adding each pair of U forms reduces 621 products to 615.
 
 ## Catalogue by construction
 
@@ -84,6 +89,7 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 |---|---:|---|
 | [Triangles](catalogue/by_method.md#triangles) | 1 | Match incident triples, then correct the residual in 12 blocks · [Notes](CONSTRUCTION.md) |
 | [Interpolation](catalogue/by_method.md#interpolation) | 10 | Evaluate at projective points and interpolate · [Notes](INTERPOLATION.md) |
+| [Six shared pairs](catalogue/by_method.md#six-shared-pairs) | 1 | Align two interpolation blocks and merge six equal V and W pairs · [Notes](construction/six_pairs/README.md) |
 | [Cyclic schemes](catalogue/by_method.md#cyclic-schemes) | 23 | Rotate a local construction and restrict columns · [Notes](CYCLIC.md) |
 | [Two periods and paired cuts](catalogue/by_method.md#two-periods-and-paired-cuts) | 53 | Match two cyclic periods, project column pairs and join blocks · [Notes](construction/two_periods/README.md) |
 | [The 80-product grid](catalogue/by_method.md#the-80-product-grid) | 34 | Solve for the missing factor in the 3×4×9 grid · [Notes](GRID.md) |
@@ -108,7 +114,7 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 | [Grouped products](catalogue/by_method.md#grouped-products) | 139 | Combine terms sharing a factor into a rectangular product · [Notes](GROUPED.md) |
 | [Block sums](catalogue/by_method.md#block-sums) | 82 | Split a dimension and add the costs of smaller products · [Notes](BLOCKS.md#propagation-through-blocks) |
 | [Linear elimination](catalogue/by_method.md#linear-elimination) | 14 | Remove a dependent term and redistribute its coefficients · [Notes](BLOCKS.md#reductions-by-linear-dependence) |
-| **[All formats](catalogue/README.md)** | **908** | [Download the full index](catalogue/results.csv) |
+| **[All formats](catalogue/README.md)** | **909** | [Download the full index](catalogue/results.csv) |
 
 ## Reading the results
 
@@ -131,6 +137,10 @@ Run the following from the repository root with Python 3.10 or later. The [indep
 ~~~sh
 # Check one file
 python3 verify.py schemes/rebuilt/3x8x20_m336_Q.json.gz
+
+# Check both 615-product variants in all encodings and expand all four addition plans
+python3 verify.py --six-pairs
+python3 construction/six_pairs/check_plans.py
 
 # Check all 64 pair reductions and block constructions in three encodings
 g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check
@@ -231,7 +241,7 @@ python3 construction/projected_grids/local18.py
 <details>
 <summary>Verify the entire catalogue and repeat the rank surveys</summary>
 
-There are **41,233,181,916** coefficient equations across the 908 selected schemes. For speed, use a little-endian host and a C++17 compiler with unsigned 128-bit integer support. The [kernel](verify_kernel.cpp) uses a modulus strictly larger than the [absolute bound](GRID.md#exact-verification) for each residual. For larger bounds the driver checks disjoint blocks or uses Python integers.
+There are **41,234,035,692** coefficient equations across the 909 selected schemes. For speed, use a little-endian host and a C++17 compiler with unsigned 128-bit integer support. The [kernel](verify_kernel.cpp) uses a modulus strictly larger than the [absolute bound](GRID.md#exact-verification) for each residual. For larger bounds the driver checks disjoint blocks or uses Python integers.
 
 ~~~sh
 g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check
@@ -258,7 +268,7 @@ These commands reconstruct 90 block sums, replay 25 elimination certificates, re
 
 ## Coefficient conventions
 
-The index contains 155 ternary schemes (**ZT**, coefficients −1, 0, 1), 24 other integer schemes (**Z**) and 729 rational schemes (**Q**). For Q, the least common denominator in the [CSV](catalogue/results.csv) must be invertible. Scalar coefficients act centrally.
+The index contains 155 ternary schemes (**ZT**, coefficients −1, 0, 1), 24 other integer schemes (**Z**) and 730 rational schemes (**Q**). For Q, the least common denominator in the [CSV](catalogue/results.csv) must be invertible. Scalar coefficients act centrally.
 
 The [MMC format](https://github.com/solven-eu/matmulcatalog/blob/89514bcbd31d706e2e5df185ba8dbf8b131cb302/PUBLISHING_SCHEMES.md) stores the three dimensions in `n` and the product count in `m`. Each product has one row in each of `u`, `v` and `w`. Integers are JSON numbers and fractions are strings such as `"-1/8"`.
 

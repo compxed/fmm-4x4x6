@@ -1,11 +1,11 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "Exact matrix multiplication schemes for 908 formats",
+  "name": "Exact matrix multiplication schemes for 909 formats",
   "authors": [
     "Bartosz Paprzycki"
   ],
   "licence": "CC-BY-4.0",
-  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 908 formats, 2026, https://github.com/compxed/fmm-4x4x6",
+  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 909 formats, 2026, https://github.com/compxed/fmm-4x4x6",
   "layout": "dense-rows",
   "c_order": "column-major",
   "schemes": [
@@ -11104,6 +11104,45 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/7x10x29_m1321_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x11x12_m615_Q.json.gz",
+      "format": [
+        7,
+        11,
+        12
+      ],
+      "rank": 615,
+      "class": "Q",
+      "sha256": "3ea841d44372fbbf134c4a338315fe7168be161e93df0895b7e4d15e03f5edb7",
+      "json_sha256": "d2ba014f6e917bc2b3bf71d6a5937b5c2578a24519e2808ed3360f57f31ce827",
+      "construction": "shared variant. Two 4x6x6 blocks use Strassen times 2x3x3 interpolation. Six equal V,W pairs reduce 621 products to 615.",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a37de38d65970f1d85c33ce1a1bb37c8ae7d68a6/construction/six_pairs/shared/recipe.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a37de38d65970f1d85c33ce1a1bb37c8ae7d68a6/construction/six_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/a37de38d65970f1d85c33ce1a1bb37c8ae7d68a6/construction/six_pairs/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products with coefficients 0, ±1/2, ±1. The optimized plan uses 3213 additions or subtractions and 118 scalings. https://github.com/compxed/fmm-4x4x6/blob/a37de38d65970f1d85c33ce1a1bb37c8ae7d68a6/construction/six_pairs/shared/sums-fast.json.gz",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a37de38d65970f1d85c33ce1a1bb37c8ae7d68a6/schemes/7x11x12_m615_Q.json.gz"
       }
     },
     {
