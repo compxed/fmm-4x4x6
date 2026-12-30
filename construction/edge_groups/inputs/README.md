@@ -1,0 +1,4 @@
+# Inputs for the two projections
+
+* [2×8×14 in 167 products](2x8x14-r167.json) is an unchanged copy from [avivorly/matmul-explicit-schemes](https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r12/2x8x14-r167.json), [CC BY 4.0](LICENSE-Orly.txt). We use the transposed first factor and the original second factor to construct the projected pairs for 4×8×64. The three shorter formats restrict that result. The source JSON stores output coefficients in column-major order.
+* [3×4×9 in 80 products](3x4x9_80_sparse.txt) is the sparse variant of the 3×4×9 grid provided by Bartosz Paprzycki. It has 1,226 nonzero coefficients and least common denominator 6. This construction input uses the same product count as the [indexed scheme](../../../schemes/3x4x9_m80_Q.json), with different coefficients. The rows contain U, V and W in that order, each flattened by rows. We use the transposes of W and V in the projection for 4×9×81.
