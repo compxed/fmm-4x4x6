@@ -1,0 +1,13 @@
+width,products,coefficient_class,denominator_lcm,nonzero,json,sha256
+1,36,ZT,1,108,construction/two_periods/family/3x12x1_m36_ZT.json.gz,cc2bdbc1bd2c7472b6f9e532ae9aa45bdb9a209eaaef30be0ee279ae433d4fe9
+3,80,Q,8,1920,construction/two_periods/family/3x12x3_m80_Q.json.gz,242be532eb3d74c9441ace3978598b422b9724e8e11d04f792d3ccf37e6cba28
+5,134,Q,4,3058,construction/two_periods/family/3x12x5_m134_Q.json.gz,3256f876b7f58bb1fb59f61b1f8e06e34e8190d66150b5ec0d75c23828270bc2
+16,420,ZT,1,7512,construction/two_periods/family/3x12x16_m420_ZT.json.gz,d3563c7561a4f9edde74f8450ad119c79c6b4b18d1cfae5e1068ceca6f21e1fd
+19,495,Q,4,30931,construction/two_periods/family/3x12x19_m495_Q.json.gz,463dd0c8dedf56ad4fc5b4920836c586436cc073723a5296929997b1bb1ac385
+20,516,Q,2,9300,construction/two_periods/family/3x12x20_m516_Q.json.gz,f8901ae89802e175ef9aeadec65bd5bdfef33df9f0fdbfbd7ec66e5aab469aec
+25,636,ZT,1,25829,schemes/3x12x25_m636_ZT.json.gz,9cf25afc13ca1972663e785d218bbd9fcafceba35a8dce0a622b07485a29889a
+51,1297,ZT,1,53435,construction/two_periods/family/3x12x51_m1297_ZT.json.gz,16318c2061ebe3a9b5685170cd85e704770d37eb0ce19084cf9a0e9ac022c59d
+52,1322,ZT,1,55618,construction/two_periods/family/3x12x52_m1322_ZT.json.gz,669339d4e6979ab8389970269d064070e83bfe1b5bfd34e29a48d68cde4a908a
+54,1372,ZT,1,59243,construction/two_periods/family/3x12x54_m1372_ZT.json.gz,bbe4cbed1c493ae968fbfa36b30f5843e272bb821fcd9e4ab3653c4f45f2dbb8
+79,1986,ZT,1,85557,construction/two_periods/family/3x12x79_m1986_ZT.json.gz,da71ff59262f6fd0b501e7b04d89a13d2ad35d2ed8d273c97d22db3b1ed017ab
+104,2600,ZT,1,112176,construction/two_periods/family/3x12x104_m2600_ZT.json.gz,08220a5f32d84901eecdc673b1d47842b1c7f8d21558f350b4c4346d37506364

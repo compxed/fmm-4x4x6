@@ -2,6 +2,9 @@
 
     python3 verify.py                       # all three encodings of current schemes
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
+    python3 verify.py --two-periods         # 51 cyclic products and sums in all three encodings
+    python3 verify.py --two-periods-mmc     # JSON for these 51 schemes
+    python3 verify.py --family-312          # 12 blocks and the bound for all positive widths
     python3 verify.py --rebuilt             # all 215 rebuilt schemes in JSON, TXT and Maple
     python3 verify.py --rebuilt-mmc         # JSON for the same 215 schemes
     python3 verify.py --family-349          # all 74 selections in JSON, TXT and Maple
@@ -1828,6 +1831,82 @@ BEFORE_REBUILD = {s: DENOMINATORS[s] for s in REPLACED}
 COMPRESSED.update({s: d for s, d in REBUILT.items() if s not in BEFORE_REBUILD})
 DENOMINATORS.update(REBUILT)
 
+# Cyclic cuts, two periods, and sums of the resulting products.
+TWO_PERIODS = {
+    (3, 9, 18, 358): 1,
+    (3, 9, 19, 377): 1,
+    (3, 9, 23, 457): 6,
+    (3, 10, 21, 459): 1,
+    (3, 12, 25, 636): 1,
+    (3, 12, 26, 672): 1,
+    (3, 12, 27, 696): 1,
+    (3, 12, 28, 716): 8,
+    (3, 12, 29, 744): 1,
+    (3, 12, 30, 770): 4,
+    (3, 12, 31, 796): 8,
+    (3, 12, 32, 824): 8,
+    (3, 13, 26, 726): 1,
+    (3, 13, 27, 753): 1,
+    (3, 14, 29, 867): 1,
+    (3, 16, 32, 1086): 1,
+    (3, 17, 19, 701): 4,
+    (3, 18, 21, 815): 4,
+    (3, 18, 25, 963): 60,
+    (3, 20, 25, 1062): 2,
+    (3, 23, 25, 1221): 1,
+    (3, 27, 32, 1816): 8,
+    (3, 31, 32, 2078): 1,
+    (4, 6, 27, 463): 1,
+    (4, 6, 28, 477): 1,
+    (4, 6, 29, 486): 1,
+    (4, 6, 31, 525): 1,
+    (4, 6, 32, 540): 1,
+    (4, 6, 33, 558): 2,
+    (4, 7, 27, 541): 1,
+    (4, 7, 28, 558): 1,
+    (4, 7, 29, 574): 1,
+    (4, 7, 30, 588): 1,
+    (4, 7, 31, 598): 1,
+    (4, 7, 32, 626): 1,
+    (4, 7, 37, 721): 1,
+    (4, 7, 38, 742): 1,
+    (4, 7, 39, 759): 1,
+    (4, 7, 40, 782): 120,
+    (4, 7, 41, 801): 2,
+    (4, 7, 42, 822): 2,
+    (4, 7, 43, 840): 1,
+    (4, 7, 44, 863): 1,
+    (4, 7, 45, 881): 1,
+    (5, 7, 28, 684): 1,
+    (5, 7, 29, 705): 1,
+    (5, 7, 30, 726): 1,
+    (5, 7, 31, 749): 1,
+    (5, 7, 32, 772): 1,
+    (5, 8, 31, 852): 1,
+    (5, 8, 32, 872): 1,
+}
+COMPRESSED.update(TWO_PERIODS)
+DENOMINATORS.update(TWO_PERIODS)
+TERNARY = TERNARY | {s for s, d in TWO_PERIODS.items() if d == 1}
+
+# These blocks use their actual orientation, including widths less than 12.
+# Only the 25-column block also appears in the 51-format release.
+FAMILY_312 = {
+    "construction/two_periods/family/3x12x1_m36_ZT.json.gz": ((3, 12, 1, 36), 1, "ZT"),
+    "construction/two_periods/family/3x12x3_m80_Q.json.gz": ((3, 12, 3, 80), 8, "Q"),
+    "construction/two_periods/family/3x12x5_m134_Q.json.gz": ((3, 12, 5, 134), 4, "Q"),
+    "construction/two_periods/family/3x12x16_m420_ZT.json.gz": ((3, 12, 16, 420), 1, "ZT"),
+    "construction/two_periods/family/3x12x19_m495_Q.json.gz": ((3, 12, 19, 495), 4, "Q"),
+    "construction/two_periods/family/3x12x20_m516_Q.json.gz": ((3, 12, 20, 516), 2, "Q"),
+    "schemes/3x12x25_m636_ZT.json.gz": ((3, 12, 25, 636), 1, "ZT"),
+    "construction/two_periods/family/3x12x51_m1297_ZT.json.gz": ((3, 12, 51, 1297), 1, "ZT"),
+    "construction/two_periods/family/3x12x52_m1322_ZT.json.gz": ((3, 12, 52, 1322), 1, "ZT"),
+    "construction/two_periods/family/3x12x54_m1372_ZT.json.gz": ((3, 12, 54, 1372), 1, "ZT"),
+    "construction/two_periods/family/3x12x79_m1986_ZT.json.gz": ((3, 12, 79, 1986), 1, "ZT"),
+    "construction/two_periods/family/3x12x104_m2600_ZT.json.gz": ((3, 12, 104, 2600), 1, "ZT"),
+}
+EXTRA_FILES.update(FAMILY_312)
+
 # A dimension can have several predecessors. Keep the lowest count in the index.
 _ALL = tuple(ORIGINAL) + tuple(COMPRESSED)
 _CURRENT = {}
@@ -2178,6 +2257,28 @@ def check_file(task):
         raise ValueError(f"{path}: {exc}") from exc
 
 
+def check_family_312_bound():
+    """Verify the finite cost argument independently of the block generator."""
+    costs = {}
+    for (a, b, width, rank), scale, _ in FAMILY_312.values():
+        if (a, b) != (3, 12) or width <= 0 or width in costs or 8 % scale:
+            raise ValueError("invalid 3x12 block specification")
+        costs[width] = rank
+    if costs.get(104) != 25 * 104 or 1 not in costs:
+        raise ValueError("missing period or unit block")
+    # Reach every residue by extending shorter widths with verified blocks.
+    best = [0] + [float("inf")] * 103
+    for start in range(104):
+        for width, rank in costs.items():
+            stop = start + width
+            if stop < 104:
+                best[stop] = min(best[stop], best[start] + rank)
+    excess = max(cost - 25 * i for i, cost in enumerate(best))
+    if excess > 42:
+        raise ValueError(f"excess {excess} exceeds 42")
+    return excess
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("files", nargs="*", type=Path)
@@ -2188,6 +2289,12 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--blocks", dest="group", action="store_const", const=BLOCKS,
                        help="all new and revised block schemes")
+    group.add_argument("--two-periods", dest="group", action="store_const", const=TWO_PERIODS,
+                       help="verify 51 two-period and paired schemes in all three encodings")
+    group.add_argument("--two-periods-mmc", action="store_true",
+                       help="verify the 51 two-period JSON files")
+    group.add_argument("--family-312", dest="group", action="store_const", const=FAMILY_312,
+                       help="verify 12 JSON blocks and the 3x12xn bound for all positive n")
     group.add_argument("--rebuilt", dest="group", action="store_const", const=REBUILT,
                        help="verify the 215 rebuilt schemes in all three encodings")
     group.add_argument("--rebuilt-mmc", action="store_true",
@@ -2241,6 +2348,8 @@ def main():
     group.add_argument("--large", dest="group", action="store_const", const=LARGE,
                        help="check the seven cyclic schemes with final dimension above 32")
     args = parser.parse_args()
+    if args.two_periods_mmc:
+        args.group, args.mmc = TWO_PERIODS, True
     if args.rebuilt_mmc:
         args.group, args.mmc = REBUILT, True
     if args.family_349_mmc:
@@ -2265,7 +2374,7 @@ def main():
                 name = formatter(*spec)
                 known[name] = spec
                 files.append(ORIGINAL_QUOTIENTS / folder / name)
-    if args.group is ALTERNATIVES or args.group is GROUPED_234_EXTRAS:
+    if args.group is ALTERNATIVES or args.group is GROUPED_234_EXTRAS or args.group is FAMILY_312:
         specs = ()
         files = [ROOT / key for key in args.group]
     for spec in (specs + HISTORY if args.files else specs):
@@ -2283,6 +2392,11 @@ def main():
                 name = variant_name(spec, formatter)
             elif args.group is HISTORY and spec in VARIANT_SPECS and (spec in HISTORY or spec in BEFORE_REBUILD):
                 prior = variant_name(spec, formatter)
+                known[Path(prior).name] = spec
+                files.append(root / folder / prior)
+            if args.group is HISTORY and spec in HISTORY and spec in BEFORE_REBUILD:
+                # The last equal-count rebuild is now a higher-count predecessor.
+                prior = selected_name(spec, formatter)
                 known[Path(prior).name] = spec
                 files.append(root / folder / prior)
             known[Path(name).name] = spec
@@ -2332,6 +2446,9 @@ def main():
     finally:
         if pool:
             pool.shutdown(cancel_futures=True)
+    if args.group is FAMILY_312:
+        excess = check_family_312_bound()
+        print(f"PASS 3x12xn for all positive n: at most 25n + {excess} products over Z[1/2].")
     print(f"Verified {len(files)} files and {total:,} equations.")
     return 0
 
