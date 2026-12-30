@@ -1,5 +1,7 @@
 # Coordinate changes and grouped grid products
 
+The [current ⟨8,8,13⟩ coefficients](../../schemes/rebuilt/8x8x13_m554_Q.json.gz) use the 554-product alternative of denominator 2. Two other coordinate variants were shortened by [pair elimination](../replacements/README.md#two-rounds-of-elimination). The manifests below describe the original coordinate release.
+
 [All 193 selections](SCHEMES.md) · [Complete CSV](results.csv) · [Independent verifier](../../verify.py) · [Input credits](../../SOURCES.md#coordinate-changes-and-grouped-grid-products)
 
 This page preserves the original 193 schemes. [Eleven grouped 2×3×4 constructions](../grouped_234/README.md#schemes) now give lower counts for eleven of these formats. The [main catalogue](../../catalogue/README.md) lists the current selections.

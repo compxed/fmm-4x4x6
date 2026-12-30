@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Substituted blocks and two rounds of elimination
+
+The [input manifest](construction/replacements/plan.json) identifies the original schemes and every inserted block by repository path and SHA-256. The two selected bases come from the [XOR grid](construction/grid_variants/README.md#equal-product-counts) and the [coordinate alternative for ⟨8,8,13⟩](construction/coordinates/alternatives/base/8x8x13_m554_Q.json.gz). The [rational relations](construction/replacements/relations.json) act on the earlier coordinate variants for [⟨6,19,22⟩](schemes/variants/6x19x22_m1566_Q.json.gz) and [⟨6,22,23⟩](schemes/variants/6x22x23_m1852_Q.json.gz). The [reconstruction](construction/replacements/rebuild.py) checks each relation and embeds the resulting blocks. Existing third-party credits and licence notices apply to the reused data.
+
 ## Grid variants and pair elimination
 
 The [reconstruction](construction/family_349/rebuild.py) uses the [sparse](construction/edge_groups/inputs/3x4x9_80_sparse.txt) and [practical](construction/grid_variants/inputs/3x4x9_m80_practical.json) grids already included in this repository. The [block plan](construction/family_349/blocks.json) identifies the direct inputs by path and SHA-256. The [recipes](construction/family_349/recipes.json) also use the existing [grid](construction/grid_variants/inputs.csv) and [coordinate](construction/coordinates/blocks/sources.csv) libraries and the [grouped 2×3×4 schemes](construction/grouped_234/results.csv). They record the chosen orientations, groupings, sums and rational eliminations. The attribution and licence notices for all reused inputs continue to apply.

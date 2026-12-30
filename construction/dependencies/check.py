@@ -121,23 +121,20 @@ def apply(terms, op):
 
 
 def replay(index):
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from verify import mmc_filename
+
     certificates = json.loads((HERE/'eliminations.json').read_bytes())
     for k, rec in certificates.items():
         terms = read(rec['input'], rec['sha256'])
         require(len(terms) == rec['before'], k)
         for step in rec['steps']:
             apply(terms, step)
-        target = index[k]
-        # Keep the original result of an elimination available after a later improvement.
-        if target['rank'] != rec['after']:
-            import sys
-            sys.path.insert(0, str(ROOT))
-            from verify import mmc_filename
-            require(target['rank'] < rec['after'], k)
-            name = mmc_filename(*map(int,k.split('x')), rec['after'])
-            path = 'schemes/' + name
-        else:
-            path = target['path']
+        # Replay against the pinned original even when the index selects
+        # different weights at the same product count.
+        require(index[k]['rank'] <= rec['after'], k)
+        path = 'schemes/' + mmc_filename(*map(int, k.split('x')), rec['after'])
         expected = read(path, rec['result_sha256'])
         require(len(terms) == rec['after'] == len(expected), k)
         require(list(terms.values()) == list(expected.values()), k)

@@ -1,5 +1,7 @@
 # Two grid variants for 38 matrix products
 
+The [current ⟨3,8,20⟩ coefficients](../../schemes/rebuilt/3x8x20_m336_Q.json.gz) use the XOR input below. The [later release](../replacements/README.md) also applies this input in 42 larger formats. The tables here describe the original 38 schemes.
+
 [Data and checksums](results.csv) · [Block plans](plan.json) · [Inputs](inputs.csv) · [Credits](../../SOURCES.md#two-grid-variants) · [Reconstruction](rebuild.py) · [Verification](#verification)
 
 The 38 schemes cover formats already in the [catalogue](../../catalogue/README.md). **13 use fewer ordered bilinear products.** Another **25 use the same number** with fewer nonzero coefficients and a smaller common denominator. All preserve the order of the inputs. The denominator column gives the least common multiple of the denominators of the entries in U, V and W. The indicated scalars must be central and the denominator invertible for direct use on blocks.

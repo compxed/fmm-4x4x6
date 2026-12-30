@@ -1,5 +1,7 @@
 # Grid weights, sums and pair elimination
 
+The [current ⟨3,19,28⟩ coefficients](../../schemes/rebuilt/3x19x28_m1130_Q.json.gz) use updated inner blocks. The 74 entries here preserve the original release.
+
 [All 74 results](results.csv) · [JSON index](matmulcatalog-index.json) · [Recipes](recipes.json) · [Block inputs](blocks.json) · [Pair ranks](independence.csv) · [Full catalogue](../../catalogue/README.md)
 
 There are 16 lower product counts, one additional format and 57 sparser selections at equal counts. The reference is the [preceding repository index](https://github.com/compxed/fmm-4x4x6/blob/d543d96aee976887a74cfda410a5e7051ae29f3c/matmulcatalog-index.json). These are explicit upper bounds. The catalogue makes no claim of optimality or priority.
