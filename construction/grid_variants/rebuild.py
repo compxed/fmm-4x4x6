@@ -223,7 +223,7 @@ def rotated(outer, plan):
     return (rows, sizes)
 
 
-def merge(items, axis, sizes, base, dims):
+def merge(items, axis, sizes, base, dims, *, lookup=None):
     """Keep the shared factor and concatenate along its missing axis."""
     width = [max((t[a] for t in sizes)) for a in range(3)]
     if axis is not None:
@@ -268,7 +268,9 @@ def merge(items, axis, sizes, base, dims):
         return map0
     M = [maps(z) for z in range(3)]
     result = []
-    for part in get(tuple(width)):
+    if lookup is None:
+        lookup = get
+    for part in lookup(tuple(width)):
         term = []
         for z, r in enumerate(part):
             a = defaultdict(int)

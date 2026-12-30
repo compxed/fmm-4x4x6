@@ -54,9 +54,9 @@ class VerifierTests(unittest.TestCase):
         for name in (verify.filename, verify.mmc_filename):
             total = 0
             for spec in verify.BOUNDS:
-                file = verify.ROOT / "schemes" / name(*spec)
+                file = verify.ROOT / "schemes" / verify.selected_name(spec, name)
                 total += verify.check(file, *spec, kernel=KERNEL)
-            self.assertEqual(total, 30900556609)
+            self.assertEqual(total, 38317512883)
 
 
 class MMCTests(unittest.TestCase):
@@ -68,19 +68,22 @@ class MMCTests(unittest.TestCase):
         self.assertTrue(index["citation"] and index["licence"])
         specs = [(*s["format"], s["rank"]) for s in index["schemes"]]
         self.assertCountEqual(specs, verify.BOUNDS)
-        self.assertEqual(len(verify.HISTORY), 155)
+        self.assertEqual(len(verify.HISTORY), 178)
         self.assertEqual(len(verify.BLOCKS), 434)
         current = {s[:3]: s[3] for s in specs}
         for old in verify.HISTORY:
             self.assertLess(current[old[:3]], old[3])
-        self.assertEqual(len(set(s[:3] for s in specs)), 751)
-        self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 82)
-        self.assertEqual(sum(e["class"] == "Z" for e in index["schemes"]), 22)
+        self.assertEqual(len(set(s[:3] for s in specs)), 849)
+        self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 116)
+        self.assertEqual(sum(e["class"] == "Z" for e in index["schemes"]), 24)
         for folder, ext, name in (("schemes", "*.json", verify.mmc_filename),
                                   ("schemes", "*.txt", verify.filename),
                                   ("catalogue/maple", "*.mpl", verify.maple_filename)):
             actual = {f.name for pattern in (ext, ext+".gz") for f in (verify.ROOT / folder).glob(pattern)}
             self.assertEqual(actual, {name(*s) for s in specs + list(verify.HISTORY)})
+            variants = {f.name for f in (verify.ROOT / folder / "variants").glob(ext+".gz")}
+            self.assertEqual(variants, {Path(verify.selected_name(s, name)).name
+                                        for s in verify.REPLACED_COORDINATES})
         for entry, spec in zip(index["schemes"], specs):
             m, k, n, rank = spec
             cls = "ZT" if spec in verify.TERNARY else "Z" if verify.DENOMINATORS[spec] == 1 else "Q"
@@ -94,14 +97,14 @@ class MMCTests(unittest.TestCase):
                 self.assertTrue(entry["built_from"])
             self.assertRegex(entry["contribution"]["published"], r"^\d{4}-\d{2}-\d{2}$")
             self.assertRegex(entry["contribution"]["evidence"], r"/blob/[a-f0-9]{40}/schemes/")
-            self.assertEqual(entry["path"], "schemes/" + verify.mmc_filename(*spec))
+            self.assertEqual(entry["path"], "schemes/" + verify.selected_name(spec, verify.mmc_filename))
             raw = (verify.ROOT / entry["path"]).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["sha256"])
             if entry["path"].endswith(".gz"):
                 raw = gzip.decompress(raw)
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["json_sha256"])
             data = json.loads(raw)
-            path = verify.ROOT / "schemes" / verify.filename(*spec)
+            path = verify.ROOT / "schemes" / verify.selected_name(spec, verify.filename)
             rows = verify.read_ascii(path).splitlines()
             self.assertEqual(len(rows), rank)
             for r, line in enumerate(rows):
@@ -153,6 +156,78 @@ class MMCTests(unittest.TestCase):
 
 
 class EncodingTests(unittest.TestCase):
+    def test_coordinates(self):
+        from collections import Counter
+
+        root = verify.ROOT / "construction" / "coordinates"
+        with (root / "results.csv").open() as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(Counter(r["kind"] for r in rows),
+                         {"new format": 98, "lower count": 21, "same count": 74})
+        self.assertEqual(sum(int(r["equations"]) for r in rows), 8574507366)
+        counts = {}
+        for r in rows:
+            spec = (*map(int, r["format"].split("x")), int(r["products"]))
+            counts[spec] = int(r["denominator_lcm"])
+            self.assertEqual(spec in verify.REPLACED_COORDINATES, r["kind"] == "same count")
+            if r["kind"] == "lower count":
+                self.assertTrue(any(h[:3] == spec[:3] and h[3] > spec[3] for h in verify.HISTORY))
+            for key, folder, name in (("txt", "schemes", verify.filename),
+                                      ("json", "schemes", verify.mmc_filename),
+                                      ("maple", "catalogue/maple", verify.maple_filename)):
+                self.assertEqual(r[key], folder + "/" + verify.selected_name(spec, name))
+                data = (verify.ROOT / r[key]).read_bytes()
+                if key == "json":
+                    self.assertEqual(hashlib.sha256(data).hexdigest(), r["sha256"])
+                self.assertEqual(hashlib.sha256(gzip.decompress(data)).hexdigest(), r[key+"_sha256"])
+        self.assertEqual(counts, verify.COORDINATES)
+        self.assertTrue(set(counts) <= set(verify.BOUNDS))
+        with (root / "alternatives.csv").open() as stream:
+            alternatives = list(csv.DictReader(stream))
+        self.assertEqual(len(alternatives), 41)
+        self.assertEqual({r["json"] for r in alternatives}, set(verify.ALTERNATIVES))
+        for r in alternatives:
+            path = verify.ROOT / r["json"]
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), r["sha256"])
+        spec = (3, 9, 20, 396)
+        for name, denominator in ((verify.mmc_filename(*spec), 2),
+                                  (verify.selected_name(spec, verify.mmc_filename), 1)):
+            self.assertEqual(lcm(*verify.parse(verify.ROOT / "schemes" / name, *spec)[1]), denominator)
+
+    def test_release_paths(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest.mock import patch
+
+        def collect(*flags):
+            paths = set()
+
+            def record(task):
+                path, spec, _ = task
+                self.assertTrue(path.is_file(), path)
+                self.assertNotIn(path, paths)
+                paths.add(path)
+                return path, 0
+
+            with patch("sys.argv", ["verify.py", *flags]), patch.object(verify, "check_file", record):
+                with redirect_stdout(StringIO()):
+                    self.assertEqual(verify.main(), 0)
+            return paths
+
+        with (verify.ROOT / "catalogue/results.csv").open() as src:
+            rows = list(csv.DictReader(src))
+        current = collect()
+        self.assertEqual(current, {verify.ROOT / r[k] for r in rows for k in ("txt", "json", "maple")})
+        self.assertEqual(collect("--mmc"), {verify.ROOT / r["json"] for r in rows})
+        release = collect("--coordinates")
+        self.assertEqual(len(release), 193 * 3)
+        self.assertTrue(release <= current)
+        self.assertEqual(collect("--coordinates-mmc"), {p for p in release if ".json" in p.suffixes})
+        history = collect("--history")
+        self.assertEqual(len(history), (178 + 74 + 25) * 3)
+        self.assertFalse(history & current)
+        self.assertEqual(collect("--alternatives"), {verify.ROOT / r for r in verify.ALTERNATIVES})
+
     def test_grid_variants(self):
         directory = verify.ROOT / "construction" / "grid_variants"
         with (directory / "results.csv").open(encoding="utf-8") as src:
@@ -235,8 +310,8 @@ class EncodingTests(unittest.TestCase):
         total = 0
         for spec in verify.BOUNDS:
             m, k, n, rank = spec
-            maple = verify.ROOT / "catalogue" / "maple" / verify.maple_filename(*spec)
-            mmc = verify.ROOT / "schemes" / verify.mmc_filename(*spec)
+            maple = verify.ROOT / "catalogue" / "maple" / verify.selected_name(spec, verify.maple_filename)
+            mmc = verify.ROOT / "schemes" / verify.selected_name(spec, verify.mmc_filename)
             with self.subTest(format=spec):
                 total += verify.check(maple, *spec, kernel=KERNEL)
                 lines = verify.maple_rows(maple, *spec)
@@ -244,7 +319,7 @@ class EncodingTests(unittest.TestCase):
                 for factors, values in zip(lines, rows, strict=True):
                     for factor, row in zip(factors, values, strict=True):
                         self.assertEqual(factor, list(map(str, row)))
-        self.assertEqual(total, 30900556609)
+        self.assertEqual(total, 38317512883)
 
     def test_node_grids(self):
         self.assertEqual(len(verify.NODES), 7)
@@ -454,10 +529,10 @@ class EncodingTests(unittest.TestCase):
         self.assertEqual(len(plans), 58)
         self.assertEqual(len(results), 58)
         self.assertEqual(sum((m*k*n)**2 for m,k,n,_ in verify.DERIVED), 5968773377)
-        self.assertTrue(set(verify.DERIVED) <= set(verify.BOUNDS))
+        self.assertTrue(set(verify.DERIVED) <= set(verify.BOUNDS + verify.HISTORY))
         self.assertEqual(set(verify.DERIVED) & verify.TERNARY,
                          {(7,7,29,932), (7,7,30,958), (14,14,29,3292)})
-        self.assertEqual(sum(s[:3] in {h[:3] for h in verify.HISTORY}
+        self.assertEqual(sum(any(h[:3] == s[:3] and h[3] > s[3] for h in verify.HISTORY)
                              for s in verify.DERIVED), 15)
         self.assertEqual({row["format"] for row in components},
                          {p["format"] for p in plans})
@@ -502,7 +577,7 @@ class EncodingTests(unittest.TestCase):
 
     def test_grid_quotients_and_sums(self):
         self.assertEqual(len(verify.QUOTIENTS), 154)
-        self.assertTrue(set(verify.QUOTIENTS) <= set(verify.BOUNDS))
+        self.assertTrue(set(verify.QUOTIENTS) <= set(verify.BOUNDS + verify.HISTORY))
         self.assertEqual(sum((m*k*n)**2 for m,k,n,_ in verify.QUOTIENTS), 376285230)
         self.assertEqual(verify.QUOTIENTS[3,8,20,336], 4)
         self.assertEqual(verify.QUOTIENTS[4,7,43,847], 1680)

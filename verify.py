@@ -1,9 +1,12 @@
 """Verify every coefficient of a bilinear matrix product using exact arithmetic.
 
-    python3 verify.py                       # all published coefficients
+    python3 verify.py                       # all three encodings of current schemes
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
     python3 verify.py --mmc                 # current MMC JSON, including .gz
     python3 verify.py --blocks              # the 434 block release schemes
+    python3 verify.py --coordinates         # 193 selected schemes in three encodings
+    python3 verify.py --coordinates-mmc     # JSON for the same 193 schemes
+    python3 verify.py --alternatives        # 41 other JSON coefficient sets
     python3 verify.py --grid-variants       # 13 lower counts and 25 equal-count replacements
     python3 verify.py --edge-groups         # projections on eight and nine points
     python3 verify.py --derived             # 58 block constructions, sums and tensor products
@@ -1128,6 +1131,332 @@ REPLACED_QUOTIENTS = tuple(s for s in QUOTIENTS if s in GRID_VARIANTS)
 COMPRESSED = {**BLOCKS, **TWO_FACTOR, **PROJECTED, **QUOTIENTS, **DERIVED, **EDGE_GROUPS, **GRID_VARIANTS}
 DENOMINATORS.update(COMPRESSED)
 DENOMINATORS[(2, 8, 8, 97)] = 2  # Worked example, outside the index.
+# The new reference dimensions and denominators are independent of the generator.
+COORDINATES = {
+    (3, 4, 10, 90): 12,
+    (3, 5, 15, 165): 60,
+    (3, 5, 24, 264): 1,
+    (3, 6, 15, 200): 1,
+    (3, 6, 21, 273): 60,
+    (3, 7, 15, 231): 1,
+    (3, 7, 16, 240): 1,
+    (3, 7, 17, 261): 1,
+    (3, 7, 28, 420): 420,
+    (3, 8, 16, 285): 1,
+    (3, 8, 17, 296): 1,
+    (3, 8, 21, 356): 4,
+    (3, 8, 22, 374): 4,
+    (3, 8, 23, 390): 2,
+    (3, 8, 27, 462): 4,
+    (3, 9, 20, 396): 1,
+    (3, 9, 21, 415): 1,
+    (3, 9, 22, 434): 1,
+    (3, 9, 25, 495): 6,
+    (3, 9, 26, 514): 6,
+    (3, 9, 27, 535): 4,
+    (3, 10, 22, 480): 1,
+    (3, 10, 23, 492): 1,
+    (3, 10, 24, 522): 1,
+    (3, 11, 23, 539): 1,
+    (3, 11, 24, 552): 1,
+    (3, 13, 28, 780): 1,
+    (3, 13, 29, 807): 1,
+    (3, 13, 30, 834): 1,
+    (3, 13, 31, 869): 4,
+    (3, 13, 32, 896): 4,
+    (3, 14, 30, 896): 1,
+    (3, 14, 31, 912): 1,
+    (3, 14, 32, 954): 1,
+    (3, 15, 16, 525): 1,
+    (3, 15, 30, 956): 1,
+    (3, 15, 31, 975): 1,
+    (3, 15, 32, 992): 1,
+    (3, 17, 21, 771): 4,
+    (3, 17, 22, 808): 4,
+    (3, 17, 23, 842): 60,
+    (3, 18, 22, 854): 4,
+    (3, 18, 31, 1184): 4,
+    (3, 19, 23, 929): 2,
+    (3, 22, 23, 1078): 1,
+    (3, 23, 27, 1319): 2,
+    (3, 23, 31, 1508): 4,
+    (3, 29, 31, 1887): 1,
+    (3, 30, 31, 1950): 1,
+    (4, 4, 6, 72): 2,
+    (4, 4, 16, 182): 24,
+    (4, 5, 25, 350): 240,
+    (4, 6, 36, 592): 480,
+    (4, 7, 17, 344): 1,
+    (4, 7, 18, 360): 1,
+    (4, 7, 21, 423): 2,
+    (4, 7, 25, 504): 1,
+    (4, 7, 26, 521): 1,
+    (4, 7, 30, 602): 1,
+    (4, 7, 40, 784): 1680,
+    (4, 7, 49, 930): 30240,
+    (4, 8, 19, 419): 1,
+    (4, 9, 19, 468): 1,
+    (4, 9, 20, 480): 1,
+    (4, 9, 21, 516): 1,
+    (4, 10, 21, 570): 1,
+    (4, 13, 29, 1004): 1,
+    (4, 14, 30, 1095): 1,
+    (5, 6, 13, 270): 1,
+    (5, 7, 14, 346): 1,
+    (5, 10, 22, 740): 1,
+    (5, 10, 23, 754): 1,
+    (5, 11, 22, 806): 1,
+    (5, 11, 23, 825): 1,
+    (5, 11, 24, 840): 1,
+    (5, 11, 25, 895): 1,
+    (5, 12, 25, 972): 1,
+    (5, 13, 26, 1114): 1,
+    (5, 21, 30, 1988): 12,
+    (6, 6, 14, 329): 1,
+    (6, 7, 15, 420): 1,
+    (6, 8, 36, 1116): 12,
+    (6, 13, 28, 1344): 1,
+    (6, 16, 34, 2000): 12,
+    (6, 16, 36, 2072): 12,
+    (6, 19, 22, 1566): 52836,
+    (6, 20, 34, 2469): 12,
+    (6, 20, 35, 2512): 12,
+    (6, 21, 31, 2290): 2,
+    (6, 22, 23, 1852): 52836,
+    (6, 24, 31, 2619): 2,
+    (6, 25, 27, 2437): 2,
+    (6, 25, 30, 2660): 4,
+    (6, 26, 27, 2545): 20,
+    (7, 7, 15, 483): 1,
+    (7, 7, 16, 496): 1,
+    (7, 7, 17, 545): 1,
+    (7, 8, 12, 450): 2,
+    (7, 8, 17, 616): 1,
+    (7, 8, 31, 1131): 24,
+    (7, 14, 31, 1868): 1,
+    (7, 15, 31, 1995): 1,
+    (7, 15, 32, 2016): 1,
+    (7, 29, 32, 3916): 1,
+    (7, 30, 31, 3943): 60,
+    (8, 8, 17, 696): 1,
+    (8, 8, 18, 711): 1,
+    (8, 9, 27, 1185): 4,
+    (8, 9, 35, 1568): 6,
+    (8, 9, 36, 1598): 6,
+    (8, 12, 36, 2077): 12,
+    (8, 15, 35, 2515): 12,
+    (8, 19, 20, 1847): 1,
+    (8, 21, 21, 2130): 4,
+    (8, 22, 22, 2345): 1,
+    (8, 24, 25, 2832): 2,
+    (9, 9, 19, 963): 1,
+    (9, 9, 20, 980): 1,
+    (9, 10, 21, 1170): 1,
+    (9, 10, 27, 1467): 4,
+    (9, 19, 22, 2194): 8,
+    (9, 19, 27, 2673): 26040,
+    (9, 19, 28, 2790): 8,
+    (9, 21, 29, 3093): 60,
+    (9, 22, 24, 2688): 8,
+    (9, 24, 35, 4230): 24,
+    (9, 24, 36, 4314): 6,
+    (9, 25, 27, 3398): 78120,
+    (9, 26, 29, 3898): 8,
+    (9, 27, 27, 3735): 24,
+    (9, 28, 34, 4865): 24,
+    (9, 28, 35, 4950): 12,
+    (9, 28, 36, 5034): 12,
+    (9, 32, 34, 5560): 12,
+    (9, 32, 35, 5650): 24,
+    (9, 32, 36, 5752): 12,
+    (9, 35, 35, 6228): 12,
+    (9, 35, 36, 6295): 12,
+    (9, 36, 36, 6398): 12,
+    (10, 10, 21, 1290): 1,
+    (10, 10, 22, 1309): 1,
+    (10, 11, 23, 1540): 1,
+    (10, 15, 23, 2084): 1,
+    (11, 11, 23, 1683): 1,
+    (11, 11, 24, 1704): 1,
+    (11, 16, 16, 1698): 6,
+    (11, 16, 17, 1810): 2,
+    (11, 16, 35, 3628): 360,
+    (11, 16, 36, 3687): 360,
+    (11, 32, 35, 7097): 120,
+    (11, 32, 36, 7229): 120,
+    (11, 34, 36, 7690): 720,
+    (11, 35, 35, 7744): 720,
+    (11, 35, 36, 7819): 720,
+    (11, 36, 36, 7956): 720,
+    (12, 13, 24, 2144): 8,
+    (12, 16, 17, 1941): 12,
+    (12, 16, 34, 3704): 360,
+    (12, 16, 35, 3777): 360,
+    (12, 16, 36, 3837): 360,
+    (12, 17, 35, 4133): 24,
+    (12, 19, 27, 3416): 156240,
+    (12, 32, 35, 7432): 120,
+    (12, 34, 35, 7959): 720,
+    (12, 34, 36, 8037): 720,
+    (12, 35, 35, 8091): 720,
+    (12, 35, 36, 8170): 720,
+    (12, 36, 36, 8314): 720,
+    (13, 13, 27, 2691): 1,
+    (13, 13, 28, 2716): 1,
+    (13, 14, 28, 3007): 12,
+    (13, 14, 31, 3263): 12,
+    (13, 16, 24, 2880): 4,
+    (14, 14, 30, 3345): 1,
+    (15, 16, 35, 4777): 6,
+    (16, 16, 30, 4310): 4,
+    (16, 18, 35, 5641): 12,
+    (16, 20, 24, 4306): 120,
+    (16, 26, 35, 8037): 720,
+    (16, 27, 34, 8039): 720,
+    (16, 27, 35, 8172): 720,
+    (16, 27, 36, 8316): 720,
+    (16, 29, 35, 8874): 360,
+    (16, 29, 36, 9023): 360,
+    (16, 30, 32, 8220): 36,
+    (16, 30, 34, 8882): 12,
+    (16, 30, 35, 9038): 12,
+    (16, 30, 36, 9185): 6,
+    (18, 24, 28, 6528): 8,
+    (19, 22, 29, 6644): 2004489098530010431763240047719908518477179896594096640,
+    (19, 22, 31, 7088): 23760,
+    (19, 22, 32, 7335): 792,
+    (20, 32, 32, 10860): 2,
+}
+COORDINATE_TERNARY = frozenset({
+    (3, 5, 24, 264),
+    (3, 6, 15, 200),
+    (3, 7, 15, 231),
+    (3, 7, 16, 240),
+    (3, 7, 17, 261),
+    (3, 8, 16, 285),
+    (3, 8, 17, 296),
+    (3, 9, 20, 396),
+    (3, 9, 21, 415),
+    (3, 9, 22, 434),
+    (3, 10, 22, 480),
+    (3, 10, 23, 492),
+    (3, 10, 24, 522),
+    (3, 11, 23, 539),
+    (3, 11, 24, 552),
+    (3, 13, 28, 780),
+    (3, 13, 29, 807),
+    (3, 13, 30, 834),
+    (3, 14, 30, 896),
+    (3, 14, 31, 912),
+    (3, 14, 32, 954),
+    (3, 15, 16, 525),
+    (3, 15, 30, 956),
+    (3, 15, 31, 975),
+    (3, 15, 32, 992),
+    (3, 22, 23, 1078),
+    (3, 29, 31, 1887),
+    (3, 30, 31, 1950),
+    (4, 7, 17, 344),
+    (4, 7, 18, 360),
+    (4, 7, 25, 504),
+    (4, 7, 26, 521),
+    (4, 7, 30, 602),
+    (4, 8, 19, 419),
+    (4, 9, 19, 468),
+    (4, 9, 20, 480),
+    (4, 9, 21, 516),
+    (4, 10, 21, 570),
+    (4, 13, 29, 1004),
+    (4, 14, 30, 1095),
+    (5, 6, 13, 270),
+    (5, 7, 14, 346),
+    (5, 10, 22, 740),
+    (5, 10, 23, 754),
+    (5, 11, 22, 806),
+    (5, 11, 23, 825),
+    (5, 11, 24, 840),
+    (5, 11, 25, 895),
+    (5, 12, 25, 972),
+    (5, 13, 26, 1114),
+    (6, 6, 14, 329),
+    (6, 7, 15, 420),
+    (6, 13, 28, 1344),
+    (7, 7, 15, 483),
+    (7, 7, 16, 496),
+    (7, 7, 17, 545),
+    (7, 8, 17, 616),
+    (7, 14, 31, 1868),
+    (7, 15, 31, 1995),
+    (7, 15, 32, 2016),
+    (8, 8, 17, 696),
+    (8, 8, 18, 711),
+    (9, 9, 19, 963),
+    (9, 9, 20, 980),
+    (9, 10, 21, 1170),
+    (10, 10, 21, 1290),
+    (10, 10, 22, 1309),
+    (10, 11, 23, 1540),
+    (11, 11, 23, 1683),
+    (11, 11, 24, 1704),
+    (13, 13, 27, 2691),
+    (13, 13, 28, 2716),
+    (14, 14, 30, 3345),
+})
+ALTERNATIVES = {
+    "construction/coordinates/blocks/pencils/2x3x4_m20_ZT.json.gz": ((2, 3, 4, 20), 1, "ZT"),
+    "construction/coordinates/blocks/pencils/2x4x6_m39_ZT.json.gz": ((2, 4, 6, 39), 1, "ZT"),
+    "construction/coordinates/blocks/pencils/3x3x5_m36_ZT.json.gz": ((3, 3, 5, 36), 1, "ZT"),
+    "construction/coordinates/blocks/pencils/3x4x8_m75_ZT.json.gz": ((3, 4, 8, 75), 1, "ZT"),
+    "construction/coordinates/blocks/pencils/3x5x9_m102_ZT.json.gz": ((3, 5, 9, 102), 1, "ZT"),
+    "construction/coordinates/alternatives/base/3x7x16_m240_ZT.json.gz": ((3, 7, 16, 240), 1, "ZT"),
+    "construction/coordinates/blocks/pencils/3x7x16_m240_ZT.json.gz": ((3, 7, 16, 240), 1, "ZT"),
+    "construction/coordinates/alternatives/projection/3x9x27_m535_Q.json.gz": ((3, 9, 27, 535), 8, "Q"),
+    "construction/coordinates/alternatives/tie/3x10x23_m492_ZT.json.gz": ((3, 10, 23, 492), 1, "ZT"),
+    "construction/coordinates/alternatives/projection/3x13x31_m869_Q.json.gz": ((3, 13, 31, 869), 8, "Q"),
+    "construction/coordinates/alternatives/projection/3x13x32_m896_Q.json.gz": ((3, 13, 32, 896), 8, "Q"),
+    "construction/coordinates/alternatives/base/3x14x31_m912_ZT.json.gz": ((3, 14, 31, 912), 1, "ZT"),
+    "construction/coordinates/alternatives/projection/3x18x31_m1184_Q.json.gz": ((3, 18, 31, 1184), 8, "Q"),
+    "construction/coordinates/alternatives/projection/3x23x31_m1508_Q.json.gz": ((3, 23, 31, 1508), 64, "Q"),
+    "construction/coordinates/blocks/pencils/4x4x10_m115_ZT.json.gz": ((4, 4, 10, 115), 1, "ZT"),
+    "construction/coordinates/blocks/pencils/4x5x6_m90_ZT.json.gz": ((4, 5, 6, 90), 1, "ZT"),
+    "construction/coordinates/blocks/pencils/grouped_4x5x6_m90_ZT.json.gz": ((4, 5, 6, 90), 1, "ZT"),
+    "construction/coordinates/blocks/pencils/4x6x7_m123_ZT.json.gz": ((4, 6, 7, 123), 1, "ZT"),
+    "construction/coordinates/alternatives/base/4x8x19_m419_ZT.json.gz": ((4, 8, 19, 419), 1, "ZT"),
+    "construction/coordinates/alternatives/tie/4x9x20_m480_ZT.json.gz": ((4, 9, 20, 480), 1, "ZT"),
+    "construction/coordinates/alternatives/tie/5x10x23_m754_ZT.json.gz": ((5, 10, 23, 754), 1, "ZT"),
+    "construction/coordinates/alternatives/base/5x11x24_m840_ZT.json.gz": ((5, 11, 24, 840), 1, "ZT"),
+    "construction/coordinates/alternatives/base/5x12x25_m972_ZT.json.gz": ((5, 12, 25, 972), 1, "ZT"),
+    "construction/coordinates/alternatives/tie/6x6x14_m329_ZT.json.gz": ((6, 6, 14, 329), 1, "ZT"),
+    "construction/coordinates/alternatives/base/6x7x15_m420_ZT.json.gz": ((6, 7, 15, 420), 1, "ZT"),
+    "construction/coordinates/alternatives/base/7x7x16_m496_ZT.json.gz": ((7, 7, 16, 496), 1, "ZT"),
+    "construction/coordinates/alternatives/tie/7x8x17_m616_ZT.json.gz": ((7, 8, 17, 616), 1, "ZT"),
+    "construction/coordinates/alternatives/projection/7x8x31_m1131_Q.json.gz": ((7, 8, 31, 1131), 468720, "Q"),
+    "construction/coordinates/alternatives/scaled/7x8x31_m1131_Q.json.gz": ((7, 8, 31, 1131), 78120, "Q"),
+    "construction/coordinates/alternatives/base/8x8x13_m554_Q.json.gz": ((8, 8, 13, 554), 2, "Q"),
+    "construction/coordinates/alternatives/tie/9x9x20_m980_ZT.json.gz": ((9, 9, 20, 980), 1, "ZT"),
+    "construction/coordinates/alternatives/projection/9x19x22_m2194_Q.json.gz": ((9, 19, 22, 2194), 512, "Q"),
+    "construction/coordinates/alternatives/projection/9x19x28_m2790_Q.json.gz": ((9, 19, 28, 2790), 512, "Q"),
+    "construction/coordinates/alternatives/base/9x24x26_m3140_Q.json.gz": ((9, 24, 26, 3140), 52080, "Q"),
+    "construction/coordinates/alternatives/projection/9x27x27_m3735_Q.json.gz": ((9, 27, 27, 3735), 48, "Q"),
+    "construction/coordinates/alternatives/tie/10x10x22_m1309_ZT.json.gz": ((10, 10, 22, 1309), 1, "ZT"),
+    "construction/coordinates/alternatives/projection/13x14x28_m3007_Q.json.gz": ((13, 14, 28, 3007), 72, "Q"),
+    "construction/coordinates/alternatives/projection/13x14x31_m3263_Q.json.gz": ((13, 14, 31, 3263), 72, "Q"),
+    "construction/coordinates/alternatives/projection/19x22x29_m6644_Q.json.gz": ((19, 22, 29, 6644), 2004489098530010431763240047719908518477179896594096640, "Q"),
+    "construction/coordinates/alternatives/projection/19x22x31_m7088_Q.json.gz": ((19, 22, 31, 7088), 2280960, "Q"),
+    "construction/coordinates/alternatives/projection/19x22x32_m7335_Q.json.gz": ((19, 22, 32, 7335), 50688, "Q"),
+}
+# Two full block grids remain available alongside their shorter refinements.
+FIRST_GRIDS = {(15, 16, 35, 4781): 6, (16, 30, 36, 9188): 12}
+COMPRESSED.update(FIRST_GRIDS)
+DENOMINATORS.update(FIRST_GRIDS)
+# Equal-count variants have separate paths. Older reproductions can still
+# use the same file names, compression, coefficient classes and denominators.
+PREVIOUS_DENOMINATORS = DENOMINATORS.copy()
+PREVIOUS_TERNARY = TERNARY
+REPLACED_COORDINATES = tuple(s for s in COORDINATES if s in ORIGINAL or s in COMPRESSED)
+COMPRESSED.update({s: d for s, d in COORDINATES.items() if s not in REPLACED_COORDINATES})
+DENOMINATORS.update(COORDINATES)
+TERNARY = (TERNARY - set(REPLACED_COORDINATES)) | COORDINATE_TERNARY
 # A dimension can have several predecessors. Keep the lowest count in the index.
 _ALL = tuple(ORIGINAL) + tuple(COMPRESSED)
 _CURRENT = {}
@@ -1265,10 +1594,22 @@ def parse(path, m, k, n, rank):
     if len(terms) != rank:
         raise ValueError(f"expected {rank} terms, got {len(terms)}")
     spec = (m, k, n, rank)
+    expected = DENOMINATORS.get(spec)
     ternary = spec in TERNARY or path.name == "3x4x8_75_ZT.txt"
+    if spec in REPLACED_COORDINATES and path.parent.name != "variants":
+        expected = PREVIOUS_DENOMINATORS[spec]
+        ternary = spec in PREVIOUS_TERNARY
+    if path.is_relative_to(ROOT):
+        alternative = ALTERNATIVES.get(path.relative_to(ROOT).as_posix())
+        if alternative:
+            variant_spec, expected, cls = alternative
+            if spec != variant_spec:
+                raise ValueError("unexpected alternative dimensions or product count")
+            ternary = cls == "ZT"
+    if expected is None:
+        raise ValueError("unregistered scheme")
     if ternary and any(abs(x) != 1 for term in terms for row in term for _, x in row):
         raise ValueError("coefficient outside the ternary class ZT")
-    expected = DENOMINATORS[spec]
     if spec in REPLACED_QUOTIENTS and path.resolve().is_relative_to(ORIGINAL_QUOTIENTS):
         expected = QUOTIENTS[spec]
     if path.name in SEED_VARIANTS:
@@ -1425,12 +1766,27 @@ def filename(m, k, n, r):
 
 def mmc_filename(m, k, n, r):
     spec = m, k, n, r
-    cls = "ZT" if spec in TERNARY else "Z" if DENOMINATORS[spec] == 1 else "Q"
+    if spec in REPLACED_COORDINATES:
+        cls = "ZT" if spec in PREVIOUS_TERNARY else "Z" if PREVIOUS_DENOMINATORS[spec] == 1 else "Q"
+    else:
+        cls = "ZT" if spec in TERNARY else "Z" if DENOMINATORS[spec] == 1 else "Q"
     return f"{m}x{k}x{n}_m{r}_{cls}.json" + (".gz" if spec in COMPRESSED else "")
 
 
 def maple_filename(m, k, n, r):
     return f"{m}x{k}x{n}_rank{r}_tensor.mpl" + (".gz" if (m,k,n,r) in COMPRESSED else "")
+
+
+def selected_name(spec, formatter):
+    """Path within schemes/ or catalogue/maple/ for the selected coefficients."""
+    name = formatter(*spec)
+    if spec not in REPLACED_COORDINATES:
+        return name
+    m, k, n, r = spec
+    if formatter is mmc_filename:
+        cls = "ZT" if spec in TERNARY else "Z" if DENOMINATORS[spec] == 1 else "Q"
+        name = f"{m}x{k}x{n}_m{r}_{cls}.json"
+    return "variants/" + name.removesuffix(".gz") + ".gz"
 
 
 def check_file(task):
@@ -1451,6 +1807,12 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--blocks", dest="group", action="store_const", const=BLOCKS,
                        help="all new and revised block schemes")
+    group.add_argument("--coordinates", dest="group", action="store_const", const=COORDINATES,
+                       help="check the 193 selected schemes from coordinate changes and block constructions")
+    group.add_argument("--coordinates-mmc", action="store_true",
+                       help="verify the 193 JSON files from this release")
+    group.add_argument("--alternatives", dest="group", action="store_const", const=ALTERNATIVES,
+                       help="check 41 separate coefficient sets and auxiliary small grids")
     group.add_argument("--grid-variants", dest="group", action="store_const", const=GRID_VARIANTS,
                        help="check the 38 selected grid variants in TXT, MMC JSON and Maple")
     group.add_argument("--edge-groups", dest="group", action="store_const", const=EDGE_GROUPS,
@@ -1484,23 +1846,38 @@ def main():
     group.add_argument("--large", dest="group", action="store_const", const=LARGE,
                        help="check the seven cyclic schemes with final dimension above 32")
     args = parser.parse_args()
+    if args.coordinates_mmc:
+        args.group, args.mmc = COORDINATES, True
     if (args.group or args.mmc) and (args.files or args.seeds):
         parser.error("group options select their own files")
     specs = args.group or BOUNDS
     known = {}
     files = []
+    variants = args.group is None or args.group is COORDINATES
     if args.group is HISTORY:
-        specs = HISTORY + REPLACED_QUOTIENTS
+        specs = HISTORY + REPLACED_COORDINATES
+        for spec in REPLACED_QUOTIENTS:
+            for folder, formatter in (("schemes", filename), ("schemes", mmc_filename),
+                                      ("catalogue/maple", maple_filename)):
+                name = formatter(*spec)
+                known[name] = spec
+                files.append(ORIGINAL_QUOTIENTS / folder / name)
+    if args.group is ALTERNATIVES:
+        specs = ()
+        files = [ROOT / key for key in ALTERNATIVES]
     for spec in (specs + HISTORY if args.files else specs):
         root = ROOT
-        if (args.group is QUOTIENTS or args.group is HISTORY) and spec in REPLACED_QUOTIENTS:
+        if args.group is QUOTIENTS and spec in REPLACED_QUOTIENTS:
             root = ORIGINAL_QUOTIENTS
         for folder, formatter in (("schemes", filename), ("schemes", mmc_filename),
                                   ("catalogue/maple", maple_filename)):
             if args.mmc and formatter is not mmc_filename:
                 continue
-            name = formatter(*spec)
-            known[name] = spec
+            name = selected_name(spec, formatter) if variants else formatter(*spec)
+            known[Path(name).name] = spec
+            if spec in REPLACED_COORDINATES:
+                known[Path(name).name.removesuffix(".gz")] = spec
+            known[formatter(*spec)] = spec
             files.append(root / folder / name)
     files = args.files or files
     for spec in COMPRESSED:
@@ -1522,6 +1899,12 @@ def main():
     kernel = args.kernel.resolve() if args.kernel else None
     tasks = []
     for path in files:
+        resolved = path.resolve()
+        if resolved.is_relative_to(ROOT):
+            label = resolved.relative_to(ROOT).as_posix()
+            if label in ALTERNATIVES:
+                tasks.append((resolved, ALTERNATIVES[label][0], kernel))
+                continue
         if path.name not in known:
             parser.error(f"unexpected file name: {path.name}")
         tasks.append((path, known[path.name], kernel))
