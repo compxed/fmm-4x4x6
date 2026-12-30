@@ -4,7 +4,7 @@
   "authors": [
     "Bartosz Paprzycki"
   ],
-  "licence": "none",
+  "licence": "CC-BY-4.0",
   "citation": "Bartosz Paprzycki, Eleven exact matrix multiplication schemes using grouped 2x3x4 products, 2026.",
   "layout": "dense-rows",
   "c_order": "column-major",

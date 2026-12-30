@@ -1,0 +1,1722 @@
+{
+  "spec": "matmulcatalog-index/1",
+  "name": "74 exact matrix multiplication schemes from grid variants, sums and pair elimination",
+  "authors": [
+    "Bartosz Paprzycki"
+  ],
+  "licence": "CC-BY-4.0",
+  "citation": "Bartosz Paprzycki, 74 exact matrix multiplication schemes from grid variants, sums and pair elimination, 2026, https://github.com/compxed/fmm-4x4x6",
+  "layout": "dense-rows",
+  "c_order": "column-major",
+  "schemes": [
+    {
+      "path": "schemes/variants/3x4x9_m80_Q.json.gz",
+      "format": [
+        3,
+        4,
+        9
+      ],
+      "rank": 80,
+      "class": "Q",
+      "sha256": "7173b98b7475c6e1ec9aee92a3099621b0e07d8b8649c1971b4f8205c7f9e2be",
+      "json_sha256": "41d851216dcfbe6c6b2da1bbd8e93a8b04c41a86d647783244e938f3a1b486f4",
+      "construction": "Sparse 80-product grid with 1226 nonzero coefficients.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/edge_groups/inputs/3x4x9_80_sparse.txt"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x4x9_m80_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x4x11_m100_Q.json.gz",
+      "format": [
+        3,
+        4,
+        11
+      ],
+      "rank": 100,
+      "class": "Q",
+      "sha256": "17c0ad2ab74eacf13da5597a8b23a1111153c63c1d78538d17b5c43b7d3d2f2f",
+      "json_sha256": "1227c003aed8911ac289346477c5fe7a5fb1b0fbfe7915d907221bf536e16de9",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x4x11_m100_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x4x15_m134_Q.json.gz",
+      "format": [
+        3,
+        4,
+        15
+      ],
+      "rank": 134,
+      "class": "Q",
+      "sha256": "cb72f42443236ce4e9c4b8e5591bd6402ff851d0e6e27568c026da8253f0ca00",
+      "json_sha256": "226c78cdb805bf4ac7770534f5538c2cc0559cfdd629d4667e1de81933822e71",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x4x15_m134_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x4x16_m143_Q.json.gz",
+      "format": [
+        3,
+        4,
+        16
+      ],
+      "rank": 143,
+      "class": "Q",
+      "sha256": "feb634b6e2ac1b74d70d8141bf5ea5b01f3e9312f1a2096d1154086f9721176c",
+      "json_sha256": "58d964b3fc77cc335ad0bba03f4aabdcf93a8902cf2266d9670578da4e65f5f3",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x4x16_m143_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x4x19_m170_Q.json.gz",
+      "format": [
+        3,
+        4,
+        19
+      ],
+      "rank": 170,
+      "class": "Q",
+      "sha256": "ff0e4a0568f34cec177495c2426fc426e8ecad75ee98aadf349ddfbf5798379f",
+      "json_sha256": "014a02253e5c8ef6fafb62c2b9a93732cbccf6770790b8b61b690e3f4b5198a7",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x4x19_m170_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x4x21_m188_Q.json.gz",
+      "format": [
+        3,
+        4,
+        21
+      ],
+      "rank": 188,
+      "class": "Q",
+      "sha256": "994152a63b8fba78b288bee1767f86325b86054d5fd53485df25b6e1f3d010a1",
+      "json_sha256": "8a1b4909e1e99088c9244e46e98ca66099476e1675c2a749f5db6bcee1eed433",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x4x21_m188_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x4x22_m197_Q.json.gz",
+      "format": [
+        3,
+        4,
+        22
+      ],
+      "rank": 197,
+      "class": "Q",
+      "sha256": "b03da3fb1872f5c52ab06a78c82f03e19fea92da7963d01b24b163e9fd69adb2",
+      "json_sha256": "3db584c332a7b3f1d02344c0ff7707aaa7a4fe32f83156cb523a52782ae1bf21",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x4x22_m197_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x4x23_m206_Q.json.gz",
+      "format": [
+        3,
+        4,
+        23
+      ],
+      "rank": 206,
+      "class": "Q",
+      "sha256": "93d3fdad715deb1d39f7cf55414b2f5ed3882a992afbd5cc1397bd8fead083ca",
+      "json_sha256": "9cde39dee1ce51487b1b2002a163b0a727441baedcddbe6e9b133c5cdd874a1b",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x4x23_m206_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x8x9_m160_Q.json.gz",
+      "format": [
+        3,
+        8,
+        9
+      ],
+      "rank": 160,
+      "class": "Q",
+      "sha256": "1f5dd5f33b320c807d1563ef57d4a8166135bbb243770eb34e232d396b4fc4b0",
+      "json_sha256": "322db2cb3134a28e3205430e8c5d3fa7c7fd57d94a2b84e36452d97b9f4128f8",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x8x9_m160_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x9x9_m182_Q.json.gz",
+      "format": [
+        3,
+        9,
+        9
+      ],
+      "rank": 182,
+      "class": "Q",
+      "sha256": "094c11c01f3bd6feb4843d41ef73677116578afcba9d6d703863ecec45c83619",
+      "json_sha256": "40a1dc05e430d481372badae92efb6f04b0de54cc7a1b65846270cb260409186",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x9x9_m182_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x9x11_m221_Q.json.gz",
+      "format": [
+        3,
+        9,
+        11
+      ],
+      "rank": 221,
+      "class": "Q",
+      "sha256": "aca110fb9f3567f626558bc98959ae2f156a13da5c43c4e9f9551c70e53eaaf2",
+      "json_sha256": "07e2b9bc6f8fe66eadc9da545136f722f56de5d259225d4497524db7891d9929",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x9x11_m221_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x9x15_m299_Q.json.gz",
+      "format": [
+        3,
+        9,
+        15
+      ],
+      "rank": 299,
+      "class": "Q",
+      "sha256": "9fe0fe2f2202d64d56926d835518a96a4269ee4189321a08632b9ff3b8ed6ec8",
+      "json_sha256": "aa6ed5fd19e5d7bcce4c7248e682aa156dfe770018d45b4a7fc5226fa9d1d22e",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 60.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x9x15_m299_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x9x19_m379_Q.json.gz",
+      "format": [
+        3,
+        9,
+        19
+      ],
+      "rank": 379,
+      "class": "Q",
+      "sha256": "33e758e048532ed4ffe0c78899b50cd5a1029bf738e211e5e80a9e3b5f9b905d",
+      "json_sha256": "7f891639ad904d9fa71b76be3edbd8d6f5d9751fc05d3ff52c275ce3b9e528ef",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 60.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x9x19_m379_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x9x28_m553_Q.json.gz",
+      "format": [
+        3,
+        9,
+        28
+      ],
+      "rank": 553,
+      "class": "Q",
+      "sha256": "28a709d1fa9f378cd71d64ad6af0ea75244d4676fe8d2a4d2878a9a79bb7fadf",
+      "json_sha256": "725c40715111a16bee8b02832cddc093bdbabf5b7b25a312b43110b121c369de",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 60.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x9x28_m553_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x9x32_m633_Q.json.gz",
+      "format": [
+        3,
+        9,
+        32
+      ],
+      "rank": 633,
+      "class": "Q",
+      "sha256": "a19b544a84fcbce33add493581dc1a2c495771183086a467aa3e6e2ee0f93094",
+      "json_sha256": "4e0b2964cbaabce122d4a2f0676238b8ea1488eefffe88654508b8e27b649b00",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 60.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x9x32_m633_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x10x21_m461_Q.json.gz",
+      "format": [
+        3,
+        10,
+        21
+      ],
+      "rank": 461,
+      "class": "Q",
+      "sha256": "192a6ea109373f8fbcd3f76ce84a9be8aaddbd587ca151bbc99b5cd9b8b540d8",
+      "json_sha256": "6209546181f1260017e852c040c3a1cf269132e4edd6cf0d4600db21bad7a1ff",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 60.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x10x21_m461_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x11x16_m383_Q.json.gz",
+      "format": [
+        3,
+        11,
+        16
+      ],
+      "rank": 383,
+      "class": "Q",
+      "sha256": "e7a34b690bb55f28b14af5c98a5b995bb7f7305412b4d591d5de7293c2bde9cb",
+      "json_sha256": "baeaa73dc832f117318bc5252e14d1c17bb0d86266b7c4244404958964a91e4c",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x11x16_m383_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x11x28_m652_Q.json.gz",
+      "format": [
+        3,
+        11,
+        28
+      ],
+      "rank": 652,
+      "class": "Q",
+      "sha256": "413146eb5a9930f44e997faac27692c057f7f783f26dc6696bf7a160f1708397",
+      "json_sha256": "0dd071ace9c54559c13f4d214ca069075a04eb7d0cb241c4201bafa6a472899f",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x11x28_m652_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x14x15_m462_ZT.json.gz",
+      "format": [
+        3,
+        14,
+        15
+      ],
+      "rank": 462,
+      "class": "ZT",
+      "sha256": "8be352c32cf1c3e308eb27ef0047236557e5b2a0423bb4b70951c2db7b348e76",
+      "json_sha256": "296f084aec310bea1838e83553960272c953bc628fe7eb8ed4cc0e5d58c7c7f3",
+      "construction": "Join two 3x7x15 schemes along the middle axis, 231 + 231.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Ternary coefficients. Input order preserved.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/3x14x15_m462_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x15x28_m900_Q.json.gz",
+      "format": [
+        3,
+        15,
+        28
+      ],
+      "rank": 900,
+      "class": "Q",
+      "sha256": "dc8d100d92b4cd36eb0bdf06fc63407d9d88764093e14ab828aacda62db62b9c",
+      "json_sha256": "c7c1611ab4ce6359c49e233f5a8beb1c710a553719d234c0072beb9a0441e86c",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x15x28_m900_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x16x18_m623_Q.json.gz",
+      "format": [
+        3,
+        16,
+        18
+      ],
+      "rank": 623,
+      "class": "Q",
+      "sha256": "328c1dd7dc41c4e4c6f6e377c6089b1aa15e89f188619bc5e540b876f4ccd3a5",
+      "json_sha256": "fbaf70dae01a4cadb77dc2ce6d728d890c44a81309dc5896b6b1c348be977ee9",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x16x18_m623_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x18x28_m1072_Q.json.gz",
+      "format": [
+        3,
+        18,
+        28
+      ],
+      "rank": 1072,
+      "class": "Q",
+      "sha256": "3d6d85878e1f0a5eb424292e7fcd33e9c8a86788fa56fb0d396993109afade14",
+      "json_sha256": "5313e0b3d8fbdc617dc9558b1b429a5215695c8bb002020d4d302fc8642fcd66",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 420.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x18x28_m1072_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x19x28_m1130_Q.json.gz",
+      "format": [
+        3,
+        19,
+        28
+      ],
+      "rank": 1130,
+      "class": "Q",
+      "sha256": "c87e8bd20d43d2d81aab7a936761c8dfa195b7ed32075d4d24aac9eb80164f48",
+      "json_sha256": "1d6794bd1d4bf480191d48903c1cb768efc9db7a0e59b644bc39e9f639061984",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x19x28_m1130_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/3x22x28_m1301_Q.json.gz",
+      "format": [
+        3,
+        22,
+        28
+      ],
+      "rank": 1301,
+      "class": "Q",
+      "sha256": "eeb7ec082791e3d914cc6dde34e401e2dec12af207154a02c8c0c8f8f4e6e9aa",
+      "json_sha256": "70d6173f923f9ef8dd6208edd0afb65f638fac33dbfd23e3d244d40435b5e159",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/3x22x28_m1301_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/4x7x9_m184_Q.json.gz",
+      "format": [
+        4,
+        7,
+        9
+      ],
+      "rank": 184,
+      "class": "Q",
+      "sha256": "489dc028e4fcd95c05536672e0756b0de1495ad2f5abc81b92950bfceec75826",
+      "json_sha256": "55e9d1b14a49f57b0789629cc39d408286581cc0939bec2e8732988cfcdba47f",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 120.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/4x7x9_m184_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/4x9x23_m560_Q.json.gz",
+      "format": [
+        4,
+        9,
+        23
+      ],
+      "rank": 560,
+      "class": "Q",
+      "sha256": "52f27ad718653f19f9144f0358fdebd1a120748fc5cb26de2c557a5073eca0a7",
+      "json_sha256": "bf17ae6c360eef10192ce62f6faafb162fcc8e23d1ece6fc47980cc434956f32",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/4x9x23_m560_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/4x9x27_m664_Q.json.gz",
+      "format": [
+        4,
+        9,
+        27
+      ],
+      "rank": 664,
+      "class": "Q",
+      "sha256": "5759fbedd46afa9c94ff7488b10a74c9d06851c0eb1b1b6feacb6801d1008c75",
+      "json_sha256": "c7085d79cda30b8713f7e2b427073cc1c1cbddb16b96bbdaf0b5e735b3eaf2f7",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 120.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/4x9x27_m664_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/4x15x23_m902_Q.json.gz",
+      "format": [
+        4,
+        15,
+        23
+      ],
+      "rank": 902,
+      "class": "Q",
+      "sha256": "51ee3bd31348a5122ba3e887ff155a77ff8c5921f4a9ea33f7ca8ddb5c11c6b2",
+      "json_sha256": "7c11874f743dfb63571f36a7105a7217a698349f1664166592f7ea73663bfd75",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/4x15x23_m902_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/4x19x27_m1318_Q.json.gz",
+      "format": [
+        4,
+        19,
+        27
+      ],
+      "rank": 1318,
+      "class": "Q",
+      "sha256": "07b25214c886c973fe4b78f33bb2daa0d0cc0ac600b0b8aefaee90c31876f1a3",
+      "json_sha256": "8a44b1db9d4b3cf00b587ccad9e1698238ba3206eee5f3add29e0749d547c1d7",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/4x19x27_m1318_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/4x21x27_m1437_Q.json.gz",
+      "format": [
+        4,
+        21,
+        27
+      ],
+      "rank": 1437,
+      "class": "Q",
+      "sha256": "2452505c82677c0b5bf2bad6f17614d3a0d539223cdf05b6e8edb2d7dbfa1399",
+      "json_sha256": "f95cdaab38cfe0c602423d1f8f3ecd4b6476ed2b64848e970c432e072431fd1e",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 8562.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/4x21x27_m1437_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/6x8x36_m1116_Q.json.gz",
+      "format": [
+        6,
+        8,
+        36
+      ],
+      "rank": 1116,
+      "class": "Q",
+      "sha256": "5c3c97acfc273af28db1cb9c00bfa3c3b4d12ffe9ceb5b33105a1d91b06f0a02",
+      "json_sha256": "b143791ce144862a970508c9527d3361cfe08d050722fc6c0b3909c5b1a4f9f8",
+      "construction": "Combine blocks using the sparse 3x4x9 grid and rebalance the factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/6x8x36_m1116_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/6x16x34_m2000_Q.json.gz",
+      "format": [
+        6,
+        16,
+        34
+      ],
+      "rank": 2000,
+      "class": "Q",
+      "sha256": "0953f9c0fc92a8703bbe3fca93465800c77512671dedbcbb7d69abf65a65410d",
+      "json_sha256": "db1595916ea8a59c417445d1534218b7586191d76ca2efc7b7002c5f6a00aee8",
+      "construction": "Combine blocks using the sparse 3x4x9 grid and rebalance the factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/6x16x34_m2000_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/6x16x36_m2072_Q.json.gz",
+      "format": [
+        6,
+        16,
+        36
+      ],
+      "rank": 2072,
+      "class": "Q",
+      "sha256": "1c7aa3f57e5994a41ba59f85e95d7b36aae3f961583096fdb90412ecb51f3fbd",
+      "json_sha256": "7e65aa50e89d3f9af4920897e46cdf5fa1b46be87c297e97a2b823401266bf2a",
+      "construction": "Combine blocks using the sparse 3x4x9 grid and rebalance the factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/6x16x36_m2072_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/6x20x35_m2512_Q.json.gz",
+      "format": [
+        6,
+        20,
+        35
+      ],
+      "rank": 2512,
+      "class": "Q",
+      "sha256": "423b7fe477de8efa604d285f87d8cb65ec318dc11dcf84929a5933e3fe02efe3",
+      "json_sha256": "7520c2d3f9a8419c4dcdb048e3b7ea5a848996cf7a4e19578c7f35212e49710b",
+      "construction": "Combine blocks using the sparse 3x4x9 grid and rebalance the factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/6x20x35_m2512_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/8x9x35_m1568_Q.json.gz",
+      "format": [
+        8,
+        9,
+        35
+      ],
+      "rank": 1568,
+      "class": "Q",
+      "sha256": "4544726c894288dee0411459926c0a7dcc401bc789c996eeddc4fae93c7caed8",
+      "json_sha256": "3293d1bb2094eea758e558dcc865c9899e3b7d7d838975a66652f810e13f82d8",
+      "construction": "Combine blocks using the sparse 3x4x9 grid and rebalance the factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/8x9x35_m1568_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/8x9x36_m1598_Q.json.gz",
+      "format": [
+        8,
+        9,
+        36
+      ],
+      "rank": 1598,
+      "class": "Q",
+      "sha256": "945eecc38db4579e6d3c61f593604c1cf373ff8fe1a2bd351eba475faf0bf1fe",
+      "json_sha256": "db9dc20e95aba7af6535f98beefdc389b6cb0fa9e9842e7afeeb1506674daf0f",
+      "construction": "Combine blocks using the sparse 3x4x9 grid and rebalance the factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/8x9x36_m1598_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/9x23x26_m3086_Q.json.gz",
+      "format": [
+        9,
+        23,
+        26
+      ],
+      "rank": 3086,
+      "class": "Q",
+      "sha256": "b2a568223b07c7ef8c281fd64c20462cd800ae8a1365b00c82c696ff9623cf65",
+      "json_sha256": "7ad77ef88023b5b403d12f69720166c0a0b4cf88c60de50812442d870f391234",
+      "construction": "Expand a block scheme. Eliminate terms using 15 WU relations and combine proportional factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/9x23x26_m3086_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/9x23x27_m3147_Q.json.gz",
+      "format": [
+        9,
+        23,
+        27
+      ],
+      "rank": 3147,
+      "class": "Q",
+      "sha256": "152890f0aea1d5c5465889f195b500cfabc0fbd4f28cc50bab1a0255c484804e",
+      "json_sha256": "640de73918a31163932d8f88da9925809ab3dc9bc173ca5d01c337917941305d",
+      "construction": "Expand a block scheme. Eliminate terms using 18 WU relations and combine proportional factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/9x23x27_m3147_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/9x23x35_m4167_Q.json.gz",
+      "format": [
+        9,
+        23,
+        35
+      ],
+      "rank": 4167,
+      "class": "Q",
+      "sha256": "a136c63a25576bd6bd7da222b5374fe896dd002f5ff267188dc0f7b0c66cef06",
+      "json_sha256": "cd9b7adb594681f8dc39ff6e509535a9df43fd4b5572b732de8492f09b1bcb80",
+      "construction": "Join 9x23x27 and a permutation of 8x9x23, 3147 + 1020.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/9x23x27_m3147_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/8x9x23_m1020_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/9x23x35_m4167_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/9x24x25_m3064_Q.json.gz",
+      "format": [
+        9,
+        24,
+        25
+      ],
+      "rank": 3064,
+      "class": "Q",
+      "sha256": "bba3def3044396f8fd6f9ec08bf8c9d9affa34a27262361aef9562fc7262e73b",
+      "json_sha256": "007e96e6300291735ba409e72f2cd0e960160bd02103c85dbf39c8dbeda51221",
+      "construction": "Combine blocks using the sparse 3x4x9 grid and rebalance the factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/9x24x25_m3064_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/9x24x26_m3138_Q.json.gz",
+      "format": [
+        9,
+        24,
+        26
+      ],
+      "rank": 3138,
+      "class": "Q",
+      "sha256": "b3ec5c5093993a319d3c89ec151c46df47152f1e54003b8423a9dd8ef035029f",
+      "json_sha256": "a546c058ec2a51b9dbb0ac583e1c39021021be2d8cc3aad35255027cbae61cdc",
+      "construction": "Combine blocks using the sparse 3x4x9 grid and rebalance the factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/9x24x26_m3138_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/9x24x27_m3200_Q.json.gz",
+      "format": [
+        9,
+        24,
+        27
+      ],
+      "rank": 3200,
+      "class": "Q",
+      "sha256": "d00830d5bfccc368670f5af7279cff15e1dbe3afcab2b3e6f51330ffcb90ca7c",
+      "json_sha256": "9bb61f2da71d059470c87c24d5e3889416e7d5ca76d7672d49bfe630810f6c89",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/9x24x27_m3200_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/9x24x29_m3520_Q.json.gz",
+      "format": [
+        9,
+        24,
+        29
+      ],
+      "rank": 3520,
+      "class": "Q",
+      "sha256": "2bd51033ac73739d9d218419d39120edc8086acf62f3f8226c5c856acfd69d41",
+      "json_sha256": "c2f367478e6ab59410f748f094fe2680d8a34213e7c08a937b363ea715a49fcc",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 2543640.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/9x24x29_m3520_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/9x24x35_m4230_Q.json.gz",
+      "format": [
+        9,
+        24,
+        35
+      ],
+      "rank": 4230,
+      "class": "Q",
+      "sha256": "dac6cfc761eef6ab62f6d601f58747bd96f9870eef04a5a5a77238278fb2c3ed",
+      "json_sha256": "f378a3ef9a8f79c9d9fdb6f63a0e0605b40a2a999d1791d335496a3ec1253cd6",
+      "construction": "Combine blocks using the sparse 3x4x9 grid and rebalance the factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/9x24x35_m4230_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/9x24x36_m4314_Q.json.gz",
+      "format": [
+        9,
+        24,
+        36
+      ],
+      "rank": 4314,
+      "class": "Q",
+      "sha256": "2b8018953da463e9a12e344109e0013e58825e0f830c86329dae80623e392226",
+      "json_sha256": "173f931560f019eed96ef587144eb980b803114050d733c99e7727558d95aefa",
+      "construction": "Combine blocks using the sparse 3x4x9 grid and rebalance the factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/9x24x36_m4314_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/9x26x26_m3485_Q.json.gz",
+      "format": [
+        9,
+        26,
+        26
+      ],
+      "rank": 3485,
+      "class": "Q",
+      "sha256": "d8ffd2e0b2e1387fd92d829a4fe5cbe6ac51b630ba9e855b498da1dafe3fdbfa",
+      "json_sha256": "84b3ed4ac118d09fd2c5b4b4f9db1dc777e5f2a0a648b074ebece717ccb31e7c",
+      "construction": "Extend a grouped sparse grid along one dimension.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/9x26x26_m3485_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/9x26x27_m3560_Q.json.gz",
+      "format": [
+        9,
+        26,
+        27
+      ],
+      "rank": 3560,
+      "class": "Q",
+      "sha256": "7256b35113706b87eb0504975573c24f69419684d10aa542c27ae569bcca595e",
+      "json_sha256": "08e7b0c0b3f0d3eaf7b07861d819fc13a722eddddbc305fa7abc9cece90cbeba",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/9x26x27_m3560_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/9x26x32_m4296_Q.json.gz",
+      "format": [
+        9,
+        26,
+        32
+      ],
+      "rank": 4296,
+      "class": "Q",
+      "sha256": "74a93911eb22cec8b36baeeed45806bf0596c2e6f82d213bb4decfd64aa3fa6c",
+      "json_sha256": "a2661fb2652fea801282b96bd55bb2db7ca63c9d28597538b9246df475e0b70c",
+      "construction": "Extend a grouped sparse grid along one dimension.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/9x26x32_m4296_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/9x27x27_m3735_Q.json.gz",
+      "format": [
+        9,
+        27,
+        27
+      ],
+      "rank": 3735,
+      "class": "Q",
+      "sha256": "cd985003e13a509a9dbf2bf604f9f39fa6f2b2dde8c32347a5808b17d981d995",
+      "json_sha256": "fe05629c1aeb8a0bf3e25626a6f4e21fa062ddbafa1118b86f46dbd1d408a1e2",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/9x27x27_m3735_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/9x27x32_m4385_Q.json.gz",
+      "format": [
+        9,
+        27,
+        32
+      ],
+      "rank": 4385,
+      "class": "Q",
+      "sha256": "7f604b8d2c16f5216dd8fee86771ad27b089579608dfeccae9c23879f7a0a912",
+      "json_sha256": "796d84bcedde5541389eee3bcc2eb4aa059f9318d35efd4302c1a78bcaf6d411",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/9x27x32_m4385_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/9x28x34_m4865_Q.json.gz",
+      "format": [
+        9,
+        28,
+        34
+      ],
+      "rank": 4865,
+      "class": "Q",
+      "sha256": "4ca9a8163572e89d1fd4d5ff1678e71d7e71521b1e325cd938e0f6bdfcbd7964",
+      "json_sha256": "0983b968c407ef319c889faf5ce30f45962f156c3a695d0c5d7bf85a5b21b6b4",
+      "construction": "Combine blocks using the sparse 3x4x9 grid and rebalance the factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/9x28x34_m4865_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/9x28x35_m4950_Q.json.gz",
+      "format": [
+        9,
+        28,
+        35
+      ],
+      "rank": 4950,
+      "class": "Q",
+      "sha256": "2b9c3303e5b26387878a4b0db7873f191c53621a0dc8c8c20cf31fbd28c1af2e",
+      "json_sha256": "a5a7467aa20d3216bba54ea4b88f0f9ac4b41888cdec33807f31b793d7ac75cd",
+      "construction": "Combine blocks using the sparse 3x4x9 grid and rebalance the factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/9x28x35_m4950_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/9x28x36_m5034_Q.json.gz",
+      "format": [
+        9,
+        28,
+        36
+      ],
+      "rank": 5034,
+      "class": "Q",
+      "sha256": "caf76591aff99206164293cee0cdab5db833dee03f46d72020325ff6eff189d2",
+      "json_sha256": "7b50f13544dfc62544be2afed1f430b52bea23e4ab2e72ea1d8917280075997b",
+      "construction": "Combine blocks using the sparse 3x4x9 grid and rebalance the factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/9x28x36_m5034_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/9x35x35_m6193_Q.json.gz",
+      "format": [
+        9,
+        35,
+        35
+      ],
+      "rank": 6193,
+      "class": "Q",
+      "sha256": "4c4cc15f09d5985dfd0a99bcd8e3415595d978ae7dcdb9d352ab150bde7caadc",
+      "json_sha256": "6ca28e5fc0dfb470c6ecdd33f456cb8913f0bd1835cbc21da0d6964ab7ebcc62",
+      "construction": "Align inner coordinates in a grouped grid. Eliminate terms using 28 WU relations and combine proportional factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 36.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/9x35x35_m6193_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/9x35x36_m6295_Q.json.gz",
+      "format": [
+        9,
+        35,
+        36
+      ],
+      "rank": 6295,
+      "class": "Q",
+      "sha256": "689109f42594f9fb6fb167afc0594c415133b1f565f0fca45c22e638c38bd138",
+      "json_sha256": "fcea5e5940e2763ac1d83d813ec0ac18c2b975b478c255451ec2d11193b1b21e",
+      "construction": "Combine blocks using the sparse 3x4x9 grid and rebalance the factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/9x35x36_m6295_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/11x16x35_m3619_Q.json.gz",
+      "format": [
+        11,
+        16,
+        35
+      ],
+      "rank": 3619,
+      "class": "Q",
+      "sha256": "be7f9f6a5d236922ea29a2a98acaaf6927497e4158c2941048723796782258f0",
+      "json_sha256": "e0a34804f3130013012dd7b8fcb10285b07c9bdb48e3408b4559326ae67a1ab5",
+      "construction": "Align inner coordinates in a grouped grid. Eliminate terms using 4 UV relations and combine proportional factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 360.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/11x16x35_m3619_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/11x16x36_m3680_Q.json.gz",
+      "format": [
+        11,
+        16,
+        36
+      ],
+      "rank": 3680,
+      "class": "Q",
+      "sha256": "466c2f95391b9af2fd662d9b3b6a6043d904212b964882284ea63cdd1ffcc0af",
+      "json_sha256": "ec81f7f5a7e891ea8af12424caa3325daab5a2a8f095e774034fdf98a5f0abba",
+      "construction": "Align inner coordinates in a grouped grid. Eliminate terms using 7 UV relations and combine proportional factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 360.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/11x16x36_m3680_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/11x35x35_m7655_Q.json.gz",
+      "format": [
+        11,
+        35,
+        35
+      ],
+      "rank": 7655,
+      "class": "Q",
+      "sha256": "571442e8716f1a65854034b308563ab76dc6b60ada0bf435306295f9b67914f4",
+      "json_sha256": "6497edacff96c31514d7c43ff6d910db94fb670a7ae557f010de67e90b644f28",
+      "construction": "Use the existing grouped 2x3x4 scheme. Eliminate terms using 26 WU relations and combine proportional factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/11x35x35_m7684_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 8.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/11x35x35_m7655_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/11x36x36_m7943_Q.json.gz",
+      "format": [
+        11,
+        36,
+        36
+      ],
+      "rank": 7943,
+      "class": "Q",
+      "sha256": "9f0dfd21ca2d51049c6f6a11641a256f0a8ad645235c810207781937195a5f5b",
+      "json_sha256": "1a804a491aa6d9f3bf0a71f85b2d080477589e6b96a6aad389b00e0661c6a367",
+      "construction": "Expand a block scheme. Eliminate terms using 13 UV relations and combine proportional factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 720.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/11x36x36_m7943_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/12x17x26_m3074_Q.json.gz",
+      "format": [
+        12,
+        17,
+        26
+      ],
+      "rank": 3074,
+      "class": "Q",
+      "sha256": "cf9e2360ff522f00708ac2e5cb707b4bae1edaae72012eb8af6775ab80f1cb3c",
+      "json_sha256": "d52147ee8d09a0cf8e05d706beac7651e21be8ed480cc40ba8ed4bb4061bc330",
+      "construction": "Expand a block scheme. Eliminate terms using 3 WU relations and combine proportional factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 48.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/12x17x26_m3074_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/12x17x27_m3137_Q.json.gz",
+      "format": [
+        12,
+        17,
+        27
+      ],
+      "rank": 3137,
+      "class": "Q",
+      "sha256": "f10673e9d1bf77d60ca8c2907740f282934645e57fdcf1234cc38fb2f33d3134",
+      "json_sha256": "58b7ddf249c6f28415df996d96ec2c55daca2144a3e54a50f04e864cb25429ee",
+      "construction": "Expand a block scheme. Eliminate terms using 3 WU relations and combine proportional factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 48.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/12x17x27_m3137_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/12x17x35_m4127_Q.json.gz",
+      "format": [
+        12,
+        17,
+        35
+      ],
+      "rank": 4127,
+      "class": "Q",
+      "sha256": "87f9a818d2436a40ecfe4f1a77b0a081d9266abe28228fc432a5b545c227a752",
+      "json_sha256": "f1d14c59f5f683c02b641a378a46ffa5ee39ba40d76bd5e25d50c419cdbc2c9d",
+      "construction": "Align inner coordinates in a grouped grid. Eliminate terms using 5 WU relations and combine proportional factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/12x17x35_m4127_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/12x18x26_m3138_Q.json.gz",
+      "format": [
+        12,
+        18,
+        26
+      ],
+      "rank": 3138,
+      "class": "Q",
+      "sha256": "f81667ccc9492e94727a7bd2f2fd1d14fca383b427af47f8722c47759f39c7c2",
+      "json_sha256": "3dbe5457aedbda3c0c33bd755a3624155b7bd6c3d89e6a1f978160c357b0652b",
+      "construction": "Combine blocks using the sparse 3x4x9 grid and rebalance the factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/12x18x26_m3138_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/12x18x27_m3200_Q.json.gz",
+      "format": [
+        12,
+        18,
+        27
+      ],
+      "rank": 3200,
+      "class": "Q",
+      "sha256": "6b7e41cef09c4899cc39dee634c38fe639a42cbedb751c1788ffa574c83bdd33",
+      "json_sha256": "ba8e21c9f74e70662a6c8e07d704d08188d42fc28106c3e372ae87b56fd88201",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/12x18x27_m3200_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/12x18x29_m3515_Q.json.gz",
+      "format": [
+        12,
+        18,
+        29
+      ],
+      "rank": 3515,
+      "class": "Q",
+      "sha256": "3e2df162399c035eb68835df64ca55fb0de903921ee645a572914744cb1117a0",
+      "json_sha256": "6f72eee074c638c1917fff5e0b96d1578a72d1a0b39b7ba9fac68cca5c291718",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 2545224.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/12x18x29_m3515_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/12x20x27_m3668_Q.json.gz",
+      "format": [
+        12,
+        20,
+        27
+      ],
+      "rank": 3668,
+      "class": "Q",
+      "sha256": "30d2bcc913622aa1f6a259651fc10cbf23be1b6275d9f90db6b71739088c725b",
+      "json_sha256": "7f63c23801d1c9e445320e787afc81ab70678a3802ce8e8cef0de06f4a74ef65",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/12x20x27_m3668_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/12x32x35_m7320_Q.json.gz",
+      "format": [
+        12,
+        32,
+        35
+      ],
+      "rank": 7320,
+      "class": "Q",
+      "sha256": "303fb474ca3aa0ca18424dfc2dc525a7e5899c45771b529f921427fbe549ce7c",
+      "json_sha256": "37396db6f7d239956b4cd15cdab819404eb0b9a749fd44b59e39227598522319",
+      "construction": "Use the existing grouped 2x3x4 scheme. Eliminate terms using 20 WU relations and combine proportional factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/12x32x35_m7340_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/12x32x35_m7320_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/12x35x35_m8041_Q.json.gz",
+      "format": [
+        12,
+        35,
+        35
+      ],
+      "rank": 8041,
+      "class": "Q",
+      "sha256": "28c7ef1c79a745d0da94759f43f8604051b2cad06144218ddc1ecafc04259adf",
+      "json_sha256": "0f57a3ae29a8b0b405230db2aa53fbb61e2c64821cb59ef4e31c81321a6cf49e",
+      "construction": "Use the existing grouped 2x3x4 scheme. Eliminate terms using 26 WU relations and combine proportional factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/12x35x35_m8070_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 8.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/12x35x35_m8041_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/14x18x27_m3884_Q.json.gz",
+      "format": [
+        14,
+        18,
+        27
+      ],
+      "rank": 3884,
+      "class": "Q",
+      "sha256": "519ec58c96ec0714f0d2ab4f82a70fb6cda2a55ed1919a2f72e916b7ef871e18",
+      "json_sha256": "d656414b8d0db2b194da820403eaf68a88c782ca5f052c26fecef29b56c38f7c",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 37621555260362444424.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/14x18x27_m3884_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/15x16x35_m4763_Q.json.gz",
+      "format": [
+        15,
+        16,
+        35
+      ],
+      "rank": 4763,
+      "class": "Q",
+      "sha256": "b675196eb6a25b6c92b204c304875f367ec369e3ce7138c76f37b4dde4c7adb1",
+      "json_sha256": "cc6096e571cdbba3f624cbc30fc89f0356d49126bc269c6780884c050cc1c368",
+      "construction": "Use the existing block scheme. Eliminate terms using 8 WU, 4 UV relations and combine proportional factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/15x16x35_m4777_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/15x16x35_m4763_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/16x27x27_m6398_Q.json.gz",
+      "format": [
+        16,
+        27,
+        27
+      ],
+      "rank": 6398,
+      "class": "Q",
+      "sha256": "3fbadcb38604ab1117daf432f502c465acc9bca1c82e3e80c7883ee46c78323b",
+      "json_sha256": "86d60ca56777930501dbbb3d536f13408ae6f2875043cfecb8d29863173fb947",
+      "construction": "Combine blocks using the practical 3x4x9 grid and rebalance the factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/16x27x27_m6398_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/16x29x35_m8866_Q.json.gz",
+      "format": [
+        16,
+        29,
+        35
+      ],
+      "rank": 8866,
+      "class": "Q",
+      "sha256": "31c8d1b25947a722faac77a939c78a8923a19bf7eac6e1584f5550c2f5f49e6f",
+      "json_sha256": "ba5fef64299ed1baa083147a437d0afa2541e19bf3ecf628f403c8273848ce4d",
+      "construction": "Expand a block scheme. Eliminate terms using 3 VW relations and combine proportional factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 360.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/16x29x35_m8866_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/16x29x36_m9016_Q.json.gz",
+      "format": [
+        16,
+        29,
+        36
+      ],
+      "rank": 9016,
+      "class": "Q",
+      "sha256": "745be421f12136fad0cdd8aeb1c8c19c421fc4451b07fe47c17915da6908945b",
+      "json_sha256": "9a755b6d344a3035bf21cc6b8dd174e7d9ee15483ac29a82c20b2470ff2f2dc3",
+      "construction": "Expand a block scheme. Eliminate terms using 7 WU relations and combine proportional factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 360.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/16x29x36_m9016_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/variants/21x27x27_m8248_Q.json.gz",
+      "format": [
+        21,
+        27,
+        27
+      ],
+      "rank": 8248,
+      "class": "Q",
+      "sha256": "6d1772c71eeb516b0f28c88cadaf2ce33aac493dfa8f93a41e2fa91d8e8a4207",
+      "json_sha256": "5daac6e12610dbb3bc02b399d87a79ccc6a84bf0473a79db8a4538ccbb831424",
+      "construction": "Compose the block plan using revised inputs and balanced factors.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/recipes.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/construction/family_349/blocks.json"
+      ],
+      "claim": "unknown",
+      "note": "Exact over Q. Input order preserved. Least common denominator 1123402896.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a977b8d7a8c80302817cd4abe766b23543da359a/schemes/variants/21x27x27_m8248_Q.json.gz"
+      }
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Grid variants and pair elimination
+
+The [reconstruction](construction/family_349/rebuild.py) uses the [sparse](construction/edge_groups/inputs/3x4x9_80_sparse.txt) and [practical](construction/grid_variants/inputs/3x4x9_m80_practical.json) grids already included in this repository. The [block plan](construction/family_349/blocks.json) identifies the direct inputs by path and SHA-256. The [recipes](construction/family_349/recipes.json) also use the existing [grid](construction/grid_variants/inputs.csv) and [coordinate](construction/coordinates/blocks/sources.csv) libraries and the [grouped 2×3×4 schemes](construction/grouped_234/results.csv). They record the chosen orientations, groupings, sums and rational eliminations. The attribution and licence notices for all reused inputs continue to apply.
+
 ## Grouped 2x3x4 products
 
 The [input manifest](construction/grouped_234/sources.csv) records the source URL and SHA-256 digest of each of the 26 local inputs. The [dependency list](construction/grouped_234/dependencies.csv) links the 24 inner products to those inputs. The outer product is always `2x3x4_20.txt`. The [block plan](construction/grouped_234/blocks.json) lists the multiplicities of the inner products before the final reduction. The seven text files are [existing seeds](construction/coordinates/blocks/seeds). The other nineteen files are [local inputs](construction/grouped_234/inputs). The original source terms and notices remain in effect.
@@ -58,7 +62,7 @@ The [Lille index](https://fmm.univ-lille.fr/) read on 29 December 2026 had SHA-2
 
 MMC comparison data are from [matmulcatalog (Benoit Chatain Lacelle and contributors)](https://github.com/solven-eu/matmulcatalog), [CC BY 4.0](https://github.com/solven-eu/matmulcatalog/blob/89514bcbd31d706e2e5df185ba8dbf8b131cb302/LICENSE-DATA). In the [pinned catalogue files](https://github.com/solven-eu/matmulcatalog/tree/89514bcbd31d706e2e5df185ba8dbf8b131cb302/docs/catalog) we selected verified noncommutative, non-border schemes with Q or Z in `fields` and took the lowest product count per format. The archived comparison uses these filtered minima.
 
-The [index](matmulcatalog-index.json) cites the first public coefficient files as evidence of the publication date. Its `licence` value of `none` indicates that no repository-wide licence has been granted. The third-party licences and notices below continue to apply to the corresponding material.
+The [index](matmulcatalog-index.json) cites the first public coefficient files as evidence of the publication date. The index declares [CC BY 4.0](LICENSE) for the coefficient data. The original code uses [MIT](LICENSE-CODE). See the [scope and attribution notice](NOTICE.md). The third-party licences and notices below continue to apply to the corresponding material.
 
 ## Derived schemes
 

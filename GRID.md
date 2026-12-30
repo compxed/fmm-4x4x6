@@ -1,5 +1,7 @@
 # An 80-product scheme for ⟨3,4,9⟩
 
+The [current 80-product scheme](schemes/variants/3x4x9_m80_Q.json.gz) uses a common denominator of 6 and 1,226 nonzero entries. See the [two sets of grid weights](construction/family_349/README.md#the-two-grids) and the [selected coefficients](construction/family_349/results.csv). The derivation and reproduction commands below refer to the original 80-product scheme.
+
 The [generator](construction/grid_349.py) constructs 48 node pairs and 24 block pairs of factors $(U,W)$. It reads [eight additional pairs](construction/mixed_349.txt) and determines all 80 factors $V$ by exact elimination over the rationals. This gives a bilinear algorithm for multiplying a 3 × 4 matrix by a 4 × 9 matrix. It takes the product of the form in A and the form in B in that order.
 
 The [previous construction](https://github.com/compxed/fmm-4x4x6/blob/a6a3cb75a05fdd479d8e7360484fb706c9d9c8b2/GRID.md) used ten mixed products. The new scheme keeps the 72 structured pairs after conversion to monomial coordinates and a common normalization. It changes the mixed pairs and recomputes the forms in B.
