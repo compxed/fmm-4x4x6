@@ -2,6 +2,8 @@
 
     python3 verify.py                       # all three encodings of current schemes
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
+    python3 verify.py --rebuilt             # all 215 rebuilt schemes in JSON, TXT and Maple
+    python3 verify.py --rebuilt-mmc         # JSON for the same 215 schemes
     python3 verify.py --family-349          # all 74 selections in JSON, TXT and Maple
     python3 verify.py --family-349-mmc      # JSON for the same 74 schemes
     python3 verify.py --mmc                 # current MMC JSON, including .gz
@@ -1603,6 +1605,229 @@ COMPRESSED.update({s: d for s, d in FAMILY_349.items() if s not in REPLACED_349}
 DENOMINATORS.update(FAMILY_349)
 TERNARY = TERNARY | {(3, 14, 15, 462)}
 
+# Updated bases, rectangular substitutions and two-stage pair eliminations.
+REBUILT = {
+    (3, 4, 17, 152): 6,
+    (3, 4, 26, 232): 6,
+    (3, 7, 25, 381): 1,
+    (3, 7, 26, 397): 8,
+    (3, 8, 20, 336): 2,
+    (3, 8, 31, 533): 64,
+    (3, 10, 16, 349): 8,
+    (3, 10, 25, 542): 1,
+    (3, 10, 26, 561): 8,
+    (3, 10, 27, 582): 12,
+    (3, 10, 28, 606): 1,
+    (3, 10, 29, 626): 8,
+    (3, 10, 30, 649): 8,
+    (3, 10, 31, 672): 12,
+    (3, 10, 32, 692): 64,
+    (3, 11, 17, 412): 8,
+    (3, 11, 21, 499): 8,
+    (3, 11, 22, 523): 8,
+    (3, 11, 25, 585): 1,
+    (3, 12, 17, 448): 6,
+    (3, 12, 18, 472): 12,
+    (3, 12, 19, 494): 12,
+    (3, 12, 21, 544): 12,
+    (3, 12, 22, 571): 12,
+    (3, 12, 23, 596): 8,
+    (3, 12, 24, 622): 6,
+    (3, 12, 25, 649): 6,
+    (3, 12, 26, 676): 8,
+    (3, 12, 27, 702): 12,
+    (3, 12, 28, 729): 24,
+    (3, 12, 29, 756): 8,
+    (3, 12, 30, 782): 24,
+    (3, 12, 31, 809): 24,
+    (3, 13, 17, 486): 60,
+    (3, 13, 19, 536): 60,
+    (3, 13, 20, 559): 60,
+    (3, 13, 21, 589): 60,
+    (3, 13, 22, 618): 60,
+    (3, 13, 23, 645): 60,
+    (3, 13, 25, 705): 2,
+    (3, 13, 26, 733): 120,
+    (3, 14, 20, 601): 43200,
+    (3, 14, 21, 629): 60,
+    (3, 14, 22, 665): 60,
+    (3, 14, 23, 693): 60,
+    (3, 14, 25, 753): 60,
+    (3, 15, 17, 557): 1,
+    (3, 15, 18, 587): 4,
+    (3, 15, 19, 613): 4,
+    (3, 15, 20, 639): 2,
+    (3, 15, 21, 675): 4,
+    (3, 15, 22, 708): 8,
+    (3, 15, 23, 741): 2,
+    (3, 15, 25, 804): 60,
+    (3, 15, 26, 839): 6,
+    (3, 16, 21, 712): 4,
+    (3, 16, 22, 748): 4,
+    (3, 16, 23, 780): 2,
+    (3, 16, 24, 815): 6,
+    (3, 16, 25, 852): 60,
+    (3, 16, 26, 886): 8,
+    (3, 16, 27, 912): 2,
+    (3, 16, 28, 952): 4,
+    (3, 16, 29, 988): 4,
+    (3, 16, 30, 1020): 2,
+    (3, 16, 31, 1055): 6,
+    (3, 17, 17, 637): 64,
+    (3, 17, 19, 703): 60,
+    (3, 17, 20, 732): 2,
+    (3, 17, 28, 1017): 120,
+    (3, 17, 31, 1121): 8,
+    (3, 18, 18, 707): 8,
+    (3, 18, 19, 742): 8,
+    (3, 18, 21, 817): 4,
+    (3, 18, 23, 882): 2,
+    (3, 18, 26, 1002): 8,
+    (3, 19, 21, 855): 8,
+    (3, 19, 22, 897): 8,
+    (3, 19, 24, 960): 6,
+    (3, 19, 25, 1011): 2,
+    (3, 19, 26, 1051): 8,
+    (3, 19, 27, 1089): 24,
+    (3, 19, 28, 1130): 12,
+    (3, 19, 29, 1172): 60,
+    (3, 19, 30, 1214): 24,
+    (3, 19, 31, 1249): 6,
+    (3, 20, 21, 895): 60,
+    (3, 20, 22, 937): 43200,
+    (3, 20, 23, 975): 2,
+    (3, 20, 25, 1068): 2,
+    (3, 20, 29, 1231): 60,
+    (3, 20, 30, 1273): 43200,
+    (3, 20, 31, 1311): 2,
+    (3, 21, 21, 945): 60,
+    (3, 21, 22, 985): 60,
+    (3, 21, 23, 1031): 4,
+    (3, 21, 24, 1068): 4,
+    (3, 21, 25, 1127): 1,
+    (3, 21, 26, 1168): 8,
+    (3, 21, 27, 1210): 12,
+    (3, 21, 28, 1251): 60,
+    (3, 21, 29, 1301): 60,
+    (3, 21, 30, 1341): 60,
+    (3, 21, 31, 1381): 420,
+    (3, 22, 22, 1039): 60,
+    (3, 23, 23, 1131): 8,
+    (3, 23, 24, 1168): 8,
+    (3, 23, 25, 1230): 60,
+    (3, 23, 26, 1272): 2,
+    (3, 23, 28, 1365): 2,
+    (3, 23, 29, 1421): 4,
+    (3, 23, 30, 1467): 2,
+    (3, 23, 32, 1542): 4,
+    (3, 24, 24, 1222): 6,
+    (3, 24, 27, 1367): 6,
+    (3, 24, 28, 1416): 6,
+    (3, 24, 30, 1512): 6,
+    (3, 24, 31, 1560): 2,
+    (3, 24, 32, 1620): 4,
+    (3, 25, 25, 1338): 60,
+    (3, 25, 31, 1637): 8,
+    (3, 25, 32, 1684): 64,
+    (3, 26, 26, 1446): 6,
+    (3, 26, 28, 1550): 420,
+    (3, 27, 27, 1540): 2,
+    (3, 28, 31, 1824): 1,
+    (3, 29, 32, 1946): 1,
+    (4, 4, 17, 198): 24,
+    (4, 4, 21, 243): 24,
+    (4, 4, 22, 254): 24,
+    (4, 4, 24, 277): 120,
+    (4, 4, 25, 286): 120,
+    (4, 4, 26, 297): 24,
+    (4, 4, 27, 311): 24,
+    (4, 4, 31, 357): 24,
+    (4, 4, 32, 364): 24,
+    (4, 5, 26, 370): 240,
+    (4, 5, 27, 382): 240,
+    (4, 5, 28, 397): 240,
+    (4, 5, 29, 411): 240,
+    (4, 5, 30, 426): 240,
+    (4, 5, 31, 440): 240,
+    (4, 5, 32, 454): 240,
+    (4, 7, 43, 847): 1680,
+    (4, 8, 21, 470): 1,
+    (4, 8, 23, 514): 60,
+    (4, 8, 25, 559): 1,
+    (4, 8, 27, 599): 1,
+    (4, 8, 29, 643): 2,
+    (4, 8, 31, 691): 1,
+    (4, 10, 25, 685): 1,
+    (4, 10, 29, 794): 2,
+    (4, 10, 30, 820): 1,
+    (4, 10, 31, 848): 2,
+    (5, 10, 25, 833): 1,
+    (5, 10, 26, 868): 1,
+    (5, 10, 27, 900): 1,
+    (5, 10, 28, 932): 1,
+    (5, 10, 29, 970): 1,
+    (5, 10, 30, 1008): 1,
+    (5, 10, 31, 1038): 2,
+    (5, 10, 32, 1076): 1,
+    (5, 14, 25, 1168): 1,
+    (5, 17, 25, 1403): 1,
+    (5, 21, 31, 2093): 12,
+    (5, 21, 32, 2153): 12,
+    (6, 19, 22, 1558): 52836,
+    (6, 22, 23, 1847): 52836,
+    (7, 7, 29, 932): 1,
+    (7, 7, 30, 958): 1,
+    (7, 8, 25, 922): 8,
+    (7, 8, 29, 1066): 2,
+    (7, 15, 17, 1161): 1,
+    (8, 8, 13, 554): 2,
+    (8, 8, 21, 855): 6,
+    (8, 9, 29, 1293): 4,
+    (9, 10, 29, 1601): 4,
+    (9, 25, 29, 3732): 78120,
+    (12, 13, 26, 2372): 8,
+    (12, 13, 28, 2566): 8,
+    (12, 13, 32, 2925): 8,
+    (12, 19, 28, 3644): 156240,
+    (12, 19, 29, 3746): 6531057701635826780109360,
+    (13, 16, 26, 3177): 4,
+    (13, 27, 28, 5544): 5624640,
+    (14, 19, 27, 4139): 3084554986769740723114134109811089272984377813537332798734581520240,
+    (16, 16, 27, 3926): 7056,
+    (16, 17, 27, 4195): 50400,
+    (16, 17, 28, 4326): 50400,
+    (16, 17, 29, 4487): 50400,
+    (19, 20, 28, 5761): 311040,
+    (19, 22, 28, 6452): 10043066880,
+    (19, 27, 27, 7616): 1224921600,
+    (21, 21, 28, 6592): 5820416,
+    (21, 28, 31, 9732): 8553600,
+    (21, 29, 31, 10078): 25344,
+    (21, 29, 32, 10441): 126720,
+    (22, 22, 30, 7475): 356400,
+    (22, 23, 28, 7260): 18077520384,
+    (22, 23, 29, 7547): 18077520384,
+    (22, 24, 31, 8499): 3668041317791758667213342056102765487337306849893089200,
+    (22, 28, 29, 9484): 18077520384,
+    (22, 28, 30, 9815): 1425600,
+    (22, 28, 32, 10452): 18077520384,
+    (22, 29, 29, 9839): 18077520384,
+    (22, 29, 32, 10854): 18077520384,
+    (22, 30, 31, 10833): 2851200,
+    (24, 25, 32, 9641): 59940,
+    (24, 30, 31, 11468): 119880,
+    (24, 31, 31, 11913): 119880,
+    (25, 27, 32, 10744): 1984400,
+    (25, 30, 32, 12222): 2504958507827017341271768915403483641323728292950304,
+    (25, 31, 32, 12674): 16495502892382601465517232979600,
+    (26, 27, 32, 10971): 1984400,
+    (26, 31, 32, 12972): 62728983188850312400,
+}
+REPLACED = tuple(s for s in REBUILT if s in DENOMINATORS)
+BEFORE_REBUILD = {s: DENOMINATORS[s] for s in REPLACED}
+COMPRESSED.update({s: d for s, d in REBUILT.items() if s not in BEFORE_REBUILD})
+DENOMINATORS.update(REBUILT)
+
 # A dimension can have several predecessors. Keep the lowest count in the index.
 _ALL = tuple(ORIGINAL) + tuple(COMPRESSED)
 _CURRENT = {}
@@ -1742,7 +1967,9 @@ def parse(path, m, k, n, rank):
     spec = (m, k, n, rank)
     expected = DENOMINATORS.get(spec)
     ternary = spec in TERNARY or path.name == "3x4x8_75_ZT.txt"
-    if spec in VARIANT_SPECS and path.parent.name != "variants":
+    if spec in BEFORE_REBUILD and path.parent.name != "rebuilt":
+        expected = BEFORE_REBUILD[spec]
+    if spec in VARIANT_SPECS and path.parent.name not in ("variants", "rebuilt"):
         expected = PREVIOUS_DENOMINATORS[spec]
         ternary = spec in PREVIOUS_TERNARY
     if path.is_relative_to(ROOT):
@@ -1925,6 +2152,14 @@ def maple_filename(m, k, n, r):
 
 def selected_name(spec, formatter):
     """Path within schemes/ or catalogue/maple/ for the selected coefficients."""
+    name = variant_name(spec, formatter)
+    if spec in BEFORE_REBUILD:
+        return "rebuilt/" + Path(name).name.removesuffix(".gz") + ".gz"
+    return name
+
+
+def variant_name(spec, formatter):
+    """Select the earlier coordinate or grid variant when available."""
     name = formatter(*spec)
     if spec not in VARIANT_SPECS:
         return name
@@ -1953,6 +2188,10 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--blocks", dest="group", action="store_const", const=BLOCKS,
                        help="all new and revised block schemes")
+    group.add_argument("--rebuilt", dest="group", action="store_const", const=REBUILT,
+                       help="verify the 215 rebuilt schemes in all three encodings")
+    group.add_argument("--rebuilt-mmc", action="store_true",
+                       help="verify the 215 rebuilt JSON files")
     group.add_argument("--family-349", dest="group", action="store_const", const=FAMILY_349,
                        help="verify 74 grid and elimination schemes in all three encodings")
     group.add_argument("--family-349-mmc", action="store_true",
@@ -2002,6 +2241,8 @@ def main():
     group.add_argument("--large", dest="group", action="store_const", const=LARGE,
                        help="check the seven cyclic schemes with final dimension above 32")
     args = parser.parse_args()
+    if args.rebuilt_mmc:
+        args.group, args.mmc = REBUILT, True
     if args.family_349_mmc:
         args.group, args.mmc = FAMILY_349, True
     if args.grouped_234_mmc:
@@ -2013,9 +2254,11 @@ def main():
     specs = args.group or BOUNDS
     known = {}
     files = []
-    variants = args.group is None or args.group is FAMILY_349
+    current = args.group is None or args.group is REBUILT
     if args.group is HISTORY:
-        specs = HISTORY + VARIANT_SPECS
+        # A plain file can have both an intermediate variant and a newer
+        # selection. Include each historical path exactly once.
+        specs = tuple(dict.fromkeys(HISTORY + VARIANT_SPECS + REPLACED))
         for spec in REPLACED_QUOTIENTS:
             for folder, formatter in (("schemes", filename), ("schemes", mmc_filename),
                                       ("catalogue/maple", maple_filename)):
@@ -2033,8 +2276,15 @@ def main():
                                   ("catalogue/maple", maple_filename)):
             if args.mmc and formatter is not mmc_filename:
                 continue
-            use_variant = variants or (args.group is COORDINATES and spec in REPLACED_COORDINATES)
-            name = selected_name(spec, formatter) if use_variant else formatter(*spec)
+            name = formatter(*spec)
+            if current:
+                name = selected_name(spec, formatter)
+            elif args.group is FAMILY_349 or (args.group is COORDINATES and spec in REPLACED_COORDINATES):
+                name = variant_name(spec, formatter)
+            elif args.group is HISTORY and spec in VARIANT_SPECS and (spec in HISTORY or spec in BEFORE_REBUILD):
+                prior = variant_name(spec, formatter)
+                known[Path(prior).name] = spec
+                files.append(root / folder / prior)
             known[Path(name).name] = spec
             if spec in VARIANT_SPECS:
                 known[Path(name).name.removesuffix(".gz")] = spec

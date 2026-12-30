@@ -66,8 +66,8 @@ def main():
     for fmt in args.formats or files:
         path=files[fmt]
         for name,raw in export(read(path)):
-            if path.parent.name == 'variants':
-                name = str(Path(name).parent / 'variants' / Path(name).name)
+            if path.parent.name in ('variants', 'rebuilt'):
+                name = str(Path(name).parent / path.parent.name / Path(name).name)
             if args.out:
                 p=args.out/name
                 p.parent.mkdir(parents=True,exist_ok=True)
