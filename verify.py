@@ -4,6 +4,7 @@
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
     python3 verify.py --mmc                 # current MMC JSON, including .gz
     python3 verify.py --blocks              # the 434 block release schemes
+    python3 verify.py --derived             # 58 block constructions, sums and tensor products
     python3 verify.py --quotients           # 154 grid quotients, restrictions and sums
     python3 verify.py --projected           # all 43 projected grid schemes
     python3 verify.py --two-factor          # 184 products, its source and four consequences
@@ -1006,7 +1007,70 @@ QUOTIENTS = {
     (8, 19, 21, 1945): 4096,
     (19, 21, 28, 6073): 5820416,
 }
-COMPRESSED = {**BLOCKS, **TWO_FACTOR, **PROJECTED, **QUOTIENTS}
+# The 58 schemes added in the 746-format release. Each key fixes m, k, n
+# and the product count. Values are the exact LCMs of all denominators.
+DERIVED = {
+    (3, 4, 17, 152): 468720,
+    (3, 4, 26, 232): 468720,
+    (3, 12, 17, 448): 468720,
+    (3, 15, 26, 839): 468720,
+    (3, 17, 28, 1017): 9374400,
+    (3, 26, 26, 1446): 468720,
+    (3, 26, 28, 1550): 46872000,
+    (5, 8, 17, 471): 468720,
+    (6, 7, 31, 873): 72,
+    (7, 7, 29, 932): 1,
+    (7, 7, 30, 958): 1,
+    (7, 8, 30, 1102): 468720,
+    (7, 8, 31, 1132): 468720,
+    (7, 8, 32, 1157): 468720,
+    (7, 29, 29, 3621): 34276,
+    (8, 8, 21, 855): 6,
+    (8, 8, 31, 1253): 24,
+    (8, 12, 32, 1845): 6,
+    (8, 16, 23, 1791): 6,
+    (8, 16, 24, 1845): 6,
+    (9, 24, 24, 2880): 48,
+    (9, 24, 32, 3888): 6,
+    (9, 25, 26, 3354): 3749760,
+    (9, 28, 32, 4536): 12,
+    (9, 32, 32, 5184): 36,
+    (12, 16, 32, 3456): 48,
+    (12, 17, 32, 3720): 72,
+    (12, 19, 26, 3381): 11249280,
+    (13, 13, 32, 3162): 72,
+    (13, 14, 28, 3011): 72,
+    (13, 14, 31, 3264): 72,
+    (13, 14, 32, 3343): 72,
+    (13, 16, 32, 3824): 240,
+    (14, 14, 20, 2352): 75600,
+    (14, 14, 21, 2475): 54400,
+    (14, 14, 29, 3292): 1,
+    (16, 16, 28, 4028): 7056,
+    (16, 16, 29, 4185): 50400,
+    (16, 22, 26, 5150): 2812320,
+    (16, 27, 32, 7488): 77760,
+    (17, 17, 23, 3817): 8,
+    (17, 23, 26, 5711): 8,
+    (17, 24, 28, 6280): 8,
+    (17, 25, 25, 5954): 8,
+    (17, 25, 26, 6187): 8,
+    (17, 25, 28, 6621): 8,
+    (17, 28, 31, 8076): 192,
+    (18, 29, 32, 8947): 12288,
+    (19, 25, 32, 8337): 8,
+    (19, 28, 31, 9071): 192,
+    (19, 31, 31, 9902): 192,
+    (19, 31, 32, 10158): 192,
+    (19, 32, 32, 10372): 24,
+    (20, 31, 31, 10382): 24,
+    (20, 31, 32, 10678): 24,
+    (20, 32, 32, 10890): 24,
+    (21, 32, 32, 11340): 24,
+    (23, 31, 32, 12033): 24,
+}
+TERNARY = TERNARY.union({(7, 7, 29, 932), (7, 7, 30, 958), (14, 14, 29, 3292)})
+COMPRESSED = {**BLOCKS, **TWO_FACTOR, **PROJECTED, **QUOTIENTS, **DERIVED}
 DENOMINATORS.update(COMPRESSED)
 DENOMINATORS[(2, 8, 8, 97)] = 2  # Worked example, outside the index.
 # A dimension can have several predecessors. Keep the lowest count in the index.
@@ -1330,6 +1394,8 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--blocks", dest="group", action="store_const", const=BLOCKS,
                        help="all new and revised block schemes")
+    group.add_argument("--derived", dest="group", action="store_const", const=DERIVED,
+                       help="check the 58 derived schemes in TXT, MMC JSON and Maple")
     group.add_argument("--quotients", dest="group", action="store_const", const=QUOTIENTS,
                        help="check the 154 grid quotients, restrictions and sums in all three encodings")
     group.add_argument("--projected", dest="group", action="store_const", const=PROJECTED,

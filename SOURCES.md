@@ -13,13 +13,24 @@ The comparison uses [Alexandre Sedoglavic's Lille catalogue](https://fmm.univ-li
 
 ## Comparison snapshots
 
-The public catalogue lists the coefficients and product counts in this repository. Historical reference data and [patch instructions](construction/comparisons/patches.md) are kept separately in [construction/comparisons](construction/comparisons) for reproducibility. The archived tables join to their respective releases by the format column.
+The public catalogue lists the coefficients and product counts in this repository. Historical reference data and [patch instructions](construction/comparisons/patches.md) are kept separately in [construction/comparisons](construction/comparisons) for reproducibility. The archived tables join to their respective releases by the format column. The archived catalogue snapshot corresponds to the [703-format CSV](https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/catalogue/results.csv).
 
 The [Lille index](https://fmm.univ-lille.fr/) read on 29 December 2026 had SHA-256 `9cfa357e2d950285c24540e8dce6f9f1b325156af1280ed7a41f3691dc4e297b`. The digest used to reproduce the archived patches is pinned separately.
 
 MMC comparison data are from [matmulcatalog (Benoit Chatain Lacelle and contributors)](https://github.com/solven-eu/matmulcatalog), [CC BY 4.0](https://github.com/solven-eu/matmulcatalog/blob/89514bcbd31d706e2e5df185ba8dbf8b131cb302/LICENSE-DATA). In the [pinned catalogue files](https://github.com/solven-eu/matmulcatalog/tree/89514bcbd31d706e2e5df185ba8dbf8b131cb302/docs/catalog) we selected verified noncommutative, non-border schemes with Q or Z in `fields` and took the lowest product count per format. The archived comparison uses these filtered minima.
 
 The [index](matmulcatalog-index.json) cites the first public coefficient files as evidence of the publication date. Its `licence` value of `none` indicates that no repository-wide licence has been granted. The third-party licences and notices below continue to apply to the corresponding material.
+
+## Derived schemes
+
+The [58 constructions](construction/derived/README.md) use the [703-format release](https://github.com/compxed/fmm-4x4x6/tree/b2cdf44609aa7ab0c4bf890851b5366c057e951d), published component schemes and the symmetries of the matrix multiplication tensor. The [component list](construction/derived/components.csv) separates coefficient files, block plans and references for product counts. It gives the role and multiplicity of each component. A reference for a cost does not identify a unique decomposition.
+
+- The 72-product ⟨3,4,8⟩ [input](construction/quotients/inputs/3x4x8_72.txt.gz) is described under [grid quotients and restrictions](#grid-quotients-and-restrictions). The separate [75-product scheme](construction/seeds/3x4x8_75_ZT.txt) supplies the groups of equal outputs. The two versions have different roles.
+- [FastMatrixMultiplication](https://github.com/dronperminov/FastMatrixMultiplication/tree/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f) collects work by Andrew Perminov and other authors. The component links point to the source files or the table of costs. Attribution for each scheme follows its original source.
+- The rectangular component ⟨9,16,18⟩ uses [Aviv Orly's 1,501-product scheme](https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r15/9x16x18-r1501.json). The 48-product ⟨4,4,4⟩ scheme is by Dumas, Pernet and Sedoglavic, via [MatMulCatalog](https://github.com/solven-eu/matmulcatalog_schemes/tree/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/known/section4).
+- [Srikanth Putumbaka's recombination plans](https://github.com/sriputumbaka/fmm-verified-table/tree/33570900be70047c40d3f1465e9032f111c2fa8f/submissions) supply ⟨8,12,15⟩ and ⟨9,11,13⟩ from the first submission of 29 December, ⟨10,13,16⟩ from the third, and ⟨6,14,14⟩ and ⟨9,13,13⟩ from the fifth. The linked plans credit the underlying schemes. Replacing an inner scheme by another of the same size and cost can change the coefficients.
+
+See also the [input licences and notices](construction/seeds), including the [MMC notice](construction/seeds/MMC-NOTICE.txt). The date in the index identifies publication of these coefficient files and makes no priority claim for the component schemes.
 
 ## Grid quotients and restrictions
 

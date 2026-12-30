@@ -1,11 +1,11 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "Exact matrix multiplication schemes for 703 formats",
+  "name": "Exact matrix multiplication schemes for 746 formats",
   "authors": [
     "Bartosz Paprzycki"
   ],
   "licence": "none",
-  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 703 formats, 2026, https://github.com/compxed/fmm-4x4x6",
+  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 746 formats, 2026, https://github.com/compxed/fmm-4x4x6",
   "layout": "dense-rows",
   "c_order": "column-major",
   "schemes": [
@@ -147,6 +147,41 @@
       }
     },
     {
+      "path": "schemes/3x4x17_m152_Q.json.gz",
+      "format": [
+        3,
+        4,
+        17
+      ],
+      "rank": 152,
+      "class": "Q",
+      "sha256": "6cc44a1585b147024b95fd3e834a8904c6fb61e1d99936d50c30af550588762b",
+      "json_sha256": "4594c6088353910afe35b33d9aa205bcad8ffd6c626796ee91295c6656ed4e8d",
+      "construction": "Sum along a matrix axis. 3x4x8 (72) + 3x4x9 (80).",
+      "blocks_per_axis": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/inputs/3x4x8_72.txt.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/3x4x9_m80_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/3x4x17_m152_Q.json.gz"
+      }
+    },
+    {
       "path": "schemes/3x4x19_m170_Q.json",
       "format": [
         3,
@@ -280,6 +315,41 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5bdd98827a520ad5c45f38f121f663263a0317f3/schemes/3x4x23_m206_Q.json"
+      }
+    },
+    {
+      "path": "schemes/3x4x26_m232_Q.json.gz",
+      "format": [
+        3,
+        4,
+        26
+      ],
+      "rank": 232,
+      "class": "Q",
+      "sha256": "201853ab13c7b464b03302ee82fa3a9064873a205442fdc5439b893b4253509a",
+      "json_sha256": "c6b4af2d1fdadc12f1aaab81c713ad48689c1eb81a0b44994b2c66236d3d041e",
+      "construction": "Sum along a matrix axis. 3x4x8 (72) + 3x4x18 (160).",
+      "blocks_per_axis": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          8,
+          18
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/inputs/3x4x8_72.txt.gz",
+        "https://github.com/compxed/fmm-4x4x6/tree/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/research"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/3x4x26_m232_Q.json.gz"
       }
     },
     {
@@ -1554,22 +1624,38 @@
       }
     },
     {
+      "path": "schemes/3x12x17_m448_Q.json.gz",
       "format": [
         3,
         12,
         17
       ],
-      "rank": 449,
+      "rank": 448,
       "class": "Q",
-      "path": "schemes/3x12x17_m449_Q.json.gz",
-      "sha256": "3dc498e0f8ed3fec08eff488e65aefbd7ba26db2aa6af3fcc6e23c3d62f6d1dd",
-      "json_sha256": "ebd7ff856acf36ddaab97fb346878ecf83b081a62905360f09b2515c206f54cf",
-      "construction": "Sum of 3x4x17 (153) and 3x8x17 (296).",
+      "sha256": "b3a6891149b7302c9a09eba1596d9c33ed1989093e7c23a45872281f3eca9fca",
+      "json_sha256": "da9d760764828ddb70b514f154afac0e6bd824aac39ddb2d83abdc812ea8f4a7",
+      "construction": "Sum along a matrix axis. 3x4x17 (152) + 3x8x17 (296).",
+      "blocks_per_axis": [
+        [
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          17
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/3x4x17_m152_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/3x8x17_m296_ZT.json.gz"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 144.",
+      "note": "Ordered bilinear products. Least common denominator 468720.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/3x12x17_m449_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/3x12x17_m448_Q.json.gz"
       }
     },
     {
@@ -2329,6 +2415,41 @@
       }
     },
     {
+      "path": "schemes/3x15x26_m839_Q.json.gz",
+      "format": [
+        3,
+        15,
+        26
+      ],
+      "rank": 839,
+      "class": "Q",
+      "sha256": "ec60bf0591d90cea4547ac827a7cf3f32bd7cbe6ace0de858da48dc2e791ff56",
+      "json_sha256": "63fbd6ae24698bf1a95d8448395174bd5d90b9faf3dd6979fc2124b99ae3ae36",
+      "construction": "Sum along a matrix axis. 3x4x26 (232) + 3x11x26 (607).",
+      "blocks_per_axis": [
+        [
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          26
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/3x4x26_m232_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/tree/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/research"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/3x15x26_m839_Q.json.gz"
+      }
+    },
+    {
       "path": "schemes/3x15x28_m900_Q.json",
       "format": [
         3,
@@ -2794,6 +2915,41 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/3x17x23_m843_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x17x28_m1017_Q.json.gz",
+      "format": [
+        3,
+        17,
+        28
+      ],
+      "rank": 1017,
+      "class": "Q",
+      "sha256": "4dc4a0bbe47043fd2fa6124f5930124c6ff65aae938a0aafba61679278cb90e1",
+      "json_sha256": "8fbb58f6770328b1ce4742c83289d9d1de04f2c36505fe2598de72c7084fd88f",
+      "construction": "Sum along a matrix axis. 3x4x17 (152) + 3x17x24 (865).",
+      "blocks_per_axis": [
+        [
+          3
+        ],
+        [
+          17
+        ],
+        [
+          4,
+          24
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/3x4x17_m152_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/tree/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/research"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 9374400.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/3x17x28_m1017_Q.json.gz"
       }
     },
     {
@@ -4135,6 +4291,76 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/3x25x32_m1684_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x26x26_m1446_Q.json.gz",
+      "format": [
+        3,
+        26,
+        26
+      ],
+      "rank": 1446,
+      "class": "Q",
+      "sha256": "e3dc076a5aa514b1ec85822a349e0c5be26fc8aa62b4a9feb976ab73c21d5341",
+      "json_sha256": "49d706308530cfa613b41e7450a3523f39015df664ba5a7bf8793f80d943d7ba",
+      "construction": "Sum along a matrix axis. 3x4x26 (232) + 3x22x26 (1214).",
+      "blocks_per_axis": [
+        [
+          3
+        ],
+        [
+          4,
+          22
+        ],
+        [
+          26
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/3x4x26_m232_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/tree/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/research"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/3x26x26_m1446_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/3x26x28_m1550_Q.json.gz",
+      "format": [
+        3,
+        26,
+        28
+      ],
+      "rank": 1550,
+      "class": "Q",
+      "sha256": "627823b100a87590ecc02bf411bc1c7abbf3520e1ef2326987abcd9f40507f16",
+      "json_sha256": "811cd076437c8076bdc092e0f6becacd77d9492e8b4fd4c701ecbfac19a25423",
+      "construction": "Sum along a matrix axis. 3x7x28 (420) + 3x19x28 (1130).",
+      "blocks_per_axis": [
+        [
+          3
+        ],
+        [
+          7,
+          19
+        ],
+        [
+          28
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/3x7x28_m420_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/3x19x28_m1130_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 46872000.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/3x26x28_m1550_Q.json.gz"
       }
     },
     {
@@ -5677,36 +5903,43 @@
       }
     },
     {
+      "path": "schemes/5x8x17_m471_Q.json.gz",
       "format": [
         5,
         8,
         17
       ],
-      "rank": 472,
+      "rank": 471,
       "class": "Q",
+      "sha256": "76921ddfc72fd9f3bfb5b54d7f81cac79501e23031639f852d90fe7e028323a2",
+      "json_sha256": "8d21317779a3181e640f2d2c4b59f24c379e5e56776e3d79a01ae20a1c540379",
+      "construction": "Strassen on rectangular blocks. 2 × 3x4x9 (80) + 2 × 3x4x8 (72) + 2 × 2x4x9 (58) + 2x4x8 (51).",
+      "outer_scheme": "<2,2,2>:7",
       "blocks_per_axis": [
         [
-          3,
-          2
+          2,
+          3
         ],
         [
           4,
           4
         ],
         [
-          9,
-          8
+          8,
+          9
         ]
       ],
-      "path": "schemes/5x8x17_m472_Q.json.gz",
-      "sha256": "cf27984a31b9af7fe7276ce30a4813fec8e07d55ab7b6871598346dcfbf39772",
-      "json_sha256": "2708693f91085c2de4e22278526b7e22584f6c4daef1be37c20266341f15e5a2",
-      "construction": "Outer 2x2x2, full block 3x4x9 before axis permutation. Cost 3 × 80 + 73 + 58 + 2 × 51 − 1.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/3x4x9_m80_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/inputs/3x4x8_72.txt.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/2x4x9_58.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/2x4x8_51.txt"
+      ],
       "claim": "unknown",
       "note": "Ordered bilinear products. Least common denominator 468720.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/5x8x17_m472_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/5x8x17_m471_Q.json.gz"
       }
     },
     {
@@ -6735,6 +6968,41 @@
       }
     },
     {
+      "path": "schemes/6x7x31_m873_Q.json.gz",
+      "format": [
+        6,
+        7,
+        31
+      ],
+      "rank": 873,
+      "class": "Q",
+      "sha256": "37de3f789fe22896466ab212dd45114cd40b1c2ebb209d6c2f46ed846227d22d",
+      "json_sha256": "6c2751c6eda921dbe87bd9397d2598ed1dfdc8b7b61db9b3dd80d4bd813a8c37",
+      "construction": "Sum along a matrix axis. 6x7x15 (420) + 6x7x16 (453).",
+      "blocks_per_axis": [
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          15,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/6x7x15_m420_ZT.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/6x7x16_m453_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 72.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/6x7x31_m873_Q.json.gz"
+      }
+    },
+    {
       "format": [
         6,
         7,
@@ -7395,6 +7663,76 @@
       }
     },
     {
+      "path": "schemes/7x7x29_m932_ZT.json.gz",
+      "format": [
+        7,
+        7,
+        29
+      ],
+      "rank": 932,
+      "class": "ZT",
+      "sha256": "1ae4c5fea6488f14642263864fc0b3d68b94335755af3bcbd359dc5a006c0d33",
+      "json_sha256": "bbd8d1b067c4182cf258e67cf590fefe9b82c8854e0e97ed8c8b009f72678541",
+      "construction": "Sum along a matrix axis. 7x7x13 (436) + 7x7x16 (496).",
+      "blocks_per_axis": [
+        [
+          7
+        ],
+        [
+          7
+        ],
+        [
+          13,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/7x7x13_m436_ZT.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/7x7x16_m496_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. All coefficients are 0, 1 or -1.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/7x7x29_m932_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x7x30_m958_ZT.json.gz",
+      "format": [
+        7,
+        7,
+        30
+      ],
+      "rank": 958,
+      "class": "ZT",
+      "sha256": "1d6f880cd7bcf8c450d36445ceb8a6fd9dc995e50dee4feaf28bb49b8a33a073",
+      "json_sha256": "cfca3e72149413d002124693a9345a3094a37cb56a034f8570ae0893ba90e617",
+      "construction": "Sum along a matrix axis. 7x7x14 (462) + 7x7x16 (496).",
+      "blocks_per_axis": [
+        [
+          7
+        ],
+        [
+          7
+        ],
+        [
+          14,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/known/waydelyle/7x7x14_m462_ZT.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/7x7x16_m496_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. All coefficients are 0, 1 or -1.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/7x7x30_m958_ZT.json.gz"
+      }
+    },
+    {
       "format": [
         7,
         8,
@@ -7650,36 +7988,121 @@
       }
     },
     {
+      "path": "schemes/7x8x30_m1102_Q.json.gz",
       "format": [
         7,
         8,
         30
       ],
-      "rank": 1106,
+      "rank": 1102,
       "class": "Q",
+      "sha256": "6e5ee46247b27d69b7a2b875cfc05805f418769bc9b1b5b7f324089fc2fbce30",
+      "json_sha256": "8060916da97aac1ced068acb6f688612a1e10cdae5579932cb61ef54fe669925",
+      "construction": "Strassen on rectangular blocks. 2 × 4x4x16 (182) + 2 × 4x4x14 (163) + 2 × 3x4x16 (143) + 3x4x14 (126).",
+      "outer_scheme": "<2,2,2>:7",
       "blocks_per_axis": [
         [
-          4,
-          3
+          3,
+          4
         ],
         [
           4,
           4
         ],
         [
-          15,
-          15
+          14,
+          16
         ]
       ],
-      "path": "schemes/7x8x30_m1106_Q.json.gz",
-      "sha256": "33c39482fee679da4cf3850de4c6136c07112b6e16d60dcd34b848dbab54f0d0",
-      "json_sha256": "c4fa6a7067de2b3069dfc3d83cff565f776bf44ef597f46608239419d1802993",
-      "construction": "Outer 2x2x2, full block 4x4x15 before axis permutation. Cost 4 × 176 + 3 × 134.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/4x4x16_m182_Q.json.gz",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/4x4x14_m163_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/3x4x16_m143_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/docs/ranks.md"
+      ],
       "claim": "unknown",
       "note": "Ordered bilinear products. Least common denominator 468720.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/5579e1d304c6a548eece6daf28765f82cfe53b93/schemes/7x8x30_m1106_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/7x8x30_m1102_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x8x31_m1132_Q.json.gz",
+      "format": [
+        7,
+        8,
+        31
+      ],
+      "rank": 1132,
+      "class": "Q",
+      "sha256": "f44f1c9732167c9dc6afb3d86f53a87ce11d1eb62e01c249b00934182b47e95b",
+      "json_sha256": "afc1274e2fc2d0e89dc2cf245edb19f1d24de78d36016b5fab3fe769d76bfa3b",
+      "construction": "Strassen on rectangular blocks. 3 × 4x4x16 (182) + 4x4x15 (175) + 3x4x16 (143) + 2 × 3x4x15 (134).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          16,
+          15
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/4x4x16_m182_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/4x4x15_m175_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/3x4x16_m143_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/3x4x15_m134_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/7x8x31_m1132_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x8x32_m1157_Q.json.gz",
+      "format": [
+        7,
+        8,
+        32
+      ],
+      "rank": 1157,
+      "class": "Q",
+      "sha256": "9cf2d8b2782090c08c346090dd25d51d760b156e0e9e3b538cc62c34c6d1931c",
+      "json_sha256": "debdd44487831211fac301bfab087d185a1aeb8c3f70550f0053f2ed9f812880",
+      "construction": "Strassen on rectangular blocks. 4 × 4x4x16 (182) + 3 × 3x4x16 (143).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/4x4x16_m182_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/3x4x16_m143_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 468720.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/7x8x32_m1157_Q.json.gz"
       }
     },
     {
@@ -8417,6 +8840,46 @@
       }
     },
     {
+      "path": "schemes/7x29x29_m3621_Q.json.gz",
+      "format": [
+        7,
+        29,
+        29
+      ],
+      "rank": 3621,
+      "class": "Q",
+      "sha256": "b03ebbaac06bbdb50803299006483932e4dc89735d9cb3010c005e2f88e2d95f",
+      "json_sha256": "93d565f28171c877b9d8c8dd837609c62df2cbe71468492db4f2198576730ebf",
+      "construction": "Strassen on rectangular blocks. 2 × 4x15x15 (582) + 4x14x15 (551) + 4x14x14 (521) + 3 × 3x14x15 (462) − 1.",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          4,
+          3
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          15,
+          14
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/known/DzialoC/Z/4x15x15_m582_Z.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/known/avivorly/4x14x15_m551_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/known/avivorly/4x14x14_m521_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Z/3x14x15_m462_Z.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 34276.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/7x29x29_m3621_Q.json.gz"
+      }
+    },
+    {
       "format": [
         7,
         29,
@@ -8543,22 +9006,76 @@
       }
     },
     {
+      "path": "schemes/8x8x21_m855_Q.json.gz",
+      "format": [
+        8,
+        8,
+        21
+      ],
+      "rank": 855,
+      "class": "Q",
+      "sha256": "e64faa2d24ae3a02763b3ccbd481df84cbd9ea36f134bb313e5be6fb8b52037c",
+      "json_sha256": "fb4b570e7d1f9e630af446c96e8324495f71894639cf79b7ac6204dbaa0112be",
+      "construction": "Sum along a matrix axis. 3x8x8 (144) + 8x8x18 (711).",
+      "blocks_per_axis": [
+        [
+          8
+        ],
+        [
+          8
+        ],
+        [
+          3,
+          18
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/docs/ranks.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/8x8x18_m711_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/8x8x21_m855_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/8x8x31_m1253_Q.json.gz",
       "format": [
         8,
         8,
         31
       ],
-      "rank": 1265,
+      "rank": 1253,
       "class": "Q",
-      "path": "schemes/8x8x31_m1265_Q.json.gz",
-      "sha256": "430e2e452a5063217a1d5fc58c2c524aad86c0dac14f6feec386450faa74ec5b",
-      "json_sha256": "108cc12e08a2b5bb5b8177ba6620093cbbf7b696135c9a81d6d51a5ce200f62b",
-      "construction": "554 + 711",
+      "sha256": "191f3214ec5509b38b2cc78c630ea4bc331d67a7fb380fb5f25aab0826c43e38",
+      "json_sha256": "dc75062cb805b1c827245aa90686a87ba4a0b8c8cc3263f593f0142bed88727b",
+      "construction": "Strassen on rectangular blocks. 4 × 4x4x16 (182) + 3 × 4x4x15 (175).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          15,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/4x4x16_m182_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/4x4x15_m175_Q.json.gz"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 8.",
+      "note": "Ordered bilinear products. Least common denominator 24.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/bfceaa04b993ba16452f3421a327309926d3e51b/schemes/8x8x31_m1265_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/8x8x31_m1253_Q.json.gz"
       }
     },
     {
@@ -8997,6 +9514,30 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c140e2b6c947dd98da3e0d5aa88c63c001efd932/schemes/8x11x27_m1464_Q.json"
+      }
+    },
+    {
+      "path": "schemes/8x12x32_m1845_Q.json.gz",
+      "format": [
+        8,
+        12,
+        32
+      ],
+      "rank": 1845,
+      "class": "Q",
+      "sha256": "e5fa13d2bcf624bef6693b295e7e2904e895c42c37eda6dfe2db23131712d1bb",
+      "json_sha256": "c14e6e6933b0ab4e57deffe3609f9eb2403e64f2b1d8da02732e66a2efe20e52",
+      "construction": "Grouped products with common output factors. 15 × 3x4x8 (72) + 15 × 2x4x8 (51).",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/inputs/3x4x8_72.txt.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/2x4x8_51.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/3x4x8_75_ZT.txt"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/8x12x32_m1845_Q.json.gz"
       }
     },
     {
@@ -9662,52 +10203,53 @@
       }
     },
     {
-      "path": "schemes/8x16x23_m1802_Q.json",
+      "path": "schemes/8x16x23_m1791_Q.json.gz",
       "format": [
         8,
         16,
         23
       ],
-      "rank": 1802,
-      "sha256": "c91577a5ab39e277f2f1d206321dd5f327316097d0dc99daac9fad0f3041bfd4",
+      "rank": 1791,
       "class": "Q",
-      "construction": "Group 15 pairs and 15 triples of proportional W factors in <3,8,4> and trim each product to its active rows and columns.",
-      "outer_scheme": "<8,4,3>:75",
-      "blocks_per_axis": [
-        [
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1
-        ],
-        [
-          4,
-          4,
-          4,
-          4
-        ],
-        [
-          8,
-          8,
-          7
-        ]
-      ],
+      "sha256": "266e063a5b7d58c7615917b3d508639f9cbee76780ce5d077d9c1361791662d3",
+      "json_sha256": "3099d7cf5e702c42cb4addf24abaac9650a23599b39597f59fdce9c861328216",
+      "construction": "Grouped products with common output factors. 11 × 3x4x8 (72) + 12 × 2x4x8 (51) + 4 × 3x4x7 (63) + 3 × 2x4x7 (45).",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_75_ZT.txt",
-        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x8_73.txt",
-        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x8_51.txt",
-        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/2x4x7_45.txt",
-        "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/construction/seeds/3x4x7_63.txt"
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/inputs/3x4x8_72.txt.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/2x4x8_51.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/3x4x7_63.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/2x4x7_45.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/3x4x8_75_ZT.txt"
       ],
       "claim": "unknown",
-      "note": "Exact over Q. Least common denominator 2. Input order preserved.",
+      "note": "Ordered bilinear products. Least common denominator 6.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ffc9f3457f3ff92164f21047b2fb0586f05dde07/schemes/8x16x23_m1802_Q.json"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/8x16x23_m1791_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/8x16x24_m1845_Q.json.gz",
+      "format": [
+        8,
+        16,
+        24
+      ],
+      "rank": 1845,
+      "class": "Q",
+      "sha256": "2b06a54eded621710b89001c353711c69d3505f25765500f4d302d7a9c895459",
+      "json_sha256": "a6ba9af64dc00ef991514ed261f986368e9e154cf6e275656019974a15951577",
+      "construction": "Grouped products with common output factors. 15 × 3x4x8 (72) + 15 × 2x4x8 (51).",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/inputs/3x4x8_72.txt.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/2x4x8_51.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/3x4x8_75_ZT.txt"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/8x16x24_m1845_Q.json.gz"
       }
     },
     {
@@ -11052,6 +11594,29 @@
       }
     },
     {
+      "path": "schemes/9x24x24_m2880_Q.json.gz",
+      "format": [
+        9,
+        24,
+        24
+      ],
+      "rank": 2880,
+      "class": "Q",
+      "sha256": "8da24af313fca02fbf5fab4eff14c987bfd631988126e79ee4698fa7e883be3f",
+      "json_sha256": "c15fc57ec526724c1a210c5ef52f05abe9b0b3ac237ad8ca5a9c3f651254376c",
+      "construction": "Tensor product with permuted factors. 3x3x6 (40) ⊗ 3x4x8 (72).",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/3x3x6_40.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/inputs/3x4x8_72.txt.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 48.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/9x24x24_m2880_Q.json.gz"
+      }
+    },
+    {
       "path": "schemes/9x24x25_m3068_Q.json",
       "format": [
         9,
@@ -11172,22 +11737,53 @@
       }
     },
     {
+      "path": "schemes/9x24x32_m3888_Q.json.gz",
+      "format": [
+        9,
+        24,
+        32
+      ],
+      "rank": 3888,
+      "class": "Q",
+      "sha256": "7bdd978ad6fe4be4501f49deb8dc42a524cc8ccfa89bc7228ff10c03dc6df92a",
+      "json_sha256": "39b625213efdb2bacb89db0e2b6fe2383310a25e320061d96be34c71c751f05b",
+      "construction": "Tensor product with permuted factors. 3x4x6 (54) ⊗ 3x4x8 (72).",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/3x4x6_54.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/inputs/3x4x8_72.txt.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/9x24x32_m3888_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/9x25x26_m3354_Q.json.gz",
       "format": [
         9,
         25,
         26
       ],
-      "rank": 3355,
+      "rank": 3354,
       "class": "Q",
-      "path": "schemes/9x25x26_m3355_Q.json.gz",
-      "sha256": "273430240dae7eda502e3ecd5739d5e8c54c320af4bea1d51c0538ad8d5c45c2",
-      "json_sha256": "0de0ae75676091b1b446de1e3bdbc7ad76bada2e60f36c359afd9ee83c2be11c",
-      "construction": "Unequal blocks inside 3x3x6. 6 × 102 + 3 × 90 + 30 × 80 + 73.",
+      "sha256": "c9388cd74c31a8c727dd5fcbe566306635fb9033385e5ab02c887c12a27458ed",
+      "json_sha256": "4639e40d4e50c161bd73af216ffd3fd8330f7ba3b31f25a2ce9f145436763014",
+      "construction": "Replacement of inner schemes in an unequal block plan. 30 × 3x4x9 (80) + 6 × 3x5x9 (102) + 3 × 3x5x8 (90) + 3x4x8 (72).",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/9x25x26_m3355_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/3x4x9_m80_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/3x5x9_102.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/block_sums/inputs/3x5x8_90.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/inputs/3x4x8_72.txt.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/3x3x6_40.txt"
+      ],
       "claim": "unknown",
       "note": "Ordered bilinear products. Least common denominator 3749760.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/bfceaa04b993ba16452f3421a327309926d3e51b/schemes/9x25x26_m3355_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/9x25x26_m3354_Q.json.gz"
       }
     },
     {
@@ -11427,6 +12023,51 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/bfceaa04b993ba16452f3421a327309926d3e51b/schemes/9x27x32_m4385_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/9x28x32_m4536_Q.json.gz",
+      "format": [
+        9,
+        28,
+        32
+      ],
+      "rank": 4536,
+      "class": "Q",
+      "sha256": "f55162599fd794fcc333f3eb5cc44d00cb5d369fad200ad50cefdec5596e2f28",
+      "json_sha256": "e870007e6e8540bdef3c89c2773828bb6aa2a2856b6b3d93ad9b9cac184f1b25",
+      "construction": "Tensor product with permuted factors. 3x4x7 (63) ⊗ 3x4x8 (72).",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/3x4x7_63.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/inputs/3x4x8_72.txt.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/9x28x32_m4536_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/9x32x32_m5184_Q.json.gz",
+      "format": [
+        9,
+        32,
+        32
+      ],
+      "rank": 5184,
+      "class": "Q",
+      "sha256": "4a0bfc16ef5e1a4555b9efe817dbd0bb13bd2ffe779ca9f4d3b768c247ad354a",
+      "json_sha256": "d33acb529c2f85721075d14f4534207f3e5141bdd302b2c750934c6268c4c3c4",
+      "construction": "Tensor product with permuted factors. 3x4x8 (72) ⊗ 3x4x8 (72).",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/inputs/3x4x8_72.txt.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 36.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/9x32x32_m5184_Q.json.gz"
       }
     },
     {
@@ -12654,6 +13295,29 @@
       }
     },
     {
+      "path": "schemes/12x16x32_m3456_Q.json.gz",
+      "format": [
+        12,
+        16,
+        32
+      ],
+      "rank": 3456,
+      "class": "Q",
+      "sha256": "8d678366463ce1b63918be4ac08866c78cfe31175f53a24373f44b5abf23f5a0",
+      "json_sha256": "0134efc8b9037c1b77a024fbc4b0f293e228cb286f16b0d83ad8ff33f84eef20",
+      "construction": "Tensor product with permuted factors. 4x4x4 (48) ⊗ 3x4x8 (72).",
+      "built_from": [
+        "https://github.com/solven-eu/matmulcatalog_schemes/blob/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/known/section4/4x4x4-r48-dumas_pernet_sedoglavic_2025-929db4e.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/inputs/3x4x8_72.txt.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 48.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/12x16x32_m3456_Q.json.gz"
+      }
+    },
+    {
       "format": [
         12,
         17,
@@ -12736,6 +13400,44 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/6e3406d65b2fe7316312f2daa7ca14238843248b/schemes/12x17x28_m3280_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/12x17x32_m3720_Q.json.gz",
+      "format": [
+        12,
+        17,
+        32
+      ],
+      "rank": 3720,
+      "class": "Q",
+      "sha256": "65adb74d1c294bb7c4f560deed01cb26c72504f15194c14f72fa3bad48159137",
+      "json_sha256": "c3f56255c69d22d41814a6c1175f31b50eae2b6498af42f4eb7b66175a1ba730",
+      "construction": "Strassen on rectangular blocks. 4 × 6x9x16 (552) + 3 × 6x8x16 (504).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/6x9x16_m552_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/6x8x16_m504_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 72.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/12x17x32_m3720_Q.json.gz"
       }
     },
     {
@@ -12894,22 +13596,30 @@
       }
     },
     {
+      "path": "schemes/12x19x26_m3381_Q.json.gz",
       "format": [
         12,
         19,
         26
       ],
-      "rank": 3382,
+      "rank": 3381,
       "class": "Q",
-      "path": "schemes/12x19x26_m3382_Q.json.gz",
-      "sha256": "31a93a45519704ab55f3cbf9b634a9a0b88bf1e0cf7773fa0802f3f967b20458",
-      "json_sha256": "33a4a123113a3934165a349de573dbbac98aa22803f0a254af5e671cac70f294",
-      "construction": "Unequal blocks inside 3x3x6. 6 × 104 + 3 × 95 + 30 × 80 + 73.",
+      "sha256": "e183c4b9c1da9c4a1dc0b7ac669c0494c38da56ac77b54e4f7f9c52a9f326612",
+      "json_sha256": "e346caa28adca3dcc1595835caa8a5f5b872b152d7251e7540246769f7a48004",
+      "construction": "Replacement of inner schemes in an unequal block plan. 30 × 3x4x9 (80) + 6 × 4x4x9 (104) + 3 × 4x4x8 (95) + 3x4x8 (72).",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/12x19x26_m3382_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/3x4x9_m80_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/4x4x9_104.txt",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/4x4x8_m95_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/inputs/3x4x8_72.txt.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/3x3x6_40.txt"
+      ],
       "claim": "unknown",
       "note": "Ordered bilinear products. Least common denominator 11249280.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/6e3406d65b2fe7316312f2daa7ca14238843248b/schemes/12x19x26_m3382_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/12x19x26_m3381_Q.json.gz"
       }
     },
     {
@@ -13099,22 +13809,42 @@
       }
     },
     {
+      "path": "schemes/13x13x32_m3162_Q.json.gz",
       "format": [
         13,
         13,
         32
       ],
-      "rank": 3169,
+      "rank": 3162,
       "class": "Q",
-      "path": "schemes/13x13x32_m3169_Q.json.gz",
-      "sha256": "46d5a9687108bde24c2c5757a29988617bf256be97729ab5f2bf76828016f327",
-      "json_sha256": "3502cc9825489d65fafbd7dd25abc742227d4f4a0961f10795cf924f082e15a0",
-      "construction": "Shared-factor elimination, 3172 - 3 = 3169.",
+      "sha256": "c09abf52c164deaacc9221955ad3e8d6ee455594b08f8cb99223ac294374c738",
+      "json_sha256": "ea12c3a63438f338aca9b9637c0abb2a9399a87417f02c0d8f3c677191439932",
+      "construction": "Strassen on rectangular blocks. 3 × 7x7x16 (496) + 2 × 6x7x16 (453) + 2 × 6x6x16 (385) − 2.",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/7x7x16_m496_ZT.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/6x7x16_m453_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/6x6x16_m385_ZT.json"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 6275880.",
+      "note": "Ordered bilinear products. Least common denominator 72.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/6e3406d65b2fe7316312f2daa7ca14238843248b/schemes/13x13x32_m3169_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/13x13x32_m3162_Q.json.gz"
       }
     },
     {
@@ -13148,6 +13878,46 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/6e3406d65b2fe7316312f2daa7ca14238843248b/schemes/13x14x27_m2935_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/13x14x28_m3011_Q.json.gz",
+      "format": [
+        13,
+        14,
+        28
+      ],
+      "rank": 3011,
+      "class": "Q",
+      "sha256": "766e146882ba8236fb244479be6c695673c1c972b8572dc8b936d71809817cb9",
+      "json_sha256": "af76a90a283f21c5423253257923ad3183ef527efc9e411b18744d18ac240004",
+      "construction": "Strassen on rectangular blocks. 3 × 7x7x16 (496) + 7x7x12 (400) + 6x7x16 (453) + 2 × 6x7x12 (336) − 2.",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          16,
+          12
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/7x7x16_m496_ZT.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/7x7x12_m400_Q.json.gz",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/6x7x16_m453_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/docs/ranks.md"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 72.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/13x14x28_m3011_Q.json.gz"
       }
     },
     {
@@ -13203,17 +13973,22 @@
       }
     },
     {
+      "path": "schemes/13x14x31_m3264_Q.json.gz",
       "format": [
         13,
         14,
         31
       ],
-      "rank": 3267,
+      "rank": 3264,
       "class": "Q",
+      "sha256": "1b44c60c64cdd05e9e67cec901a3c5aeb239ba304128933e6fcbad9abd411ba5",
+      "json_sha256": "365ba0ea8c9059663537666bfb72b3b111e72f915674d83dc37079e7f440b744",
+      "construction": "Strassen on rectangular blocks. 3 × 7x7x16 (496) + 7x7x15 (483) + 6x7x16 (453) + 2 × 6x7x15 (420).",
+      "outer_scheme": "<2,2,2>:7",
       "blocks_per_axis": [
         [
-          7,
-          6
+          6,
+          7
         ],
         [
           7,
@@ -13224,29 +13999,36 @@
           15
         ]
       ],
-      "path": "schemes/13x14x31_m3267_Q.json.gz",
-      "sha256": "13ed33534fcfb1bc1c03eafdc99aeedfc056b7d1fc0751ad847261644ecee702",
-      "json_sha256": "3495a9a9cd39f5148d3d98d0bae142227349e911a8270cbd68ba122cf44d1087",
-      "construction": "Outer 2x2x2, full block 7x7x16 before axis permutation. Cost 3 × 496 + 483 + 457 + 2 × 420 − 1.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/7x7x16_m496_ZT.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/7x7x15_m483_ZT.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/6x7x16_m453_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/6x7x15_m420_ZT.json"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 8.",
+      "note": "Ordered bilinear products. Least common denominator 72.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/6e3406d65b2fe7316312f2daa7ca14238843248b/schemes/13x14x31_m3267_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/13x14x31_m3264_Q.json.gz"
       }
     },
     {
+      "path": "schemes/13x14x32_m3343_Q.json.gz",
       "format": [
         13,
         14,
         32
       ],
-      "rank": 3355,
+      "rank": 3343,
       "class": "Q",
+      "sha256": "ce88572b40f1ddc3df07c8ea471e8101cb524888d4c04c151138f8e0559626e5",
+      "json_sha256": "0b46980def4aeecf3b63bf1c63540f00583517d906cfef1c9cb6f3f334a84cf0",
+      "construction": "Strassen on rectangular blocks. 4 × 7x7x16 (496) + 3 × 6x7x16 (453).",
+      "outer_scheme": "<2,2,2>:7",
       "blocks_per_axis": [
         [
-          7,
-          6
+          6,
+          7
         ],
         [
           7,
@@ -13257,15 +14039,15 @@
           16
         ]
       ],
-      "path": "schemes/13x14x32_m3355_Q.json.gz",
-      "sha256": "5eb970b614395c88817fe50dde7e08ca322ca9abf6c3a1e818930bc52246a9d8",
-      "json_sha256": "d6b3eb73e52d85cdef962ea4fd5491248fa2054dac878e5a18a5c8b50c2c8323",
-      "construction": "Outer 2x2x2, full block 7x7x16 before axis permutation. Cost 4 × 496 + 3 × 457.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/7x7x16_m496_ZT.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/6x7x16_m453_Q.json"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 8.",
+      "note": "Ordered bilinear products. Least common denominator 72.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/6e3406d65b2fe7316312f2daa7ca14238843248b/schemes/13x14x32_m3355_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/13x14x32_m3343_Q.json.gz"
       }
     },
     {
@@ -13440,22 +14222,28 @@
       }
     },
     {
+      "path": "schemes/13x16x32_m3824_Q.json.gz",
       "format": [
         13,
         16,
         32
       ],
-      "rank": 3856,
+      "rank": 3824,
       "class": "Q",
-      "path": "schemes/13x16x32_m3856_Q.json.gz",
-      "sha256": "06f795d4af32d76e969553e5d22614cb75ad9c1fc944606f69137f214a0152ee",
-      "json_sha256": "c6d11b690adc5a5f0bd5f4d403a9a1248e1b8e6be0d55a497702efe8da6f2db8",
-      "construction": "Unequal blocks inside 4x4x4. 16 × 95 + 32 × 73.",
+      "sha256": "dbfd7646626380b734a2f58e3343ae88a667402ab1be1fff30c171d31d606caf",
+      "json_sha256": "fa830989a15739bd9ff2a19b42fffc6a31100daea2bef10b944f0ae9d3be3e8d",
+      "construction": "Replacement of inner schemes in an unequal block plan. 32 × 3x4x8 (72) + 16 × 4x4x8 (95).",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/13x16x32_m3856_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/inputs/3x4x8_72.txt.gz",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/4x4x8_m95_Q.json",
+        "https://github.com/solven-eu/matmulcatalog_schemes/blob/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/known/section4/4x4x4-r48-dumas_pernet_sedoglavic_2025-929db4e.json"
+      ],
       "claim": "unknown",
       "note": "Ordered bilinear products. Least common denominator 240.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/6e3406d65b2fe7316312f2daa7ca14238843248b/schemes/13x16x32_m3856_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/13x16x32_m3824_Q.json.gz"
       }
     },
     {
@@ -13592,6 +14380,76 @@
       }
     },
     {
+      "path": "schemes/14x14x20_m2352_Q.json.gz",
+      "format": [
+        14,
+        14,
+        20
+      ],
+      "rank": 2352,
+      "class": "Q",
+      "sha256": "61e1b475b651834c5d9a5644fb5df3f8c2f372ceab0f1877606dcbc1a506e78f",
+      "json_sha256": "d52b61f64191839f065192889d2cfe9e6183565858af323620afe257d276887d",
+      "construction": "Sum along a matrix axis. 6x14x14 (766) + 14x14x14 (1586).",
+      "blocks_per_axis": [
+        [
+          14
+        ],
+        [
+          14
+        ],
+        [
+          6,
+          14
+        ]
+      ],
+      "built_from": [
+        "https://github.com/sriputumbaka/fmm-verified-table/blob/33570900be70047c40d3f1465e9032f111c2fa8f/submissions/2026-12-29-putumbaka-recombination-5/plans.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/known/lita/14x14x14_m1586_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 75600.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/14x14x20_m2352_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/14x14x21_m2475_Q.json.gz",
+      "format": [
+        14,
+        14,
+        21
+      ],
+      "rank": 2475,
+      "class": "Q",
+      "sha256": "19f044d8a4ddefa353e7a21cd9df9e9ffd523a6b613db1359ddb02566e07c1c9",
+      "json_sha256": "afb7a486c9bdb804655051a6afac83459f6cfcb2c19ebe813c7d2b4dee0ee215",
+      "construction": "Sum along a matrix axis. 6x14x14 (766) + 14x14x15 (1709).",
+      "blocks_per_axis": [
+        [
+          14
+        ],
+        [
+          14
+        ],
+        [
+          6,
+          15
+        ]
+      ],
+      "built_from": [
+        "https://github.com/sriputumbaka/fmm-verified-table/blob/33570900be70047c40d3f1465e9032f111c2fa8f/submissions/2026-12-29-putumbaka-recombination-5/plans.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/known/fmm-oblique-records/14x14x15_m1709_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 54400.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/14x14x21_m2475_Q.json.gz"
+      }
+    },
+    {
       "format": [
         14,
         14,
@@ -13655,6 +14513,44 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b0070b771d9ec1f19927826e9df55ba33c6c133b/schemes/14x14x27_m3109_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/14x14x29_m3292_ZT.json.gz",
+      "format": [
+        14,
+        14,
+        29
+      ],
+      "rank": 3292,
+      "class": "ZT",
+      "sha256": "de3267870e4f4191ab08ef92af665259b287727f2a78f5273e59f262ad1187d3",
+      "json_sha256": "62f013db162f890c80ebe42b22837701fa99ef366906c8ea6d4b82f0ffb02e1b",
+      "construction": "Strassen on rectangular blocks. 4 × 7x7x16 (496) + 3 × 7x7x13 (436).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          13,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/7x7x16_m496_ZT.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/7x7x13_m436_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. All coefficients are 0, 1 or -1.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/14x14x29_m3292_ZT.json.gz"
       }
     },
     {
@@ -13969,6 +14865,76 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b0070b771d9ec1f19927826e9df55ba33c6c133b/schemes/16x16x27_m3926_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/16x16x28_m4028_Q.json.gz",
+      "format": [
+        16,
+        16,
+        28
+      ],
+      "rank": 4028,
+      "class": "Q",
+      "sha256": "c54fb227925ddcf8986710566d56ced04ee1f16d883981c4f8193a7eb5f4ca22",
+      "json_sha256": "9acca92bad16a3e9d79313154d6c927ab763c5252bb8eca822ccaa59a15cde0e",
+      "construction": "Sum along a matrix axis. 12x16x16 (1800) + 16x16x16 (2228).",
+      "blocks_per_axis": [
+        [
+          16
+        ],
+        [
+          16
+        ],
+        [
+          12,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/12x16x16_m1800_c159940_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/known/lita/16x16x16_m2228_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 7056.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/16x16x28_m4028_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/16x16x29_m4185_Q.json.gz",
+      "format": [
+        16,
+        16,
+        29
+      ],
+      "rank": 4185,
+      "class": "Q",
+      "sha256": "39bc21b0bb0b056705692750190357716f9b050d3445458fd99d7f24fe7e2252",
+      "json_sha256": "dae3a468152050ca38d3c1aefd48c3c8bc722fdf7fa8bb63efe162f975ca4765",
+      "construction": "Sum along a matrix axis. 12x16x16 (1800) + 16x16x17 (2385).",
+      "blocks_per_axis": [
+        [
+          16
+        ],
+        [
+          16
+        ],
+        [
+          12,
+          17
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/12x16x16_m1800_c159940_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/16x16x17_2385.txt"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 50400.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/16x16x29_m4185_Q.json.gz"
       }
     },
     {
@@ -14410,43 +15376,30 @@
       }
     },
     {
+      "path": "schemes/16x22x26_m5150_Q.json.gz",
       "format": [
         16,
         22,
         26
       ],
-      "rank": 5154,
+      "rank": 5150,
       "class": "Q",
-      "blocks_per_axis": [
-        [
-          4,
-          4,
-          4,
-          4
-        ],
-        [
-          4,
-          4,
-          4,
-          4,
-          3,
-          3
-        ],
-        [
-          9,
-          9,
-          8
-        ]
+      "sha256": "db43248773379b5ea8348ebcde53c14a3aa80b5df93f886992ab4b0c3553fa0b",
+      "json_sha256": "fbf80ab14428a54321c35550cc18a02c3e792a65d65e9c5676ff8ce43d615950",
+      "construction": "Replacement of inner schemes on subspaces. 31 × 4x4x9 (104) + 8 × 4x4x8 (95) + 11 × 3x4x9 (80) + 4 × 3x4x8 (72) − 2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/16x22x26_m5154_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/4x4x9_104.txt",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/4x4x8_m95_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/3x4x9_m80_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/inputs/3x4x8_72.txt.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/3x4x6_54.txt"
       ],
-      "path": "schemes/16x22x26_m5154_Q.json.gz",
-      "sha256": "cd68bc00e8b64d5c7ab89b1754b10aa06cb021e604ecf17506ab05c98041ed9c",
-      "json_sha256": "5ddf4748aa48acf11eb6aa90678100cc8d3cdbe67401368d503ddda938b3d68c",
-      "construction": "Outer 3x4x6, full block 9x4x4 before axis permutation. Cost 31 × 104 + 8 × 95 + 11 × 80 + 4 × 73 − 2.",
       "claim": "unknown",
       "note": "Ordered bilinear products. Least common denominator 2812320.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b0070b771d9ec1f19927826e9df55ba33c6c133b/schemes/16x22x26_m5154_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/16x22x26_m5150_Q.json.gz"
       }
     },
     {
@@ -14612,6 +15565,29 @@
       }
     },
     {
+      "path": "schemes/16x27x32_m7488_Q.json.gz",
+      "format": [
+        16,
+        27,
+        32
+      ],
+      "rank": 7488,
+      "class": "Q",
+      "sha256": "fe517b638c10a9927831eb5f28d109c8a44eec7fa57dc2ecb6cdfd48ae1475ab",
+      "json_sha256": "004149b3188dca7fd7e430c9932c0f98ff7c37c93877124c5767d62b50deacdd",
+      "construction": "Tensor product with permuted factors. 3x4x8 (72) ⊗ 4x4x9 (104).",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/quotients/inputs/3x4x8_72.txt.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/seeds/4x4x9_104.txt"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 77760.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/16x27x32_m7488_Q.json.gz"
+      }
+    },
+    {
       "format": [
         16,
         30,
@@ -14628,6 +15604,45 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b0070b771d9ec1f19927826e9df55ba33c6c133b/schemes/16x30x31_m8070_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x17x23_m3817_Q.json.gz",
+      "format": [
+        17,
+        17,
+        23
+      ],
+      "rank": 3817,
+      "class": "Q",
+      "sha256": "e36b0e9fe0f61dc87325eda0293f25df5415bbaf45d48a0d520272e60e51d95a",
+      "json_sha256": "f4aa7f3250ea5da353bf94c4f4763943558f1a13f89a846acac36435dbb1dd62",
+      "construction": "Strassen on rectangular blocks. 3 × 9x9x12 (600) + 2 × 8x9x11 (521) + 8x8x12 (504) + 8x8x11 (471).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          12,
+          11
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/docs/ranks.md",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/8x9x11_m521_ZT.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/8x8x11_m471_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 8.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/17x17x23_m3817_Q.json.gz"
       }
     },
     {
@@ -14688,6 +15703,46 @@
       }
     },
     {
+      "path": "schemes/17x23x26_m5711_Q.json.gz",
+      "format": [
+        17,
+        23,
+        26
+      ],
+      "rank": 5711,
+      "class": "Q",
+      "sha256": "731aaad1b083b3ca90f0a717a9e377ea41ae35ab540e3b9d149b035b14b98c87",
+      "json_sha256": "e6c97b14252f4a0dceec45914189893096e7a01d7f35c47428b653c2747fd4ea",
+      "construction": "Strassen on rectangular blocks. 2 × 9x12x13 (878) + 2 × 9x11x13 (828) + 2 × 8x12x13 (781) + 8x11x13 (737).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          8,
+          9
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/9x12x13_m878_ZT.json",
+        "https://github.com/sriputumbaka/fmm-verified-table/blob/33570900be70047c40d3f1465e9032f111c2fa8f/submissions/2026-12-29-putumbaka-recombination/plans.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/8x12x13_m781_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/known/avivorly/8x11x13_m737_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 8.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/17x23x26_m5711_Q.json.gz"
+      }
+    },
+    {
       "format": [
         17,
         23,
@@ -14707,6 +15762,166 @@
       }
     },
     {
+      "path": "schemes/17x24x28_m6280_Q.json.gz",
+      "format": [
+        17,
+        24,
+        28
+      ],
+      "rank": 6280,
+      "class": "Q",
+      "sha256": "56257a168508d8d9c130fcf12173dd5722d522465ec25dea2f0c38e7579e1519",
+      "json_sha256": "b251ded2909bc1a8dd2aab039b2c17b76a53e4654c83a0217ccde8fe8b2224c5",
+      "construction": "Strassen on rectangular blocks. 4 × 9x12x14 (940) + 3 × 8x12x14 (840).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          8,
+          9
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          14,
+          14
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/9x12x14_m940_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/8x12x14_m840_c38820_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 8.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/17x24x28_m6280_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x25x25_m5954_Q.json.gz",
+      "format": [
+        17,
+        25,
+        25
+      ],
+      "rank": 5954,
+      "class": "Q",
+      "sha256": "e3b38b72e18b9a48cf732bed5315f47fc722978af766c14825f0fb6428444115",
+      "json_sha256": "e703608decd73889de0ca7a5f0eb4e2e4246cca17c2c3de1386218af306f6f20",
+      "construction": "Strassen on rectangular blocks. 9x13x13 (969) + 2 × 9x12x13 (878) + 9x12x12 (800) + 8x13x13 (867) + 2 × 8x12x13 (781).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          8,
+          9
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "built_from": [
+        "https://github.com/sriputumbaka/fmm-verified-table/blob/33570900be70047c40d3f1465e9032f111c2fa8f/submissions/2026-12-29-putumbaka-recombination-5/plans.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/9x12x13_m878_ZT.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/docs/ranks.md",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/known/avivorly/8x13x13_m867_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/8x12x13_m781_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 8.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/17x25x25_m5954_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x25x26_m6187_Q.json.gz",
+      "format": [
+        17,
+        25,
+        26
+      ],
+      "rank": 6187,
+      "class": "Q",
+      "sha256": "05e9aa8a45c747cfb2e3705fee233d152c35d4e559d6ed4a187bdf205c3cce92",
+      "json_sha256": "0adcc84350fa79d521c0540bb34854dd4e7c91d7ebcc20eaca78d92edebc215e",
+      "construction": "Strassen on rectangular blocks. 2 × 9x13x14 (1024) + 9x12x13 (878) + 9x12x12 (800) + 8x12x13 (781) + 2 × 8x12x14 (840).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          9,
+          8
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          12
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/9x13x14_m1024_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/9x12x13_m878_ZT.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/docs/ranks.md",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/8x12x13_m781_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/8x12x14_m840_c38820_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 8.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/17x25x26_m6187_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x25x28_m6621_Q.json.gz",
+      "format": [
+        17,
+        25,
+        28
+      ],
+      "rank": 6621,
+      "class": "Q",
+      "sha256": "5622e977a3f9d3ee1d21975d551f4baecfa321522d12642544f8acd28f7405aa",
+      "json_sha256": "a37e499802f21382a6d58becf7f57122256ee97f46ff639b4c2c55d62e2dacc3",
+      "construction": "Strassen on rectangular blocks. 3 × 9x13x14 (1024) + 9x12x14 (940) + 8x13x14 (929) + 2 × 8x12x14 (840).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          8,
+          9
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          14
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/9x13x14_m1024_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/9x12x14_m940_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/known/avivorly/8x13x14_m929_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/8x12x14_m840_c38820_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 8.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/17x25x28_m6621_Q.json.gz"
+      }
+    },
+    {
       "format": [
         17,
         27,
@@ -14723,6 +15938,48 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/cd13682df9817563d6b90b127128532b04032e9a/schemes/17x27x27_m6897_Z.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x28x31_m8076_Q.json.gz",
+      "format": [
+        17,
+        28,
+        31
+      ],
+      "rank": 8076,
+      "class": "Q",
+      "sha256": "019c8a97ca71d89459bddb28f9fb2108c2aa13e4413c978294ba023eb86c6f1a",
+      "json_sha256": "3867934ec5653debacbb742498e64193936d838e82b91b9149020616360195e7",
+      "construction": "Strassen on rectangular blocks. 9x16x16 (1380) + 9x15x16 (1318) + 2 × 9x12x16 (1035) + 8x16x16 (1230) + 8x15x16 (1176) + 8x12x15 (902).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          9,
+          8
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          16,
+          15
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/9x16x16_m1380_ZT.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/known/avivorly/9x15x16_m1318_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/9x12x16_m1035_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/8x16x16_m1230_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/known/DzialoC/ZT/8x15x16_m1176_ZT.json",
+        "https://github.com/sriputumbaka/fmm-verified-table/blob/33570900be70047c40d3f1465e9032f111c2fa8f/submissions/2026-12-29-putumbaka-recombination/plans.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 192.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/17x28x31_m8076_Q.json.gz"
       }
     },
     {
@@ -14821,22 +16078,41 @@
       }
     },
     {
+      "path": "schemes/18x29x32_m8947_Q.json.gz",
       "format": [
         18,
         29,
         32
       ],
-      "rank": 8965,
+      "rank": 8947,
       "class": "Q",
-      "path": "schemes/18x29x32_m8965_Q.json.gz",
-      "sha256": "4ff56969a3b641e334151bbc6def9507ba85d985230adcbce3a28abd03e3de8a",
-      "json_sha256": "21fe26907201d3d78dad1f37846239c89eec268f5782fb16524d5891b650367a",
-      "construction": "Unequal blocks inside 2x2x2. 4 × 1501 + 3 × 987.",
+      "sha256": "cb17a9483cb81cf0817b784524e4f7e5d831c53970f8f2622aa337bf1f2547cd",
+      "json_sha256": "11ae72fa79441289745433c74ba2b7b1119b75a1c2596a06888018574d2b9817",
+      "construction": "Strassen on rectangular blocks. 4 × 9x16x18 (1501) + 3 × 9x11x16 (981).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          9,
+          9
+        ],
+        [
+          11,
+          18
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r15/9x16x18-r1501.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/9x11x16_m981_Q.json.gz"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 4096.",
+      "note": "Ordered bilinear products. Least common denominator 12288.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/cd13682df9817563d6b90b127128532b04032e9a/schemes/18x29x32_m8965_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/18x29x32_m8947_Q.json.gz"
       }
     },
     {
@@ -15007,6 +16283,46 @@
       }
     },
     {
+      "path": "schemes/19x25x32_m8337_Q.json.gz",
+      "format": [
+        19,
+        25,
+        32
+      ],
+      "rank": 8337,
+      "class": "Q",
+      "sha256": "c9493c9f3cc8d4321ef8c66e51bbfb5d701f6203fc75f3892f57461b041e6e5e",
+      "json_sha256": "5ee0604be6e9ac0218f0d339410f5fc512f13c294c926e27d918f83c5c1fa107",
+      "construction": "Strassen on rectangular blocks. 2 × 10x13x16 (1308) + 2 × 10x12x16 (1176) + 2 × 9x13x16 (1167) + 9x12x16 (1035).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          9,
+          10
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/sriputumbaka/fmm-verified-table/blob/33570900be70047c40d3f1465e9032f111c2fa8f/submissions/2026-12-29-putumbaka-recombination-3/plans.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/10x12x16_m1176_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/9x13x16_m1167_ZT.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/9x12x16_m1035_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 8.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/19x25x32_m8337_Q.json.gz"
+      }
+    },
+    {
       "format": [
         19,
         27,
@@ -15106,6 +16422,49 @@
       }
     },
     {
+      "path": "schemes/19x28x31_m9071_Q.json.gz",
+      "format": [
+        19,
+        28,
+        31
+      ],
+      "rank": 9071,
+      "class": "Q",
+      "sha256": "4458e2434c579c91364f03e8c683eedaefcb2413392bb9af564ad7931b67949d",
+      "json_sha256": "38b8beabf2a2819d522d5aea5aad612cc7645f49266650dab830431f1236a1f2",
+      "construction": "Strassen on rectangular blocks. 10x16x16 (1558) + 10x15x16 (1482) + 10x12x16 (1176) + 10x12x15 (1122) + 9x16x16 (1380) + 9x15x16 (1318) + 9x12x16 (1035).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          9,
+          10
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          15,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/10x16x16_m1558_Q.json.gz",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/10x15x16_m1482_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/10x12x16_m1176_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Z/10x12x15_m1122_Z.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/9x16x16_m1380_ZT.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/known/avivorly/9x15x16_m1318_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/9x12x16_m1035_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 192.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/19x28x31_m9071_Q.json.gz"
+      }
+    },
+    {
       "format": [
         19,
         28,
@@ -15141,6 +16500,124 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/cd13682df9817563d6b90b127128532b04032e9a/schemes/19x30x32_m9835_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/19x31x31_m9902_Q.json.gz",
+      "format": [
+        19,
+        31,
+        31
+      ],
+      "rank": 9902,
+      "class": "Q",
+      "sha256": "871174e60bb7aec92721b011d4174426655ee863305f21e432767a6ed02fcbf9",
+      "json_sha256": "a9d93c7bcb0d5d4c56c4c5377c123c5fe144a2fbb6c0569ed3bcf14deb728d52",
+      "construction": "Strassen on rectangular blocks. 2 × 10x16x16 (1558) + 2 × 10x15x15 (1385) + 9x16x16 (1380) + 2 × 9x15x16 (1318).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          10,
+          9
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          16,
+          15
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/10x16x16_m1558_Q.json.gz",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/10x15x15_m1385_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/9x16x16_m1380_ZT.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/known/avivorly/9x15x16_m1318_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 192.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/19x31x31_m9902_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/19x31x32_m10158_Q.json.gz",
+      "format": [
+        19,
+        31,
+        32
+      ],
+      "rank": 10158,
+      "class": "Q",
+      "sha256": "0a98105d502e730e37f0163c6dd17002dc2fde789fc4d803cdee3a37f314e369",
+      "json_sha256": "ab4ae041821101d1f205b4c8cfc9fb2c15e5c704666783c34fa481901cd9ac4f",
+      "construction": "Strassen on rectangular blocks. 2 × 10x16x16 (1558) + 2 × 10x15x16 (1482) + 2 × 9x16x16 (1380) + 9x15x16 (1318).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          9,
+          10
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/10x16x16_m1558_Q.json.gz",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/10x15x16_m1482_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/9x16x16_m1380_ZT.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/known/avivorly/9x15x16_m1318_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 192.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/19x31x32_m10158_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/19x32x32_m10372_Q.json.gz",
+      "format": [
+        19,
+        32,
+        32
+      ],
+      "rank": 10372,
+      "class": "Q",
+      "sha256": "58f6b5f2329422d161e0c707152420c2b018d24b5d35647039bd79823ad9b5f4",
+      "json_sha256": "535800e63f41926b9628c69a5d43b72243bc589f7e9f5f38d1dd8f468260b8ef",
+      "construction": "Strassen on rectangular blocks. 4 × 10x16x16 (1558) + 3 × 9x16x16 (1380).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          9,
+          10
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/10x16x16_m1558_Q.json.gz",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/9x16x16_m1380_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/19x32x32_m10372_Q.json.gz"
       }
     },
     {
@@ -15258,41 +16735,120 @@
       }
     },
     {
+      "path": "schemes/20x31x31_m10382_Q.json.gz",
       "format": [
         20,
         31,
         31
       ],
-      "rank": 10410,
+      "rank": 10382,
       "class": "Q",
-      "path": "schemes/20x31x31_m10410_Q.json.gz",
-      "sha256": "2ac4b6d389ed3ca47ad69e4466e3ab315cbfde014ad761a27b315a790e6014c8",
-      "json_sha256": "bbc200b540714f251bdfd87d58b81ac09d81cd1e560f0039d22c23bb135e0d8c",
-      "construction": "Unequal blocks inside 2x2x2. 2 × 1815 + 2 × 1600 + 1230 + 2 × 1176 − 2.",
+      "sha256": "18dc45d6b2cc934b7a508aae5733468e61da46c4622f65d5d41402ea89a693e4",
+      "json_sha256": "b987de6f9aa0453db081094d99857c3402af8b5603edc256336e86e83f4fb667",
+      "construction": "Strassen in dual bases on unequal blocks. 2 × 12x16x16 (1800) + 2 × 8x15x16 (1176) + 2 × 12x15x15 (1600) + 8x16x16 (1230).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          12,
+          8
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          16,
+          15
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/12x16x16_m1800_c159940_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/known/DzialoC/ZT/8x15x16_m1176_ZT.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/docs/ranks.md",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/8x16x16_m1230_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/construction/shortened.py"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 8.",
+      "note": "Ordered bilinear products. Least common denominator 24.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b0b89bdfec5d8424a52fd9789072a0cc93086524/schemes/20x31x31_m10410_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/20x31x31_m10382_Q.json.gz"
       }
     },
     {
+      "path": "schemes/20x31x32_m10678_Q.json.gz",
+      "format": [
+        20,
+        31,
+        32
+      ],
+      "rank": 10678,
+      "class": "Q",
+      "sha256": "a42d322f5ead6fd54a5646b0ea84fe7c48cd966364a5348ac6952a228f61d2d2",
+      "json_sha256": "6498981be7453bc349febc87d3a4f4c6e843bbb0524b55060cafc79e5d277086",
+      "construction": "Strassen on rectangular blocks. 4 × 10x16x16 (1558) + 3 × 10x15x16 (1482).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          10,
+          10
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/10x16x16_m1558_Q.json.gz",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/10x15x16_m1482_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/20x31x32_m10678_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/20x32x32_m10890_Q.json.gz",
       "format": [
         20,
         32,
         32
       ],
-      "rank": 10898,
+      "rank": 10890,
       "class": "Q",
-      "path": "schemes/20x32x32_m10898_Q.json.gz",
-      "sha256": "3ab8b9067be99fbcf3a82702da9645f0f2e65d1c71b21d4b5069f9bbd30f9f0a",
-      "json_sha256": "e064226a4a1b638efe5cf42ec9f62a102dfd24483795cfa0763b8ef2eee6265a",
-      "construction": "Unequal blocks inside 2x2x2. 4 × 2228 + 3 × 662.",
+      "sha256": "aba588cac1e0c2b8cc5846a76fc44716db59b6fac187a7538326f064c9d15212",
+      "json_sha256": "03f7fbf23de75d2ccda8f56f93a92535fd9e681b7df5e859f04f841fce72f850",
+      "construction": "Strassen on rectangular blocks. 4 × 12x16x16 (1800) + 3 × 8x16x16 (1230).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          8,
+          12
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/12x16x16_m1800_c159940_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/8x16x16_m1230_Q.json"
+      ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 7056.",
+      "note": "Ordered bilinear products. Least common denominator 24.",
       "contribution": {
-        "published": "2026-12-29",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b0b89bdfec5d8424a52fd9789072a0cc93086524/schemes/20x32x32_m10898_Q.json.gz"
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/20x32x32_m10890_Q.json.gz"
       }
     },
     {
@@ -15419,6 +16975,44 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b0b89bdfec5d8424a52fd9789072a0cc93086524/schemes/21x29x32_m10441_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/21x32x32_m11340_Q.json.gz",
+      "format": [
+        21,
+        32,
+        32
+      ],
+      "rank": 11340,
+      "class": "Q",
+      "sha256": "ae2641382485b3f20d044bb478bded1c76fa954a18b0b967ec80cb7edcc0864d",
+      "json_sha256": "c5e6cbe522e52e021622e3cdf5d476c2527e9538f657b988508aa9fa7f9e5ea2",
+      "construction": "Strassen on rectangular blocks. 4 × 12x16x16 (1800) + 3 × 9x16x16 (1380).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          9,
+          12
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/12x16x16_m1800_c159940_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/9x16x16_m1380_ZT.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/21x32x32_m11340_Q.json.gz"
       }
     },
     {
@@ -15628,6 +17222,46 @@
       "contribution": {
         "published": "2026-12-29",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/c8cbe142b9c156af10cc515ac741534f50240163/schemes/22x32x32_m11828_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/23x31x32_m12033_Q.json.gz",
+      "format": [
+        23,
+        31,
+        32
+      ],
+      "rank": 12033,
+      "class": "Q",
+      "sha256": "40158e8cfe498762cd68d7f494adeb5f17e506187c5c424d52838c0ea67af252",
+      "json_sha256": "acea8992e619aa5a9684ab1d15a5f37d668833b9aef21968eb15df0cdb602d34",
+      "construction": "Strassen on rectangular blocks. 3 × 12x16x16 (1800) + 12x15x16 (1725) + 11x16x16 (1698) + 2 × 11x15x16 (1605).",
+      "outer_scheme": "<2,2,2>:7",
+      "blocks_per_axis": [
+        [
+          11,
+          12
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "built_from": [
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/12x16x16_m1800_c159940_Q.json",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/ZT/12x15x16_m1725_ZT.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b2cdf44609aa7ab0c4bf890851b5366c057e951d/schemes/11x16x16_m1698_Q.json.gz",
+        "https://github.com/dronperminov/FastMatrixMultiplication/blob/dcb01b29ebd4f0c7bbf77005dd2ff9579f5f124f/schemes/results/Q/11x15x16_m1605_Q.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered bilinear products. Least common denominator 24.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/51b355876a48eb08fe6b3d53157dc3720f56f3ee/schemes/23x31x32_m12033_Q.json.gz"
       }
     },
     {

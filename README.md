@@ -1,10 +1,10 @@
-# Exact matrix multiplication schemes for 703 formats
+# Exact matrix multiplication schemes for 746 formats
 
 Bartosz Paprzycki · **[Browse by dimension](catalogue/README.md)** · **[Browse by construction](catalogue/by_method.md)** · [CSV](catalogue/results.csv) · [JSON index](matmulcatalog-index.json) · [Verify a scheme](#verification)
 
 A format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Each scheme gives an explicit upper bound on the number of ordered bilinear products. Every format has a full set of coefficients in JSON, TXT and Maple.
 
-**Latest release, 29 December 2026.** [154 schemes](construction/quotients/results.csv) include [26 geometric constructions](catalogue/by_method.md#grid-quotients-and-restrictions) and [128 block sums](catalogue/by_method.md#sums-from-grid-quotients). The Latin cube gives ⟨3,8,20⟩ in **336 products**. Two restrictions give **324** for ⟨3,8,19⟩ and **312** for ⟨3,8,18⟩.
+**30 December 2026.** [58 derived schemes](construction/derived/README.md) add 43 formats and lower the product count for 15 others. They include [⟨13,16,32⟩ in 3,824 products](schemes/13x16x32_m3824_Q.json.gz) and [⟨8,8,31⟩ in 1,253](schemes/8x8x31_m1253_Q.json.gz). [All 58 results](construction/derived/results.csv) · [Construction plans](construction/derived/plan.json)
 
 ## How the schemes are found
 
@@ -21,7 +21,8 @@ The search is for triples of factors that make this identity hold for every A an
 3. **Share products across lines.** In the [three-axis grid](construction/projected_grids/README.md#latin-cube), all three lines through a node use the same pairs of U and W. Their contributions combine in V. A smaller matrix product covers the remaining directions.
 4. **Project before completing the grid.** For [⟨3,8,20⟩](construction/quotients/README.md#the-latin-cube), quotienting 27 columns by seven directions removes all 56 missing scalar directions. The original 192 vertex pairs and 144 line pairs suffice. Solve for V on the smaller space.
 5. **Reuse a scheme in other dimensions.** Split a matrix into blocks, restrict it to a subspace or use one scheme inside another. For example, splitting 25 columns into 16 and 9 gives 182 + 104 = 286 products for ⟨4,4,25⟩. Using the same 182-product scheme inside Strassen's seven products gives 1,274 for ⟨8,8,32⟩.
-6. **Look for redundant products.** When several terms share a factor, a linear dependence among their other factors can let us remove a term and adjust the surviving weights. [The resulting scheme for ⟨20,28,32⟩](BLOCKS.md#reductions-by-linear-dependence) uses 9,615 products.
+6. **Adapt the inner products to the blocks.** In [⟨8,8,31⟩](construction/derived/README.md#strassen-on-blocks), split 31 columns into 16 and 15. Four products need the wider blocks and three can use the narrower ones. This gives 4 × 182 + 3 × 175 = 1,253.
+7. **Look for redundant products.** When several terms share a factor, a linear dependence among their other factors can let us remove a term and adjust the surviving weights. [The resulting scheme for ⟨20,28,32⟩](BLOCKS.md#reductions-by-linear-dependence) uses 9,615 products.
 
 ## Catalogue by construction
 
@@ -37,13 +38,16 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 | [Projected grids](catalogue/by_method.md#projected-grids) | 25 | Complete the 4×4×16, 4×5×25 and 4×6×36 grids using projections · [Notes](construction/projected_grids/README.md#projected-grids) |
 | [Grid quotients and restrictions](catalogue/by_method.md#grid-quotients-and-restrictions) | 26 | Project the column space, then solve for the missing factor or restrict a symmetric grid · [Notes](construction/quotients/README.md) |
 | [Sums from grid quotients](catalogue/by_method.md#sums-from-grid-quotients) | 128 | Combine a smaller grid scheme with other known products · [Notes](construction/quotients/README.md#block-sums) |
+| [Strassen on blocks](catalogue/by_method.md#strassen-on-blocks) | 29 | Choose rectangular blocks and adapt the seven products to their dimensions · [Notes](construction/derived/README.md#strassen-on-blocks) |
+| [Grouping and substitution](catalogue/by_method.md#grouping-and-substitution) | 8 | Combine proportional outputs or replace inner schemes within a fixed plan · [Notes](construction/derived/README.md#grouping-and-substitution) |
+| [Axis splits and tensor products](catalogue/by_method.md#axis-splits-and-tensor-products) | 21 | Join two schemes along one axis or multiply their dimensions coordinatewise · [Notes](construction/derived/README.md#axis-splits-and-tensor-products) |
 | [Shortened blocks](catalogue/by_method.md#shortened-blocks) | 12 | Trim the last block along an axis · [Notes](SHORTENED.md) |
-| [Unequal blocks](catalogue/by_method.md#unequal-blocks) | 112 | Choose different block sizes along several axes · [Notes](BLOCKS.md#earlier-block-plans) |
-| [Folded blocks and subspaces](catalogue/by_method.md#folded-blocks-and-subspaces) | 53 | Choose subspaces so that some inner products use smaller factors · [Notes](BLOCKS.md#earlier-block-plans) |
-| [Grouped products](catalogue/by_method.md#grouped-products) | 147 | Combine terms sharing a factor into a rectangular product · [Notes](GROUPED.md) |
-| [Block sums](catalogue/by_method.md#block-sums) | 92 | Split a dimension and add the costs of smaller products · [Notes](BLOCKS.md#propagation-through-blocks) |
-| [Linear elimination](catalogue/by_method.md#linear-elimination) | 22 | Remove a dependent term and redistribute its coefficients · [Notes](BLOCKS.md#reductions-by-linear-dependence) |
-| **[All formats](catalogue/README.md)** | **703** | [Download the full index](catalogue/results.csv) |
+| [Unequal blocks](catalogue/by_method.md#unequal-blocks) | 106 | Choose different block sizes along several axes · [Notes](BLOCKS.md#earlier-block-plans) |
+| [Folded blocks and subspaces](catalogue/by_method.md#folded-blocks-and-subspaces) | 48 | Choose subspaces so that some inner products use smaller factors · [Notes](BLOCKS.md#earlier-block-plans) |
+| [Grouped products](catalogue/by_method.md#grouped-products) | 146 | Combine terms sharing a factor into a rectangular product · [Notes](GROUPED.md) |
+| [Block sums](catalogue/by_method.md#block-sums) | 90 | Split a dimension and add the costs of smaller products · [Notes](BLOCKS.md#propagation-through-blocks) |
+| [Linear elimination](catalogue/by_method.md#linear-elimination) | 21 | Remove a dependent term and redistribute its coefficients · [Notes](BLOCKS.md#reductions-by-linear-dependence) |
+| **[All formats](catalogue/README.md)** | **746** | [Download the full index](catalogue/results.csv) |
 
 ## Reading the results
 
@@ -51,21 +55,36 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 
 **The coefficient ring matters.** The 182-product scheme for ⟨4,4,16⟩ and the 297-product scheme for ⟨4,4,26⟩ require 2 and 3 to be invertible. For rings where only 2 is known to be invertible, use the [187-product](schemes/4x4x16_m187_Q.json) and [302-product](schemes/4x4x26_m302_Q.json) alternatives. For ⟨3,8,27⟩, the 462 products require 2 to be invertible. The [476-product scheme](schemes/3x8x27_m476_ZT.json.gz) has ternary coefficients.
 
+The [15 revised formats](construction/derived/README.md#earlier-coefficients) retain their earlier files. Seven have a new prime in the denominators of the selected coefficients.
+
 ## Verification
 
 Run the following from the repository root with Python 3.10 or later. The [independent verifier](verify.py) works directly from the coefficients. It checks every coefficient of every ordered product of entries, using exact arithmetic after clearing denominators.
 
 ~~~sh
 # Check one file
-python3 verify.py schemes/3x8x20_m336_Q.json.gz
+python3 verify.py schemes/3x4x17_m152_Q.json.gz
 
-# Check the latest 154 results in TXT, MMC JSON and Maple
+# Check all 58 derived schemes in TXT, MMC JSON and Maple
+g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check
+python3 verify.py --derived --kernel /tmp/fmm-check --jobs 3
+~~~
+
+The 58 schemes account for **5,968,773,377** equations per encoding. Omit `--kernel /tmp/fmm-check` for the slower Python implementation. The [release notes](construction/derived/README.md#verification) also give a JSON-only command.
+
+<details>
+<summary>Reproduce the 154 grid quotients, restrictions and sums</summary>
+
+~~~sh
+# Check the 154 results in TXT, MMC JSON and Maple
 python3 verify.py --quotients --jobs 3
 
 # Rebuild the geometric schemes and sums
 python3 construction/quotients/research/rebuild.py
 python3 construction/quotients/compose_all.py
 ~~~
+
+</details>
 
 <details>
 <summary>Reproduce the previous 43 results</summary>
@@ -85,7 +104,7 @@ python3 construction/projected_grids/local18.py
 <details>
 <summary>Verify the entire catalogue and repeat the rank surveys</summary>
 
-There are **26,283,822,936** coefficient equations across the 703 selected schemes. For speed, use a little-endian host and a C++17 compiler with unsigned 128-bit integer support. The [kernel](verify_kernel.cpp) uses a modulus strictly larger than the [absolute bound](GRID.md#exact-verification) for each residual. For larger bounds the driver checks disjoint blocks or uses Python integers.
+There are **30,876,048,433** coefficient equations across the 746 selected schemes. For speed, use a little-endian host and a C++17 compiler with unsigned 128-bit integer support. The [kernel](verify_kernel.cpp) uses a modulus strictly larger than the [absolute bound](GRID.md#exact-verification) for each residual. For larger bounds the driver checks disjoint blocks or uses Python integers.
 
 ~~~sh
 g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check
@@ -96,7 +115,7 @@ FMM_TEST_KERNEL=/tmp/fmm-check python3 -m unittest discover -s tests -v
 sha256sum --quiet -c SHA256SUMS
 ~~~
 
-The three verifier commands check, respectively, the current JSON files, all three current encodings plus 70 auxiliary inputs, and the 127 retained predecessors. The Maple check parses literal arrays without invoking Maple.
+The three verifier commands check, respectively, the current JSON files, all three current encodings plus 70 auxiliary inputs, and the 142 retained predecessors. The Maple check parses literal arrays without invoking Maple.
 
 ~~~sh
 python3 construction/block_sums/compose.py
@@ -112,7 +131,7 @@ These commands reconstruct 90 block sums, replay 25 elimination certificates, re
 
 ## Coefficient conventions
 
-The index contains 79 ternary schemes (**ZT**, coefficients −1, 0, 1), 22 other integer schemes (**Z**) and 602 rational schemes (**Q**). For Q, the least common denominator in the [CSV](catalogue/results.csv) must be invertible. Scalar coefficients act centrally.
+The index contains 82 ternary schemes (**ZT**, coefficients −1, 0, 1), 22 other integer schemes (**Z**) and 642 rational schemes (**Q**). For Q, the least common denominator in the [CSV](catalogue/results.csv) must be invertible. Scalar coefficients act centrally.
 
 The [MMC format](https://github.com/solven-eu/matmulcatalog/blob/89514bcbd31d706e2e5df185ba8dbf8b131cb302/PUBLISHING_SCHEMES.md) stores the three dimensions in `n` and the product count in `m`. Each product has one row in each of `u`, `v` and `w`. Integers are JSON numbers and fractions are strings such as `"-1/8"`.
 

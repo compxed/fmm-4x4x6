@@ -1,12 +1,12 @@
 # Catalogue of exact matrix products
 
-[By construction](by_method.md) · [All 703 schemes as CSV](results.csv) · [JSON index](../matmulcatalog-index.json) · [Verification](../README.md#verification)
+[By construction](by_method.md) · [All 746 schemes as CSV](results.csv) · [JSON index](../matmulcatalog-index.json) · [Verification](../README.md#verification)
 
 Each row gives the product count, coefficient class, method and [three encodings](../README.md#coefficient-conventions) of one scheme. Download compressed files with the raw download button. The verifier reads them directly. The [exporter](../construction/encode_blocks.py) writes plain text and Maple files.
 
 ## By smallest dimension
 
-[3 (202)](#dimension-3) · [4 (70)](#dimension-4) · [5 (43)](#dimension-5) · [6 (32)](#dimension-6) · [7 (51)](#dimension-7) · [8 (66)](#dimension-8) · [9 (31)](#dimension-9) · [10 (15)](#dimension-10) · [11 (35)](#dimension-11) · [12 (31)](#dimension-12) · [13 (26)](#dimension-13) · [14 (10)](#dimension-14) · [15 (5)](#dimension-15) · [16 (28)](#dimension-16) · [17 (8)](#dimension-17) · [18 (5)](#dimension-18) · [19 (12)](#dimension-19) · [20 (8)](#dimension-20) · [21 (5)](#dimension-21) · [22 (11)](#dimension-22) · [23 (1)](#dimension-23) · [24 (3)](#dimension-24) · [25 (3)](#dimension-25) · [26 (2)](#dimension-26)
+[3 (208)](#dimension-3) · [4 (70)](#dimension-4) · [5 (43)](#dimension-5) · [6 (33)](#dimension-6) · [7 (56)](#dimension-7) · [8 (69)](#dimension-8) · [9 (35)](#dimension-9) · [10 (15)](#dimension-10) · [11 (35)](#dimension-11) · [12 (33)](#dimension-12) · [13 (27)](#dimension-13) · [14 (13)](#dimension-14) · [15 (5)](#dimension-15) · [16 (31)](#dimension-16) · [17 (15)](#dimension-17) · [18 (5)](#dimension-18) · [19 (17)](#dimension-19) · [20 (9)](#dimension-20) · [21 (6)](#dimension-21) · [22 (11)](#dimension-22) · [23 (2)](#dimension-23) · [24 (3)](#dimension-24) · [25 (3)](#dimension-25) · [26 (2)](#dimension-26)
 
 ### Dimension 3
 
@@ -17,10 +17,12 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨3,4,11⟩ | **100** | Q | 3×4×9 grid | [JSON](../schemes/3x4x11_m100_Q.json) · [TXT](../schemes/3x4x11_100.txt) · [Maple](maple/3x4x11_rank100_tensor.mpl) |
 | ⟨3,4,15⟩ | **134** | Q | 3×4×9 grid | [JSON](../schemes/3x4x15_m134_Q.json) · [TXT](../schemes/3x4x15_134.txt) · [Maple](maple/3x4x15_rank134_tensor.mpl) |
 | ⟨3,4,16⟩ | **143** | Q | 3×4×9 grid | [JSON](../schemes/3x4x16_m143_Q.json) · [TXT](../schemes/3x4x16_143.txt) · [Maple](maple/3x4x16_rank143_tensor.mpl) |
+| ⟨3,4,17⟩ | **152** | Q | axis split | [JSON](../schemes/3x4x17_m152_Q.json.gz) · [TXT](../schemes/3x4x17_152.txt.gz) · [Maple](maple/3x4x17_rank152_tensor.mpl.gz) |
 | ⟨3,4,19⟩ | **170** | Q | 3×4×9 grid | [JSON](../schemes/3x4x19_m170_Q.json) · [TXT](../schemes/3x4x19_170.txt) · [Maple](maple/3x4x19_rank170_tensor.mpl) |
 | ⟨3,4,21⟩ | **188** | Q | 3×4×9 grid | [JSON](../schemes/3x4x21_m188_Q.json) · [TXT](../schemes/3x4x21_188.txt) · [Maple](maple/3x4x21_rank188_tensor.mpl) |
 | ⟨3,4,22⟩ | **197** | Q | 3×4×9 grid | [JSON](../schemes/3x4x22_m197_Q.json) · [TXT](../schemes/3x4x22_197.txt) · [Maple](maple/3x4x22_rank197_tensor.mpl) |
 | ⟨3,4,23⟩ | **206** | Q | 3×4×9 grid | [JSON](../schemes/3x4x23_m206_Q.json) · [TXT](../schemes/3x4x23_206.txt) · [Maple](maple/3x4x23_rank206_tensor.mpl) |
+| ⟨3,4,26⟩ | **232** | Q | axis split | [JSON](../schemes/3x4x26_m232_Q.json.gz) · [TXT](../schemes/3x4x26_232.txt.gz) · [Maple](maple/3x4x26_rank232_tensor.mpl.gz) |
 | ⟨3,5,15⟩ | **165** | Q | interpolation | [JSON](../schemes/3x5x15_m165_Q.json) · [TXT](../schemes/3x5x15_165.txt) · [Maple](maple/3x5x15_rank165_tensor.mpl) |
 | ⟨3,5,24⟩ | **264** | ZT | cyclic | [JSON](../schemes/3x5x24_m264_ZT.json) · [TXT](../schemes/3x5x24_264.txt) · [Maple](maple/3x5x24_rank264_tensor.mpl) |
 | ⟨3,6,20⟩ | **265** | Q | interpolation | [JSON](../schemes/3x6x20_m265_Q.json) · [TXT](../schemes/3x6x20_265.txt) · [Maple](maple/3x6x20_rank265_tensor.mpl) |
@@ -79,7 +81,7 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨3,11,24⟩ | **552** | ZT | cyclic | [JSON](../schemes/3x11x24_m552_ZT.json) · [TXT](../schemes/3x11x24_552.txt) · [Maple](maple/3x11x24_rank552_tensor.mpl) |
 | ⟨3,11,25⟩ | **585** | ZT | block sum | [JSON](../schemes/3x11x25_m585_ZT.json) · [TXT](../schemes/3x11x25_585.txt) · [Maple](maple/3x11x25_rank585_tensor.mpl) |
 | ⟨3,11,28⟩ | **652** | Q | 3×4×9 grid | [JSON](../schemes/3x11x28_m652_Q.json) · [TXT](../schemes/3x11x28_652.txt) · [Maple](maple/3x11x28_rank652_tensor.mpl) |
-| ⟨3,12,17⟩ | **449** | Q | block sum | [JSON](../schemes/3x12x17_m449_Q.json.gz) · [TXT](../schemes/3x12x17_449.txt.gz) · [Maple](maple/3x12x17_rank449_tensor.mpl.gz) |
+| ⟨3,12,17⟩ | **448** | Q | axis split | [JSON](../schemes/3x12x17_m448_Q.json.gz) · [TXT](../schemes/3x12x17_448.txt.gz) · [Maple](maple/3x12x17_rank448_tensor.mpl.gz) |
 | ⟨3,12,18⟩ | **472** | Q | quotient sum | [JSON](../schemes/3x12x18_m472_Q.json.gz) · [TXT](../schemes/3x12x18_472.txt.gz) · [Maple](maple/3x12x18_rank472_tensor.mpl.gz) |
 | ⟨3,12,19⟩ | **494** | Q | quotient sum | [JSON](../schemes/3x12x19_m494_Q.json.gz) · [TXT](../schemes/3x12x19_494.txt.gz) · [Maple](maple/3x12x19_rank494_tensor.mpl.gz) |
 | ⟨3,12,20⟩ | **516** | Q | quotient sum | [JSON](../schemes/3x12x20_m516_Q.json.gz) · [TXT](../schemes/3x12x20_516.txt.gz) · [Maple](maple/3x12x20_rank516_tensor.mpl.gz) |
@@ -119,6 +121,7 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨3,15,22⟩ | **708** | Q | quotient sum | [JSON](../schemes/3x15x22_m708_Q.json.gz) · [TXT](../schemes/3x15x22_708.txt.gz) · [Maple](maple/3x15x22_rank708_tensor.mpl.gz) |
 | ⟨3,15,23⟩ | **741** | Q | quotient sum | [JSON](../schemes/3x15x23_m741_Q.json.gz) · [TXT](../schemes/3x15x23_741.txt.gz) · [Maple](maple/3x15x23_rank741_tensor.mpl.gz) |
 | ⟨3,15,25⟩ | **804** | Q | quotient sum | [JSON](../schemes/3x15x25_m804_Q.json.gz) · [TXT](../schemes/3x15x25_804.txt.gz) · [Maple](maple/3x15x25_rank804_tensor.mpl.gz) |
+| ⟨3,15,26⟩ | **839** | Q | axis split | [JSON](../schemes/3x15x26_m839_Q.json.gz) · [TXT](../schemes/3x15x26_839.txt.gz) · [Maple](maple/3x15x26_rank839_tensor.mpl.gz) |
 | ⟨3,15,28⟩ | **900** | Q | 3×4×9 grid | [JSON](../schemes/3x15x28_m900_Q.json) · [TXT](../schemes/3x15x28_900.txt) · [Maple](maple/3x15x28_rank900_tensor.mpl) |
 | ⟨3,15,31⟩ | **989** | ZT | cyclic | [JSON](../schemes/3x15x31_m989_ZT.json) · [TXT](../schemes/3x15x31_989.txt) · [Maple](maple/3x15x31_rank989_tensor.mpl) |
 | ⟨3,15,32⟩ | **992** | ZT | cyclic | [JSON](../schemes/3x15x32_m992_ZT.json) · [TXT](../schemes/3x15x32_992.txt) · [Maple](maple/3x15x32_rank992_tensor.mpl) |
@@ -142,6 +145,7 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨3,17,21⟩ | **772** | Q | quotient sum | [JSON](../schemes/3x17x21_m772_Q.json.gz) · [TXT](../schemes/3x17x21_772.txt.gz) · [Maple](maple/3x17x21_rank772_tensor.mpl.gz) |
 | ⟨3,17,22⟩ | **814** | Q | quotient sum | [JSON](../schemes/3x17x22_m814_Q.json.gz) · [TXT](../schemes/3x17x22_814.txt.gz) · [Maple](maple/3x17x22_rank814_tensor.mpl.gz) |
 | ⟨3,17,23⟩ | **843** | ZT | block sum | [JSON](../schemes/3x17x23_m843_ZT.json.gz) · [TXT](../schemes/3x17x23_843.txt.gz) · [Maple](maple/3x17x23_rank843_tensor.mpl.gz) |
+| ⟨3,17,28⟩ | **1017** | Q | axis split | [JSON](../schemes/3x17x28_m1017_Q.json.gz) · [TXT](../schemes/3x17x28_1017.txt.gz) · [Maple](maple/3x17x28_rank1017_tensor.mpl.gz) |
 | ⟨3,17,31⟩ | **1121** | Q | block sum | [JSON](../schemes/3x17x31_m1121_Q.json.gz) · [TXT](../schemes/3x17x31_1121.txt.gz) · [Maple](maple/3x17x31_rank1121_tensor.mpl.gz) |
 | ⟨3,18,18⟩ | **707** | Q | quotient sum | [JSON](../schemes/3x18x18_m707_Q.json.gz) · [TXT](../schemes/3x18x18_707.txt.gz) · [Maple](maple/3x18x18_rank707_tensor.mpl.gz) |
 | ⟨3,18,19⟩ | **742** | Q | quotient sum | [JSON](../schemes/3x18x19_m742_Q.json.gz) · [TXT](../schemes/3x18x19_742.txt.gz) · [Maple](maple/3x18x19_rank742_tensor.mpl.gz) |
@@ -211,6 +215,8 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨3,25,25⟩ | **1338** | Q | quotient sum | [JSON](../schemes/3x25x25_m1338_Q.json.gz) · [TXT](../schemes/3x25x25_1338.txt.gz) · [Maple](maple/3x25x25_rank1338_tensor.mpl.gz) |
 | ⟨3,25,31⟩ | **1637** | Q | block sum | [JSON](../schemes/3x25x31_m1637_Q.json.gz) · [TXT](../schemes/3x25x31_1637.txt.gz) · [Maple](maple/3x25x31_rank1637_tensor.mpl.gz) |
 | ⟨3,25,32⟩ | **1684** | Q | block sum | [JSON](../schemes/3x25x32_m1684_Q.json.gz) · [TXT](../schemes/3x25x32_1684.txt.gz) · [Maple](maple/3x25x32_rank1684_tensor.mpl.gz) |
+| ⟨3,26,26⟩ | **1446** | Q | axis split | [JSON](../schemes/3x26x26_m1446_Q.json.gz) · [TXT](../schemes/3x26x26_1446.txt.gz) · [Maple](maple/3x26x26_rank1446_tensor.mpl.gz) |
+| ⟨3,26,28⟩ | **1550** | Q | axis split | [JSON](../schemes/3x26x28_m1550_Q.json.gz) · [TXT](../schemes/3x26x28_1550.txt.gz) · [Maple](maple/3x26x28_rank1550_tensor.mpl.gz) |
 | ⟨3,27,27⟩ | **1540** | Q | quotient sum | [JSON](../schemes/3x27x27_m1540_Q.json.gz) · [TXT](../schemes/3x27x27_1540.txt.gz) · [Maple](maple/3x27x27_rank1540_tensor.mpl.gz) |
 | ⟨3,28,31⟩ | **1824** | ZT | block sum | [JSON](../schemes/3x28x31_m1824_ZT.json.gz) · [TXT](../schemes/3x28x31_1824.txt.gz) · [Maple](maple/3x28x31_rank1824_tensor.mpl.gz) |
 | ⟨3,29,32⟩ | **1946** | ZT | block sum | [JSON](../schemes/3x29x32_m1946_ZT.json.gz) · [TXT](../schemes/3x29x32_1946.txt.gz) · [Maple](maple/3x29x32_rank1946_tensor.mpl.gz) |
@@ -297,7 +303,7 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨5,6,13⟩ | **270** | ZT | elimination | [JSON](../schemes/5x6x13_m270_ZT.json.gz) · [TXT](../schemes/5x6x13_270.txt.gz) · [Maple](maple/5x6x13_rank270_tensor.mpl.gz) |
 | ⟨5,6,84⟩ | **1680** | ZT | cyclic | [JSON](../schemes/5x6x84_m1680_ZT.json) · [TXT](../schemes/5x6x84_1680.txt) · [Maple](maple/5x6x84_rank1680_tensor.mpl) |
 | ⟨5,7,48⟩ | **1104** | ZT | cyclic | [JSON](../schemes/5x7x48_m1104_ZT.json) · [TXT](../schemes/5x7x48_1104.txt) · [Maple](maple/5x7x48_rank1104_tensor.mpl) |
-| ⟨5,8,17⟩ | **472** | Q | folded | [JSON](../schemes/5x8x17_m472_Q.json.gz) · [TXT](../schemes/5x8x17_472.txt.gz) · [Maple](maple/5x8x17_rank472_tensor.mpl.gz) |
+| ⟨5,8,17⟩ | **471** | Q | block Strassen | [JSON](../schemes/5x8x17_m471_Q.json.gz) · [TXT](../schemes/5x8x17_471.txt.gz) · [Maple](maple/5x8x17_rank471_tensor.mpl.gz) |
 | ⟨5,8,18⟩ | **494** | Q | folded | [JSON](../schemes/5x8x18_m494_Q.json.gz) · [TXT](../schemes/5x8x18_494.txt.gz) · [Maple](maple/5x8x18_rank494_tensor.mpl.gz) |
 | ⟨5,8,19⟩ | **526** | Q | folded | [JSON](../schemes/5x8x19_m526_Q.json.gz) · [TXT](../schemes/5x8x19_526.txt.gz) · [Maple](maple/5x8x19_rank526_tensor.mpl.gz) |
 | ⟨5,8,20⟩ | **552** | Q | folded | [JSON](../schemes/5x8x20_m552_Q.json.gz) · [TXT](../schemes/5x8x20_552.txt.gz) · [Maple](maple/5x8x20_rank552_tensor.mpl.gz) |
@@ -349,6 +355,7 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨6,7,20⟩ | **567** | Q | folded | [JSON](../schemes/6x7x20_m567_Q.json.gz) · [TXT](../schemes/6x7x20_567.txt.gz) · [Maple](maple/6x7x20_rank567_tensor.mpl.gz) |
 | ⟨6,7,21⟩ | **599** | Q | folded | [JSON](../schemes/6x7x21_m599_Q.json.gz) · [TXT](../schemes/6x7x21_599.txt.gz) · [Maple](maple/6x7x21_rank599_tensor.mpl.gz) |
 | ⟨6,7,22⟩ | **625** | Q | folded | [JSON](../schemes/6x7x22_m625_Q.json.gz) · [TXT](../schemes/6x7x22_625.txt.gz) · [Maple](maple/6x7x22_rank625_tensor.mpl.gz) |
+| ⟨6,7,31⟩ | **873** | Q | axis split | [JSON](../schemes/6x7x31_m873_Q.json.gz) · [TXT](../schemes/6x7x31_873.txt.gz) · [Maple](maple/6x7x31_rank873_tensor.mpl.gz) |
 | ⟨6,7,32⟩ | **899** | Q | folded | [JSON](../schemes/6x7x32_m899_Q.json.gz) · [TXT](../schemes/6x7x32_899.txt.gz) · [Maple](maple/6x7x32_rank899_tensor.mpl.gz) |
 | ⟨6,7,112⟩ | **3024** | ZT | cyclic | [JSON](../schemes/6x7x112_m3024_ZT.json) · [TXT](../schemes/6x7x112_3024.txt) · [Maple](maple/6x7x112_rank3024_tensor.mpl) |
 | ⟨6,8,16⟩ | **509** | Q | folded | [JSON](../schemes/6x8x16_m509_Q.json.gz) · [TXT](../schemes/6x8x16_509.txt.gz) · [Maple](maple/6x8x16_rank509_tensor.mpl.gz) |
@@ -384,6 +391,8 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨7,7,12⟩ | **400** | Q | folded | [JSON](../schemes/7x7x12_m400_Q.json.gz) · [TXT](../schemes/7x7x12_400.txt.gz) · [Maple](maple/7x7x12_rank400_tensor.mpl.gz) |
 | ⟨7,7,15⟩ | **493** | ZT | cyclic | [JSON](../schemes/7x7x15_m493_ZT.json) · [TXT](../schemes/7x7x15_493.txt) · [Maple](maple/7x7x15_rank493_tensor.mpl) |
 | ⟨7,7,16⟩ | **496** | ZT | cyclic | [JSON](../schemes/7x7x16_m496_ZT.json) · [TXT](../schemes/7x7x16_496.txt) · [Maple](maple/7x7x16_rank496_tensor.mpl) |
+| ⟨7,7,29⟩ | **932** | ZT | axis split | [JSON](../schemes/7x7x29_m932_ZT.json.gz) · [TXT](../schemes/7x7x29_932.txt.gz) · [Maple](maple/7x7x29_rank932_tensor.mpl.gz) |
+| ⟨7,7,30⟩ | **958** | ZT | axis split | [JSON](../schemes/7x7x30_m958_ZT.json.gz) · [TXT](../schemes/7x7x30_958.txt.gz) · [Maple](maple/7x7x30_rank958_tensor.mpl.gz) |
 | ⟨7,8,11⟩ | **421** | Q | folded | [JSON](../schemes/7x8x11_m421_Q.json.gz) · [TXT](../schemes/7x8x11_421.txt.gz) · [Maple](maple/7x8x11_rank421_tensor.mpl.gz) |
 | ⟨7,8,12⟩ | **450** | Q | folded | [JSON](../schemes/7x8x12_m450_Q.json.gz) · [TXT](../schemes/7x8x12_450.txt.gz) · [Maple](maple/7x8x12_rank450_tensor.mpl.gz) |
 | ⟨7,8,13⟩ | **494** | Q | folded | [JSON](../schemes/7x8x13_m494_Q.json.gz) · [TXT](../schemes/7x8x13_494.txt.gz) · [Maple](maple/7x8x13_rank494_tensor.mpl.gz) |
@@ -393,7 +402,9 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨7,8,20⟩ | **730** | Q | folded | [JSON](../schemes/7x8x20_m730_Q.json.gz) · [TXT](../schemes/7x8x20_730.txt.gz) · [Maple](maple/7x8x20_rank730_tensor.mpl.gz) |
 | ⟨7,8,25⟩ | **922** | Q | block sum | [JSON](../schemes/7x8x25_m922_Q.json.gz) · [TXT](../schemes/7x8x25_922.txt.gz) · [Maple](maple/7x8x25_rank922_tensor.mpl.gz) |
 | ⟨7,8,29⟩ | **1066** | Q | block sum | [JSON](../schemes/7x8x29_m1066_Q.json.gz) · [TXT](../schemes/7x8x29_1066.txt.gz) · [Maple](maple/7x8x29_rank1066_tensor.mpl.gz) |
-| ⟨7,8,30⟩ | **1106** | Q | folded | [JSON](../schemes/7x8x30_m1106_Q.json.gz) · [TXT](../schemes/7x8x30_1106.txt.gz) · [Maple](maple/7x8x30_rank1106_tensor.mpl.gz) |
+| ⟨7,8,30⟩ | **1102** | Q | block Strassen | [JSON](../schemes/7x8x30_m1102_Q.json.gz) · [TXT](../schemes/7x8x30_1102.txt.gz) · [Maple](maple/7x8x30_rank1102_tensor.mpl.gz) |
+| ⟨7,8,31⟩ | **1132** | Q | block Strassen | [JSON](../schemes/7x8x31_m1132_Q.json.gz) · [TXT](../schemes/7x8x31_1132.txt.gz) · [Maple](maple/7x8x31_rank1132_tensor.mpl.gz) |
+| ⟨7,8,32⟩ | **1157** | Q | block Strassen | [JSON](../schemes/7x8x32_m1157_Q.json.gz) · [TXT](../schemes/7x8x32_1157.txt.gz) · [Maple](maple/7x8x32_rank1157_tensor.mpl.gz) |
 | ⟨7,9,22⟩ | **894** | Q | grouped blocks | [JSON](../schemes/7x9x22_m894_Q.json.gz) · [TXT](../schemes/7x9x22_894.txt.gz) · [Maple](maple/7x9x22_rank894_tensor.mpl.gz) |
 | ⟨7,9,27⟩ | **1089** | Q | grouped blocks | [JSON](../schemes/7x9x27_m1089_Q.json.gz) · [TXT](../schemes/7x9x27_1089.txt.gz) · [Maple](maple/7x9x27_rank1089_tensor.mpl.gz) |
 | ⟨7,10,22⟩ | **1007** | Q | grouped blocks | [JSON](../schemes/7x10x22_m1007_Q.json.gz) · [TXT](../schemes/7x10x22_1007.txt.gz) · [Maple](maple/7x10x22_rank1007_tensor.mpl.gz) |
@@ -427,6 +438,7 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨7,28,28⟩ | **3339** | Q | subspace | [JSON](../schemes/7x28x28_m3339_Q.json.gz) · [TXT](../schemes/7x28x28_3339.txt.gz) · [Maple](maple/7x28x28_rank3339_tensor.mpl.gz) |
 | ⟨7,28,31⟩ | **3686** | Q | unequal blocks | [JSON](../schemes/7x28x31_m3686_Q.json.gz) · [TXT](../schemes/7x28x31_3686.txt.gz) · [Maple](maple/7x28x31_rank3686_tensor.mpl.gz) |
 | ⟨7,28,32⟩ | **3764** | Q | unequal blocks | [JSON](../schemes/7x28x32_m3764_Q.json.gz) · [TXT](../schemes/7x28x32_3764.txt.gz) · [Maple](maple/7x28x32_rank3764_tensor.mpl.gz) |
+| ⟨7,29,29⟩ | **3621** | Q | block Strassen | [JSON](../schemes/7x29x29_m3621_Q.json.gz) · [TXT](../schemes/7x29x29_3621.txt.gz) · [Maple](maple/7x29x29_rank3621_tensor.mpl.gz) |
 | ⟨7,29,31⟩ | **3821** | Q | unequal blocks | [JSON](../schemes/7x29x31_m3821_Q.json.gz) · [TXT](../schemes/7x29x31_3821.txt.gz) · [Maple](maple/7x29x31_rank3821_tensor.mpl.gz) |
 | ⟨7,30,31⟩ | **3945** | Q | unequal blocks | [JSON](../schemes/7x30x31_m3945_Q.json.gz) · [TXT](../schemes/7x30x31_3945.txt.gz) · [Maple](maple/7x30x31_rank3945_tensor.mpl.gz) |
 | ⟨7,32,32⟩ | **4288** | Q | unequal blocks | [JSON](../schemes/7x32x32_m4288_Q.json.gz) · [TXT](../schemes/7x32x32_4288.txt.gz) · [Maple](maple/7x32x32_rank4288_tensor.mpl.gz) |
@@ -438,7 +450,8 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨8,8,11⟩ | **471** | Q | folded | [JSON](../schemes/8x8x11_m471_Q.json.gz) · [TXT](../schemes/8x8x11_471.txt.gz) · [Maple](maple/8x8x11_rank471_tensor.mpl.gz) |
 | ⟨8,8,13⟩ | **554** | Q | grouped blocks | [JSON](../schemes/8x8x13_m554_Q.json.gz) · [TXT](../schemes/8x8x13_554.txt.gz) · [Maple](maple/8x8x13_rank554_tensor.mpl.gz) |
 | ⟨8,8,18⟩ | **711** | ZT | cyclic | [JSON](../schemes/8x8x18_m711_ZT.json) · [TXT](../schemes/8x8x18_711.txt) · [Maple](maple/8x8x18_rank711_tensor.mpl) |
-| ⟨8,8,31⟩ | **1265** | Q | earlier sum | [JSON](../schemes/8x8x31_m1265_Q.json.gz) · [TXT](../schemes/8x8x31_1265.txt.gz) · [Maple](maple/8x8x31_rank1265_tensor.mpl.gz) |
+| ⟨8,8,21⟩ | **855** | Q | axis split | [JSON](../schemes/8x8x21_m855_Q.json.gz) · [TXT](../schemes/8x8x21_855.txt.gz) · [Maple](maple/8x8x21_rank855_tensor.mpl.gz) |
+| ⟨8,8,31⟩ | **1253** | Q | block Strassen | [JSON](../schemes/8x8x31_m1253_Q.json.gz) · [TXT](../schemes/8x8x31_1253.txt.gz) · [Maple](maple/8x8x31_rank1253_tensor.mpl.gz) |
 | ⟨8,8,32⟩ | **1274** | Q | projected grid | [JSON](../schemes/8x8x32_m1274_Q.json.gz) · [TXT](../schemes/8x8x32_1274.txt.gz) · [Maple](maple/8x8x32_rank1274_tensor.mpl.gz) |
 | ⟨8,9,22⟩ | **989** | Q | grouped products | [JSON](../schemes/8x9x22_m989_Q.json) · [TXT](../schemes/8x9x22_989.txt) · [Maple](maple/8x9x22_rank989_tensor.mpl) |
 | ⟨8,9,23⟩ | **1020** | Q | grouped products | [JSON](../schemes/8x9x23_m1020_Q.json) · [TXT](../schemes/8x9x23_1020.txt) · [Maple](maple/8x9x23_rank1020_tensor.mpl) |
@@ -453,6 +466,7 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨8,11,19⟩ | **1057** | Q | grouped blocks | [JSON](../schemes/8x11x19_m1057_Q.json.gz) · [TXT](../schemes/8x11x19_1057.txt.gz) · [Maple](maple/8x11x19_rank1057_tensor.mpl.gz) |
 | ⟨8,11,22⟩ | **1222** | Q | grouped blocks | [JSON](../schemes/8x11x22_m1222_Q.json.gz) · [TXT](../schemes/8x11x22_1222.txt.gz) · [Maple](maple/8x11x22_rank1222_tensor.mpl.gz) |
 | ⟨8,11,27⟩ | **1464** | Q | shortened blocks | [JSON](../schemes/8x11x27_m1464_Q.json) · [TXT](../schemes/8x11x27_1464.txt) · [Maple](maple/8x11x27_rank1464_tensor.mpl) |
+| ⟨8,12,32⟩ | **1845** | Q | shared outputs | [JSON](../schemes/8x12x32_m1845_Q.json.gz) · [TXT](../schemes/8x12x32_1845.txt.gz) · [Maple](maple/8x12x32_rank1845_tensor.mpl.gz) |
 | ⟨8,13,17⟩ | **1122** | Q | grouped products | [JSON](../schemes/8x13x17_m1122_Q.json) · [TXT](../schemes/8x13x17_1122.txt) · [Maple](maple/8x13x17_rank1122_tensor.mpl) |
 | ⟨8,13,18⟩ | **1158** | Q | grouped products | [JSON](../schemes/8x13x18_m1158_Q.json) · [TXT](../schemes/8x13x18_1158.txt) · [Maple](maple/8x13x18_rank1158_tensor.mpl) |
 | ⟨8,13,19⟩ | **1251** | Q | grouped products | [JSON](../schemes/8x13x19_m1251_Q.json) · [TXT](../schemes/8x13x19_1251.txt) · [Maple](maple/8x13x19_rank1251_tensor.mpl) |
@@ -467,7 +481,8 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨8,15,23⟩ | **1683** | Z | grouped products | [JSON](../schemes/8x15x23_m1683_Z.json) · [TXT](../schemes/8x15x23_1683.txt) · [Maple](maple/8x15x23_rank1683_tensor.mpl) |
 | ⟨8,15,25⟩ | **1815** | Z | grouped products | [JSON](../schemes/8x15x25_m1815_Z.json) · [TXT](../schemes/8x15x25_1815.txt) · [Maple](maple/8x15x25_rank1815_tensor.mpl) |
 | ⟨8,16,17⟩ | **1344** | Q | unequal blocks | [JSON](../schemes/8x16x17_m1344_Q.json.gz) · [TXT](../schemes/8x16x17_1344.txt.gz) · [Maple](maple/8x16x17_rank1344_tensor.mpl.gz) |
-| ⟨8,16,23⟩ | **1802** | Q | grouped products | [JSON](../schemes/8x16x23_m1802_Q.json) · [TXT](../schemes/8x16x23_1802.txt) · [Maple](maple/8x16x23_rank1802_tensor.mpl) |
+| ⟨8,16,23⟩ | **1791** | Q | shared outputs | [JSON](../schemes/8x16x23_m1791_Q.json.gz) · [TXT](../schemes/8x16x23_1791.txt.gz) · [Maple](maple/8x16x23_rank1791_tensor.mpl.gz) |
+| ⟨8,16,24⟩ | **1845** | Q | shared outputs | [JSON](../schemes/8x16x24_m1845_Q.json.gz) · [TXT](../schemes/8x16x24_1845.txt.gz) · [Maple](maple/8x16x24_rank1845_tensor.mpl.gz) |
 | ⟨8,16,27⟩ | **2070** | Q | grouped products | [JSON](../schemes/8x16x27_m2070_Q.json) · [TXT](../schemes/8x16x27_2070.txt) · [Maple](maple/8x16x27_rank2070_tensor.mpl) |
 | ⟨8,16,29⟩ | **2221** | Q | grouped blocks | [JSON](../schemes/8x16x29_m2221_Q.json.gz) · [TXT](../schemes/8x16x29_2221.txt.gz) · [Maple](maple/8x16x29_rank2221_tensor.mpl.gz) |
 | ⟨8,17,20⟩ | **1664** | Z | grouped products | [JSON](../schemes/8x17x20_m1664_Z.json) · [TXT](../schemes/8x17x20_1664.txt) · [Maple](maple/8x17x20_rank1664_tensor.mpl) |
@@ -522,12 +537,14 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨9,22,24⟩ | **2688** | Q | unequal blocks | [JSON](../schemes/9x22x24_m2688_Q.json.gz) · [TXT](../schemes/9x22x24_2688.txt.gz) · [Maple](maple/9x22x24_rank2688_tensor.mpl.gz) |
 | ⟨9,23,26⟩ | **3107** | Q | grouped blocks | [JSON](../schemes/9x23x26_m3107_Q.json.gz) · [TXT](../schemes/9x23x26_3107.txt.gz) · [Maple](maple/9x23x26_rank3107_tensor.mpl.gz) |
 | ⟨9,23,27⟩ | **3168** | Q | grouped blocks | [JSON](../schemes/9x23x27_m3168_Q.json.gz) · [TXT](../schemes/9x23x27_3168.txt.gz) · [Maple](maple/9x23x27_rank3168_tensor.mpl.gz) |
+| ⟨9,24,24⟩ | **2880** | Q | tensor product | [JSON](../schemes/9x24x24_m2880_Q.json.gz) · [TXT](../schemes/9x24x24_2880.txt.gz) · [Maple](maple/9x24x24_rank2880_tensor.mpl.gz) |
 | ⟨9,24,25⟩ | **3068** | Q | shortened blocks | [JSON](../schemes/9x24x25_m3068_Q.json) · [TXT](../schemes/9x24x25_3068.txt) · [Maple](maple/9x24x25_rank3068_tensor.mpl) |
 | ⟨9,24,26⟩ | **3140** | Q | shortened blocks | [JSON](../schemes/9x24x26_m3140_Q.json) · [TXT](../schemes/9x24x26_3140.txt) · [Maple](maple/9x24x26_rank3140_tensor.mpl) |
 | ⟨9,24,27⟩ | **3200** | Q | 3×4×9 grid | [JSON](../schemes/9x24x27_m3200_Q.json) · [TXT](../schemes/9x24x27_3200.txt) · [Maple](maple/9x24x27_rank3200_tensor.mpl) |
 | ⟨9,24,28⟩ | **3368** | Q | unequal blocks | [JSON](../schemes/9x24x28_m3368_Q.json.gz) · [TXT](../schemes/9x24x28_3368.txt.gz) · [Maple](maple/9x24x28_rank3368_tensor.mpl.gz) |
 | ⟨9,24,29⟩ | **3520** | Q | 3×4×9 grid | [JSON](../schemes/9x24x29_m3520_Q.json) · [TXT](../schemes/9x24x29_3520.txt) · [Maple](maple/9x24x29_rank3520_tensor.mpl) |
-| ⟨9,25,26⟩ | **3355** | Q | unequal blocks | [JSON](../schemes/9x25x26_m3355_Q.json.gz) · [TXT](../schemes/9x25x26_3355.txt.gz) · [Maple](maple/9x25x26_rank3355_tensor.mpl.gz) |
+| ⟨9,24,32⟩ | **3888** | Q | tensor product | [JSON](../schemes/9x24x32_m3888_Q.json.gz) · [TXT](../schemes/9x24x32_3888.txt.gz) · [Maple](maple/9x24x32_rank3888_tensor.mpl.gz) |
+| ⟨9,25,26⟩ | **3354** | Q | unequal block substitution | [JSON](../schemes/9x25x26_m3354_Q.json.gz) · [TXT](../schemes/9x25x26_3354.txt.gz) · [Maple](maple/9x25x26_rank3354_tensor.mpl.gz) |
 | ⟨9,25,27⟩ | **3398** | Q | unequal blocks | [JSON](../schemes/9x25x27_m3398_Q.json.gz) · [TXT](../schemes/9x25x27_3398.txt.gz) · [Maple](maple/9x25x27_rank3398_tensor.mpl.gz) |
 | ⟨9,25,29⟩ | **3732** | Q | earlier sum | [JSON](../schemes/9x25x29_m3732_Q.json.gz) · [TXT](../schemes/9x25x29_3732.txt.gz) · [Maple](maple/9x25x29_rank3732_tensor.mpl.gz) |
 | ⟨9,26,26⟩ | **3487** | Q | shortened blocks | [JSON](../schemes/9x26x26_m3487_Q.json) · [TXT](../schemes/9x26x26_3487.txt) · [Maple](maple/9x26x26_rank3487_tensor.mpl) |
@@ -537,6 +554,8 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨9,27,29⟩ | **4004** | Q | grouped blocks | [JSON](../schemes/9x27x29_m4004_Q.json.gz) · [TXT](../schemes/9x27x29_4004.txt.gz) · [Maple](maple/9x27x29_rank4004_tensor.mpl.gz) |
 | ⟨9,27,31⟩ | **4242** | Q | unequal blocks | [JSON](../schemes/9x27x31_m4242_Q.json.gz) · [TXT](../schemes/9x27x31_4242.txt.gz) · [Maple](maple/9x27x31_rank4242_tensor.mpl.gz) |
 | ⟨9,27,32⟩ | **4385** | Q | earlier sum | [JSON](../schemes/9x27x32_m4385_Q.json.gz) · [TXT](../schemes/9x27x32_4385.txt.gz) · [Maple](maple/9x27x32_rank4385_tensor.mpl.gz) |
+| ⟨9,28,32⟩ | **4536** | Q | tensor product | [JSON](../schemes/9x28x32_m4536_Q.json.gz) · [TXT](../schemes/9x28x32_4536.txt.gz) · [Maple](maple/9x28x32_rank4536_tensor.mpl.gz) |
+| ⟨9,32,32⟩ | **5184** | Q | tensor product | [JSON](../schemes/9x32x32_m5184_Q.json.gz) · [TXT](../schemes/9x32x32_5184.txt.gz) · [Maple](maple/9x32x32_rank5184_tensor.mpl.gz) |
 
 ### Dimension 10
 
@@ -616,9 +635,11 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨12,16,25⟩ | **2736** | Q | unequal blocks | [JSON](../schemes/12x16x25_m2736_Q.json.gz) · [TXT](../schemes/12x16x25_2736.txt.gz) · [Maple](maple/12x16x25_rank2736_tensor.mpl.gz) |
 | ⟨12,16,26⟩ | **2862** | Q | unequal blocks | [JSON](../schemes/12x16x26_m2862_Q.json.gz) · [TXT](../schemes/12x16x26_2862.txt.gz) · [Maple](maple/12x16x26_rank2862_tensor.mpl.gz) |
 | ⟨12,16,27⟩ | **2961** | Q | unequal blocks | [JSON](../schemes/12x16x27_m2961_Q.json.gz) · [TXT](../schemes/12x16x27_2961.txt.gz) · [Maple](maple/12x16x27_rank2961_tensor.mpl.gz) |
+| ⟨12,16,32⟩ | **3456** | Q | tensor product | [JSON](../schemes/12x16x32_m3456_Q.json.gz) · [TXT](../schemes/12x16x32_3456.txt.gz) · [Maple](maple/12x16x32_rank3456_tensor.mpl.gz) |
 | ⟨12,17,26⟩ | **3080** | Q | folded | [JSON](../schemes/12x17x26_m3080_Q.json.gz) · [TXT](../schemes/12x17x26_3080.txt.gz) · [Maple](maple/12x17x26_rank3080_tensor.mpl.gz) |
 | ⟨12,17,27⟩ | **3144** | Q | shortened blocks | [JSON](../schemes/12x17x27_m3144_Q.json) · [TXT](../schemes/12x17x27_3144.txt) · [Maple](maple/12x17x27_rank3144_tensor.mpl) |
 | ⟨12,17,28⟩ | **3280** | Q | unequal blocks | [JSON](../schemes/12x17x28_m3280_Q.json.gz) · [TXT](../schemes/12x17x28_3280.txt.gz) · [Maple](maple/12x17x28_rank3280_tensor.mpl.gz) |
+| ⟨12,17,32⟩ | **3720** | Q | block Strassen | [JSON](../schemes/12x17x32_m3720_Q.json.gz) · [TXT](../schemes/12x17x32_3720.txt.gz) · [Maple](maple/12x17x32_rank3720_tensor.mpl.gz) |
 | ⟨12,18,22⟩ | **2688** | Q | unequal blocks | [JSON](../schemes/12x18x22_m2688_Q.json.gz) · [TXT](../schemes/12x18x22_2688.txt.gz) · [Maple](maple/12x18x22_rank2688_tensor.mpl.gz) |
 | ⟨12,18,25⟩ | **3042** | Q | unequal blocks | [JSON](../schemes/12x18x25_m3042_Q.json.gz) · [TXT](../schemes/12x18x25_3042.txt.gz) · [Maple](maple/12x18x25_rank3042_tensor.mpl.gz) |
 | ⟨12,18,26⟩ | **3140** | Q | shortened blocks | [JSON](../schemes/12x18x26_m3140_Q.json) · [TXT](../schemes/12x18x26_3140.txt) · [Maple](maple/12x18x26_rank3140_tensor.mpl) |
@@ -626,7 +647,7 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨12,18,28⟩ | **3368** | Q | unequal blocks | [JSON](../schemes/12x18x28_m3368_Q.json.gz) · [TXT](../schemes/12x18x28_3368.txt.gz) · [Maple](maple/12x18x28_rank3368_tensor.mpl.gz) |
 | ⟨12,18,29⟩ | **3515** | Q | 3×4×9 grid | [JSON](../schemes/12x18x29_m3515_Q.json) · [TXT](../schemes/12x18x29_3515.txt) · [Maple](maple/12x18x29_rank3515_tensor.mpl) |
 | ⟨12,19,24⟩ | **3104** | Q | unequal blocks | [JSON](../schemes/12x19x24_m3104_Q.json.gz) · [TXT](../schemes/12x19x24_3104.txt.gz) · [Maple](maple/12x19x24_rank3104_tensor.mpl.gz) |
-| ⟨12,19,26⟩ | **3382** | Q | unequal blocks | [JSON](../schemes/12x19x26_m3382_Q.json.gz) · [TXT](../schemes/12x19x26_3382.txt.gz) · [Maple](maple/12x19x26_rank3382_tensor.mpl.gz) |
+| ⟨12,19,26⟩ | **3381** | Q | unequal block substitution | [JSON](../schemes/12x19x26_m3381_Q.json.gz) · [TXT](../schemes/12x19x26_3381.txt.gz) · [Maple](maple/12x19x26_rank3381_tensor.mpl.gz) |
 | ⟨12,19,27⟩ | **3416** | Q | unequal blocks | [JSON](../schemes/12x19x27_m3416_Q.json.gz) · [TXT](../schemes/12x19x27_3416.txt.gz) · [Maple](maple/12x19x27_rank3416_tensor.mpl.gz) |
 | ⟨12,19,28⟩ | **3644** | Q | earlier sum | [JSON](../schemes/12x19x28_m3644_Q.json.gz) · [TXT](../schemes/12x19x28_3644.txt.gz) · [Maple](maple/12x19x28_rank3644_tensor.mpl.gz) |
 | ⟨12,19,29⟩ | **3746** | Q | earlier sum | [JSON](../schemes/12x19x29_m3746_Q.json.gz) · [TXT](../schemes/12x19x29_3746.txt.gz) · [Maple](maple/12x19x29_rank3746_tensor.mpl.gz) |
@@ -641,12 +662,13 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨13,13,27⟩ | **2713** | ZT | cyclic | [JSON](../schemes/13x13x27_m2713_ZT.json) · [TXT](../schemes/13x13x27_2713.txt) · [Maple](maple/13x13x27_rank2713_tensor.mpl) |
 | ⟨13,13,28⟩ | **2716** | ZT | cyclic | [JSON](../schemes/13x13x28_m2716_ZT.json) · [TXT](../schemes/13x13x28_2716.txt) · [Maple](maple/13x13x28_rank2716_tensor.mpl) |
 | ⟨13,13,31⟩ | **3069** | Q | elimination | [JSON](../schemes/13x13x31_m3069_Q.json.gz) · [TXT](../schemes/13x13x31_3069.txt.gz) · [Maple](maple/13x13x31_rank3069_tensor.mpl.gz) |
-| ⟨13,13,32⟩ | **3169** | Q | elimination | [JSON](../schemes/13x13x32_m3169_Q.json.gz) · [TXT](../schemes/13x13x32_3169.txt.gz) · [Maple](maple/13x13x32_rank3169_tensor.mpl.gz) |
+| ⟨13,13,32⟩ | **3162** | Q | block Strassen | [JSON](../schemes/13x13x32_m3162_Q.json.gz) · [TXT](../schemes/13x13x32_3162.txt.gz) · [Maple](maple/13x13x32_rank3162_tensor.mpl.gz) |
 | ⟨13,14,27⟩ | **2935** | Q | folded | [JSON](../schemes/13x14x27_m2935_Q.json.gz) · [TXT](../schemes/13x14x27_2935.txt.gz) · [Maple](maple/13x14x27_rank2935_tensor.mpl.gz) |
+| ⟨13,14,28⟩ | **3011** | Q | block Strassen | [JSON](../schemes/13x14x28_m3011_Q.json.gz) · [TXT](../schemes/13x14x28_3011.txt.gz) · [Maple](maple/13x14x28_rank3011_tensor.mpl.gz) |
 | ⟨13,14,29⟩ | **3094** | ZT | elimination | [JSON](../schemes/13x14x29_m3094_ZT.json.gz) · [TXT](../schemes/13x14x29_3094.txt.gz) · [Maple](maple/13x14x29_rank3094_tensor.mpl.gz) |
 | ⟨13,14,30⟩ | **3192** | ZT | folded | [JSON](../schemes/13x14x30_m3192_ZT.json.gz) · [TXT](../schemes/13x14x30_3192.txt.gz) · [Maple](maple/13x14x30_rank3192_tensor.mpl.gz) |
-| ⟨13,14,31⟩ | **3267** | Q | folded | [JSON](../schemes/13x14x31_m3267_Q.json.gz) · [TXT](../schemes/13x14x31_3267.txt.gz) · [Maple](maple/13x14x31_rank3267_tensor.mpl.gz) |
-| ⟨13,14,32⟩ | **3355** | Q | folded | [JSON](../schemes/13x14x32_m3355_Q.json.gz) · [TXT](../schemes/13x14x32_3355.txt.gz) · [Maple](maple/13x14x32_rank3355_tensor.mpl.gz) |
+| ⟨13,14,31⟩ | **3264** | Q | block Strassen | [JSON](../schemes/13x14x31_m3264_Q.json.gz) · [TXT](../schemes/13x14x31_3264.txt.gz) · [Maple](maple/13x14x31_rank3264_tensor.mpl.gz) |
+| ⟨13,14,32⟩ | **3343** | Q | block Strassen | [JSON](../schemes/13x14x32_m3343_Q.json.gz) · [TXT](../schemes/13x14x32_3343.txt.gz) · [Maple](maple/13x14x32_rank3343_tensor.mpl.gz) |
 | ⟨13,16,16⟩ | **1984** | Q | unequal blocks | [JSON](../schemes/13x16x16_m1984_Q.json.gz) · [TXT](../schemes/13x16x16_1984.txt.gz) · [Maple](maple/13x16x16_rank1984_tensor.mpl.gz) |
 | ⟨13,16,20⟩ | **2480** | Q | unequal blocks | [JSON](../schemes/13x16x20_m2480_Q.json.gz) · [TXT](../schemes/13x16x20_2480.txt.gz) · [Maple](maple/13x16x20_rank2480_tensor.mpl.gz) |
 | ⟨13,16,22⟩ | **2722** | Q | unequal blocks | [JSON](../schemes/13x16x22_m2722_Q.json.gz) · [TXT](../schemes/13x16x22_2722.txt.gz) · [Maple](maple/13x16x22_rank2722_tensor.mpl.gz) |
@@ -656,7 +678,7 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨13,16,26⟩ | **3177** | Q | earlier sum | [JSON](../schemes/13x16x26_m3177_Q.json.gz) · [TXT](../schemes/13x16x26_3177.txt.gz) · [Maple](maple/13x16x26_rank3177_tensor.mpl.gz) |
 | ⟨13,16,28⟩ | **3376** | Q | unequal blocks | [JSON](../schemes/13x16x28_m3376_Q.json.gz) · [TXT](../schemes/13x16x28_3376.txt.gz) · [Maple](maple/13x16x28_rank3376_tensor.mpl.gz) |
 | ⟨13,16,29⟩ | **3552** | Q | unequal blocks | [JSON](../schemes/13x16x29_m3552_Q.json.gz) · [TXT](../schemes/13x16x29_3552.txt.gz) · [Maple](maple/13x16x29_rank3552_tensor.mpl.gz) |
-| ⟨13,16,32⟩ | **3856** | Q | unequal blocks | [JSON](../schemes/13x16x32_m3856_Q.json.gz) · [TXT](../schemes/13x16x32_3856.txt.gz) · [Maple](maple/13x16x32_rank3856_tensor.mpl.gz) |
+| ⟨13,16,32⟩ | **3824** | Q | unequal block substitution | [JSON](../schemes/13x16x32_m3824_Q.json.gz) · [TXT](../schemes/13x16x32_3824.txt.gz) · [Maple](maple/13x16x32_rank3824_tensor.mpl.gz) |
 | ⟨13,18,27⟩ | **3653** | Q | unequal blocks | [JSON](../schemes/13x18x27_m3653_Q.json.gz) · [TXT](../schemes/13x18x27_3653.txt.gz) · [Maple](maple/13x18x27_rank3653_tensor.mpl.gz) |
 | ⟨13,20,20⟩ | **3072** | Q | unequal blocks | [JSON](../schemes/13x20x20_m3072_Q.json.gz) · [TXT](../schemes/13x20x20_3072.txt.gz) · [Maple](maple/13x20x20_rank3072_tensor.mpl.gz) |
 | ⟨13,20,22⟩ | **3382** | Z | grouped blocks | [JSON](../schemes/13x20x22_m3382_Z.json.gz) · [TXT](../schemes/13x20x22_3382.txt.gz) · [Maple](maple/13x20x22_rank3382_tensor.mpl.gz) |
@@ -669,8 +691,11 @@ Each row gives the product count, coefficient class, method and [three encodings
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
+| ⟨14,14,20⟩ | **2352** | Q | axis split | [JSON](../schemes/14x14x20_m2352_Q.json.gz) · [TXT](../schemes/14x14x20_2352.txt.gz) · [Maple](maple/14x14x20_rank2352_tensor.mpl.gz) |
+| ⟨14,14,21⟩ | **2475** | Q | axis split | [JSON](../schemes/14x14x21_m2475_Q.json.gz) · [TXT](../schemes/14x14x21_2475.txt.gz) · [Maple](maple/14x14x21_rank2475_tensor.mpl.gz) |
 | ⟨14,14,26⟩ | **3016** | Q | folded | [JSON](../schemes/14x14x26_m3016_Q.json.gz) · [TXT](../schemes/14x14x26_3016.txt.gz) · [Maple](maple/14x14x26_rank3016_tensor.mpl.gz) |
 | ⟨14,14,27⟩ | **3109** | Q | folded | [JSON](../schemes/14x14x27_m3109_Q.json.gz) · [TXT](../schemes/14x14x27_3109.txt.gz) · [Maple](maple/14x14x27_rank3109_tensor.mpl.gz) |
+| ⟨14,14,29⟩ | **3292** | ZT | block Strassen | [JSON](../schemes/14x14x29_m3292_ZT.json.gz) · [TXT](../schemes/14x14x29_3292.txt.gz) · [Maple](maple/14x14x29_rank3292_tensor.mpl.gz) |
 | ⟨14,14,30⟩ | **3345** | ZT | cyclic | [JSON](../schemes/14x14x30_m3345_ZT.json) · [TXT](../schemes/14x14x30_3345.txt) · [Maple](maple/14x14x30_rank3345_tensor.mpl) |
 | ⟨14,14,31⟩ | **3433** | ZT | folded | [JSON](../schemes/14x14x31_m3433_ZT.json.gz) · [TXT](../schemes/14x14x31_3433.txt.gz) · [Maple](maple/14x14x31_rank3433_tensor.mpl.gz) |
 | ⟨14,16,24⟩ | **3132** | Q | unequal blocks | [JSON](../schemes/14x16x24_m3132_Q.json.gz) · [TXT](../schemes/14x16x24_3132.txt.gz) · [Maple](maple/14x16x24_rank3132_tensor.mpl.gz) |
@@ -695,6 +720,8 @@ Each row gives the product count, coefficient class, method and [three encodings
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
 | ⟨16,16,27⟩ | **3926** | Q | earlier sum | [JSON](../schemes/16x16x27_m3926_Q.json.gz) · [TXT](../schemes/16x16x27_3926.txt.gz) · [Maple](maple/16x16x27_rank3926_tensor.mpl.gz) |
+| ⟨16,16,28⟩ | **4028** | Q | axis split | [JSON](../schemes/16x16x28_m4028_Q.json.gz) · [TXT](../schemes/16x16x28_4028.txt.gz) · [Maple](maple/16x16x28_rank4028_tensor.mpl.gz) |
+| ⟨16,16,29⟩ | **4185** | Q | axis split | [JSON](../schemes/16x16x29_m4185_Q.json.gz) · [TXT](../schemes/16x16x29_4185.txt.gz) · [Maple](maple/16x16x29_rank4185_tensor.mpl.gz) |
 | ⟨16,17,24⟩ | **3711** | Q | grouped blocks | [JSON](../schemes/16x17x24_m3711_Q.json.gz) · [TXT](../schemes/16x17x24_3711.txt.gz) · [Maple](maple/16x17x24_rank3711_tensor.mpl.gz) |
 | ⟨16,17,27⟩ | **4195** | Q | earlier sum | [JSON](../schemes/16x17x27_m4195_Q.json.gz) · [TXT](../schemes/16x17x27_4195.txt.gz) · [Maple](maple/16x17x27_rank4195_tensor.mpl.gz) |
 | ⟨16,17,28⟩ | **4326** | Q | earlier sum | [JSON](../schemes/16x17x28_m4326_Q.json.gz) · [TXT](../schemes/16x17x28_4326.txt.gz) · [Maple](maple/16x17x28_rank4326_tensor.mpl.gz) |
@@ -714,24 +741,32 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨16,22,22⟩ | **4448** | Q | grouped blocks | [JSON](../schemes/16x22x22_m4448_Q.json.gz) · [TXT](../schemes/16x22x22_4448.txt.gz) · [Maple](maple/16x22x22_rank4448_tensor.mpl.gz) |
 | ⟨16,22,23⟩ | **4621** | Q | unequal blocks | [JSON](../schemes/16x22x23_m4621_Q.json.gz) · [TXT](../schemes/16x22x23_4621.txt.gz) · [Maple](maple/16x22x23_rank4621_tensor.mpl.gz) |
 | ⟨16,22,25⟩ | **4976** | Q | unequal blocks | [JSON](../schemes/16x22x25_m4976_Q.json.gz) · [TXT](../schemes/16x22x25_4976.txt.gz) · [Maple](maple/16x22x25_rank4976_tensor.mpl.gz) |
-| ⟨16,22,26⟩ | **5154** | Q | subspace | [JSON](../schemes/16x22x26_m5154_Q.json.gz) · [TXT](../schemes/16x22x26_5154.txt.gz) · [Maple](maple/16x22x26_rank5154_tensor.mpl.gz) |
+| ⟨16,22,26⟩ | **5150** | Q | subspace substitution | [JSON](../schemes/16x22x26_m5150_Q.json.gz) · [TXT](../schemes/16x22x26_5150.txt.gz) · [Maple](maple/16x22x26_rank5150_tensor.mpl.gz) |
 | ⟨16,22,27⟩ | **5256** | Q | subspace | [JSON](../schemes/16x22x27_m5256_Q.json.gz) · [TXT](../schemes/16x22x27_5256.txt.gz) · [Maple](maple/16x22x27_rank5256_tensor.mpl.gz) |
 | ⟨16,22,29⟩ | **5705** | Q | subspace | [JSON](../schemes/16x22x29_m5705_Q.json.gz) · [TXT](../schemes/16x22x29_5705.txt.gz) · [Maple](maple/16x22x29_rank5705_tensor.mpl.gz) |
 | ⟨16,23,32⟩ | **6521** | Q | grouped blocks | [JSON](../schemes/16x23x32_m6521_Q.json.gz) · [TXT](../schemes/16x23x32_6521.txt.gz) · [Maple](maple/16x23x32_rank6521_tensor.mpl.gz) |
 | ⟨16,24,29⟩ | **6078** | Q | shortened blocks | [JSON](../schemes/16x24x29_m6078_Q.json) · [TXT](../schemes/16x24x29_6078.txt) · [Maple](maple/16x24x29_rank6078_tensor.mpl) |
 | ⟨16,25,28⟩ | **6228** | Q | unequal blocks | [JSON](../schemes/16x25x28_m6228_Q.json.gz) · [TXT](../schemes/16x25x28_6228.txt.gz) · [Maple](maple/16x25x28_rank6228_tensor.mpl.gz) |
 | ⟨16,27,27⟩ | **6400** | Q | 3×4×9 grid | [JSON](../schemes/16x27x27_m6400_Q.json) · [TXT](../schemes/16x27x27_6400.txt) · [Maple](maple/16x27x27_rank6400_tensor.mpl) |
+| ⟨16,27,32⟩ | **7488** | Q | tensor product | [JSON](../schemes/16x27x32_m7488_Q.json.gz) · [TXT](../schemes/16x27x32_7488.txt.gz) · [Maple](maple/16x27x32_rank7488_tensor.mpl.gz) |
 | ⟨16,30,31⟩ | **8070** | Q | unequal blocks | [JSON](../schemes/16x30x31_m8070_Q.json.gz) · [TXT](../schemes/16x30x31_8070.txt.gz) · [Maple](maple/16x30x31_rank8070_tensor.mpl.gz) |
 
 ### Dimension 17
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
+| ⟨17,17,23⟩ | **3817** | Q | block Strassen | [JSON](../schemes/17x17x23_m3817_Q.json.gz) · [TXT](../schemes/17x17x23_3817.txt.gz) · [Maple](maple/17x17x23_rank3817_tensor.mpl.gz) |
 | ⟨17,20,28⟩ | **5360** | Q | unequal blocks | [JSON](../schemes/17x20x28_m5360_Q.json.gz) · [TXT](../schemes/17x20x28_5360.txt.gz) · [Maple](maple/17x20x28_rank5360_tensor.mpl.gz) |
 | ⟨17,20,32⟩ | **6038** | Q | grouped blocks | [JSON](../schemes/17x20x32_m6038_Q.json.gz) · [TXT](../schemes/17x20x32_6038.txt.gz) · [Maple](maple/17x20x32_rank6038_tensor.mpl.gz) |
 | ⟨17,22,32⟩ | **6598** | Q | grouped blocks | [JSON](../schemes/17x22x32_m6598_Q.json.gz) · [TXT](../schemes/17x22x32_6598.txt.gz) · [Maple](maple/17x22x32_rank6598_tensor.mpl.gz) |
+| ⟨17,23,26⟩ | **5711** | Q | block Strassen | [JSON](../schemes/17x23x26_m5711_Q.json.gz) · [TXT](../schemes/17x23x26_5711.txt.gz) · [Maple](maple/17x23x26_rank5711_tensor.mpl.gz) |
 | ⟨17,23,32⟩ | **6842** | Q | grouped blocks | [JSON](../schemes/17x23x32_m6842_Q.json.gz) · [TXT](../schemes/17x23x32_6842.txt.gz) · [Maple](maple/17x23x32_rank6842_tensor.mpl.gz) |
+| ⟨17,24,28⟩ | **6280** | Q | block Strassen | [JSON](../schemes/17x24x28_m6280_Q.json.gz) · [TXT](../schemes/17x24x28_6280.txt.gz) · [Maple](maple/17x24x28_rank6280_tensor.mpl.gz) |
+| ⟨17,25,25⟩ | **5954** | Q | block Strassen | [JSON](../schemes/17x25x25_m5954_Q.json.gz) · [TXT](../schemes/17x25x25_5954.txt.gz) · [Maple](maple/17x25x25_rank5954_tensor.mpl.gz) |
+| ⟨17,25,26⟩ | **6187** | Q | block Strassen | [JSON](../schemes/17x25x26_m6187_Q.json.gz) · [TXT](../schemes/17x25x26_6187.txt.gz) · [Maple](maple/17x25x26_rank6187_tensor.mpl.gz) |
+| ⟨17,25,28⟩ | **6621** | Q | block Strassen | [JSON](../schemes/17x25x28_m6621_Q.json.gz) · [TXT](../schemes/17x25x28_6621.txt.gz) · [Maple](maple/17x25x28_rank6621_tensor.mpl.gz) |
 | ⟨17,27,27⟩ | **6897** | Z | grouped blocks | [JSON](../schemes/17x27x27_m6897_Z.json.gz) · [TXT](../schemes/17x27x27_6897.txt.gz) · [Maple](maple/17x27x27_rank6897_tensor.mpl.gz) |
+| ⟨17,28,31⟩ | **8076** | Q | block Strassen | [JSON](../schemes/17x28x31_m8076_Q.json.gz) · [TXT](../schemes/17x28x31_8076.txt.gz) · [Maple](maple/17x28x31_rank8076_tensor.mpl.gz) |
 | ⟨17,29,31⟩ | **8368** | Q | unequal blocks | [JSON](../schemes/17x29x31_m8368_Q.json.gz) · [TXT](../schemes/17x29x31_8368.txt.gz) · [Maple](maple/17x29x31_rank8368_tensor.mpl.gz) |
 | ⟨17,29,32⟩ | **8576** | Q | unequal blocks | [JSON](../schemes/17x29x32_m8576_Q.json.gz) · [TXT](../schemes/17x29x32_8576.txt.gz) · [Maple](maple/17x29x32_rank8576_tensor.mpl.gz) |
 | ⟨17,30,32⟩ | **8800** | Q | unequal blocks | [JSON](../schemes/17x30x32_m8800_Q.json.gz) · [TXT](../schemes/17x30x32_8800.txt.gz) · [Maple](maple/17x30x32_rank8800_tensor.mpl.gz) |
@@ -742,7 +777,7 @@ Each row gives the product count, coefficient class, method and [three encodings
 |---|---:|---|---|---|
 | ⟨18,22,32⟩ | **6828** | Q | grouped blocks | [JSON](../schemes/18x22x32_m6828_Q.json.gz) · [TXT](../schemes/18x22x32_6828.txt.gz) · [Maple](maple/18x22x32_rank6828_tensor.mpl.gz) |
 | ⟨18,23,32⟩ | **7047** | Q | grouped blocks | [JSON](../schemes/18x23x32_m7047_Q.json.gz) · [TXT](../schemes/18x23x32_7047.txt.gz) · [Maple](maple/18x23x32_rank7047_tensor.mpl.gz) |
-| ⟨18,29,32⟩ | **8965** | Q | unequal blocks | [JSON](../schemes/18x29x32_m8965_Q.json.gz) · [TXT](../schemes/18x29x32_8965.txt.gz) · [Maple](maple/18x29x32_rank8965_tensor.mpl.gz) |
+| ⟨18,29,32⟩ | **8947** | Q | block Strassen | [JSON](../schemes/18x29x32_m8947_Q.json.gz) · [TXT](../schemes/18x29x32_8947.txt.gz) · [Maple](maple/18x29x32_rank8947_tensor.mpl.gz) |
 | ⟨18,30,31⟩ | **8919** | Q | unequal blocks | [JSON](../schemes/18x30x31_m8919_Q.json.gz) · [TXT](../schemes/18x30x31_8919.txt.gz) · [Maple](maple/18x30x31_rank8919_tensor.mpl.gz) |
 | ⟨18,30,32⟩ | **9109** | Q | unequal blocks | [JSON](../schemes/18x30x32_m9109_Q.json.gz) · [TXT](../schemes/18x30x32_9109.txt.gz) · [Maple](maple/18x30x32_rank9109_tensor.mpl.gz) |
 
@@ -756,12 +791,17 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨19,23,32⟩ | **7626** | Q | grouped blocks | [JSON](../schemes/19x23x32_m7626_Q.json.gz) · [TXT](../schemes/19x23x32_7626.txt.gz) · [Maple](maple/19x23x32_rank7626_tensor.mpl.gz) |
 | ⟨19,24,30⟩ | **7360** | Q | unequal blocks | [JSON](../schemes/19x24x30_m7360_Q.json.gz) · [TXT](../schemes/19x24x30_7360.txt.gz) · [Maple](maple/19x24x30_rank7360_tensor.mpl.gz) |
 | ⟨19,25,30⟩ | **7842** | Z | grouped blocks | [JSON](../schemes/19x25x30_m7842_Z.json.gz) · [TXT](../schemes/19x25x30_7842.txt.gz) · [Maple](maple/19x25x30_rank7842_tensor.mpl.gz) |
+| ⟨19,25,32⟩ | **8337** | Q | block Strassen | [JSON](../schemes/19x25x32_m8337_Q.json.gz) · [TXT](../schemes/19x25x32_8337.txt.gz) · [Maple](maple/19x25x32_rank8337_tensor.mpl.gz) |
 | ⟨19,27,27⟩ | **7616** | Q | earlier sum | [JSON](../schemes/19x27x27_m7616_Q.json.gz) · [TXT](../schemes/19x27x27_7616.txt.gz) · [Maple](maple/19x27x27_rank7616_tensor.mpl.gz) |
 | ⟨19,27,28⟩ | **7904** | Q | subspace | [JSON](../schemes/19x27x28_m7904_Q.json.gz) · [TXT](../schemes/19x27x28_7904.txt.gz) · [Maple](maple/19x27x28_rank7904_tensor.mpl.gz) |
 | ⟨19,27,30⟩ | **8350** | Q | unequal blocks | [JSON](../schemes/19x27x30_m8350_Q.json.gz) · [TXT](../schemes/19x27x30_8350.txt.gz) · [Maple](maple/19x27x30_rank8350_tensor.mpl.gz) |
 | ⟨19,28,28⟩ | **8224** | Q | unequal blocks | [JSON](../schemes/19x28x28_m8224_Q.json.gz) · [TXT](../schemes/19x28x28_8224.txt.gz) · [Maple](maple/19x28x28_rank8224_tensor.mpl.gz) |
+| ⟨19,28,31⟩ | **9071** | Q | block Strassen | [JSON](../schemes/19x28x31_m9071_Q.json.gz) · [TXT](../schemes/19x28x31_9071.txt.gz) · [Maple](maple/19x28x31_rank9071_tensor.mpl.gz) |
 | ⟨19,28,32⟩ | **9246** | Q | grouped blocks | [JSON](../schemes/19x28x32_m9246_Q.json.gz) · [TXT](../schemes/19x28x32_9246.txt.gz) · [Maple](maple/19x28x32_rank9246_tensor.mpl.gz) |
 | ⟨19,30,32⟩ | **9835** | Q | unequal blocks | [JSON](../schemes/19x30x32_m9835_Q.json.gz) · [TXT](../schemes/19x30x32_9835.txt.gz) · [Maple](maple/19x30x32_rank9835_tensor.mpl.gz) |
+| ⟨19,31,31⟩ | **9902** | Q | block Strassen | [JSON](../schemes/19x31x31_m9902_Q.json.gz) · [TXT](../schemes/19x31x31_9902.txt.gz) · [Maple](maple/19x31x31_rank9902_tensor.mpl.gz) |
+| ⟨19,31,32⟩ | **10158** | Q | block Strassen | [JSON](../schemes/19x31x32_m10158_Q.json.gz) · [TXT](../schemes/19x31x32_10158.txt.gz) · [Maple](maple/19x31x32_rank10158_tensor.mpl.gz) |
+| ⟨19,32,32⟩ | **10372** | Q | block Strassen | [JSON](../schemes/19x32x32_m10372_Q.json.gz) · [TXT](../schemes/19x32x32_10372.txt.gz) · [Maple](maple/19x32x32_rank10372_tensor.mpl.gz) |
 
 ### Dimension 20
 
@@ -773,8 +813,9 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨20,27,31⟩ | **9078** | ZT | unequal blocks | [JSON](../schemes/20x27x31_m9078_ZT.json.gz) · [TXT](../schemes/20x27x31_9078.txt.gz) · [Maple](maple/20x27x31_rank9078_tensor.mpl.gz) |
 | ⟨20,28,32⟩ | **9615** | Q | elimination | [JSON](../schemes/20x28x32_m9615_Q.json.gz) · [TXT](../schemes/20x28x32_9615.txt.gz) · [Maple](maple/20x28x32_rank9615_tensor.mpl.gz) |
 | ⟨20,30,31⟩ | **10020** | ZT | unequal blocks | [JSON](../schemes/20x30x31_m10020_ZT.json.gz) · [TXT](../schemes/20x30x31_10020.txt.gz) · [Maple](maple/20x30x31_rank10020_tensor.mpl.gz) |
-| ⟨20,31,31⟩ | **10410** | Q | unequal blocks | [JSON](../schemes/20x31x31_m10410_Q.json.gz) · [TXT](../schemes/20x31x31_10410.txt.gz) · [Maple](maple/20x31x31_rank10410_tensor.mpl.gz) |
-| ⟨20,32,32⟩ | **10898** | Q | unequal blocks | [JSON](../schemes/20x32x32_m10898_Q.json.gz) · [TXT](../schemes/20x32x32_10898.txt.gz) · [Maple](maple/20x32x32_rank10898_tensor.mpl.gz) |
+| ⟨20,31,31⟩ | **10382** | Q | unequal block substitution | [JSON](../schemes/20x31x31_m10382_Q.json.gz) · [TXT](../schemes/20x31x31_10382.txt.gz) · [Maple](maple/20x31x31_rank10382_tensor.mpl.gz) |
+| ⟨20,31,32⟩ | **10678** | Q | block Strassen | [JSON](../schemes/20x31x32_m10678_Q.json.gz) · [TXT](../schemes/20x31x32_10678.txt.gz) · [Maple](maple/20x31x32_rank10678_tensor.mpl.gz) |
+| ⟨20,32,32⟩ | **10890** | Q | block Strassen | [JSON](../schemes/20x32x32_m10890_Q.json.gz) · [TXT](../schemes/20x32x32_10890.txt.gz) · [Maple](maple/20x32x32_rank10890_tensor.mpl.gz) |
 
 ### Dimension 21
 
@@ -785,6 +826,7 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨21,28,31⟩ | **9732** | Q | earlier sum | [JSON](../schemes/21x28x31_m9732_Q.json.gz) · [TXT](../schemes/21x28x31_9732.txt.gz) · [Maple](maple/21x28x31_rank9732_tensor.mpl.gz) |
 | ⟨21,29,31⟩ | **10078** | Q | earlier sum | [JSON](../schemes/21x29x31_m10078_Q.json.gz) · [TXT](../schemes/21x29x31_10078.txt.gz) · [Maple](maple/21x29x31_rank10078_tensor.mpl.gz) |
 | ⟨21,29,32⟩ | **10441** | Q | earlier sum | [JSON](../schemes/21x29x32_m10441_Q.json.gz) · [TXT](../schemes/21x29x32_10441.txt.gz) · [Maple](maple/21x29x32_rank10441_tensor.mpl.gz) |
+| ⟨21,32,32⟩ | **11340** | Q | block Strassen | [JSON](../schemes/21x32x32_m11340_Q.json.gz) · [TXT](../schemes/21x32x32_11340.txt.gz) · [Maple](maple/21x32x32_rank11340_tensor.mpl.gz) |
 
 ### Dimension 22
 
@@ -806,6 +848,7 @@ Each row gives the product count, coefficient class, method and [three encodings
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
+| ⟨23,31,32⟩ | **12033** | Q | block Strassen | [JSON](../schemes/23x31x32_m12033_Q.json.gz) · [TXT](../schemes/23x31x32_12033.txt.gz) · [Maple](maple/23x31x32_rank12033_tensor.mpl.gz) |
 | ⟨23,32,32⟩ | **12294** | Q | grouped blocks | [JSON](../schemes/23x32x32_m12294_Q.json.gz) · [TXT](../schemes/23x32x32_12294.txt.gz) · [Maple](maple/23x32x32_rank12294_tensor.mpl.gz) |
 
 ### Dimension 24

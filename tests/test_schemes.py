@@ -56,7 +56,7 @@ class VerifierTests(unittest.TestCase):
             for spec in verify.BOUNDS:
                 file = verify.ROOT / "schemes" / name(*spec)
                 total += verify.check(file, *spec, kernel=KERNEL)
-            self.assertEqual(total, 26283822936)
+            self.assertEqual(total, 30876048433)
 
 
 class MMCTests(unittest.TestCase):
@@ -68,13 +68,13 @@ class MMCTests(unittest.TestCase):
         self.assertTrue(index["citation"] and index["licence"])
         specs = [(*s["format"], s["rank"]) for s in index["schemes"]]
         self.assertCountEqual(specs, verify.BOUNDS)
-        self.assertEqual(len(verify.HISTORY), 127)
+        self.assertEqual(len(verify.HISTORY), 142)
         self.assertEqual(len(verify.BLOCKS), 434)
         current = {s[:3]: s[3] for s in specs}
         for old in verify.HISTORY:
             self.assertLess(current[old[:3]], old[3])
-        self.assertEqual(len(set(s[:3] for s in specs)), 703)
-        self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 79)
+        self.assertEqual(len(set(s[:3] for s in specs)), 746)
+        self.assertEqual(sum(e["class"] == "ZT" for e in index["schemes"]), 82)
         self.assertEqual(sum(e["class"] == "Z" for e in index["schemes"]), 22)
         for folder, ext, name in (("schemes", "*.json", verify.mmc_filename),
                                   ("schemes", "*.txt", verify.filename),
@@ -166,7 +166,7 @@ class EncodingTests(unittest.TestCase):
                 for factors, values in zip(lines, rows, strict=True):
                     for factor, row in zip(factors, values, strict=True):
                         self.assertEqual(factor, list(map(str, row)))
-        self.assertEqual(total, 26283822936)
+        self.assertEqual(total, 30876048433)
 
     def test_node_grids(self):
         self.assertEqual(len(verify.NODES), 7)
@@ -362,6 +362,65 @@ class EncodingTests(unittest.TestCase):
                               for r in rows})
             for label in ["Lille", "MMC_Q", "Superseded", "Matched", "| Here |"]:
                 self.assertNotIn(label, text)
+
+    def test_derived_schemes(self):
+        from collections import Counter
+        from math import prod
+
+        directory = verify.ROOT / "construction" / "derived"
+        plans = json.loads((directory / "plan.json").read_bytes())
+        with (directory / "results.csv").open(encoding="utf-8") as src:
+            results = list(csv.DictReader(src))
+        with (directory / "components.csv").open(encoding="utf-8") as src:
+            components = list(csv.DictReader(src))
+        self.assertEqual(len(plans), 58)
+        self.assertEqual(len(results), 58)
+        self.assertEqual(sum((m*k*n)**2 for m,k,n,_ in verify.DERIVED), 5968773377)
+        self.assertTrue(set(verify.DERIVED) <= set(verify.BOUNDS))
+        self.assertEqual(set(verify.DERIVED) & verify.TERNARY,
+                         {(7,7,29,932), (7,7,30,958), (14,14,29,3292)})
+        self.assertEqual(sum(s[:3] in {h[:3] for h in verify.HISTORY}
+                             for s in verify.DERIVED), 15)
+        self.assertEqual({row["format"] for row in components},
+                         {p["format"] for p in plans})
+        found = {}
+        for plan, row in zip(plans, results, strict=True):
+            fmt = row["format"]
+            dims = tuple(map(int, fmt.split("x")))
+            count = int(row["products"])
+            spec = (*dims, count)
+            found[spec] = int(row["denominator_lcm"])
+            self.assertEqual((plan["format"], plan["method"], plan["products"]),
+                             (fmt, row["method"], count))
+            children = plan["children"]
+            expected = Counter((c["component"], int(c["products"]))
+                               for c in components if c["format"] == fmt and c["role"] == "inner"
+                               for _ in range(int(c["multiplicity"])))
+            self.assertEqual(Counter(map(tuple, children)), expected)
+            combine = prod if plan["method"] == "tensor product" else sum
+            self.assertEqual(combine(r for _, r in children), plan["pre_pruning"])
+            self.assertEqual(count, plan["pre_pruning"] - plan["pruned"])
+            if "orientations" in plan:
+                a, b = plan["orientations"]
+                self.assertEqual([sorted(a), sorted(b)],
+                                 [list(map(int, f.split("x"))) for f, _ in children])
+                if plan["method"] == "axis split":
+                    axis = plan["axis"]
+                    self.assertTrue(all(a[j] == b[j] for j in range(3) if j != axis))
+                    self.assertEqual(tuple(a[j]+b[j] if j == axis else a[j] for j in range(3)), dims)
+                else:
+                    self.assertEqual(tuple(x*y for x,y in zip(a,b)), dims)
+            if "split" in plan:
+                self.assertEqual(len(children), 7)
+                self.assertEqual(tuple(map(sum, plan["split"])), dims)
+            if "rows" in plan:
+                self.assertEqual(tuple(sorted([sum(plan["rows"]), sum(plan["cols"]), 8])), dims)
+            for label, fn in [("txt",verify.filename), ("json",verify.mmc_filename),
+                              ("maple",verify.maple_filename)]:
+                self.assertEqual(Path(row[label]).name, fn(*spec))
+                data = gzip.decompress((verify.ROOT / row[label]).read_bytes())
+                self.assertEqual(hashlib.sha256(data).hexdigest(), row[label+"_sha256"])
+        self.assertEqual(found, verify.DERIVED)
 
     def test_grid_quotients_and_sums(self):
         self.assertEqual(len(verify.QUOTIENTS), 154)
