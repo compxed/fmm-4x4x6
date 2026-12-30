@@ -1,6 +1,6 @@
 # Earlier construction tables
 
-[All 872 formats](catalogue/README.md) · [Current schemes by construction](catalogue/by_method.md) · [Verification](README.md#verification)
+[All 874 formats](catalogue/README.md) · [Current schemes by construction](catalogue/by_method.md) · [Verification](README.md#verification)
 
 These tables document the 194-format release. Links marked **Current file** lead to the selected coefficients for that format. Construction notes and verification commands refer to the original files. The 187- and 302-product schemes remain available for rings in which only 2 is invertible.
 

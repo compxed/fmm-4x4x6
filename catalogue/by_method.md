@@ -1,10 +1,10 @@
 # Schemes by construction
 
-[All 872 formats by dimension](README.md) · [CSV](results.csv) · [How the schemes are found](../README.md#how-the-schemes-are-found)
+[All 874 formats by dimension](README.md) · [CSV](results.csv) · [How the schemes are found](../README.md#how-the-schemes-are-found)
 
 Each format appears once. Products count ordered bilinear multiplications. See [coefficient classes](../README.md#coefficient-conventions).
 
-[Triangles (1)](#triangles) · [Interpolation (10)](#interpolation) · [Cyclic schemes (23)](#cyclic-schemes) · [Two periods and paired cuts (51)](#two-periods-and-paired-cuts) · [The 80-product grid (34)](#the-80-product-grid) · [Pair elimination (17)](#pair-elimination) · [Projections and elimination (41)](#projections-and-elimination) · [Sums and corner blocks (30)](#sums-and-corner-blocks) · [Grouped 2x3x4 products (7)](#grouped-2x3x4-products) · [Grouped grid blocks (38)](#grouped-grid-blocks) · [Practical grid blocks (9)](#practical-grid-blocks) · [XOR grid and sums (24)](#xor-grid-and-sums) · [Latin cube (1)](#latin-cube) · [Projected grids (24)](#projected-grids) · [Projections by edge partitions (5)](#projections-by-edge-partitions) · [Grid quotients and restrictions (14)](#grid-quotients-and-restrictions) · [Sums from grid quotients (84)](#sums-from-grid-quotients) · [Strassen on blocks (25)](#strassen-on-blocks) · [Grouping and substitution (8)](#grouping-and-substitution) · [Axis splits and tensor products (33)](#axis-splits-and-tensor-products) · [Shortened blocks (5)](#shortened-blocks) · [Unequal blocks (105)](#unequal-blocks) · [Folded blocks and subspaces (46)](#folded-blocks-and-subspaces) · [Grouped products (142)](#grouped-products) · [Block sums (78)](#block-sums) · [Linear elimination (17)](#linear-elimination)
+[Triangles (1)](#triangles) · [Interpolation (10)](#interpolation) · [Cyclic schemes (23)](#cyclic-schemes) · [Two periods and paired cuts (53)](#two-periods-and-paired-cuts) · [The 80-product grid (34)](#the-80-product-grid) · [Pair elimination (17)](#pair-elimination) · [Projections and elimination (41)](#projections-and-elimination) · [Sums and corner blocks (30)](#sums-and-corner-blocks) · [Grouped 2x3x4 products (7)](#grouped-2x3x4-products) · [Grouped grid blocks (38)](#grouped-grid-blocks) · [Practical grid blocks (9)](#practical-grid-blocks) · [XOR grid and sums (24)](#xor-grid-and-sums) · [Latin cube (1)](#latin-cube) · [Projected grids (24)](#projected-grids) · [Projections by edge partitions (5)](#projections-by-edge-partitions) · [Grid quotients and restrictions (14)](#grid-quotients-and-restrictions) · [Sums from grid quotients (84)](#sums-from-grid-quotients) · [Strassen on blocks (25)](#strassen-on-blocks) · [Grouping and substitution (8)](#grouping-and-substitution) · [Axis splits and tensor products (33)](#axis-splits-and-tensor-products) · [Shortened blocks (5)](#shortened-blocks) · [Unequal blocks (105)](#unequal-blocks) · [Folded blocks and subspaces (46)](#folded-blocks-and-subspaces) · [Grouped products (142)](#grouped-products) · [Block sums (78)](#block-sums) · [Linear elimination (17)](#linear-elimination)
 
 ## Triangles
 
@@ -63,7 +63,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Two periods and paired cuts
 
-[Construction notes](../construction/two_periods/README.md) · 51 formats
+[Construction notes](../construction/two_periods/README.md) · 53 formats
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -96,7 +96,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 | ⟨4,6,31⟩ | **525** | ZT | two-period sum | [JSON](../schemes/4x6x31_m525_ZT.json.gz) · [TXT](../schemes/4x6x31_525.txt.gz) · [Maple](maple/4x6x31_rank525_tensor.mpl.gz) |
 | ⟨4,6,32⟩ | **540** | ZT | two-period sum | [JSON](../schemes/4x6x32_m540_ZT.json.gz) · [TXT](../schemes/4x6x32_540.txt.gz) · [Maple](maple/4x6x32_rank540_tensor.mpl.gz) |
 | ⟨4,6,33⟩ | **558** | Q | two-period sum | [JSON](../schemes/4x6x33_m558_Q.json.gz) · [TXT](../schemes/4x6x33_558.txt.gz) · [Maple](maple/4x6x33_rank558_tensor.mpl.gz) |
-| ⟨4,7,27⟩ | **541** | ZT | two-period cut | [JSON](../schemes/4x7x27_m541_ZT.json.gz) · [TXT](../schemes/4x7x27_541.txt.gz) · [Maple](maple/4x7x27_rank541_tensor.mpl.gz) |
+| ⟨4,7,27⟩ | **540** | ZT | two-period cut | [JSON](../schemes/4x7x27_m540_ZT.json.gz) · [TXT](../schemes/4x7x27_540.txt.gz) · [Maple](maple/4x7x27_rank540_tensor.mpl.gz) |
 | ⟨4,7,28⟩ | **558** | ZT | two-period cut | [JSON](../schemes/4x7x28_m558_ZT.json.gz) · [TXT](../schemes/4x7x28_558.txt.gz) · [Maple](maple/4x7x28_rank558_tensor.mpl.gz) |
 | ⟨4,7,29⟩ | **574** | ZT | two-period cut | [JSON](../schemes/4x7x29_m574_ZT.json.gz) · [TXT](../schemes/4x7x29_574.txt.gz) · [Maple](maple/4x7x29_rank574_tensor.mpl.gz) |
 | ⟨4,7,30⟩ | **588** | ZT | two-period cut | [JSON](../schemes/4x7x30_m588_ZT.json.gz) · [TXT](../schemes/4x7x30_588.txt.gz) · [Maple](maple/4x7x30_rank588_tensor.mpl.gz) |
@@ -111,11 +111,13 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 | ⟨4,7,43⟩ | **840** | ZT | two-period sum | [JSON](../schemes/4x7x43_m840_ZT.json.gz) · [TXT](../schemes/4x7x43_840.txt.gz) · [Maple](maple/4x7x43_rank840_tensor.mpl.gz) |
 | ⟨4,7,44⟩ | **863** | ZT | two-period cut | [JSON](../schemes/4x7x44_m863_ZT.json.gz) · [TXT](../schemes/4x7x44_863.txt.gz) · [Maple](maple/4x7x44_rank863_tensor.mpl.gz) |
 | ⟨4,7,45⟩ | **881** | ZT | two-period cut | [JSON](../schemes/4x7x45_m881_ZT.json.gz) · [TXT](../schemes/4x7x45_881.txt.gz) · [Maple](maple/4x7x45_rank881_tensor.mpl.gz) |
+| ⟨5,7,25⟩ | **616** | ZT | two-period cut | [JSON](../schemes/5x7x25_m616_ZT.json.gz) · [TXT](../schemes/5x7x25_616.txt.gz) · [Maple](maple/5x7x25_rank616_tensor.mpl.gz) |
 | ⟨5,7,28⟩ | **684** | ZT | paired cut | [JSON](../schemes/5x7x28_m684_ZT.json.gz) · [TXT](../schemes/5x7x28_684.txt.gz) · [Maple](maple/5x7x28_rank684_tensor.mpl.gz) |
 | ⟨5,7,29⟩ | **705** | ZT | two-period cut | [JSON](../schemes/5x7x29_m705_ZT.json.gz) · [TXT](../schemes/5x7x29_705.txt.gz) · [Maple](maple/5x7x29_rank705_tensor.mpl.gz) |
 | ⟨5,7,30⟩ | **726** | ZT | two-period cut | [JSON](../schemes/5x7x30_m726_ZT.json.gz) · [TXT](../schemes/5x7x30_726.txt.gz) · [Maple](maple/5x7x30_rank726_tensor.mpl.gz) |
 | ⟨5,7,31⟩ | **749** | ZT | two-period cut | [JSON](../schemes/5x7x31_m749_ZT.json.gz) · [TXT](../schemes/5x7x31_749.txt.gz) · [Maple](maple/5x7x31_rank749_tensor.mpl.gz) |
 | ⟨5,7,32⟩ | **772** | ZT | two-period cut | [JSON](../schemes/5x7x32_m772_ZT.json.gz) · [TXT](../schemes/5x7x32_772.txt.gz) · [Maple](maple/5x7x32_rank772_tensor.mpl.gz) |
+| ⟨5,7,73⟩ | **1720** | ZT | two-period sum | [JSON](../schemes/5x7x73_m1720_ZT.json.gz) · [TXT](../schemes/5x7x73_1720.txt.gz) · [Maple](maple/5x7x73_rank1720_tensor.mpl.gz) |
 | ⟨5,8,31⟩ | **852** | ZT | paired cut | [JSON](../schemes/5x8x31_m852_ZT.json.gz) · [TXT](../schemes/5x8x31_852.txt.gz) · [Maple](maple/5x8x31_rank852_tensor.mpl.gz) |
 | ⟨5,8,32⟩ | **872** | ZT | paired cut | [JSON](../schemes/5x8x32_m872_ZT.json.gz) · [TXT](../schemes/5x8x32_872.txt.gz) · [Maple](maple/5x8x32_rank872_tensor.mpl.gz) |
 

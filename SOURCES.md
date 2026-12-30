@@ -1,5 +1,15 @@
 # Sources and data provenance
 
+## Four cyclic families
+
+Bartosz Paprzycki's [four families](construction/cyclic_families/README.md) use the [two-period generator](construction/two_periods/cycles.py) with a search over interval cuts and longer periods. The [plans](construction/cyclic_families/plans.json) specify 230 cyclic blocks and four classical width-one blocks. The [manifest of 43 other inputs](construction/cyclic_families/sources.csv) links each block to its sources and records the transformation.
+
+* Some blocks use earlier schemes in this repository or Strassen block products. Others come through [MatMulCatalog](https://github.com/solven-eu/matmulcatalog) and [FastMatrixMultiplication](https://github.com/dronperminov/FastMatrixMultiplication). These collections include contributions from multiple authors. See the [MMC notice](construction/coordinates/notices/MMC-NOTICE.txt) and [FastMatrixMultiplication licence](construction/coordinates/notices/Perminov-LICENSE.txt).
+* [tungsten-lang/metaflip-gf2](https://github.com/tungsten-lang/metaflip-gf2/tree/4c7404ca79fab43ea9176ea944e75ccab6023093) supplies the exact 5×7×23 and 5×7×24 schemes. Both were checked over the integers. See the [original credits and sources](construction/cyclic_families/notices/metaflip-README.txt).
+* Aviv Orly's [matmul-explicit-schemes](https://github.com/avivorly/matmul-explicit-schemes) supplies the 5×8 blocks of widths 13, 25, 27, 29 and 30. See the [licence](construction/coordinates/notices/LICENSE-Orly.txt) and [attribution notice](construction/cyclic_families/notices/Orly-NOTICE.txt). The 311-product block of width 11 comes from the [grouped block inputs](construction/grouped_234/sources.csv).
+
+The inputs are reoriented or converted to dense rows as needed. For the 5×8 blocks of widths 11, 13, 25 and 27 in the D2 profile, reducing each factor to a primitive integer vector leaves a scalar of magnitude 1, 1/2, 1/4 or 1/8. Distributing the sign to one vector and dividing d of the three vectors by 2 realizes a weight of magnitude $2^{-d}$ with common denominator at most 2. This preserves each tensor term. Relative links inside the original notices refer to the upstream repositories.
+
 ## Two periods and paired cuts
 
 Bartosz Paprzycki's [two-period construction and projections of column pairs](construction/two_periods/README.md) extend the [cyclic scheme](CYCLIC.md). The [plans](construction/two_periods/plans.json) give the two periods, the active positions or cuts, the oriented summands and the SHA-256 digests of the input files. Several sums use the grid and coordinate variants or the [rebuilt weights](construction/replacements/README.md). Reindexing a scheme and rescaling its three factors by scalars whose product is one preserve the coefficient identity.

@@ -1,6 +1,8 @@
 # Two periods and paired cuts
 
-[51 schemes with coefficient links](../../catalogue/by_method.md#two-periods-and-paired-cuts) · [Results and checksums](results.csv) · [MMC index](matmulcatalog-index.json) · [Plans](plans.json) · [Independent verifier](../../verify.py)
+[Original 51 schemes and checksums](results.csv) · [Current selections](../../catalogue/by_method.md#two-periods-and-paired-cuts) · [MMC index](matmulcatalog-index.json) · [Plans](plans.json) · [Independent verifier](../../verify.py)
+
+The [four cyclic families](../cyclic_families/README.md) extend the search to longer periods. The current ⟨4,7,27⟩ scheme uses [540 products](../../schemes/4x7x27_m540_ZT.json.gz). The [541-product scheme](../../schemes/4x7x27_m541_ZT.json.gz) remains part of this release for reproducibility.
 
 This release adds 22 formats and lowers the product count for 29 others. Of the 51 schemes, 37 have coefficients in {−1, 0, 1} and 14 use rational coefficients. The common denominator in the CSV must be invertible. Every multiplication takes its left input from A and its right input from B.
 

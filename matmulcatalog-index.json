@@ -1,11 +1,11 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "Exact matrix multiplication schemes for 872 formats",
+  "name": "Exact matrix multiplication schemes for 874 formats",
   "authors": [
     "Bartosz Paprzycki"
   ],
   "licence": "CC-BY-4.0",
-  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 872 formats, 2026, https://github.com/compxed/fmm-4x4x6",
+  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 874 formats, 2026, https://github.com/compxed/fmm-4x4x6",
   "layout": "dense-rows",
   "c_order": "column-major",
   "schemes": [
@@ -6750,26 +6750,26 @@
       }
     },
     {
-      "path": "schemes/4x7x27_m541_ZT.json.gz",
+      "path": "schemes/4x7x27_m540_ZT.json.gz",
       "format": [
         4,
         7,
         27
       ],
-      "rank": 541,
+      "rank": 540,
       "class": "ZT",
-      "sha256": "da2d6416ce589d8bde59968d29242353068d9ddbd82906c5b4814bb668a9c7ac",
-      "json_sha256": "7b7137ed790873ca656fac2129c5d6c43b4cb8a6fbce53a95fd040102fd089d3",
-      "construction": "Cyclic cut with periods 15 and 16 in orientation 4x7.",
+      "sha256": "0e392dbdc91d716f76da13356dcd21f712c0ff6c62ad8baf633dea3d980ae2e0",
+      "json_sha256": "07d8c9957469a0ca0593f96516ce059baf140761a22be4617ea27dafef866632",
+      "construction": "Two-period cut in orientation 7x4 with periods 16 and 20, keeping 14 and 13 positions.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/plans.json",
-        "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/construction/two_periods/cycles.py"
+        "https://github.com/compxed/fmm-4x4x6/blob/a88cdebdc818a2c94d60c80ed5ff291d187c64b5/construction/cyclic_families/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a88cdebdc818a2c94d60c80ed5ff291d187c64b5/construction/two_periods/cycles.py"
       ],
       "claim": "unknown",
       "note": "Input order preserved. Ternary coefficients.",
       "contribution": {
         "published": "2026-12-30",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/95edbc9399e2f5f587203ebc173d9c9ef957b514/schemes/4x7x27_m541_ZT.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a88cdebdc818a2c94d60c80ed5ff291d187c64b5/schemes/4x7x27_m540_ZT.json.gz"
       }
     },
     {
@@ -7896,6 +7896,29 @@
       }
     },
     {
+      "path": "schemes/5x7x25_m616_ZT.json.gz",
+      "format": [
+        5,
+        7,
+        25
+      ],
+      "rank": 616,
+      "class": "ZT",
+      "sha256": "85dabaf693fb0e9fca8a414ebc40f5ef4f36171e50900116b47e09152a3d3405",
+      "json_sha256": "447cd655e110d6ba460eba35622be654bb5f4f6fa0f64c619d666c3a61879d30",
+      "construction": "Two-period cut in orientation 7x5 with periods 16 and 18, keeping 13 and 12 positions.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a88cdebdc818a2c94d60c80ed5ff291d187c64b5/construction/cyclic_families/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/a88cdebdc818a2c94d60c80ed5ff291d187c64b5/construction/two_periods/cycles.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a88cdebdc818a2c94d60c80ed5ff291d187c64b5/schemes/5x7x25_m616_ZT.json.gz"
+      }
+    },
+    {
       "path": "schemes/5x7x28_m684_ZT.json.gz",
       "format": [
         5,
@@ -8027,6 +8050,31 @@
       "contribution": {
         "published": "2026-12-28",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/7033db4976a705979f76fdd7bc53fcfa87bd6f00/schemes/5x7x48_m1104_ZT.json"
+      }
+    },
+    {
+      "path": "schemes/5x7x73_m1720_ZT.json.gz",
+      "format": [
+        5,
+        7,
+        73
+      ],
+      "rank": 1720,
+      "class": "ZT",
+      "sha256": "3f09bfc1ffc21786d537b315c87b8d29eea26008aa15cb7e70d4357f7dd8ffbd",
+      "json_sha256": "c13d86dbf4a33300ee78a85901a8c925df616c8b2f29db26e14488f228beb58d",
+      "construction": "Column sum of 5x7x48 and 5x7x25, 1104 + 616 = 1720.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/a88cdebdc818a2c94d60c80ed5ff291d187c64b5/construction/cyclic_families/family.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/a88cdebdc818a2c94d60c80ed5ff291d187c64b5/construction/cyclic_families/residues.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/a88cdebdc818a2c94d60c80ed5ff291d187c64b5/construction/cyclic_families/blocks/5x7x48_m1104_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/a88cdebdc818a2c94d60c80ed5ff291d187c64b5/schemes/5x7x25_m616_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a88cdebdc818a2c94d60c80ed5ff291d187c64b5/schemes/5x7x73_m1720_ZT.json.gz"
       }
     },
     {

@@ -1,17 +1,28 @@
-# Exact matrix multiplication schemes for 872 formats
+# Exact matrix multiplication schemes for 874 formats
 
 Bartosz Paprzycki · **[Browse by dimension](catalogue/README.md)** · **[Browse by construction](catalogue/by_method.md)** · [CSV](catalogue/results.csv) · [JSON index](matmulcatalog-index.json) · [Verify a scheme](#verification)
 
 A format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Each scheme gives an explicit upper bound on the number of ordered bilinear products. Every format has a full set of coefficients in JSON, TXT and Maple.
+
+**30 December 2026.** [Four cyclic families](construction/cyclic_families/README.md) give bounds for every positive width n. Two cuts give [⟨4,7,27⟩ in **540** products](schemes/4x7x27_m540_ZT.json.gz) and [⟨5,7,25⟩ in **616**](schemes/5x7x25_m616_ZT.json.gz). Appending a full period to the latter gives [⟨5,7,73⟩ in **1,720**](schemes/5x7x73_m1720_ZT.json.gz). All three use only −1, 0 and 1.
+
+| Family | Upper bound with ternary coefficients | Other bounds and sufficient invertible denominator |
+|---|---|---|
+| ⟨4,6,n⟩ | 33n/2 + 20 for even n, 33n/2 + 43/2 for odd n | ⌊(148n + 197)/9⌋ with D = 480 |
+| ⟨4,7,n⟩ | 19n + 29 | ⌊(930n + 1446)/49⌋ with D = 30,240 |
+| ⟨5,7,n⟩ | 23n + 40, or 23n + 41 when n ≡ 25 (mod 48) | |
+| ⟨5,8,n⟩ | 26n + 50 for even n, 26n + 52 for odd n | 26n + 46 with D = 2 |
+
+[Proofs and generator](construction/cyclic_families/README.md#uniform-bounds) · [Three schemes in JSON, TXT and Maple](construction/cyclic_families/README.md#three-catalogue-entries) · [MMC index for this release](construction/cyclic_families/matmulcatalog-index.json) · [Earlier ⟨3,12,n⟩ bound of 25n + 42 over ℤ[1/2]](construction/two_periods/README.md#all-positive-widths)
+
+<details>
+<summary>Earlier releases and construction notes</summary>
 
 **30 December 2026.** [Two periods and paired cuts](construction/two_periods/README.md) add **22 formats** and lower the product counts for **29 others**. Examples include [⟨4,7,31⟩ in **598** products](schemes/4x7x31_m598_ZT.json.gz) and [⟨3,12,25⟩ in **636**](schemes/3x12x25_m636_ZT.json.gz). Both use only 0 and ±1.
 
 **For every positive n, ⟨3,12,n⟩ takes at most 25n + 42 products over ℤ[1/2].** The [proof and twelve blocks](construction/two_periods/README.md#all-positive-widths) use only denominators dividing 8. The [generator](construction/two_periods/family.py) writes the coefficients for a specified width.
 
 [All 51 results](construction/two_periods/results.csv) · [MMC index for the 51 schemes](construction/two_periods/matmulcatalog-index.json) · [Reconstruction and verification](construction/two_periods/README.md#reproduction)
-
-<details>
-<summary>Earlier releases and construction notes</summary>
 
 The [block substitutions and pair eliminations](construction/replacements/README.md) cover **215 formats**. Both [⟨3,8,20⟩ in 336 products](schemes/rebuilt/3x8x20_m336_Q.json.gz) and [⟨8,8,13⟩ in 554](schemes/rebuilt/8x8x13_m554_Q.json.gz) use a common denominator of **2**. Two rounds of elimination give [⟨6,19,22⟩ in **1,558**](schemes/6x19x22_m1558_Q.json.gz) and [⟨6,22,23⟩ in **1,847**](schemes/6x22x23_m1847_Q.json.gz). These shorter blocks reduce the counts in [seven larger formats](construction/replacements/README.md#shorter-products).
 
@@ -56,6 +67,7 @@ The search is for triples of factors that make this identity hold for every A an
 11. **Check pairs after changing the block coordinates.** In [⟨9,23,27⟩](construction/family_349/README.md#pair-elimination), 18 independent relations among the W and U pairs remove 21 terms after simplification. The resulting scheme uses 3,147 products.
 12. **Repeat the search with the updated factors.** In [⟨6,19,22⟩](construction/replacements/README.md#two-rounds-of-elimination), four relations among W and U pairs let us redistribute the V factors. The new V and W pairs then expose four more relations.
 13. **Let two cycles close separately.** For [⟨4,7,31⟩](construction/two_periods/README.md#two-periods), use periods 15 and 16. The cycles advance together 15 times at 38 products each. The last step takes 28, giving 598 in total.
+14. **Extend a cut to every width.** Keep 13 positions from a 16-cycle and 12 from an 18-cycle to get [⟨5,7,25⟩ in 616 products](construction/cyclic_families/README.md#how-the-cuts-work). Each additional 48 columns costs 1,104 products. A finite list of decompositions covers the other residues.
 
 ## Catalogue by construction
 
@@ -66,7 +78,7 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 | [Triangles](catalogue/by_method.md#triangles) | 1 | Match incident triples, then correct the residual in 12 blocks · [Notes](CONSTRUCTION.md) |
 | [Interpolation](catalogue/by_method.md#interpolation) | 10 | Evaluate at projective points and interpolate · [Notes](INTERPOLATION.md) |
 | [Cyclic schemes](catalogue/by_method.md#cyclic-schemes) | 23 | Rotate a local construction and restrict columns · [Notes](CYCLIC.md) |
-| [Two periods and paired cuts](catalogue/by_method.md#two-periods-and-paired-cuts) | 51 | Match two cyclic periods, project column pairs and join blocks · [Notes](construction/two_periods/README.md) |
+| [Two periods and paired cuts](catalogue/by_method.md#two-periods-and-paired-cuts) | 53 | Match two cyclic periods, project column pairs and join blocks · [Notes](construction/two_periods/README.md) |
 | [The 80-product grid](catalogue/by_method.md#the-80-product-grid) | 34 | Solve for the missing factor in the 3×4×9 grid · [Notes](GRID.md) |
 | [Pair elimination](catalogue/by_method.md#pair-elimination) | 17 | Eliminate linear relations between tensor products of two factors · [Notes](construction/family_349/README.md#pair-elimination) |
 | [Projections and elimination](catalogue/by_method.md#projections-and-elimination) | 41 | Project a dimension and eliminate terms sharing one proportional factor · [Notes](construction/coordinates/README.md#projections-and-elimination) |
@@ -89,7 +101,7 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 | [Grouped products](catalogue/by_method.md#grouped-products) | 142 | Combine terms sharing a factor into a rectangular product · [Notes](GROUPED.md) |
 | [Block sums](catalogue/by_method.md#block-sums) | 78 | Split a dimension and add the costs of smaller products · [Notes](BLOCKS.md#propagation-through-blocks) |
 | [Linear elimination](catalogue/by_method.md#linear-elimination) | 17 | Remove a dependent term and redistribute its coefficients · [Notes](BLOCKS.md#reductions-by-linear-dependence) |
-| **[All formats](catalogue/README.md)** | **872** | [Download the full index](catalogue/results.csv) |
+| **[All formats](catalogue/README.md)** | **874** | [Download the full index](catalogue/results.csv) |
 
 ## Reading the results
 
@@ -113,8 +125,14 @@ Run the following from the repository root with Python 3.10 or later. The [indep
 # Check one file
 python3 verify.py schemes/rebuilt/3x8x20_m336_Q.json.gz
 
-# Check the 51 cyclic schemes and sums, then the bound for all positive widths
+# Check the three catalogue entries and the four uniform families
 g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check
+python3 verify.py --cyclic-families --kernel /tmp/fmm-check --jobs 3
+python3 construction/cyclic_families/check.py --jobs 3
+python3 construction/cyclic_families/family.py 5x8-D2 59 --out /tmp/5x8x59.json.gz
+python3 construction/cyclic_families/check.py --file /tmp/5x8x59.json.gz
+
+# Check the original 51 cyclic schemes and sums, then the 3x12xn bound
 python3 verify.py --two-periods --kernel /tmp/fmm-check --jobs 3
 python3 verify.py --family-312 --kernel /tmp/fmm-check --jobs 3
 python3 construction/two_periods/rebuild.py
@@ -163,7 +181,9 @@ python3 construction/edge_groups/rebuild.py
 python3 verify.py --derived --kernel /tmp/fmm-check --jobs 3
 ~~~
 
-The 51 cyclic schemes and sums account for **68,428,483** equations per encoding. Use `--two-periods-mmc` for JSON alone. The 12 family blocks account for **34,933,680** equations including the shared 25-column block. The independent verifier also checks the bound for all 104 residues.
+The three [cyclic family entries](construction/cyclic_families/README.md) account for **7,865,186** equations per encoding. Use `--cyclic-families-mmc` for JSON alone. The separate [family verifier](construction/cyclic_families/check.py) checks 277 blocks and recomputes 739 residue cases.
+
+The original 51 cyclic schemes and sums account for **68,428,483** equations per encoding. Use `--two-periods-mmc` for JSON alone. The 12 family blocks account for **34,933,680** equations including the shared 25-column block. The independent verifier also checks the bound for all 104 residues.
 
 The 215 rebuilt schemes account for **9,939,320,549** equations per encoding. The 74 grid, sum and elimination schemes account for **3,314,363,850** equations per encoding. The eleven grouped 2×3×4 schemes account for **2,098,922,985** equations per encoding. The 193 coordinate and grid schemes account for **8,574,507,366** equations per encoding. Use `--coordinates-mmc` for their JSON files alone. The 38 revised schemes account for **671,547,213** equations per encoding. The five edge projections and restrictions account for **24,508,176** equations per encoding. The 58 derived schemes account for **5,968,773,377** equations per encoding. Omit `--kernel /tmp/fmm-check` for the slower Python implementation. The [release notes](construction/derived/README.md#verification) also give a JSON-only command.
 
@@ -199,7 +219,7 @@ python3 construction/projected_grids/local18.py
 <details>
 <summary>Verify the entire catalogue and repeat the rank surveys</summary>
 
-There are **38,405,737,432** coefficient equations across the 872 selected schemes. For speed, use a little-endian host and a C++17 compiler with unsigned 128-bit integer support. The [kernel](verify_kernel.cpp) uses a modulus strictly larger than the [absolute bound](GRID.md#exact-verification) for each residual. For larger bounds the driver checks disjoint blocks or uses Python integers.
+There are **38,413,031,082** coefficient equations across the 874 selected schemes. For speed, use a little-endian host and a C++17 compiler with unsigned 128-bit integer support. The [kernel](verify_kernel.cpp) uses a modulus strictly larger than the [absolute bound](GRID.md#exact-verification) for each residual. For larger bounds the driver checks disjoint blocks or uses Python integers.
 
 ~~~sh
 g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check
@@ -210,7 +230,7 @@ FMM_TEST_KERNEL=/tmp/fmm-check python3 -m unittest discover -s tests -v
 sha256sum --quiet -c SHA256SUMS
 ~~~
 
-The three verifier commands check, respectively, the current JSON files, all three current encodings plus 70 auxiliary inputs, and the 243 higher-count predecessors plus 362 earlier equal-count coefficient sets. The Maple check parses literal arrays without invoking Maple.
+The three verifier commands check, respectively, the current JSON files, all three current encodings plus 70 auxiliary inputs, and the 244 higher-count predecessors plus 362 earlier equal-count coefficient sets. The Maple check parses literal arrays without invoking Maple.
 
 ~~~sh
 python3 construction/block_sums/compose.py
@@ -226,7 +246,7 @@ These commands reconstruct 90 block sums, replay 25 elimination certificates, re
 
 ## Coefficient conventions
 
-The index contains 153 ternary schemes (**ZT**, coefficients −1, 0, 1), 24 other integer schemes (**Z**) and 695 rational schemes (**Q**). For Q, the least common denominator in the [CSV](catalogue/results.csv) must be invertible. Scalar coefficients act centrally.
+The index contains 155 ternary schemes (**ZT**, coefficients −1, 0, 1), 24 other integer schemes (**Z**) and 695 rational schemes (**Q**). For Q, the least common denominator in the [CSV](catalogue/results.csv) must be invertible. Scalar coefficients act centrally.
 
 The [MMC format](https://github.com/solven-eu/matmulcatalog/blob/89514bcbd31d706e2e5df185ba8dbf8b131cb302/PUBLISHING_SCHEMES.md) stores the three dimensions in `n` and the product count in `m`. Each product has one row in each of `u`, `v` and `w`. Integers are JSON numbers and fractions are strings such as `"-1/8"`.
 
