@@ -60,6 +60,8 @@ def main():
     release = parser.add_mutually_exclusive_group()
     release.add_argument('--two-periods', dest='release', action='store_const', const=('two_periods', 51),
                          help='check the 51 cyclic schemes and sums')
+    release.add_argument('--interpolation-pairs', dest='release', action='store_const',
+                         const=('interpolation_pairs', 74), help='check the aligned blocks and sums')
     release.add_argument('--pair-reductions', dest='release', action='store_const', const=('pair_reductions', 64),
                          help='check the 64 pair reductions and block constructions')
     args = parser.parse_args()

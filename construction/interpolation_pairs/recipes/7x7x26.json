@@ -1,0 +1,37 @@
+{
+ "op": "+",
+ "axis": 2,
+ "target": [
+  7,
+  7,
+  26
+ ],
+ "before": 838,
+ "equations": 1623076,
+ "file": "schemes/7x7x26_m838_Q.json.gz",
+ "ordered_target": [
+  7,
+  7,
+  26
+ ],
+ "pieces": [
+  {
+   "dims": [
+    7,
+    7,
+    10
+   ],
+   "path": "schemes/7x7x10_m342_Q.json.gz"
+  },
+  {
+   "dims": [
+    7,
+    7,
+    16
+   ],
+   "path": "schemes/variants/7x7x16_m496_ZT.json.gz"
+  }
+ ],
+ "products": 838,
+ "denominator": 4
+}

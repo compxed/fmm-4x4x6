@@ -2,6 +2,8 @@
 
     python3 verify.py                       # all three encodings of current schemes
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
+    python3 verify.py --interpolation-pairs      # all encodings, including alternatives
+    python3 verify.py --interpolation-pairs-mmc  # only their MMC JSON files
     python3 verify.py --six-pairs           # shared and direct 7x11x12 in three encodings
     python3 verify.py --six-pairs-mmc       # JSON for both 615-product variants
     python3 verify.py --pair-reductions     # 64 pair reductions and block constructions
@@ -2002,6 +2004,97 @@ SIX_PAIRS = {(7, 11, 12, 615): 2}
 COMPRESSED.update(SIX_PAIRS)
 DENOMINATORS.update(SIX_PAIRS)
 
+# Independent product counts and denominator LCMs for the aligned blocks.
+INTERPOLATION_PAIRS = {
+    (5, 6, 11, 235): 4,
+    (5, 6, 23, 485): 4,
+    (5, 7, 11, 276): 4,
+    (5, 7, 13, 322): 4,
+    (5, 7, 15, 374): 12,
+    (5, 7, 17, 421): 12,
+    (5, 7, 19, 471): 12,
+    (5, 7, 20, 493): 12,
+    (5, 8, 11, 310): 2,
+    (5, 8, 15, 416): 6,
+    (5, 8, 17, 468): 6,
+    (5, 9, 13, 410): 1,
+    (5, 11, 30, 1075): 4,
+    (5, 11, 31, 1116): 4,
+    (5, 11, 32, 1150): 2,
+    (6, 7, 17, 482): 12,
+    (6, 11, 29, 1185): 4,
+    (7, 7, 10, 342): 4,
+    (7, 7, 11, 373): 4,
+    (7, 7, 12, 398): 4,
+    (7, 7, 26, 838): 4,
+    (7, 7, 27, 869): 4,
+    (7, 7, 28, 894): 4,
+    (7, 8, 19, 697): 120,
+    (7, 8, 27, 997): 120,
+    (7, 8, 30, 1099): 144,
+    (7, 8, 31, 1128): 144,
+    (7, 11, 29, 1431): 4,
+    (7, 29, 29, 3619): 17138,
+    (7, 29, 31, 3818): 60,
+    (7, 29, 32, 3913): 1,
+    (8, 25, 31, 3633): 1064,
+    (8, 27, 31, 3878): 1064,
+    (8, 29, 29, 3886): 17138,
+    (10, 11, 25, 1690): 4,
+    (10, 31, 31, 5544): 360,
+    (11, 11, 20, 1509): 4,
+    (11, 11, 21, 1577): 4,
+    (11, 11, 22, 1645): 4,
+    (13, 13, 32, 3160): 12,
+    (13, 14, 22, 2445): 4,
+    (13, 14, 27, 2931): 4,
+    (13, 14, 28, 3001): 12,
+    (13, 14, 31, 3262): 12,
+    (13, 16, 29, 3549): 6,
+    (14, 14, 26, 3010): 4,
+    (14, 14, 27, 3103): 4,
+    (14, 22, 22, 3980): 4,
+    (14, 23, 23, 4304): 4,
+    (16, 22, 22, 4432): 4,
+    (16, 22, 23, 4618): 4,
+    (16, 23, 25, 5144): 2,
+    (16, 29, 31, 7858): 2,
+    (16, 31, 31, 8278): 2,
+    (17, 20, 23, 4434): 8,
+    (17, 22, 25, 5266): 4,
+    (17, 22, 26, 5488): 16,
+    (17, 22, 28, 5853): 60,
+    (17, 23, 25, 5465): 4,
+    (17, 23, 26, 5704): 8,
+    (17, 23, 27, 5909): 12,
+    (17, 23, 28, 6098): 60,
+    (17, 23, 32, 6835): 60,
+    (17, 25, 26, 6181): 4,
+    (17, 25, 28, 6615): 4,
+    (17, 26, 26, 6437): 2,
+    (17, 29, 29, 7901): 4,
+    (17, 31, 31, 8807): 4,
+    (18, 23, 28, 6338): 12,
+    (18, 29, 29, 8253): 4,
+    (18, 31, 31, 9241): 4,
+    (19, 31, 31, 9894): 12,
+    (20, 31, 31, 10373): 12,
+    (23, 31, 32, 12028): 6,
+}
+COMPRESSED.update(INTERPOLATION_PAIRS)
+DENOMINATORS.update(INTERPOLATION_PAIRS)
+TERNARY = TERNARY | {(5, 9, 13, 410)}
+
+# Two rescalings have the same counts as the selected schemes.
+DENOMINATOR24 = {(7, 8, 30, 1099), (7, 8, 31, 1128)}
+for _spec in DENOMINATOR24:
+    _a, _b, _c, _r = _spec
+    _fmt = f"{_a}x{_b}x{_c}"
+    for _path in (f"schemes/denominator24/{_fmt}_m{_r}_Q.json.gz",
+                  f"schemes/denominator24/{_fmt}_{_r}.txt.gz",
+                  f"catalogue/maple/denominator24/{_fmt}_rank{_r}_tensor.mpl.gz"):
+        EXTRA_FILES[_path] = (_spec, 24, "Q")
+
 # A dimension can have several predecessors. Keep the lowest count in the index.
 _ALL = tuple(ORIGINAL) + tuple(COMPRESSED)
 _CURRENT = {}
@@ -2395,6 +2488,10 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--blocks", dest="group", action="store_const", const=BLOCKS,
                        help="all new and revised block schemes")
+    group.add_argument("--interpolation-pairs", dest="group", action="store_const",
+                       const=INTERPOLATION_PAIRS, help="check the aligned blocks and both rescalings")
+    group.add_argument("--interpolation-pairs-mmc", action="store_true",
+                       help="verify just their JSON files, including both rescalings")
     group.add_argument("--six-pairs", dest="group", action="store_const", const=SIX_PAIRS,
                        help="verify the shared and direct 7x11x12 schemes in all three encodings")
     group.add_argument("--six-pairs-mmc", action="store_true",
@@ -2489,6 +2586,8 @@ def main():
             return 1
         print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
         return 0
+    if args.interpolation_pairs_mmc:
+        args.group, args.mmc = INTERPOLATION_PAIRS, True
     if args.six_pairs_mmc:
         args.group, args.mmc = SIX_PAIRS, True
     if args.pair_reductions_mmc:
@@ -2551,6 +2650,8 @@ def main():
                 known[Path(name).name.removesuffix(".gz")] = spec
             known[formatter(*spec)] = spec
             files.append(root / folder / name)
+            if args.group is INTERPOLATION_PAIRS and spec in DENOMINATOR24:
+                files.append(root / folder / "denominator24" / name)
             if args.group is SIX_PAIRS:
                 files.append(root / folder / "direct" / name)
     files = args.files or files
@@ -2587,7 +2688,7 @@ def main():
     try:
         results = pool.map(check_file, tasks) if pool else map(check_file, tasks)
         for path, count in results:
-            label = path.relative_to(ROOT) if args.group is SIX_PAIRS and not args.files else path.name
+            label = path.relative_to(ROOT) if (args.group is SIX_PAIRS or args.group is INTERPOLATION_PAIRS) and not args.files else path.name
             print(f"PASS {label}: {count:,} exact equations", flush=True)
             total += count
     except ValueError as exc:

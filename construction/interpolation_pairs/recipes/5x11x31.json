@@ -1,0 +1,37 @@
+{
+ "op": "+",
+ "axis": 2,
+ "target": [
+  5,
+  11,
+  31
+ ],
+ "before": 1116,
+ "equations": 2907025,
+ "file": "schemes/5x11x31_m1116_Q.json.gz",
+ "ordered_target": [
+  5,
+  11,
+  31
+ ],
+ "pieces": [
+  {
+   "dims": [
+    5,
+    11,
+    7
+   ],
+   "path": "schemes/5x7x11_m276_Q.json.gz"
+  },
+  {
+   "dims": [
+    5,
+    11,
+    24
+   ],
+   "path": "schemes/variants/5x11x24_m840_ZT.json.gz"
+  }
+ ],
+ "products": 1116,
+ "denominator": 4
+}

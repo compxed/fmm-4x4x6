@@ -1,0 +1,37 @@
+{
+ "op": "+",
+ "axis": 2,
+ "target": [
+  7,
+  11,
+  29
+ ],
+ "before": 1431,
+ "equations": 4986289,
+ "file": "schemes/7x11x29_m1431_Q.json.gz",
+ "ordered_target": [
+  7,
+  11,
+  29
+ ],
+ "pieces": [
+  {
+   "dims": [
+    7,
+    11,
+    5
+   ],
+   "path": "schemes/5x7x11_m276_Q.json.gz"
+  },
+  {
+   "dims": [
+    7,
+    11,
+    24
+   ],
+   "path": "construction/interpolation_pairs/inputs/7x11x24.json.gz"
+  }
+ ],
+ "products": 1431,
+ "denominator": 4
+}
