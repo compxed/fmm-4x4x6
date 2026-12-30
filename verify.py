@@ -2,6 +2,8 @@
 
     python3 verify.py                       # all three encodings of current schemes
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
+    python3 verify.py --family-349          # all 74 selections in JSON, TXT and Maple
+    python3 verify.py --family-349-mmc      # JSON for the same 74 schemes
     python3 verify.py --mmc                 # current MMC JSON, including .gz
     python3 verify.py --blocks              # the 434 block release schemes
     python3 verify.py --grouped-234         # 11 grouped 2x3x4 products in three encodings
@@ -1516,6 +1518,91 @@ GROUPED_234_EXTRAS = {
 }
 EXTRA_FILES = {**ALTERNATIVES, **GROUPED_234_EXTRAS}
 
+# The two 80-term grids and elimination of dependent pairs.
+# Preserve the original storage paths and scales of equal-count predecessors.
+FAMILY_349 = {
+    (3, 4, 9, 80): 6,
+    (3, 4, 11, 100): 6,
+    (3, 4, 15, 134): 6,
+    (3, 4, 16, 143): 6,
+    (3, 4, 19, 170): 12,
+    (3, 4, 21, 188): 6,
+    (3, 4, 22, 197): 6,
+    (3, 4, 23, 206): 6,
+    (3, 8, 9, 160): 6,
+    (3, 9, 9, 182): 6,
+    (3, 9, 11, 221): 6,
+    (3, 9, 15, 299): 60,
+    (3, 9, 19, 379): 60,
+    (3, 9, 28, 553): 60,
+    (3, 9, 32, 633): 60,
+    (3, 10, 21, 461): 60,
+    (3, 11, 16, 383): 6,
+    (3, 11, 28, 652): 6,
+    (3, 14, 15, 462): 1,
+    (3, 15, 28, 900): 6,
+    (3, 16, 18, 623): 6,
+    (3, 18, 28, 1072): 420,
+    (3, 19, 28, 1130): 12,
+    (3, 22, 28, 1301): 6,
+    (4, 7, 9, 184): 120,
+    (4, 9, 23, 560): 6,
+    (4, 9, 27, 664): 120,
+    (4, 15, 23, 902): 6,
+    (4, 19, 27, 1318): 12,
+    (4, 21, 27, 1437): 8562,
+    (6, 8, 36, 1116): 12,
+    (6, 16, 34, 2000): 12,
+    (6, 16, 36, 2072): 12,
+    (6, 20, 35, 2512): 12,
+    (8, 9, 35, 1568): 6,
+    (8, 9, 36, 1598): 6,
+    (9, 23, 26, 3086): 24,
+    (9, 23, 27, 3147): 24,
+    (9, 23, 35, 4167): 24,
+    (9, 24, 25, 3064): 24,
+    (9, 24, 26, 3138): 24,
+    (9, 24, 27, 3200): 24,
+    (9, 24, 29, 3520): 2543640,
+    (9, 24, 35, 4230): 24,
+    (9, 24, 36, 4314): 6,
+    (9, 26, 26, 3485): 24,
+    (9, 26, 27, 3560): 24,
+    (9, 26, 32, 4296): 24,
+    (9, 27, 27, 3735): 24,
+    (9, 27, 32, 4385): 24,
+    (9, 28, 34, 4865): 24,
+    (9, 28, 35, 4950): 12,
+    (9, 28, 36, 5034): 12,
+    (9, 35, 35, 6193): 36,
+    (9, 35, 36, 6295): 12,
+    (11, 16, 35, 3619): 360,
+    (11, 16, 36, 3680): 360,
+    (11, 35, 35, 7655): 8,
+    (11, 36, 36, 7943): 720,
+    (12, 17, 26, 3074): 48,
+    (12, 17, 27, 3137): 48,
+    (12, 17, 35, 4127): 24,
+    (12, 18, 26, 3138): 24,
+    (12, 18, 27, 3200): 24,
+    (12, 18, 29, 3515): 2545224,
+    (12, 20, 27, 3668): 24,
+    (12, 32, 35, 7320): 4,
+    (12, 35, 35, 8041): 8,
+    (14, 18, 27, 3884): 37621555260362444424,
+    (15, 16, 35, 4763): 6,
+    (16, 27, 27, 6398): 12,
+    (16, 29, 35, 8866): 360,
+    (16, 29, 36, 9016): 360,
+    (21, 27, 27, 8248): 1123402896,
+}
+REPLACED_349 = tuple(s for s in FAMILY_349 if s in DENOMINATORS)
+PREVIOUS_DENOMINATORS.update({s: DENOMINATORS[s] for s in REPLACED_349})
+VARIANT_SPECS = REPLACED_COORDINATES + REPLACED_349
+COMPRESSED.update({s: d for s, d in FAMILY_349.items() if s not in REPLACED_349})
+DENOMINATORS.update(FAMILY_349)
+TERNARY = TERNARY | {(3, 14, 15, 462)}
+
 # A dimension can have several predecessors. Keep the lowest count in the index.
 _ALL = tuple(ORIGINAL) + tuple(COMPRESSED)
 _CURRENT = {}
@@ -1655,7 +1742,7 @@ def parse(path, m, k, n, rank):
     spec = (m, k, n, rank)
     expected = DENOMINATORS.get(spec)
     ternary = spec in TERNARY or path.name == "3x4x8_75_ZT.txt"
-    if spec in REPLACED_COORDINATES and path.parent.name != "variants":
+    if spec in VARIANT_SPECS and path.parent.name != "variants":
         expected = PREVIOUS_DENOMINATORS[spec]
         ternary = spec in PREVIOUS_TERNARY
     if path.is_relative_to(ROOT):
@@ -1825,7 +1912,7 @@ def filename(m, k, n, r):
 
 def mmc_filename(m, k, n, r):
     spec = m, k, n, r
-    if spec in REPLACED_COORDINATES:
+    if spec in VARIANT_SPECS:
         cls = "ZT" if spec in PREVIOUS_TERNARY else "Z" if PREVIOUS_DENOMINATORS[spec] == 1 else "Q"
     else:
         cls = "ZT" if spec in TERNARY else "Z" if DENOMINATORS[spec] == 1 else "Q"
@@ -1839,7 +1926,7 @@ def maple_filename(m, k, n, r):
 def selected_name(spec, formatter):
     """Path within schemes/ or catalogue/maple/ for the selected coefficients."""
     name = formatter(*spec)
-    if spec not in REPLACED_COORDINATES:
+    if spec not in VARIANT_SPECS:
         return name
     m, k, n, r = spec
     if formatter is mmc_filename:
@@ -1866,6 +1953,10 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--blocks", dest="group", action="store_const", const=BLOCKS,
                        help="all new and revised block schemes")
+    group.add_argument("--family-349", dest="group", action="store_const", const=FAMILY_349,
+                       help="verify 74 grid and elimination schemes in all three encodings")
+    group.add_argument("--family-349-mmc", action="store_true",
+                       help="verify the 74 new JSON coefficient files")
     group.add_argument("--grouped-234", dest="group", action="store_const", const=GROUPED_234,
                        help="verify 11 grouped 2x3x4 schemes in TXT, MMC JSON and Maple")
     group.add_argument("--grouped-234-mmc", action="store_true",
@@ -1911,6 +2002,8 @@ def main():
     group.add_argument("--large", dest="group", action="store_const", const=LARGE,
                        help="check the seven cyclic schemes with final dimension above 32")
     args = parser.parse_args()
+    if args.family_349_mmc:
+        args.group, args.mmc = FAMILY_349, True
     if args.grouped_234_mmc:
         args.group, args.mmc = GROUPED_234, True
     if args.coordinates_mmc:
@@ -1920,9 +2013,9 @@ def main():
     specs = args.group or BOUNDS
     known = {}
     files = []
-    variants = args.group is None or args.group is COORDINATES
+    variants = args.group is None or args.group is FAMILY_349
     if args.group is HISTORY:
-        specs = HISTORY + REPLACED_COORDINATES
+        specs = HISTORY + VARIANT_SPECS
         for spec in REPLACED_QUOTIENTS:
             for folder, formatter in (("schemes", filename), ("schemes", mmc_filename),
                                       ("catalogue/maple", maple_filename)):
@@ -1940,9 +2033,10 @@ def main():
                                   ("catalogue/maple", maple_filename)):
             if args.mmc and formatter is not mmc_filename:
                 continue
-            name = selected_name(spec, formatter) if variants else formatter(*spec)
+            use_variant = variants or (args.group is COORDINATES and spec in REPLACED_COORDINATES)
+            name = selected_name(spec, formatter) if use_variant else formatter(*spec)
             known[Path(name).name] = spec
-            if spec in REPLACED_COORDINATES:
+            if spec in VARIANT_SPECS:
                 known[Path(name).name.removesuffix(".gz")] = spec
             known[formatter(*spec)] = spec
             files.append(root / folder / name)

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+type: dataset
+message: >-
+  Please cite the collection and credit the original authors of any inputs you use.
+  The coefficients are available under CC BY 4.0 and the code under MIT.
+title: Exact matrix multiplication schemes for 850 formats
+authors:
+  - family-names: Paprzycki
+    given-names: Bartosz
+date-released: "2026-12-30"
+repository-code: "https://github.com/compxed/fmm-4x4x6"
+url: "https://github.com/compxed/fmm-4x4x6"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - matrix multiplication
+  - tensor rank
+  - bilinear algorithms
+  - exact arithmetic
