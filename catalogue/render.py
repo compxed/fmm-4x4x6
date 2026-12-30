@@ -1,4 +1,4 @@
-"""Generate both catalogue views and the README counts from results.csv."""
+"""Generate the catalogue views and the README construction guide from results.csv."""
 import argparse
 import csv
 from collections import defaultdict
@@ -118,29 +118,26 @@ def views():
         families[by_method[row["method"]]].append(row)
         dimensions[min(fmt)].append(row)
 
-    links = " · ".join(f"[{i} ({len(g)})](#dimension-{i})" for i, g in dimensions.items())
+    links = " · ".join(f"[{i}](#dimension-{i})" for i in dimensions)
     dims = ["## By smallest dimension", links]
     for i, entries in dimensions.items():
         dims.extend([f"### Dimension {i}", table(entries)])
     yield HERE / "README.md", "## By smallest dimension", None, "\n\n".join(dims)
 
-    overview = ["| Construction family | Formats | Method |", "|---|---:|---|"]
+    overview = ["| Construction family | Method |", "|---|---|"]
     groups = ["# Schemes by construction",
-              f"[All {len(rows)} formats by dimension](README.md) · [CSV](results.csv) · "
+              "[Browse by dimension](README.md) · [CSV](results.csv) · "
               "[How the schemes are found](../README.md#how-the-schemes-are-found)",
               "Each format appears once. Products count ordered bilinear multiplications. "
               "See [coefficient classes](../README.md#coefficient-conventions).",
-              " · ".join(f"[{t} ({len(families[t])})](#{anchor(t)})" for t, *_ in FAMILIES)]
+              " · ".join(f"[{t}](#{anchor(t)})" for t, *_ in FAMILIES)]
     for title, _, description, notes in FAMILIES:
         entries = families[title]
         if not entries:
             raise ValueError(f"Empty family {title}")
         overview.append(f"| [{title}](catalogue/by_method.md#{anchor(title)}) "
-                        f"| {len(entries)} | {description} · [Notes]({notes}) |")
-        groups.extend([f"## {title}", f"[Construction notes](../{notes}) · {len(entries)} "
-                       + ("format" if len(entries) == 1 else "formats"), table(entries)])
-    overview.append(f"| **[All formats](catalogue/README.md)** | **{len(rows)}** | "
-                    "[Download the full index](catalogue/results.csv) |")
+                        f"| {description} · [Notes]({notes}) |")
+        groups.extend([f"## {title}", f"[Construction notes](../{notes})", table(entries)])
     yield HERE / "by_method.md", None, None, "\n\n".join(groups)
     yield ROOT / "README.md", "| Construction family |", "\n\n## ", "\n".join(overview)
 

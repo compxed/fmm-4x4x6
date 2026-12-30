@@ -1,11 +1,11 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "Exact matrix multiplication schemes for 909 formats",
+  "name": "Exact matrix multiplication schemes",
   "authors": [
     "Bartosz Paprzycki"
   ],
   "licence": "CC-BY-4.0",
-  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes for 909 formats, 2026, https://github.com/compxed/fmm-4x4x6",
+  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes, 2026, https://github.com/compxed/fmm-4x4x6",
   "layout": "dense-rows",
   "c_order": "column-major",
   "schemes": [

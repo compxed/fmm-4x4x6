@@ -1,11 +1,11 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "74 exact matrix multiplication schemes from grid variants, sums and pair elimination",
+  "name": "Exact matrix multiplication schemes from grid variants, sums and pair elimination",
   "authors": [
     "Bartosz Paprzycki"
   ],
   "licence": "CC-BY-4.0",
-  "citation": "Bartosz Paprzycki, 74 exact matrix multiplication schemes from grid variants, sums and pair elimination, 2026, https://github.com/compxed/fmm-4x4x6",
+  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes from grid variants, sums and pair elimination, 2026, https://github.com/compxed/fmm-4x4x6",
   "layout": "dense-rows",
   "c_order": "column-major",
   "schemes": [

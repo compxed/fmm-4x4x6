@@ -1,11 +1,11 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "Three exact matrix multiplication schemes from four cyclic families",
+  "name": "Exact matrix multiplication schemes from cyclic families",
   "authors": [
     "Bartosz Paprzycki"
   ],
   "licence": "CC-BY-4.0",
-  "citation": "Bartosz Paprzycki, Three exact matrix multiplication schemes from four cyclic families, 2026, https://github.com/compxed/fmm-4x4x6",
+  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes from cyclic families, 2026, https://github.com/compxed/fmm-4x4x6",
   "layout": "dense-rows",
   "c_order": "column-major",
   "schemes": [

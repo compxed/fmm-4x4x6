@@ -1,11 +1,11 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "64 exact matrix multiplication schemes from pair elimination and block constructions",
+  "name": "Exact matrix multiplication schemes from pair elimination and block constructions",
   "authors": [
     "Bartosz Paprzycki"
   ],
   "licence": "CC-BY-4.0",
-  "citation": "Bartosz Paprzycki, 64 exact matrix multiplication schemes from pair elimination and block constructions, 2026, https://github.com/compxed/fmm-4x4x6",
+  "citation": "Bartosz Paprzycki, Exact matrix multiplication schemes from pair elimination and block constructions, 2026, https://github.com/compxed/fmm-4x4x6",
   "layout": "dense-rows",
   "c_order": "column-major",
   "schemes": [

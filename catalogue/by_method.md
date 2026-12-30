@@ -1,14 +1,14 @@
 # Schemes by construction
 
-[All 909 formats by dimension](README.md) · [CSV](results.csv) · [How the schemes are found](../README.md#how-the-schemes-are-found)
+[Browse by dimension](README.md) · [CSV](results.csv) · [How the schemes are found](../README.md#how-the-schemes-are-found)
 
 Each format appears once. Products count ordered bilinear multiplications. See [coefficient classes](../README.md#coefficient-conventions).
 
-[Triangles (1)](#triangles) · [Interpolation (10)](#interpolation) · [Six shared pairs (1)](#six-shared-pairs) · [Cyclic schemes (23)](#cyclic-schemes) · [Two periods and paired cuts (53)](#two-periods-and-paired-cuts) · [The 80-product grid (34)](#the-80-product-grid) · [Pair elimination (42)](#pair-elimination) · [Projections and elimination (39)](#projections-and-elimination) · [Sums and corner blocks (28)](#sums-and-corner-blocks) · [Grouped 2x3x4 products (7)](#grouped-2x3x4-products) · [Grouped grid blocks (62)](#grouped-grid-blocks) · [Practical grid blocks (9)](#practical-grid-blocks) · [XOR grid and sums (23)](#xor-grid-and-sums) · [Latin cube (1)](#latin-cube) · [Projected grids (24)](#projected-grids) · [Projections by edge partitions (5)](#projections-by-edge-partitions) · [Grid quotients and restrictions (14)](#grid-quotients-and-restrictions) · [Sums from grid quotients (84)](#sums-from-grid-quotients) · [Strassen on blocks (29)](#strassen-on-blocks) · [Grouping and substitution (5)](#grouping-and-substitution) · [Axis splits and tensor products (27)](#axis-splits-and-tensor-products) · [Shortened blocks (5)](#shortened-blocks) · [Unequal blocks (102)](#unequal-blocks) · [Folded blocks and subspaces (46)](#folded-blocks-and-subspaces) · [Grouped products (139)](#grouped-products) · [Block sums (82)](#block-sums) · [Linear elimination (14)](#linear-elimination)
+[Triangles](#triangles) · [Interpolation](#interpolation) · [Six shared pairs](#six-shared-pairs) · [Cyclic schemes](#cyclic-schemes) · [Two periods and paired cuts](#two-periods-and-paired-cuts) · [The 80-product grid](#the-80-product-grid) · [Pair elimination](#pair-elimination) · [Projections and elimination](#projections-and-elimination) · [Sums and corner blocks](#sums-and-corner-blocks) · [Grouped 2x3x4 products](#grouped-2x3x4-products) · [Grouped grid blocks](#grouped-grid-blocks) · [Practical grid blocks](#practical-grid-blocks) · [XOR grid and sums](#xor-grid-and-sums) · [Latin cube](#latin-cube) · [Projected grids](#projected-grids) · [Projections by edge partitions](#projections-by-edge-partitions) · [Grid quotients and restrictions](#grid-quotients-and-restrictions) · [Sums from grid quotients](#sums-from-grid-quotients) · [Strassen on blocks](#strassen-on-blocks) · [Grouping and substitution](#grouping-and-substitution) · [Axis splits and tensor products](#axis-splits-and-tensor-products) · [Shortened blocks](#shortened-blocks) · [Unequal blocks](#unequal-blocks) · [Folded blocks and subspaces](#folded-blocks-and-subspaces) · [Grouped products](#grouped-products) · [Block sums](#block-sums) · [Linear elimination](#linear-elimination)
 
 ## Triangles
 
-[Construction notes](../CONSTRUCTION.md) · 1 format
+[Construction notes](../CONSTRUCTION.md)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -16,7 +16,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Interpolation
 
-[Construction notes](../INTERPOLATION.md) · 10 formats
+[Construction notes](../INTERPOLATION.md)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -33,7 +33,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Six shared pairs
 
-[Construction notes](../construction/six_pairs/README.md) · 1 format
+[Construction notes](../construction/six_pairs/README.md)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -41,7 +41,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Cyclic schemes
 
-[Construction notes](../CYCLIC.md) · 23 formats
+[Construction notes](../CYCLIC.md)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -71,7 +71,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Two periods and paired cuts
 
-[Construction notes](../construction/two_periods/README.md) · 53 formats
+[Construction notes](../construction/two_periods/README.md)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -131,7 +131,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## The 80-product grid
 
-[Construction notes](../GRID.md) · 34 formats
+[Construction notes](../GRID.md)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -172,7 +172,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Pair elimination
 
-[Construction notes](../construction/pair_reductions/README.md#pair-elimination) · 42 formats
+[Construction notes](../construction/pair_reductions/README.md#pair-elimination)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -221,7 +221,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Projections and elimination
 
-[Construction notes](../construction/coordinates/README.md#projections-and-elimination) · 39 formats
+[Construction notes](../construction/coordinates/README.md#projections-and-elimination)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -267,7 +267,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Sums and corner blocks
 
-[Construction notes](../construction/coordinates/README.md#sums-and-corner-blocks) · 28 formats
+[Construction notes](../construction/coordinates/README.md#sums-and-corner-blocks)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -302,7 +302,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Grouped 2x3x4 products
 
-[Construction notes](../construction/grouped_234/README.md) · 7 formats
+[Construction notes](../construction/grouped_234/README.md)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -316,7 +316,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Grouped grid blocks
 
-[Construction notes](../construction/pair_reductions/README.md#grouped-grids) · 62 formats
+[Construction notes](../construction/pair_reductions/README.md#grouped-grids)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -385,7 +385,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Practical grid blocks
 
-[Construction notes](../construction/grid_variants/README.md#lower-product-counts) · 9 formats
+[Construction notes](../construction/grid_variants/README.md#lower-product-counts)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -401,7 +401,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## XOR grid and sums
 
-[Construction notes](../construction/grid_variants/README.md#equal-product-counts) · 23 formats
+[Construction notes](../construction/grid_variants/README.md#equal-product-counts)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -431,7 +431,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Latin cube
 
-[Construction notes](../construction/projected_grids/README.md#latin-cube) · 1 format
+[Construction notes](../construction/projected_grids/README.md#latin-cube)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -439,7 +439,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Projected grids
 
-[Construction notes](../construction/projected_grids/README.md#projected-grids) · 24 formats
+[Construction notes](../construction/projected_grids/README.md#projected-grids)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -470,7 +470,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Projections by edge partitions
 
-[Construction notes](../construction/edge_groups/README.md) · 5 formats
+[Construction notes](../construction/edge_groups/README.md)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -482,7 +482,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Grid quotients and restrictions
 
-[Construction notes](../construction/quotients/README.md) · 14 formats
+[Construction notes](../construction/quotients/README.md)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -503,7 +503,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Sums from grid quotients
 
-[Construction notes](../construction/quotients/README.md#block-sums) · 84 formats
+[Construction notes](../construction/quotients/README.md#block-sums)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -594,7 +594,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Strassen on blocks
 
-[Construction notes](../construction/derived/README.md#strassen-on-blocks) · 29 formats
+[Construction notes](../construction/derived/README.md#strassen-on-blocks)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -630,7 +630,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Grouping and substitution
 
-[Construction notes](../construction/derived/README.md#grouping-and-substitution) · 5 formats
+[Construction notes](../construction/derived/README.md#grouping-and-substitution)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -642,7 +642,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Axis splits and tensor products
 
-[Construction notes](../construction/derived/README.md#axis-splits-and-tensor-products) · 27 formats
+[Construction notes](../construction/derived/README.md#axis-splits-and-tensor-products)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -676,7 +676,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Shortened blocks
 
-[Construction notes](../SHORTENED.md) · 5 formats
+[Construction notes](../SHORTENED.md)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -688,7 +688,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Unequal blocks
 
-[Construction notes](../BLOCKS.md#earlier-block-plans) · 102 formats
+[Construction notes](../BLOCKS.md#earlier-block-plans)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -797,7 +797,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Folded blocks and subspaces
 
-[Construction notes](../BLOCKS.md#earlier-block-plans) · 46 formats
+[Construction notes](../BLOCKS.md#earlier-block-plans)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -850,7 +850,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Grouped products
 
-[Construction notes](../GROUPED.md) · 139 formats
+[Construction notes](../GROUPED.md)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -996,7 +996,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Block sums
 
-[Construction notes](../BLOCKS.md#propagation-through-blocks) · 82 formats
+[Construction notes](../BLOCKS.md#propagation-through-blocks)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
@@ -1085,7 +1085,7 @@ Each format appears once. Products count ordered bilinear multiplications. See [
 
 ## Linear elimination
 
-[Construction notes](../BLOCKS.md#reductions-by-linear-dependence) · 14 formats
+[Construction notes](../BLOCKS.md#reductions-by-linear-dependence)
 
 | Format | Products | Class | Method | Coefficients |
 |---|---:|---|---|---|
