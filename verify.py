@@ -2,6 +2,8 @@
 
     python3 verify.py                       # all three encodings of current schemes
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
+    python3 verify.py --cyclic-families     # three selected cuts and sums in all encodings
+    python3 verify.py --cyclic-families-mmc # JSON only for those three entries
     python3 verify.py --two-periods         # 51 cyclic products and sums in all three encodings
     python3 verify.py --two-periods-mmc     # JSON for these 51 schemes
     python3 verify.py --family-312          # 12 blocks and the bound for all positive widths
@@ -1907,6 +1909,17 @@ FAMILY_312 = {
 }
 EXTRA_FILES.update(FAMILY_312)
 
+# Two cuts and a sum from the four uniform families. The 541-product
+# predecessor of 4x7x27 stays in the original two-period release above.
+CYCLIC_FAMILIES = {
+    (4, 7, 27, 540): 1,
+    (5, 7, 25, 616): 1,
+    (5, 7, 73, 1720): 1,
+}
+COMPRESSED.update(CYCLIC_FAMILIES)
+DENOMINATORS.update(CYCLIC_FAMILIES)
+TERNARY = TERNARY | set(CYCLIC_FAMILIES)
+
 # A dimension can have several predecessors. Keep the lowest count in the index.
 _ALL = tuple(ORIGINAL) + tuple(COMPRESSED)
 _CURRENT = {}
@@ -2297,6 +2310,10 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--blocks", dest="group", action="store_const", const=BLOCKS,
                        help="all new and revised block schemes")
+    group.add_argument("--cyclic-families", dest="group", action="store_const", const=CYCLIC_FAMILIES,
+                       help="verify the three catalogue entries from the four cyclic families")
+    group.add_argument("--cyclic-families-mmc", action="store_true",
+                       help="verify just the three cyclic family JSON files")
     group.add_argument("--two-periods", dest="group", action="store_const", const=TWO_PERIODS,
                        help="verify 51 two-period and paired schemes in all three encodings")
     group.add_argument("--two-periods-mmc", action="store_true",
@@ -2379,6 +2396,8 @@ def main():
             return 1
         print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
         return 0
+    if args.cyclic_families_mmc:
+        args.group, args.mmc = CYCLIC_FAMILIES, True
     if args.two_periods_mmc:
         args.group, args.mmc = TWO_PERIODS, True
     if args.rebuilt_mmc:
