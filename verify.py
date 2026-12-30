@@ -2,6 +2,8 @@
 
     python3 verify.py                       # all three encodings of current schemes
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
+    python3 verify.py --pair-reductions     # 64 pair reductions and block constructions
+    python3 verify.py --pair-reductions-mmc # JSON only for those 64 schemes
     python3 verify.py --cyclic-families     # three selected cuts and sums in all encodings
     python3 verify.py --cyclic-families-mmc # JSON only for those three entries
     python3 verify.py --two-periods         # 51 cyclic products and sums in all three encodings
@@ -1920,6 +1922,78 @@ COMPRESSED.update(CYCLIC_FAMILIES)
 DENOMINATORS.update(CYCLIC_FAMILIES)
 TERNARY = TERNARY | set(CYCLIC_FAMILIES)
 
+# Selected reductions, grouped grids, column sums and block Strassen products.
+# Expected ranks and denominators are independent of the construction files.
+PAIR_REDUCTIONS = {
+    (3, 9, 20, 394): 1,
+    (3, 13, 28, 778): 1,
+    (3, 13, 31, 867): 4,
+    (3, 13, 32, 895): 2,
+    (3, 17, 20, 730): 2,
+    (5, 12, 19, 763): 4,
+    (5, 16, 19, 1011): 2,
+    (5, 18, 21, 1230): 20,
+    (5, 18, 30, 1706): 4,
+    (5, 19, 20, 1260): 4,
+    (5, 21, 24, 1609): 20,
+    (5, 21, 26, 1774): 20,
+    (5, 21, 27, 1842): 60,
+    (5, 24, 24, 1814): 4,
+    (5, 24, 27, 2078): 4,
+    (5, 24, 30, 2267): 20,
+    (5, 28, 29, 2592): 48,
+    (5, 28, 32, 2826): 2,
+    (5, 30, 30, 2837): 4,
+    (6, 22, 23, 1846): 52836,
+    (7, 11, 19, 953): 12,
+    (7, 12, 17, 930): 4,
+    (7, 16, 17, 1230): 2,
+    (7, 26, 27, 3026): 39060,
+    (9, 10, 23, 1293): 4,
+    (9, 13, 16, 1143): 4,
+    (9, 15, 23, 1837): 4,
+    (9, 25, 26, 3319): 859320,
+    (9, 26, 29, 3882): 4,
+    (10, 13, 16, 1294): 4,
+    (12, 16, 26, 2861): 4,
+    (12, 19, 26, 3356): 156240,
+    (13, 13, 16, 1669): 2,
+    (13, 13, 32, 3161): 12,
+    (13, 16, 17, 2135): 4,
+    (13, 16, 18, 2214): 4,
+    (13, 16, 19, 2373): 4,
+    (14, 16, 24, 3131): 4,
+    (15, 27, 28, 6201): 4,
+    (16, 25, 30, 6546): 2,
+    (17, 25, 26, 6186): 4,
+    (17, 25, 32, 7400): 60,
+    (17, 26, 32, 7704): 4,
+    (17, 28, 29, 7648): 4,
+    (17, 29, 32, 8550): 4,
+    (18, 25, 28, 6912): 4,
+    (18, 25, 32, 7665): 4,
+    (18, 26, 32, 8001): 4,
+    (18, 29, 32, 8946): 4,
+    (18, 31, 32, 9433): 16,
+    (19, 25, 31, 8099): 4,
+    (19, 25, 32, 8249): 4,
+    (19, 26, 31, 8433): 4,
+    (19, 26, 32, 8605): 4,
+    (19, 29, 32, 9602): 4,
+    (19, 31, 31, 9901): 12,
+    (20, 28, 32, 9604): 4,
+    (20, 31, 31, 10381): 12,
+    (22, 23, 28, 7259): 3487176,
+    (22, 23, 29, 7546): 3487176,
+    (22, 28, 29, 9483): 3487176,
+    (22, 28, 32, 10451): 3487176,
+    (22, 29, 29, 9838): 3487176,
+    (22, 29, 32, 10853): 3487176,
+}
+COMPRESSED.update(PAIR_REDUCTIONS)
+DENOMINATORS.update(PAIR_REDUCTIONS)
+TERNARY = TERNARY | {s for s, d in PAIR_REDUCTIONS.items() if d == 1}
+
 # A dimension can have several predecessors. Keep the lowest count in the index.
 _ALL = tuple(ORIGINAL) + tuple(COMPRESSED)
 _CURRENT = {}
@@ -2310,6 +2384,10 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--blocks", dest="group", action="store_const", const=BLOCKS,
                        help="all new and revised block schemes")
+    group.add_argument("--pair-reductions", dest="group", action="store_const", const=PAIR_REDUCTIONS,
+                       help="verify the 64 pair reductions and block constructions in all three encodings")
+    group.add_argument("--pair-reductions-mmc", action="store_true",
+                       help="verify their 64 MMC JSON files")
     group.add_argument("--cyclic-families", dest="group", action="store_const", const=CYCLIC_FAMILIES,
                        help="verify the three catalogue entries from the four cyclic families")
     group.add_argument("--cyclic-families-mmc", action="store_true",
@@ -2396,6 +2474,8 @@ def main():
             return 1
         print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
         return 0
+    if args.pair_reductions_mmc:
+        args.group, args.mmc = PAIR_REDUCTIONS, True
     if args.cyclic_families_mmc:
         args.group, args.mmc = CYCLIC_FAMILIES, True
     if args.two_periods_mmc:
