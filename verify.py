@@ -2,6 +2,8 @@
 
     python3 verify.py                       # all three encodings of current schemes
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
+    python3 verify.py --six-pairs           # shared and direct 7x11x12 in three encodings
+    python3 verify.py --six-pairs-mmc       # JSON for both 615-product variants
     python3 verify.py --pair-reductions     # 64 pair reductions and block constructions
     python3 verify.py --pair-reductions-mmc # JSON only for those 64 schemes
     python3 verify.py --cyclic-families     # three selected cuts and sums in all encodings
@@ -1994,6 +1996,12 @@ COMPRESSED.update(PAIR_REDUCTIONS)
 DENOMINATORS.update(PAIR_REDUCTIONS)
 TERNARY = TERNARY | {s for s, d in PAIR_REDUCTIONS.items() if d == 1}
 
+# Two decompositions with the same format, count and coefficient alphabet.
+# The current catalogue selects shared. The release flags also cover direct.
+SIX_PAIRS = {(7, 11, 12, 615): 2}
+COMPRESSED.update(SIX_PAIRS)
+DENOMINATORS.update(SIX_PAIRS)
+
 # A dimension can have several predecessors. Keep the lowest count in the index.
 _ALL = tuple(ORIGINAL) + tuple(COMPRESSED)
 _CURRENT = {}
@@ -2151,6 +2159,9 @@ def parse(path, m, k, n, rank, *, family_312=False):
             ternary = cls == "ZT"
     if expected is None:
         raise ValueError("unregistered scheme")
+    if spec in SIX_PAIRS and any(abs(x) not in (1, Fraction(1, 2))
+                                 for term in terms for row in term for _, x in row):
+        raise ValueError("coefficient outside the signed unit and half-unit alphabet")
     if ternary and any(abs(x) != 1 for term in terms for row in term for _, x in row):
         raise ValueError("coefficient outside the ternary class ZT")
     if spec in REPLACED_QUOTIENTS and path.resolve().is_relative_to(ORIGINAL_QUOTIENTS):
@@ -2384,6 +2395,10 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--blocks", dest="group", action="store_const", const=BLOCKS,
                        help="all new and revised block schemes")
+    group.add_argument("--six-pairs", dest="group", action="store_const", const=SIX_PAIRS,
+                       help="verify the shared and direct 7x11x12 schemes in all three encodings")
+    group.add_argument("--six-pairs-mmc", action="store_true",
+                       help="verify the two 615-product JSON files")
     group.add_argument("--pair-reductions", dest="group", action="store_const", const=PAIR_REDUCTIONS,
                        help="verify the 64 pair reductions and block constructions in all three encodings")
     group.add_argument("--pair-reductions-mmc", action="store_true",
@@ -2474,6 +2489,8 @@ def main():
             return 1
         print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
         return 0
+    if args.six_pairs_mmc:
+        args.group, args.mmc = SIX_PAIRS, True
     if args.pair_reductions_mmc:
         args.group, args.mmc = PAIR_REDUCTIONS, True
     if args.cyclic_families_mmc:
@@ -2534,6 +2551,8 @@ def main():
                 known[Path(name).name.removesuffix(".gz")] = spec
             known[formatter(*spec)] = spec
             files.append(root / folder / name)
+            if args.group is SIX_PAIRS:
+                files.append(root / folder / "direct" / name)
     files = args.files or files
     for spec in COMPRESSED:
         # Files exported without compression can also be checked by name.
@@ -2568,7 +2587,8 @@ def main():
     try:
         results = pool.map(check_file, tasks) if pool else map(check_file, tasks)
         for path, count in results:
-            print(f"PASS {path.name}: {count:,} exact equations", flush=True)
+            label = path.relative_to(ROOT) if args.group is SIX_PAIRS and not args.files else path.name
+            print(f"PASS {label}: {count:,} exact equations", flush=True)
             total += count
     except ValueError as exc:
         print(f"FAIL {exc}", file=sys.stderr)
