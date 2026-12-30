@@ -186,10 +186,10 @@ class EncodingTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(gzip.decompress(data)).hexdigest(), r[key+"_sha256"])
         self.assertEqual(counts, verify.COORDINATES)
         earlier = set(counts) - set(verify.BOUNDS)
-        self.assertEqual(len(earlier), 27)
+        self.assertEqual(len(earlier), 31)
         self.assertTrue(earlier <= set(verify.HISTORY))
         self.assertTrue({s[:3] for s in verify.GROUPED_234} <= {s[:3] for s in earlier})
-        self.assertTrue({s[:3] for s in earlier} <= {s[:3] for s in (*verify.GROUPED_234, *verify.FAMILY_349, *verify.REBUILT, *verify.TWO_PERIODS, *verify.PAIR_REDUCTIONS)})
+        self.assertTrue({s[:3] for s in earlier} <= {s[:3] for s in (*verify.GROUPED_234, *verify.FAMILY_349, *verify.REBUILT, *verify.TWO_PERIODS, *verify.PAIR_REDUCTIONS, *verify.INTERPOLATION_PAIRS)})
         with (root / "alternatives.csv").open() as stream:
             alternatives = list(csv.DictReader(stream))
         self.assertEqual(len(alternatives), 41)
@@ -252,15 +252,20 @@ class EncodingTests(unittest.TestCase):
         for flag, size in (("--cyclic-families", 3), ("--pair-reductions", 64)):
             paths = collect(flag)
             self.assertEqual(len(paths), size * 3)
-            self.assertTrue(paths <= current)
+            self.assertTrue((paths - current) <= collect("--history"))
             self.assertEqual(collect(flag + "-mmc"), {p for p in paths if ".json" in p.suffixes})
+        aligned = collect("--interpolation-pairs")
+        self.assertEqual(len(aligned & current), 3 * len(verify.INTERPOLATION_PAIRS))
+        self.assertEqual(aligned - current, {verify.ROOT / path for path in verify.EXTRA_FILES
+                                             if "/denominator24/" in path})
+        self.assertEqual(collect("--interpolation-pairs-mmc"), {p for p in aligned if ".json" in p.suffixes})
         self.assertEqual(collect("--two-periods-mmc"), {p for p in cycles if ".json" in p.suffixes})
         self.assertEqual(collect("--family-312"), {verify.ROOT / p for p in verify.FAMILY_312})
         self.assertEqual(collect("--rebuilt-mmc"), {p for p in rebuilt if ".json" in p.suffixes})
         self.assertEqual(collect("--family-349-mmc"), {p for p in family if ".json" in p.suffixes})
         self.assertEqual(collect("--grouped-234-mmc"), {p for p in grouped if ".json" in p.suffixes})
         self.assertEqual(collect("--grouped-234-extras"), {verify.ROOT / p for p in verify.GROUPED_234_EXTRAS})
-        self.assertEqual(len(release - current), 40 * 3)
+        self.assertEqual(len(release - current), 44 * 3)
         self.assertTrue((release - current) <= collect("--history"))
         self.assertEqual(collect("--coordinates-mmc"), {p for p in release if ".json" in p.suffixes})
         history = collect("--history")
@@ -269,13 +274,33 @@ class EncodingTests(unittest.TestCase):
         self.assertFalse(history & current)
         self.assertEqual(collect("--alternatives"), {verify.ROOT / r for r in verify.ALTERNATIVES})
 
+    def test_interpolation_pairs(self):
+        from construction.interpolation_pairs.rule import verify_rule
+
+        self.assertEqual(verify_rule(), 1412)
+        root = verify.ROOT / "construction/interpolation_pairs"
+        index = json.loads((verify.ROOT / "matmulcatalog-index.json").read_bytes())
+        part = json.loads((root / "matmulcatalog-index.json").read_bytes())["schemes"]
+        with (root / "results.csv").open() as src:
+            rows = list(csv.DictReader(src))
+        self.assertEqual({(*map(int, row["format"].split("x")), int(row["products"])):
+                          int(row["denominator_lcm"]) for row in rows}, verify.INTERPOLATION_PAIRS)
+        self.assertEqual([e for e in part if "/denominator24/" not in e["path"]],
+                         [e for e in index["schemes"] if (*e["format"], e["rank"]) in verify.INTERPOLATION_PAIRS])
+        with (root / "alternatives.csv").open() as src:
+            rows.extend(csv.DictReader(src))
+        for row, entry in zip(rows, part, strict=True):
+            self.assertEqual((row["json"], row["sha256"]), (entry["path"], entry["sha256"]))
+            self.assertEqual(int(row["before"]) - int(row["removed"]), entry["rank"])
+
     def test_pair_reductions(self):
         from construction.pair_reductions import rebuild
 
         index = json.loads((verify.ROOT / "matmulcatalog-index.json").read_bytes())
         part = json.loads((rebuild.HERE / "matmulcatalog-index.json").read_bytes())
-        self.assertEqual(part["schemes"], [e for e in index["schemes"]
-                                           if (*e["format"], e["rank"]) in verify.PAIR_REDUCTIONS])
+        active = [e for e in part["schemes"] if (*e["format"], e["rank"]) in verify.BOUNDS]
+        self.assertEqual(active, [e for e in index["schemes"]
+                                  if (*e["format"], e["rank"]) in verify.PAIR_REDUCTIONS])
         rows = rebuild.RESULTS
         self.assertEqual(sum(int(r["equations"]) for r in rows.values()), 7002256326)
         for entry in part["schemes"]:

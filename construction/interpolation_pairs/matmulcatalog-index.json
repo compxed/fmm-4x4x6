@@ -1,0 +1,2319 @@
+{
+  "spec": "matmulcatalog-index/1",
+  "name": "Matrix multiplication by interpolation and pair elimination",
+  "authors": [
+    "Bartosz Paprzycki"
+  ],
+  "licence": "CC-BY-4.0",
+  "citation": "Bartosz Paprzycki, Matrix multiplication by interpolation and pair elimination, 2026, https://github.com/compxed/fmm-4x4x6",
+  "layout": "dense-rows",
+  "c_order": "column-major",
+  "schemes": [
+    {
+      "path": "schemes/5x6x11_m235_Q.json.gz",
+      "format": [
+        5,
+        6,
+        11
+      ],
+      "rank": 235,
+      "class": "Q",
+      "sha256": "0b2b0632cb08a939be0eeb3324ebab460dadb1963ecb708549cb4d933fd61442",
+      "json_sha256": "3df433f63c18285da9218137198c8e38673613ac00c3bc62ef14bf237b674281",
+      "construction": "Two aligned copies of the 3x6x3 block. 1 pair relation reduce 236 products to 235.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/5x6x11.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/2x3x6_m30_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/blocks/seeds/2x3x5_m25_ZT.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/blocks/pencils/3x3x5_m36_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/3x3x6_m40_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/3x6x3_1583150527.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x6x11_m235_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x6x23_m485_Q.json.gz",
+      "format": [
+        5,
+        6,
+        23
+      ],
+      "rank": 485,
+      "class": "Q",
+      "sha256": "255085adb621616435cf8dd493caacd2291658faf8c19f98fc73af95d1999fad",
+      "json_sha256": "06e54166f550e1e297e49033862817120b89ad31690a05c1b1abf8c9812b9019",
+      "construction": "Two aligned copies of the 3x12x3 block. 1 pair relation reduce 486 products to 485.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/5x6x23.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/two_periods/inputs/2x3x12_m60_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/2x3x11.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/3x3x11.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/two_periods/inputs/3x3x12_m80_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/3x12x3_676d355b2e.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x6x23_m485_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x7x11_m276_Q.json.gz",
+      "format": [
+        5,
+        7,
+        11
+      ],
+      "rank": 276,
+      "class": "Q",
+      "sha256": "2466d1cb5c0376d97f2c91e72882f566c6259ad8c443978ba462be046f38e8b7",
+      "json_sha256": "760ed8d2ea7e5f0fca6f9391de10d273a1a8826e949a58bfb927b1c29a7c3788",
+      "construction": "Two aligned copies of the 3x6x4 block. 2 pair relations reduce 278 products to 276.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/5x7x11.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/2x3x6_m30_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/2x4x5.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/blocks/pencils/3x3x5_m36_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/3x3x6_m40_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/3x6x4_d8dabe5e3c.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x7x11_m276_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x7x13_m322_Q.json.gz",
+      "format": [
+        5,
+        7,
+        13
+      ],
+      "rank": 322,
+      "class": "Q",
+      "sha256": "6724e0568922b55bfd577d4d0dd6595f81f5bccc20186643ac5b7d61a1be01e3",
+      "json_sha256": "841bf982d75947b43c4dc07794007ac690bc9e789aa183091d0f4d6a02d67f91",
+      "construction": "Two aligned copies of the 4x7x3 block. 2 pair relations and 1 vanishing term reduce 325 products to 322.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/5x7x13.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/2x3x7_m35_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/3x3x6_m40_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/blocks/pencils/2x4x6_m39_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/outer/2x4x7_45.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/4x7x3_2afbc93531.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x7x13_m322_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x7x15_m374_Q.json.gz",
+      "format": [
+        5,
+        7,
+        15
+      ],
+      "rank": 374,
+      "class": "Q",
+      "sha256": "549fe576e44780f0122469d7d33abe2bc6f801c5a67a4a80cda8a37ee3465b2c",
+      "json_sha256": "46d52b6f0a84826816dc6597070180183a0e723a3ac6b29d4df7ee0282e434d9",
+      "construction": "Two aligned copies of the 3x8x4 block. 4 pair relations reduce 378 products to 374.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/5x7x15.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/2x3x8.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/outer/2x4x7_45.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/3x3x7_m49_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/3x3x8.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/3x8x4_833d4cf5ce.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x7x15_m374_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x7x17_m421_Q.json.gz",
+      "format": [
+        5,
+        7,
+        17
+      ],
+      "rank": 421,
+      "class": "Q",
+      "sha256": "00ebd3e73d61fb27def1c9b29769f767104dc5e4f348c09bc7e540da322e6b6a",
+      "json_sha256": "888ceb6d3c81834bd5767960d209f6bcdeb175cb89a2d18f106822ff24ad7069",
+      "construction": "Two aligned copies of the 4x9x3 block. 3 pair relations reduce 424 products to 421.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/5x7x17.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/2x3x9.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/3x3x8.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/outer/2x4x8_51.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/2x4x9.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/4x9x3_03187bf35b.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x7x17_m421_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x7x19_m471_Q.json.gz",
+      "format": [
+        5,
+        7,
+        19
+      ],
+      "rank": 471,
+      "class": "Q",
+      "sha256": "cbabc4073819e86e1910d7a1f81e4d623413355bd3fb7aa440502365b1208097",
+      "json_sha256": "2ca52c042a683969d116e76a5c10f5cb6ff4606bef0de16d5476dd648f9bdabe",
+      "construction": "Two aligned copies of the 3x4x10 block from interpolation. 10 pair relations reduce 481 products to 471.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/5x7x19.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/2x4x9.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/2x3x10.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/3x3x9.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/3x4x9_m80_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/3x4x10_2af7ff6330.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x7x19_m471_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x7x20_m493_Q.json.gz",
+      "format": [
+        5,
+        7,
+        20
+      ],
+      "rank": 493,
+      "class": "Q",
+      "sha256": "381afb137547c493191c168ee7b5d0d587c447ee64c16af3502ff1aa9fa1b5a5",
+      "json_sha256": "0c568f6a986cddc576b6c106c9ed9f9de2979fb418667784716f7eadfeaf4bd1",
+      "construction": "Two aligned copies of the 3x4x10 block from interpolation. 10 pair relations reduce 503 products to 493.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/5x7x20.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/2x4x10.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/2x3x10.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/3x3x10.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/3x4x10_m90_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/3x4x10_2af7ff6330.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x7x20_m493_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x8x11_m310_Q.json.gz",
+      "format": [
+        5,
+        8,
+        11
+      ],
+      "rank": 310,
+      "class": "Q",
+      "sha256": "a34e3ee75aede51ed24092e1908ed28e7c3a8cefd14a4b2c941ebaa23c264f63",
+      "json_sha256": "ab81d18fdf0123bb123516aa79888031841a4e34889a395dfa6376b80887efef",
+      "construction": "Two aligned copies of the 3x6x4 block. 2 pair relations reduce 312 products to 310.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/5x8x11.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/blocks/pencils/2x4x6_m39_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/2x4x5.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/3x4x5_m47_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/3x4x6_m54_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/3x6x4_d8dabe5e3c.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 2.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x8x11_m310_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x8x15_m416_Q.json.gz",
+      "format": [
+        5,
+        8,
+        15
+      ],
+      "rank": 416,
+      "class": "Q",
+      "sha256": "4d0c7371e14c4837f835440bc6b107ea5a654fa77cd56de88ffbc3cb97dd4744",
+      "json_sha256": "e8b97faf270a753ee18509e140560ebe0b97625065f1feabad76ec3c04d4ebe5",
+      "construction": "Two aligned copies of the 3x8x4 block. 4 pair relations reduce 420 products to 416.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/5x8x15.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/outer/2x4x8_51.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/outer/2x4x7_45.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/3x4x7_m63_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/local_blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/3x8x4_833d4cf5ce.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x8x15_m416_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x8x17_m468_Q.json.gz",
+      "format": [
+        5,
+        8,
+        17
+      ],
+      "rank": 468,
+      "class": "Q",
+      "sha256": "4a341bc0d6973d04258d79c900985a37e8e26e68475ee127822ab684e8bbab00",
+      "json_sha256": "1aeb95644cb9d22dd06d93d013de55f13ac7993bd52c3aeaae77d2ca98bb7d2e",
+      "construction": "Two aligned copies of the 3x9x4 block. 3 pair relations and 1 vanishing term reduce 472 products to 468.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/5x8x17.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/2x4x9.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/outer/2x4x8_51.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/local_blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/3x4x9_m80_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/3x9x4_b5ceffddf6.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x8x17_m468_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x9x13_m410_ZT.json.gz",
+      "format": [
+        5,
+        9,
+        13
+      ],
+      "rank": 410,
+      "class": "ZT",
+      "sha256": "6430300c9f7d90c0d227cab555e4b4b9f134956351268b06f504f1e120fa76df",
+      "json_sha256": "9f91f32a0c5d7e5e155f5e7f54d57f47cd642ba4434091f8a1e28e2488aae68d",
+      "construction": "Two aligned copies of the 5x7x3 block. 3 pair relations reduce 413 products to 410.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/5x9x13.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/outer/2x4x7_45.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/3x4x6_m54_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/outer/2x5x6_47.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/2x5x7_m55_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/5x7x3_1df0ee9ed7.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Ternary coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x9x13_m410_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x11x30_m1075_Q.json.gz",
+      "format": [
+        5,
+        11,
+        30
+      ],
+      "rank": 1075,
+      "class": "Q",
+      "sha256": "ad693fcd13564a09acdad8802f57c742f8db7c7ee4c4b251f142ff69f0639c85",
+      "json_sha256": "89b4e33b5259278d6400daa62a187dc8310eee69260fd09687bfe7fddaaf244c",
+      "construction": "Sum along axis 3 of 5x11x6 and 5x11x24.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/5x11x30.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x6x11_m235_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/5x11x24_m840_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x11x30_m1075_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x11x31_m1116_Q.json.gz",
+      "format": [
+        5,
+        11,
+        31
+      ],
+      "rank": 1116,
+      "class": "Q",
+      "sha256": "4fc7f7cfaf1e7f22838018d0f3522ad86d7518975f7457a1e7c340edc036250e",
+      "json_sha256": "c144f266ad01f4cfe74caa01405f292a0c9ccfcb4b87ac6c937b1f019b6b8aa6",
+      "construction": "Sum along axis 3 of 5x11x7 and 5x11x24.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/5x11x31.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x7x11_m276_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/5x11x24_m840_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x11x31_m1116_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/5x11x32_m1150_Q.json.gz",
+      "format": [
+        5,
+        11,
+        32
+      ],
+      "rank": 1150,
+      "class": "Q",
+      "sha256": "9707b597690c590db423361a83b5fbd03303a3710e27af9c1cbdd6835e87c5d6",
+      "json_sha256": "028c2074f3849c68e7db4a6e9f5e6dd626b6e726db359b1c1527bd758fbf142b",
+      "construction": "Sum along axis 3 of 5x11x8 and 5x11x24.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/5x11x32.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x8x11_m310_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/5x11x24_m840_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 2.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x11x32_m1150_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/6x7x17_m482_Q.json.gz",
+      "format": [
+        6,
+        7,
+        17
+      ],
+      "rank": 482,
+      "class": "Q",
+      "sha256": "0ea6efd1029baac0d699abf7dba4ae7e1f1f35d6132bf968907b31dc6eb32e96",
+      "json_sha256": "6a1d520f62f73b340583be446083c545dc20f7b973f6e6073d5ed1114609e136",
+      "construction": "Two aligned copies of the 4x9x3 block. 3 pair relations reduce 485 products to 482.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/6x7x17.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/3x3x9.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/3x3x8.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/local_blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/blocks/seeds/3x4x9_m80_practical.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/4x9x3_03187bf35b.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/6x7x17_m482_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/6x11x29_m1185_Q.json.gz",
+      "format": [
+        6,
+        11,
+        29
+      ],
+      "rank": 1185,
+      "class": "Q",
+      "sha256": "e219b6edfcb5e72a98475881992e0902a409c3102a317a10215438d23d0a1126",
+      "json_sha256": "b1e29e6abe83487ef88d2e5f4aea0e3d855e7935190e76c5a7e34d5e172a465e",
+      "construction": "Sum along axis 3 of 6x11x5 and 6x11x24.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/6x11x29.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x6x11_m235_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/6x11x24.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/6x11x29_m1185_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x7x10_m342_Q.json.gz",
+      "format": [
+        7,
+        7,
+        10
+      ],
+      "rank": 342,
+      "class": "Q",
+      "sha256": "4287b2a9de57e7692682467db1e2237fa7b9132da6e2894cb77306e410964f5d",
+      "json_sha256": "f3011258fe135815a19a5483fd3670629109e55aa4119415c1c7d2630955414f",
+      "construction": "Two aligned copies of the 4x4x6 block. 6 pair relations reduce 348 products to 342.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/7x7x10.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/3x4x4_m38_Z.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/3x3x6_m40_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/local_blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/4x4x6_m72_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x7x10_m342_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x7x11_m373_Q.json.gz",
+      "format": [
+        7,
+        7,
+        11
+      ],
+      "rank": 373,
+      "class": "Q",
+      "sha256": "6d5c3d85d627b80b4d17dfb5559cde712534b6eadc044277ec4917ffd960989b",
+      "json_sha256": "321271bbd04b0bceab81e576478490e854e58a14fd0845c1fa291341ee3da354",
+      "construction": "Two aligned copies of the 4x4x6 block. 6 pair relations reduce 379 products to 373.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/7x7x11.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/3x4x5_m47_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/3x3x6_m40_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/4x4x5_m61_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/4x4x6_m72_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x7x11_m373_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x7x12_m398_Q.json.gz",
+      "format": [
+        7,
+        7,
+        12
+      ],
+      "rank": 398,
+      "class": "Q",
+      "sha256": "e299c963d0c3bc63f19c93006f6f3a4541410b4699acab1863985e4d785ae5d8",
+      "json_sha256": "2ef37e8fb910a80b7bd59e0171c4da6ef9a5d68c397bc61a5875daeaa1c2b728",
+      "construction": "Two aligned copies of the 4x4x6 block. 6 pair relations reduce 404 products to 398.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/7x7x12.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/3x4x6_m54_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/3x3x6_m40_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/4x4x6_m72_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x7x12_m398_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x7x26_m838_Q.json.gz",
+      "format": [
+        7,
+        7,
+        26
+      ],
+      "rank": 838,
+      "class": "Q",
+      "sha256": "af339f5769d6d0bb904df6ed705efbf64b84b5313612adc03e808525227cf3fb",
+      "json_sha256": "15cfa167db6b08efe07c7c5448a6a397fa32305f5fe003ea3ff08bd773c91118",
+      "construction": "Sum along axis 3 of 7x7x10 and 7x7x16.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/7x7x26.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x7x10_m342_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/7x7x16_m496_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x7x26_m838_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x7x27_m869_Q.json.gz",
+      "format": [
+        7,
+        7,
+        27
+      ],
+      "rank": 869,
+      "class": "Q",
+      "sha256": "776872ef4d5052f1f25205ceb240027bd9eda5f444a28ea9764cdb4befba0bda",
+      "json_sha256": "0850a881b700f7eba74397145996293a2f4bb877ff5c77e1393338aa4c4f6367",
+      "construction": "Sum along axis 3 of 7x7x11 and 7x7x16.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/7x7x27.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x7x11_m373_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/7x7x16_m496_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x7x27_m869_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x7x28_m894_Q.json.gz",
+      "format": [
+        7,
+        7,
+        28
+      ],
+      "rank": 894,
+      "class": "Q",
+      "sha256": "c195125a964e914e7a55d98c699538bd24e36a0cb51f1884bb5961088001185c",
+      "json_sha256": "131d129d5a576ce05c7c989f961b33836623690a1d85d53f57a6886dcaffa35e",
+      "construction": "Sum along axis 3 of 7x7x12 and 7x7x16.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/7x7x28.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x7x12_m398_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/7x7x16_m496_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x7x28_m894_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x8x19_m697_Q.json.gz",
+      "format": [
+        7,
+        8,
+        19
+      ],
+      "rank": 697,
+      "class": "Q",
+      "sha256": "5fd0bbe191017868be581274c225a60c4b17a03f94e1b05ac010d8fa174f20ad",
+      "json_sha256": "fd11be071457c0b9ebf65e31d10f5a728420f2c007a735d5aa7627ef642f1d94",
+      "construction": "Two aligned copies of the 4x10x4 block. 2 pair relations reduce 699 products to 697.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/7x8x19.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/3x4x10_m90_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/3x4x9_m80_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x4x9.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/blocks/pencils/4x4x10_m115_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/4x10x4_8f0647861b.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 120.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x8x19_m697_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x8x27_m997_Q.json.gz",
+      "format": [
+        7,
+        8,
+        27
+      ],
+      "rank": 997,
+      "class": "Q",
+      "sha256": "7ddf74155504ab2cd0a92e6c1a0b099a6b810125c8ea30228f4a8fbad3ed2048",
+      "json_sha256": "7afe9e51c299da0cdcf9b4c68dfd69cee3d0b17647d04ae887c58cea9e9f1de2",
+      "construction": "Two aligned copies of the 4x14x4 block. 4 pair relations reduce 1001 products to 997.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/7x8x27.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/3x4x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/3x4x13.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x4x13.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x4x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/4x14x4_412f1e0620.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 120.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x8x27_m997_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x8x30_m1099_Q.json.gz",
+      "format": [
+        7,
+        8,
+        30
+      ],
+      "rank": 1099,
+      "class": "Q",
+      "sha256": "ca4f92998623680dcaa7cf1cf7357344f9e4cee3a430a8e3693084f8d8d48fa7",
+      "json_sha256": "232827af4febaf6887ac5d593bfc4846bfaed97ac9bb8bf41b67267f0e3d8094",
+      "construction": "Two aligned copies of the 4x16x4 block. 4 pair relations and 1 vanishing term reduce 1104 products to 1099.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/7x8x30.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/3x4x16_m143_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/3x4x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x4x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/4x4x16_m182_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/4x16x4_4c9618ddae.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 144. Peak absolute coefficient 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x8x30_m1099_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x8x31_m1128_Q.json.gz",
+      "format": [
+        7,
+        8,
+        31
+      ],
+      "rank": 1128,
+      "class": "Q",
+      "sha256": "8d5ab2275b9174826bea975de1d72ae2c2f43d77d3ee5acc268dd7c515b319d7",
+      "json_sha256": "8f77cb097c2de8cb86af7e77aa31b6abc0b2e1dc87487fc3a638dae6815b030b",
+      "construction": "Two aligned copies of the 4x16x4 block. 4 pair relations reduce 1132 products to 1128.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/7x8x31.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/3x4x16_m143_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/3x4x15_m134_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/4x4x15_m175_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/4x4x16_m182_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/4x16x4_4c9618ddae.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 144. Peak absolute coefficient 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x8x31_m1128_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x11x29_m1431_Q.json.gz",
+      "format": [
+        7,
+        11,
+        29
+      ],
+      "rank": 1431,
+      "class": "Q",
+      "sha256": "fc66226e9f7d61cdc23764d84d87e514729442a3cb98a8a67c0f012bb64af98c",
+      "json_sha256": "ab824b31c751032653fdbebfebe3355504ac75716bdcb2d3a5bcf75c84eec4e4",
+      "construction": "Sum along axis 3 of 7x11x5 and 7x11x24.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/7x11x29.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/5x7x11_m276_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/7x11x24.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x11x29_m1431_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x29x29_m3619_Q.json.gz",
+      "format": [
+        7,
+        29,
+        29
+      ],
+      "rank": 3619,
+      "class": "Q",
+      "sha256": "3edbfce1ba63f01faf04b59c1f7de2aa7e8053ecf501d4a905c6557655adf0eb",
+      "json_sha256": "c2012c3c2c193e9b2f824d4b8c56c2be991fed1f3dde31dbd2f1c30e9b5da95e",
+      "construction": "Two aligned copies of the 4x15x15 block. 3 pair relations reduce 3622 products to 3619.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/7x29x29.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/3x14x15_m462_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x14x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x14x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/4x15x15_m582_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 17138.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x29x29_m3619_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x29x31_m3818_Q.json.gz",
+      "format": [
+        7,
+        29,
+        31
+      ],
+      "rank": 3818,
+      "class": "Q",
+      "sha256": "26d7b4a81647e4a5b7540b7de2d1b041d2d50ec24fb0cff1451d9ef1d2ad18d3",
+      "json_sha256": "525ae6e01778385c66fea0d39a518104c4d366dd96e842d6df8f6574ca96c381",
+      "construction": "Two aligned copies of the 4x15x16 block. 4 pair relations reduce 3822 products to 3818.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/7x29x31.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/3x15x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/3x14x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x14x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/4x15x15_m582_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/4x15x16_m617_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 60.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x29x31_m3818_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/7x29x32_m3913_Z.json.gz",
+      "format": [
+        7,
+        29,
+        32
+      ],
+      "rank": 3913,
+      "class": "Z",
+      "sha256": "2cb2b8369919a082f7412de6b964f2a9f39dcc498e9fca727e922836e1bb93c7",
+      "json_sha256": "5c13c7825163be1481c5470d8f59e546b117b3bd1b143b6b9a65c8407e24a795",
+      "construction": "Two aligned copies of the 4x15x16 block. 4 pair relations reduce 3917 products to 3913.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/7x29x32.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/3x15x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/3x14x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/4x14x16_m581_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/4x15x16_m617_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Integral coefficients.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x29x32_m3913_Z.json.gz"
+      }
+    },
+    {
+      "path": "schemes/8x25x31_m3633_Q.json.gz",
+      "format": [
+        8,
+        25,
+        31
+      ],
+      "rank": 3633,
+      "class": "Q",
+      "sha256": "ba7c11b433fb12694019fb73de4c30f56f2ceda6cbcee3cf648eb6a6e33505a8",
+      "json_sha256": "d34c794f24bd85db7dfd7a3942cf2a1585b3745a83a29cdfa3db6604564efb55",
+      "construction": "Two aligned copies of the 13x16x4 block. 4 pair relations reduce 3637 products to 3633.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/8x25x31.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x12x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x12x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x13x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x13x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/13x16x4_8c9e03f5e0.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 1064.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/8x25x31_m3633_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/8x27x31_m3878_Q.json.gz",
+      "format": [
+        8,
+        27,
+        31
+      ],
+      "rank": 3878,
+      "class": "Q",
+      "sha256": "cfeda3eb612b0468a4cc1e3a31c9e9b854e000eaeae5c7f66c512ce6fa1d63bb",
+      "json_sha256": "06980e06c30258d8a9dfb42e196811ccbe782aa1124d0d43507040bd176b5987",
+      "construction": "Two aligned copies of the 14x16x4 block. 4 pair relations reduce 3882 products to 3878.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/8x27x31.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x13x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x13x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x14x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/4x14x16_m581_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/14x16x4_6d44ca7862.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 1064.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/8x27x31_m3878_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/8x29x29_m3886_Q.json.gz",
+      "format": [
+        8,
+        29,
+        29
+      ],
+      "rank": 3886,
+      "class": "Q",
+      "sha256": "b2191f0a2b2cc9f03d829774cde1bff507ba3f4296cb799e1942535c15cb8db9",
+      "json_sha256": "cada7e3c9e46e758942b853e8ca627f050e7f00101afd540d398243d897224af",
+      "construction": "Two aligned copies of the 15x15x4 block. 4 pair relations reduce 3890 products to 3886.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/8x29x29.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x14x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x14x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/4x15x15_m582_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/15x15x4_08db9c3fe8.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 17138.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/8x29x29_m3886_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/10x11x25_m1690_Q.json.gz",
+      "format": [
+        10,
+        11,
+        25
+      ],
+      "rank": 1690,
+      "class": "Q",
+      "sha256": "b6bfcb63b563d2de4d15285ddee82df4daeede4f32960dc3dfc0f1442321809b",
+      "json_sha256": "45a3ca9e0bc3b54064cf1ad88706866abb25949d121de42b424b2688db783340",
+      "construction": "Two aligned copies of the 6x13x5 block. 5 pair relations reduce 1695 products to 1690.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/10x11x25.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/5x5x13.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/5x5x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/5x6x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/5x6x13_m270_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/6x13x5_b8703f11d2.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/10x11x25_m1690_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/10x31x31_m5544_Q.json.gz",
+      "format": [
+        10,
+        31,
+        31
+      ],
+      "rank": 5544,
+      "class": "Q",
+      "sha256": "fd0adf99054312dfee2eca24b9b489fcc22ad4e74f3777779a0c2f0ddabd7829",
+      "json_sha256": "f53aa6178c5226ded533b36384616a58d5f6f59f958a0e23ecffe44133e25a2f",
+      "construction": "Two aligned copies of the 16x16x6 block. 6 pair relations reduce 5550 products to 5544.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/10x31x31.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/4x15x16_m617_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/6x15x15_m855_Q.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x16x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/16x16x6_4c2eb989e8.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 360.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/10x31x31_m5544_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/11x11x20_m1509_Q.json.gz",
+      "format": [
+        11,
+        11,
+        20
+      ],
+      "rank": 1509,
+      "class": "Q",
+      "sha256": "d1c162847e7c848c2ea8a25844c20d60f09577b930649771aa18bc15166304bb",
+      "json_sha256": "a999adebabc0de80745cb17d59ff54d54a3921f55810901713d1d89392e4c2b5",
+      "construction": "Two aligned copies of the 6x6x12 block. 2 pair relations reduce 1511 products to 1509.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/11x11x20.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/5x6x8.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/5x5x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/6x6x8_m203_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/6x6x12_m280_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/11x11x20_m1509_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/11x11x21_m1577_Q.json.gz",
+      "format": [
+        11,
+        11,
+        21
+      ],
+      "rank": 1577,
+      "class": "Q",
+      "sha256": "3ba5ca65a109dea484600a604203707f338ad4b484a0fd684e7de24528d57158",
+      "json_sha256": "272563793ab2d37fc36d54f0dc01aa7eb116bd69bb4daea0fc614ae9b13d581f",
+      "construction": "Two aligned copies of the 6x6x12 block. 2 pair relations reduce 1579 products to 1577.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/11x11x21.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/5x6x9.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/5x5x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/6x6x9.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/6x6x12_m280_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/11x11x21_m1577_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/11x11x22_m1645_Q.json.gz",
+      "format": [
+        11,
+        11,
+        22
+      ],
+      "rank": 1645,
+      "class": "Q",
+      "sha256": "86d56f706d32d15e7f8b187bee645f76f5030f3cce6bebb4772a5852c54d468c",
+      "json_sha256": "42d74e57b2940129f4a8e5a4623a4a74fcbd4d3f39ee339eeee859275ee506fd",
+      "construction": "Two aligned copies of the 6x6x12 block. 2 pair relations reduce 1647 products to 1645.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/11x11x22.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/5x6x10.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/5x5x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/6x6x10.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/6x6x12_m280_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/11x11x22_m1645_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/13x13x32_m3160_Q.json.gz",
+      "format": [
+        13,
+        13,
+        32
+      ],
+      "rank": 3160,
+      "class": "Q",
+      "sha256": "5dd9158e2f6448ff1b85f407599277b23b05c7dc9a106df9efc3bbbf7cca2536",
+      "json_sha256": "1285d4faec82b813889efa782fefea3e87bd5f80ed11f1f4a2a1470f34e8b74a",
+      "construction": "Two aligned copies of the 7x7x16 block. 4 pair relations reduce 3164 products to 3160.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/13x13x32.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/6x7x16_m453_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/6x6x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/7x7x16_m496_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/13x13x32_m3160_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/13x14x22_m2445_Q.json.gz",
+      "format": [
+        13,
+        14,
+        22
+      ],
+      "rank": 2445,
+      "class": "Q",
+      "sha256": "ecfcc4f1ba2fc40c66c55d9ca6d3f07d57dc8cc2305e9ec6677051f792cd6915",
+      "json_sha256": "0f160c7b877a4679ddf45f835b24c859e512ec061ead9a01dff0e34fbd4b7eb5",
+      "construction": "Strassen with unequal blocks of shapes 2 copies of 7x7x12, 2 copies of 7x7x10, 2 copies of 6x7x12, 6x7x10.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/13x14x22.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x7x12_m398_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x7x10_m342_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/6x7x12_m336_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/6x7x10.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/13x14x22_m2445_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/13x14x27_m2931_Q.json.gz",
+      "format": [
+        13,
+        14,
+        27
+      ],
+      "rank": 2931,
+      "class": "Q",
+      "sha256": "bcbbc3701884c7969b3ec71ccf41f0c26f55b0d736e0b6d4980b250d1b29351b",
+      "json_sha256": "5286d21e0d340f280e4090d303c1658e881f2a895e240a56d1cf63066e4ec66d",
+      "construction": "Two aligned copies of the 7x15x7 block. 6 pair relations and 2 vanishing terms reduce 2939 products to 2931.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/13x14x27.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/6x7x15_m420_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/6x7x12_m336_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x7x12_m398_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x7x15_m483_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/7x15x7_5459375ade.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/13x14x27_m2931_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/13x14x28_m3001_Q.json.gz",
+      "format": [
+        13,
+        14,
+        28
+      ],
+      "rank": 3001,
+      "class": "Q",
+      "sha256": "a1cc709df211fca723614c2a9cba7bc36a787b4282441b6d0c7482cc2abef460",
+      "json_sha256": "60d8e3d0d98139425bb41ec126cdc82d85638ebd3fe976e9666c4948cac3ba83",
+      "construction": "Two aligned copies of the 7x16x7 block. 8 pair relations and 2 vanishing terms reduce 3011 products to 3001.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/13x14x28.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/6x7x16_m453_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/6x7x12_m336_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x7x12_m398_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/7x7x16_m496_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/7x16x7_5ebd1c5d01.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/13x14x28_m3001_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/13x14x31_m3262_Q.json.gz",
+      "format": [
+        13,
+        14,
+        31
+      ],
+      "rank": 3262,
+      "class": "Q",
+      "sha256": "cc4d9d68fdeade6d333c2fb075744031f4b769e7e6b050407d5c07b23fe9c01a",
+      "json_sha256": "cd2303cbe787cf99df410a1b341aef2540427b4d19f3f7363789711ef9d2f82a",
+      "construction": "Two aligned copies of the 7x16x7 block. 2 pair relations reduce 3264 products to 3262.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/13x14x31.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/6x7x16_m453_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/6x7x15_m420_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x7x15_m483_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/7x7x16_m496_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/7x16x7_5ebd1c5d01.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/13x14x31_m3262_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/13x16x29_m3549_Q.json.gz",
+      "format": [
+        13,
+        16,
+        29
+      ],
+      "rank": 3549,
+      "class": "Q",
+      "sha256": "57b3fe8856626d871dcb5aceb27fb46de13fe3479c59040f7f92761aa684de25",
+      "json_sha256": "89966c3dc331408533c40bbcf6265d66a92f4d132c224cd5a8ac856a1a90e246",
+      "construction": "Two aligned copies of the 7x15x8 block. 8 pair relations reduce 3557 products to 3549.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/13x16x29.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/6x8x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/6x8x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/7x8x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/7x8x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/7x15x8_7435811feb.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/13x16x29_m3549_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/14x14x26_m3010_Q.json.gz",
+      "format": [
+        14,
+        14,
+        26
+      ],
+      "rank": 3010,
+      "class": "Q",
+      "sha256": "38be6a0e0440445443303b8c297ed95ec7877778340224075b5b629fecdd3324",
+      "json_sha256": "512a437b0d31151b1db54b82a0f479ff83d256da3f8293e4a84a427f0fe10436",
+      "construction": "Strassen with unequal blocks of shapes 4 copies of 7x7x16, 3 copies of 7x7x10.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/14x14x26.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/7x7x16_m496_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x7x10_m342_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/14x14x26_m3010_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/14x14x27_m3103_Q.json.gz",
+      "format": [
+        14,
+        14,
+        27
+      ],
+      "rank": 3103,
+      "class": "Q",
+      "sha256": "e1e7e34e88a155ed970fcc741bc97f45b1f7aeaf32ab228b4ee2c224215b385f",
+      "json_sha256": "0bf97d8bbd3f7c128bc414a147f764d8aaca282938bd4875899a6d0308db02b4",
+      "construction": "Strassen with unequal blocks of shapes 4 copies of 7x7x16, 3 copies of 7x7x11.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/14x14x27.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/7x7x16_m496_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/7x7x11_m373_Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/14x14x27_m3103_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/14x22x22_m3980_Q.json.gz",
+      "format": [
+        14,
+        22,
+        22
+      ],
+      "rank": 3980,
+      "class": "Q",
+      "sha256": "74fcdd3b0b2af1f4e21a2132c17059cc4cc87a28e627f194e1b8906278e58cd2",
+      "json_sha256": "edf723b01a531386439751c62cd37b667deac1ec3eeb5c57278e6325bf0e5901",
+      "construction": "Two aligned copies of the 12x12x8 block from interpolation tensored with a 48-product 4x4x4 scheme. 28 pair relations reduce 4008 products to 3980.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/14x22x22.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/6x10x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x10x10.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/6x12x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/12x12x8_3ff9dcff5e.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/4x4x4_m48_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/14x22x22_m3980_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/14x23x23_m4304_Q.json.gz",
+      "format": [
+        14,
+        23,
+        23
+      ],
+      "rank": 4304,
+      "class": "Q",
+      "sha256": "8322a17c4e8dccf2edb4853f288b2dc672278702896531ee6c67239b804bd16b",
+      "json_sha256": "df48ea9fcdf6e0ee048e884d7e2628265d6f08e0e9f535ac115ca06d76a4fe3f",
+      "construction": "Two aligned copies of the 12x8x12 block from interpolation tensored with a 48-product 4x4x4 scheme. 15 pair relations reduce 4319 products to 4304.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/14x23x23.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x11x11.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/6x11x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x11x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/12x8x12_c751db8624.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/4x4x4_m48_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/14x23x23_m4304_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/16x22x22_m4432_Q.json.gz",
+      "format": [
+        16,
+        22,
+        22
+      ],
+      "rank": 4432,
+      "class": "Q",
+      "sha256": "a9c137e347b1adfa87634f556cb06c9d63ca1ddab209bd471a45a21fc7180757",
+      "json_sha256": "dcde64e882a568dc472492e9837984dd1723d54dff638a4a71a95b9ce7c84384",
+      "construction": "Two aligned copies of the 12x12x8 block from interpolation tensored with a 48-product 4x4x4 scheme. 28 pair relations reduce 4460 products to 4432.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/16x22x22.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x10x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x10x10.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x12x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/12x12x8_3ff9dcff5e.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/4x4x4_m48_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/16x22x22_m4432_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/16x22x23_m4618_Q.json.gz",
+      "format": [
+        16,
+        22,
+        23
+      ],
+      "rank": 4618,
+      "class": "Q",
+      "sha256": "b419a289a8352b3146b045cb51580a1b04736ad2f6e56baa73b311e048a8662d",
+      "json_sha256": "082b3256ee4523893e416374afd5398d80f1de47d3a187eccf9f3a870ea10882",
+      "construction": "Two aligned copies of the 12x12x8 block from interpolation tensored with a 48-product 4x4x4 scheme. 10 pair relations reduce 4628 products to 4618.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/16x22x23.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x11x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x10x11.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x10x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x12x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/12x12x8_3ff9dcff5e.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/4x4x4_m48_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/16x22x23_m4618_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/16x23x25_m5144_Q.json.gz",
+      "format": [
+        16,
+        23,
+        25
+      ],
+      "rank": 5144,
+      "class": "Q",
+      "sha256": "e69444d7aeee83a6ea9ba8db722b05414f09e87a84b3e2b52e68ad0403fc3d38",
+      "json_sha256": "86d7565b380c4efa6953f0b49082b1cb17dbe35db74a48e44fba1eef71f06771",
+      "construction": "Two aligned copies of the 12x13x8 block. 8 pair relations reduce 5152 products to 5144.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/16x23x25.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x11x13.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x11x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x12x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/8x12x13_m781_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/12x13x8_f5859b2e69.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 2.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/16x23x25_m5144_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/16x29x31_m7858_Q.json.gz",
+      "format": [
+        16,
+        29,
+        31
+      ],
+      "rank": 7858,
+      "class": "Q",
+      "sha256": "1764755eb053288c24cce24dc0d6697f7d3742e67ea5083272047e4afb98c26f",
+      "json_sha256": "5ab35e4a870bfac3dec20d870ecb278526d27e1fbce3c429957383a98897f384",
+      "construction": "Two aligned copies of the 15x16x8 block. 8 pair relations reduce 7866 products to 7858.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/16x29x31.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x14x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x14x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x15x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x15x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/15x16x8_1cfb19e55d.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 2.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/16x29x31_m7858_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/16x31x31_m8278_Q.json.gz",
+      "format": [
+        16,
+        31,
+        31
+      ],
+      "rank": 8278,
+      "class": "Q",
+      "sha256": "529b39f92385f9d218de9aa0e1c3446f92f8cd92029bcf9ffc19480cc35b0fe2",
+      "json_sha256": "a19ccacdb7b6aea14b7ae6ecc809104d19109f5114766ba4769039dd7a11e584",
+      "construction": "Two aligned copies of the 16x16x8 block. 8 pair relations reduce 8286 products to 8278.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/16x31x31.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x15x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x15x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/8x16x16_m1230_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/16x16x8_c1ae7b7e49.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 2.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/16x31x31_m8278_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x20x23_m4434_Q.json.gz",
+      "format": [
+        17,
+        20,
+        23
+      ],
+      "rank": 4434,
+      "class": "Q",
+      "sha256": "fddf51964cc9c2cb1c829ede41ec19d827231323123bfc08e133a8f591c8dae1",
+      "json_sha256": "acce811fde6950042110df3a060f856261e819b05d4d68bbd5fcd66229fd36a0",
+      "construction": "Two aligned copies of the 9x12x10 block. 2 pair relations reduce 4436 products to 4434.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/17x20x23.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x10x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x10x11.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x10x11.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x10x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/9x12x10_53a02a2399.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 8.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/17x20x23_m4434_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x22x25_m5266_Q.json.gz",
+      "format": [
+        17,
+        22,
+        25
+      ],
+      "rank": 5266,
+      "class": "Q",
+      "sha256": "62aeba5fb9ecce2a238f8e305aea7687de425e2908283c2d469ff024cbe49b96",
+      "json_sha256": "0ae2a3c5281a397ca386c16fa3f93e4990eada98c74c79a0e178d835b442fc1a",
+      "construction": "Two aligned copies of the 13x12x9 block. 10 pair relations reduce 5276 products to 5266.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/17x22x25.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x12x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x10x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x10x13.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/8x12x13_m781_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/13x12x9_dc6179e722.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/17x22x25_m5266_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x22x26_m5488_Q.json.gz",
+      "format": [
+        17,
+        22,
+        26
+      ],
+      "rank": 5488,
+      "class": "Q",
+      "sha256": "b80db86abf80241a6f6b0e430d2c0c40ad372550b07bfef59ce93dd5fcade331",
+      "json_sha256": "21dba6ffdb3b99a9cae486907343ca6a5bc2ddfa00b4f72668614adab101e7bb",
+      "construction": "Two aligned copies of the 12x14x9 block. 12 pair relations reduce 5500 products to 5488.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/17x22x26.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x10x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x10x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x12x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x12x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/12x14x9_a011a97ccc.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 16.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/17x22x26_m5488_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x22x28_m5853_Q.json.gz",
+      "format": [
+        17,
+        22,
+        28
+      ],
+      "rank": 5853,
+      "class": "Q",
+      "sha256": "b0f365d29e852a1e33176b98fa275dc39c723b0d284fc125e6309ff1fed65ffd",
+      "json_sha256": "bed38a02a448e604d2e7ca8795a97f59736c283f564852c17a0e7ae0d45d3430",
+      "construction": "Two aligned copies of the 12x16x9 block. 51 pair relations reduce 5904 products to 5853.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/17x22x28.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x10x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x10x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x12x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/8x12x16_m956_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/12x16x9_5dd36392b8.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 60.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/17x22x28_m5853_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x23x25_m5465_Q.json.gz",
+      "format": [
+        17,
+        23,
+        25
+      ],
+      "rank": 5465,
+      "class": "Q",
+      "sha256": "16317e5267e30efd2bf5c44d2b6086b761e9e6c78dfe68c6d4afe97f5cc280ea",
+      "json_sha256": "233436fde14ed4494d84fd660bdffe2d21621af5d1d81e692c170c045fe1f0f5",
+      "construction": "Two aligned copies of the 12x13x9 block. 5 pair relations reduce 5470 products to 5465.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/17x23x25.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x11x13.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x11x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x12x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/8x12x13_m781_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/12x13x9_cde907be86.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/17x23x25_m5465_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x23x26_m5704_Q.json.gz",
+      "format": [
+        17,
+        23,
+        26
+      ],
+      "rank": 5704,
+      "class": "Q",
+      "sha256": "7517d2a56992bdca9dc34160afabef8f0fb029a49bee0dc724524eed83d371eb",
+      "json_sha256": "c133f3e111db5d847ae1a50f0a6372d588c80b522b81b7fbb9cd2ea9bf8ed62b",
+      "construction": "Two aligned copies of the 12x14x9 block. 8 pair relations reduce 5712 products to 5704. Reconstruct the 8x11x14 component on a 2x3x4 grid using local seeds.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/17x23x26.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/local_blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x11x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x12x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x12x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/12x14x9_a011a97ccc.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 8.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/17x23x26_m5704_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x23x27_m5909_Q.json.gz",
+      "format": [
+        17,
+        23,
+        27
+      ],
+      "rank": 5909,
+      "class": "Q",
+      "sha256": "cbe77a8d046da64b1c89e39f3a90faee1c3be7f2911f9bdd2bffb889fcfebd49",
+      "json_sha256": "32ccdf0311e235ec5d7e5c58d5d1e4aa4f4f5be97beac7b735213bc3309187f5",
+      "construction": "Two aligned copies of the 12x15x9 block. 21 pair relations reduce 5930 products to 5909. Reconstruct the 8x12x15 component on a 2x3x4 grid using local seeds.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/17x23x27.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x11x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x11x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x12x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/local_blocks.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/12x15x9_3c27ee1e95.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/17x23x27_m5909_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x23x28_m6098_Q.json.gz",
+      "format": [
+        17,
+        23,
+        28
+      ],
+      "rank": 6098,
+      "class": "Q",
+      "sha256": "b6a6574f15f5afb063e27b411d277162f7cea52ba6dae0f0bed2061de1e0579d",
+      "json_sha256": "b8272a80def6d8238d14ea8ff53880143e87cb74202c10589025c28604fa14a2",
+      "construction": "Two aligned copies of the 12x16x9 block. 24 pair relations reduce 6122 products to 6098.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/17x23x28.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x11x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x11x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x12x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/8x12x16_m956_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/12x16x9_5dd36392b8.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 60.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/17x23x28_m6098_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x23x32_m6835_Q.json.gz",
+      "format": [
+        17,
+        23,
+        32
+      ],
+      "rank": 6835,
+      "class": "Q",
+      "sha256": "47aeec3cb698662c81c1b2ddef20408f990aeeced71539af7a5bab8468de7185",
+      "json_sha256": "d218adbcdc48534e67dfe211e10e363abc5dcda6acd2b5b35a6b1b2f3ee5c3e7",
+      "construction": "Two aligned copies of the 9x12x16 block. 5 pair relations and 2 vanishing terms reduce 6842 products to 6835.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/17x23x32.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/8x12x16_m956_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x11x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/9x11x16_m981_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/9x12x16_m1035_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 60.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/17x23x32_m6835_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x25x26_m6181_Q.json.gz",
+      "format": [
+        17,
+        25,
+        26
+      ],
+      "rank": 6181,
+      "class": "Q",
+      "sha256": "5f2121441b5d6fc86bdeb2ab2c79e992de0ee89f15ea4aeb75a5b24947b9cd0f",
+      "json_sha256": "d95f79e9272b8de9645ab833fd50a8f761a543157ca69f05f290c7a332186295",
+      "construction": "Two aligned copies of the 9x13x14 block. 6 pair relations reduce 6187 products to 6181.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/17x25x26.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/8x12x13_m781_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x12x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x12x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/9x12x13_m878_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/9x13x14_aa55ed3520.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/17x25x26_m6181_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x25x28_m6615_Q.json.gz",
+      "format": [
+        17,
+        25,
+        28
+      ],
+      "rank": 6615,
+      "class": "Q",
+      "sha256": "28bb40b0c9cf33904964a34764fd3063eaabd00cc9f18c46fe30edd4e7b211da",
+      "json_sha256": "f0e7e1cf5855c69a80a8d539bf6b764d41bdc18a75c55e5d9a4b6d49ad119975",
+      "construction": "Two aligned copies of the 9x13x14 block. 6 pair relations reduce 6621 products to 6615.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/17x25x28.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x13x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x12x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x12x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x13x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/9x13x14_aa55ed3520.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/17x25x28_m6615_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x26x26_m6437_Q.json.gz",
+      "format": [
+        17,
+        26,
+        26
+      ],
+      "rank": 6437,
+      "class": "Q",
+      "sha256": "a919a4c48593d0e08ffce9eca3656d0d76f6aa1aece5595a7fde28539053fcdf",
+      "json_sha256": "44c0cf74aaee582de34390a1702f4b0b6d5b94c0a9cd724ab956c7674560c795",
+      "construction": "Two aligned copies of the 9x14x13 block. 2 pair relations and 2 vanishing terms reduce 6441 products to 6437.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/17x26x26.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x13x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/8x12x13_m781_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/9x12x13_m878_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x13x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/9x14x13_c647fb90c1.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 2.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/17x26x26_m6437_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x29x29_m7901_Q.json.gz",
+      "format": [
+        17,
+        29,
+        29
+      ],
+      "rank": 7901,
+      "class": "Q",
+      "sha256": "c10de8a437c856fc3c9e33ba8050d0fab5c8798683b4d8c88a461a3a4ac084ee",
+      "json_sha256": "d2b9faae7358790d0704bffd0ea12040d472e81e3510e497a5fd39127582b02a",
+      "construction": "Two aligned copies of the 15x15x9 block. 7 pair relations reduce 7908 products to 7901.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/17x29x29.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x14x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x14x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x15x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/15x15x9_24bfb790dc.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/17x29x29_m7901_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/17x31x31_m8807_Q.json.gz",
+      "format": [
+        17,
+        31,
+        31
+      ],
+      "rank": 8807,
+      "class": "Q",
+      "sha256": "9d19b677c48fec0424dcffbe879896c44c9e8c6e70238df342d3bde73fa3fc94",
+      "json_sha256": "d458bf13d59e0893a232cccb4385c62393f3f7ae22219912e84d06433a12b6ad",
+      "construction": "Two aligned copies of the 16x16x9 block. 7 pair relations reduce 8814 products to 8807.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/17x31x31.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x15x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x15x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/8x16x16_m1230_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/16x16x9_db69bce8b6.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/17x31x31_m8807_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/18x23x28_m6338_Q.json.gz",
+      "format": [
+        18,
+        23,
+        28
+      ],
+      "rank": 6338,
+      "class": "Q",
+      "sha256": "fa04cab476120af6023536254c3139913aa777c6b30a4ada66013bf7955e1f9b",
+      "json_sha256": "f5dd1e61449716162500edc672bee3e79ed602aa67c68f3c56db18327a44d0d1",
+      "construction": "Two aligned copies of the 12x16x9 block. 24 pair relations reduce 6362 products to 6338.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/18x23x28.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/9x11x16_m981_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x11x12.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/9x12x12_m800_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/9x12x16_m1035_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/12x16x9_5dd36392b8.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/18x23x28_m6338_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/18x29x29_m8253_Q.json.gz",
+      "format": [
+        18,
+        29,
+        29
+      ],
+      "rank": 8253,
+      "class": "Q",
+      "sha256": "62bbdcef0b3283703eb661573bcfe860bfd2df1f59ec1d7faea9e6f3f680632f",
+      "json_sha256": "860319c63b2e20596a0cf5b5d8b64bf899283f2bba3d092ab5b9c1d2ec54feb5",
+      "construction": "Two aligned copies of the 15x15x9 block. 7 pair relations reduce 8260 products to 8253.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/18x29x29.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x14x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x14x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x15x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/15x15x9_24bfb790dc.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/18x29x29_m8253_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/18x31x31_m9241_Q.json.gz",
+      "format": [
+        18,
+        31,
+        31
+      ],
+      "rank": 9241,
+      "class": "Q",
+      "sha256": "6409e3af4d21f4f7ee2a797789e37bc1b6b4144026fbbbb909ad6dc506537b3f",
+      "json_sha256": "6d283c75c5bf07491dbf997a9fba955d0cb549f92b93ead6b668e095d18f5c24",
+      "construction": "Two aligned copies of the 16x16x9 block. 7 pair relations reduce 9248 products to 9241.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/18x31x31.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x15x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x15x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/9x16x16_m1380_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/16x16x9_db69bce8b6.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 4.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/18x31x31_m9241_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/19x31x31_m9894_Q.json.gz",
+      "format": [
+        19,
+        31,
+        31
+      ],
+      "rank": 9894,
+      "class": "Q",
+      "sha256": "421f553d63c3f94b8989b84d149f9761754cabbca4d775ef0625c69dc90828cc",
+      "json_sha256": "95f2837dabe2e316cd25ac339801b9408a770d4c7a014e8013d6041bf77072f8",
+      "construction": "Two aligned copies of the 16x16x10 block. 8 pair relations reduce 9902 products to 9894.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/19x31x31.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/9x15x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/10x15x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/9x16x16_m1380_ZT.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/16x16x10_ded70a0247.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/19x31x31_m9894_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/20x31x31_m10373_Q.json.gz",
+      "format": [
+        20,
+        31,
+        31
+      ],
+      "rank": 10373,
+      "class": "Q",
+      "sha256": "2dc338bbb1869abf9dd288842620c09e9d27623637c8b566d3bd983393584563",
+      "json_sha256": "e359ede9781a94406efb05f9096aef7386eb499b1bb7537f7fefe9564ded8589",
+      "construction": "Two aligned copies of the 16x16x12 block. 9 pair relations reduce 10382 products to 10373.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/20x31x31.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/8x15x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/12x15x15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/inner/8x16x16_m1230_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/16x16x12_fb530c9232.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 12.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/20x31x31_m10373_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/23x31x32_m12028_Q.json.gz",
+      "format": [
+        23,
+        31,
+        32
+      ],
+      "rank": 12028,
+      "class": "Q",
+      "sha256": "5503861fb129bc763c70036545ca7c11ab28a6675867b09925a8e01d52900614",
+      "json_sha256": "208eea0948ab41775d1ae5f10dc54fd2b043a9248587a7e9600315c24d87e053",
+      "construction": "Two aligned copies of the 12x16x16 block. 5 pair relations reduce 12033 products to 12028.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/23x31x32.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/11x16x16_m1698_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/11x15x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/12x15x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/12x16x16.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/12x16x16_e47814ff49.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 6.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/23x31x32_m12028_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/denominator24/7x8x30_m1099_Q.json.gz",
+      "format": [
+        7,
+        8,
+        30
+      ],
+      "rank": 1099,
+      "class": "Q",
+      "sha256": "8633428ff29e74f060bd0004241cd3c4bbe89c177549c7ffa0abee9a75269223",
+      "json_sha256": "0e5b80d1b30d2c3ec6ec139435e625c986c51064885062fdc427eede7d16bc66",
+      "construction": "Two aligned copies of the 4x16x4 block. 4 pair relations and 1 vanishing term reduce 1104 products to 1099.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/7x8x30.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/3x4x16_m143_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/3x4x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs/4x4x14.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/4x4x16_m182_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/4x16x4_4c9618ddae.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 24. Peak absolute coefficient 36.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/denominator24/7x8x30_m1099_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/denominator24/7x8x31_m1128_Q.json.gz",
+      "format": [
+        7,
+        8,
+        31
+      ],
+      "rank": 1128,
+      "class": "Q",
+      "sha256": "12a9a0921d7292c2161b2b9850af3071f1eba86b9d763fe332234cba8a4ddf18",
+      "json_sha256": "d20674dd7858e70dea51343b6ff75d8f194073237844f0292209accf6d4118b6",
+      "construction": "Two aligned copies of the 4x16x4 block. 4 pair relations reduce 1132 products to 1128.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/recipes/7x8x31.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/3x4x16_m143_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/3x4x15_m134_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/coordinates/cuts/inputs/4x4x15_m175_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/variants/4x4x16_m182_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/interpolation_pairs/blocks/4x16x4_4c9618ddae.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/construction/pair_reductions/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Input order preserved. Least common denominator 24. Peak absolute coefficient 36.",
+      "contribution": {
+        "published": "2026-12-30",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/325e874634317c0fd06d7e56367c97c9b9edff64/schemes/denominator24/7x8x31_m1128_Q.json.gz"
+      }
+    }
+  ]
+}

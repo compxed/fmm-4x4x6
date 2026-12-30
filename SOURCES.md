@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Interpolation and aligned blocks
+
+Bartosz Paprzycki's [schemes and reduction certificates](construction/interpolation_pairs/README.md) combine interpolation, paired blocks, changes of basis and sums. The [input manifest](construction/interpolation_pairs/inputs.csv) records the source and SHA-256 of every local input. The [provenance notes](construction/interpolation_pairs/SOURCES.md) trace two intermediate products to Srikanth Putumbaka's recombinations, explain how to check the original hashes and document our separate builds of ⟨8,11,14⟩ and ⟨8,12,15⟩ from small seeds.
+
 ## Six shared pairs for 7×11×12
 
 Bartosz Paprzycki's [two 615-product schemes](construction/six_pairs/README.md) use a seven-block layout adapted from a construction attributed to Aviv Orly. The last two blocks combine Strassen's scheme with a 15-product interpolation scheme. The [input credits and notices](construction/six_pairs/SOURCES.md) identify all five inputs and the changes made to them. The [manifest](construction/six_pairs/inputs.csv) records their paths and SHA-256 digests.

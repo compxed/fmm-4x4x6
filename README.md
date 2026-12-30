@@ -4,12 +4,16 @@ Bartosz Paprzycki · **[Browse by dimension](catalogue/README.md)** · **[Browse
 
 A format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Each scheme gives an explicit upper bound on the number of ordered bilinear products. Every format has a full set of coefficients in JSON, TXT and Maple.
 
-**30 December 2026.** [Two schemes for ⟨7,11,12⟩](construction/six_pairs/README.md) each use **615 products** over ℤ[1/2]. The catalogue selects [`shared`](schemes/7x11x12_m615_Q.json.gz) with **3,213 additions and 118 scalings**. The [`direct` variant](schemes/direct/7x11x12_m615_Q.json.gz) uses **3,209 additions and 142 scalings**. These counts include subtractions.
+**30 December 2026.** [Interpolation and aligned blocks](construction/interpolation_pairs/README.md) add **42 formats** and lower the product counts for **32 others**. Six matching pairs and a seventh shared direction save 28 products across two copies of a block. This gives [⟨14,22,22⟩ in **3,980** products](schemes/14x22x22_m3980_Q.json.gz) and [⟨16,22,22⟩ in **4,432**](schemes/16x22x22_m4432_Q.json.gz).
 
-[Coefficients and addition plans](construction/six_pairs/README.md#files) · [How six pairs save six products](construction/six_pairs/README.md#six-matching-pairs) · [MMC index for both variants](construction/six_pairs/matmulcatalog-index.json)
+[All results and coefficients](construction/interpolation_pairs/README.md#schemes) · [Block origins](construction/interpolation_pairs/SOURCES.md) · [MMC index for this release](construction/interpolation_pairs/matmulcatalog-index.json) · [Reconstruction and verification](construction/interpolation_pairs/README.md#reproduction)
 
 <details>
 <summary>Earlier releases and construction notes</summary>
+
+**30 December 2026.** [Two schemes for ⟨7,11,12⟩](construction/six_pairs/README.md) each use **615 products** over ℤ[1/2]. The catalogue selects [`shared`](schemes/7x11x12_m615_Q.json.gz) with **3,213 additions and 118 scalings**. The [`direct` variant](schemes/direct/7x11x12_m615_Q.json.gz) uses **3,209 additions and 142 scalings**. These counts include subtractions.
+
+[Coefficients and addition plans](construction/six_pairs/README.md#files) · [How six pairs save six products](construction/six_pairs/README.md#six-matching-pairs) · [MMC index for both variants](construction/six_pairs/matmulcatalog-index.json)
 
 **30 December 2026.** [Pair elimination and grouped blocks](construction/pair_reductions/README.md) add **34 formats** and reduce the product counts for **30 others**. The schemes for [⟨3,9,20⟩ in **394** products](schemes/3x9x20_m394_ZT.json.gz) and [⟨3,13,28⟩ in **778**](schemes/3x13x28_m778_ZT.json.gz) use only 0 and ±1. Grouping and elimination give [⟨19,25,32⟩ in **8,249**](schemes/19x25x32_m8249_Q.json.gz) with a common denominator of 4.
 
@@ -80,6 +84,7 @@ The search is for triples of factors that make this identity hold for every A an
 14. **Extend a cut to every width.** Keep 13 positions from a 16-cycle and 12 from an 18-cycle to get [⟨5,7,25⟩ in 616 products](construction/cyclic_families/README.md#how-the-cuts-work). Each additional 48 columns costs 1,104 products. A finite list of decompositions covers the other residues.
 15. **Change a pair to expose a relation.** Two terms sharing a proportional factor admit opposite changes to their other factors. For [⟨3,9,20⟩](construction/pair_reductions/README.md#pair-elimination), two such changes reveal two independent relations among the U and V pairs. Removing both terms preserves ternary coefficients.
 16. **Align the boundary rows.** For [⟨7,11,12⟩](construction/six_pairs/README.md#six-matching-pairs), two interpolation blocks meet on six terms whose V and W factors are identical. Adding each pair of U forms reduces 621 products to 615.
+17. **Look beyond identical pairs.** At the [intersection of two interpolation blocks](construction/interpolation_pairs/README.md#seven-shared-directions), a linear combination of three pairs fits the same two planes as six individual pairs. Four matching positions in the 4×4×4 factor give four additional eliminations.
 
 ## Catalogue by construction
 
@@ -89,6 +94,7 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 |---|---|
 | [Triangles](catalogue/by_method.md#triangles) | Match incident triples, then correct the residual in 12 blocks · [Notes](CONSTRUCTION.md) |
 | [Interpolation](catalogue/by_method.md#interpolation) | Evaluate at projective points and interpolate · [Notes](INTERPOLATION.md) |
+| [Interpolation and aligned blocks](catalogue/by_method.md#interpolation-and-aligned-blocks) | Align two copies of a block, eliminate dependent pairs and reuse the result · [Notes](construction/interpolation_pairs/README.md) |
 | [Six shared pairs](catalogue/by_method.md#six-shared-pairs) | Align two interpolation blocks and merge six equal V and W pairs · [Notes](construction/six_pairs/README.md) |
 | [Cyclic schemes](catalogue/by_method.md#cyclic-schemes) | Rotate a local construction and restrict columns · [Notes](CYCLIC.md) |
 | [Two periods and paired cuts](catalogue/by_method.md#two-periods-and-paired-cuts) | Match two cyclic periods, project column pairs and join blocks · [Notes](construction/two_periods/README.md) |
@@ -127,6 +133,8 @@ For ⟨11,36,36⟩ the [7,943-product selection](schemes/11x36x36_m7943_Q.json.g
 
 The [equal-count variants](construction/coordinates/SCHEMES.md#same-count) use fewer nonzero coefficients or a smaller common denominator. For ⟨3,17,23⟩, the [842-product scheme](schemes/3x17x23_m842_Q.json.gz) has common denominator 60. The [843-product scheme](schemes/3x17x23_m843_ZT.json.gz) uses integer coefficients.
 
+For ⟨13,16,29⟩ the 3,549-product scheme requires 3 to be invertible in addition to 2. For ⟨17,23,32⟩ the 6,835-product scheme requires 5 in addition to 2 and 3. The [3,552-product](schemes/13x16x29_m3552_Q.json.gz) and [6,842-product](schemes/17x23x32_m6842_Q.json.gz) schemes remain available. See also the [two scalings for ⟨7,8,30⟩ and ⟨7,8,31⟩](construction/interpolation_pairs/README.md#two-scalings).
+
 The [15 revised formats](construction/derived/README.md#earlier-coefficients) retain their earlier files. Seven have a new prime in the denominators of the selected coefficients.
 
 ## Verification
@@ -141,8 +149,12 @@ python3 verify.py schemes/rebuilt/3x8x20_m336_Q.json.gz
 python3 verify.py --six-pairs
 python3 construction/six_pairs/check_plans.py
 
-# Check all 64 pair reductions and block constructions in three encodings
+# Check the aligned block schemes and both alternate scalings
 g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check
+python3 verify.py --interpolation-pairs --kernel /tmp/fmm-check --jobs 3
+python3 construction/interpolation_pairs/rule.py
+
+# Check all 64 pair reductions and block constructions in three encodings
 python3 verify.py --pair-reductions --kernel /tmp/fmm-check --jobs 3
 
 # Check the three catalogue entries and the four uniform families
@@ -199,6 +211,8 @@ python3 construction/edge_groups/rebuild.py
 # Check all 58 derived schemes in TXT, MMC JSON and Maple
 python3 verify.py --derived --kernel /tmp/fmm-check --jobs 3
 ~~~
+
+The [aligned blocks and their sums](construction/interpolation_pairs/README.md) account for **5,066,026,890** equations per encoding. The two alternate scalings add **5,836,096**. Use `--interpolation-pairs-mmc` for JSON alone.
 
 The [64 pair reductions and block constructions](construction/pair_reductions/README.md) account for **7,002,256,326** equations per encoding. Use `--pair-reductions-mmc` for JSON alone.
 

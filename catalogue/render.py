@@ -13,6 +13,10 @@ FAMILIES = [
      "Match incident triples, then correct the residual in 12 blocks", "CONSTRUCTION.md"),
     ("Interpolation", {"interpolation"},
      "Evaluate at projective points and interpolate", "INTERPOLATION.md"),
+    ("Interpolation and aligned blocks",
+     {"interpolation pairs", "aligned block pairs", "sum of reduced blocks", "Strassen with reduced blocks"},
+     "Align two copies of a block, eliminate dependent pairs and reuse the result",
+     "construction/interpolation_pairs/README.md"),
     ("Six shared pairs", {"interpolation and VW merging"},
      "Align two interpolation blocks and merge six equal V and W pairs",
      "construction/six_pairs/README.md"),
@@ -98,6 +102,8 @@ def table(entries):
                  f"[Maple]({row['maple'].removeprefix('catalogue/')})")
         if row["method"] == "interpolation and VW merging":
             links += " · [Both variants](../construction/six_pairs/README.md)"
+        if row["json"] in {"schemes/7x8x30_m1099_Q.json.gz", "schemes/7x8x31_m1128_Q.json.gz"}:
+            links += " · [D = 24](../construction/interpolation_pairs/README.md#two-scalings)"
         lines.append(f"| {fmt} | **{row['products']}** | "
                      f"{row['coefficient_class']} | {row['method']} | {links} |")
     return "\n".join(lines)
