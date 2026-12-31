@@ -1,0 +1,685 @@
+{
+  "spec": "matmulcatalog-index/1",
+  "name": "Cyclic windows for 7x7xn matrix products and inner-dimension sums",
+  "authors": [
+    "Bartosz Paprzycki"
+  ],
+  "licence": "CC-BY-4.0",
+  "citation": "Bartosz Paprzycki, Cyclic windows for 7x7xn matrix products and inner-dimension sums, 2026, https://github.com/compxed/fmm-4x4x6",
+  "layout": "dense-rows",
+  "c_order": "column-major",
+  "schemes": [
+    {
+      "path": "schemes/cyclic_windows/7x7x17_m538_Q.json.gz",
+      "format": [
+        7,
+        7,
+        17
+      ],
+      "rank": 538,
+      "class": "Q",
+      "sha256": "d2cfae769ce18ef131c5bd48a9bc1eb3761896072fe7c07e697ee2153060dfc9",
+      "json_sha256": "5949afaa12f66c0a6124e543f6adba89428a1f3870564d06cd82c6311e8535fe",
+      "construction": "8 cyclic stages of 62 products and a shared two-column correction of 15 + 20 + 7 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_3.zt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_4.zt"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2. 10378 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x7x17_m538_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x7x18_m558_Q.json.gz",
+      "format": [
+        7,
+        7,
+        18
+      ],
+      "rank": 558,
+      "class": "Q",
+      "sha256": "cc71ace8b280ac6c3e306ce9823b0dcfd0b0fcf644e69038b1bd0cfb8c36d088",
+      "json_sha256": "a4c1e620893913c0e04b3d3d266e81da1a83bf7e4a2efc5399cfe721406fa583",
+      "construction": "9 cyclic stages of 62 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 420. 16563 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x7x18_m558_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x7x19_m600_Q.json.gz",
+      "format": [
+        7,
+        7,
+        19
+      ],
+      "rank": 600,
+      "class": "Q",
+      "sha256": "01087e98a1181ff6083f54ed088e2caf29bdbf3b34030baa7109ad9e1f98b7ec",
+      "json_sha256": "ad8d6acc26e46ca8f6e8f17b238970168639d289f4dd56b658ed4991146affbc",
+      "construction": "9 cyclic stages of 62 products and a shared two-column correction of 15 + 20 + 7 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_3.zt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_4.zt"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 420. 15371 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x7x19_m600_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x7x20_m620_Q.json.gz",
+      "format": [
+        7,
+        7,
+        20
+      ],
+      "rank": 620,
+      "class": "Q",
+      "sha256": "61638277a720988f51cbb0b5c162fb6f760fbc983e1f7f05e9c049cbeeb4ff5e",
+      "json_sha256": "10e1148ab831efaf0c05a249cbe261571c0983637f3f8e2ee306962305f65a9c",
+      "construction": "10 cyclic stages of 62 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 6. 18140 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x7x20_m620_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x7x21_m662_Q.json.gz",
+      "format": [
+        7,
+        7,
+        21
+      ],
+      "rank": 662,
+      "class": "Q",
+      "sha256": "623bc12aab47fe71b4fe5275d986e5a90a50a5bd2353bab8a52487f3da7b548d",
+      "json_sha256": "dc6e386643f4c65ac4cc2e128a5d303a66c60b7ef15859e459afd58fcdffed4c",
+      "construction": "10 cyclic stages of 62 products and a shared two-column correction of 15 + 20 + 7 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_3.zt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_4.zt"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 12. 19833 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x7x21_m662_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x7x22_m682_Q.json.gz",
+      "format": [
+        7,
+        7,
+        22
+      ],
+      "rank": 682,
+      "class": "Q",
+      "sha256": "809ec15b13ca3c64ba8c99c86da1b1c7df6d8d9b1770ffff00fcbfa7d786a25a",
+      "json_sha256": "b4f94ea74149d5e40991c2035caebae68cde1cc0fade51f855cc637948816a2e",
+      "construction": "11 cyclic stages of 62 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 12. 24916 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x7x22_m682_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x7x23_m724_Q.json.gz",
+      "format": [
+        7,
+        7,
+        23
+      ],
+      "rank": 724,
+      "class": "Q",
+      "sha256": "4c2996859694e2056841913eb9fd789a5431cc8bcd863d3c8d57b161f2599418",
+      "json_sha256": "7468bf320bf09404cb865353eebdb170dd69d697c70b81415f700b1f7b51aa1c",
+      "construction": "11 cyclic stages of 62 products and a shared two-column correction of 15 + 20 + 7 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_3.zt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_4.zt"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 120. 23351 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x7x23_m724_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x7x24_m744_Q.json.gz",
+      "format": [
+        7,
+        7,
+        24
+      ],
+      "rank": 744,
+      "class": "Q",
+      "sha256": "02ea9fe1d6bfe49f421f52325e07215aa1861a2f504027d2d28e292026959e6b",
+      "json_sha256": "7930482c39aaa2d5e354f02dd0dfc8ac42c629ecf70d833e1a6c40e576bb24d5",
+      "construction": "12 cyclic stages of 62 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 6. 25683 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x7x24_m744_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x7x25_m786_Q.json.gz",
+      "format": [
+        7,
+        7,
+        25
+      ],
+      "rank": 786,
+      "class": "Q",
+      "sha256": "31aec8ee6de3cb7711d0ea4d720bb2ed447e992e5e1bae03482766a31182673c",
+      "json_sha256": "dc2be5410a6fb757ab67eee2b8687ef142dfbc7d033eb123a929956b1093546e",
+      "construction": "12 cyclic stages of 62 products and a shared two-column correction of 15 + 20 + 7 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_3.zt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_4.zt"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 12. 23262 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x7x25_m786_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x7x26_m806_Q.json.gz",
+      "format": [
+        7,
+        7,
+        26
+      ],
+      "rank": 806,
+      "class": "Q",
+      "sha256": "55d058367f658f86d2f3781c18a370874165f4518ccd5575fdb2f84df8779057",
+      "json_sha256": "001611c02450d9f0c73f5b3e64c692c54e4f041e8b629d1b538b5bb3ffe0e1c8",
+      "construction": "13 cyclic stages of 62 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 12. 29800 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x7x26_m806_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x7x27_m848_Q.json.gz",
+      "format": [
+        7,
+        7,
+        27
+      ],
+      "rank": 848,
+      "class": "Q",
+      "sha256": "486863cd55dfa0dd6d6e5d6928bc899067e089ef4800d9ebbf40ac653b8d3467",
+      "json_sha256": "e59734d9a88514acbf18c2c0a81113cfc60df841e86feddc2a205488d60dfd21",
+      "construction": "13 cyclic stages of 62 products and a shared two-column correction of 15 + 20 + 7 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_3.zt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_4.zt"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 60. 33962 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x7x27_m848_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x7x28_m868_Q.json.gz",
+      "format": [
+        7,
+        7,
+        28
+      ],
+      "rank": 868,
+      "class": "Q",
+      "sha256": "9596d8b217a71d2b997d25cfa8f4958da2e27f6fbf7be0156bbc96dc221c2375",
+      "json_sha256": "eb47bdbf162bb9f23bdc12ac1979a938700f228313fc7dbf058def6a6bd87a80",
+      "construction": "14 cyclic stages of 62 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 6. 36750 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x7x28_m868_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x7x29_m910_Q.json.gz",
+      "format": [
+        7,
+        7,
+        29
+      ],
+      "rank": 910,
+      "class": "Q",
+      "sha256": "07f7f4c8c23a0faf952cb0d1840f0334878aef3ff3da492c05e1f4a1a079d55b",
+      "json_sha256": "a17040b3c10da42e1983ae6798924477f7432d1f10e08badb595e225338fe5c5",
+      "construction": "14 cyclic stages of 62 products and a shared two-column correction of 15 + 20 + 7 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_3.zt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_4.zt"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 72. 31022 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x7x29_m910_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x7x30_m930_Q.json.gz",
+      "format": [
+        7,
+        7,
+        30
+      ],
+      "rank": 930,
+      "class": "Q",
+      "sha256": "76e708aee1d3ad60c6bdf519723c6370d780a48b8b8eb41c446604c3763877f5",
+      "json_sha256": "09eabd630a930f4fbcbda0cf29772afdcbd1f62d1cbd2d138a8b4aa367aa2113",
+      "construction": "15 cyclic stages of 62 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 12. 35294 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x7x30_m930_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x7x31_m972_Q.json.gz",
+      "format": [
+        7,
+        7,
+        31
+      ],
+      "rank": 972,
+      "class": "Q",
+      "sha256": "9a395021fe78b0499f961b5aab912dc90800a3ce036dedcbfc91725b5d40741c",
+      "json_sha256": "fb9d856e5110a976c44f4df09acdabecdde54530f09031d8ee5acfef25dd19dd",
+      "construction": "15 cyclic stages of 62 products and a shared two-column correction of 15 + 20 + 7 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_3.zt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_4.zt"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 24. 39164 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x7x31_m972_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x7x32_m992_Q.json.gz",
+      "format": [
+        7,
+        7,
+        32
+      ],
+      "rank": 992,
+      "class": "Q",
+      "sha256": "a1784955bc2e269e5b210623986fb55f3cfd8d8576eee90173ddea215f27c402",
+      "json_sha256": "33040c768dcee59b0470e02d3077b72de5516d06ee9f431fd3b70fec156c1cfc",
+      "construction": "16 cyclic stages of 62 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2. 20227 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x7x32_m992_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x14x17_m1076_Q.json.gz",
+      "format": [
+        7,
+        14,
+        17
+      ],
+      "rank": 1076,
+      "class": "Q",
+      "sha256": "94eb3fef21d242769a32a15e830b0f2f418d0cf5737c69cf6769c115804a689c",
+      "json_sha256": "ee20479d46a14a3e8dc8dc3eab3b2f5c34002a45990a9110877e98e7305f5c99",
+      "construction": "Sum along the inner dimension of two copies of a scheme with 8 cyclic stages of 62 products and a shared two-column correction of 15 + 20 + 7 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_3.zt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_4.zt"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2. 20756 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x14x17_m1076_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x14x18_m1116_Q.json.gz",
+      "format": [
+        7,
+        14,
+        18
+      ],
+      "rank": 1116,
+      "class": "Q",
+      "sha256": "a0c692db5714f5c174eafe78fd81132c9fe4c7c7e0206ac9848231bebb36eea2",
+      "json_sha256": "b76129183ae1d3da67898425a6cabab2ae9db0a5251b1007d44aa87d99722c3a",
+      "construction": "Sum along the inner dimension of two copies of a scheme with 9 cyclic stages of 62 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 420. 33126 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x14x18_m1116_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x14x19_m1200_Q.json.gz",
+      "format": [
+        7,
+        14,
+        19
+      ],
+      "rank": 1200,
+      "class": "Q",
+      "sha256": "638ebf5083cfe7e6834cc5d27f485aa5558ec69071ed09af10c66c80a49340bb",
+      "json_sha256": "b56c6d69474c1dda8201d29c84be50d76ffc91a797881e2fc8924d37fb63f255",
+      "construction": "Sum along the inner dimension of two copies of a scheme with 9 cyclic stages of 62 products and a shared two-column correction of 15 + 20 + 7 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_3.zt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_4.zt"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 420. 30742 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x14x19_m1200_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x14x20_m1240_Q.json.gz",
+      "format": [
+        7,
+        14,
+        20
+      ],
+      "rank": 1240,
+      "class": "Q",
+      "sha256": "613aed671abab9e3311acdf94bddc79116fc290699d66a713e909ff3c29f50a3",
+      "json_sha256": "5a9d17fecf7dfbc22a0fbabc9884c658b7c2d43652287908059b89d1107b580c",
+      "construction": "Sum along the inner dimension of two copies of a scheme with 10 cyclic stages of 62 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 6. 36280 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x14x20_m1240_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x14x22_m1364_Q.json.gz",
+      "format": [
+        7,
+        14,
+        22
+      ],
+      "rank": 1364,
+      "class": "Q",
+      "sha256": "fe9d28119385a54fb57956206f80e3db1d3f03588333eaac5e457e7ea9a328a5",
+      "json_sha256": "57e0bdea5e4ffba5d63636213b5c668294e7d948638ab07a82b3cac3e1ff7aa3",
+      "construction": "Sum along the inner dimension of two copies of a scheme with 11 cyclic stages of 62 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 12. 49832 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x14x22_m1364_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x14x26_m1612_Q.json.gz",
+      "format": [
+        7,
+        14,
+        26
+      ],
+      "rank": 1612,
+      "class": "Q",
+      "sha256": "8da41f04ef881ec8977b0d6fc2751ee78538f97c73b5bdffd7b9f4a91d5128ed",
+      "json_sha256": "ee85a6817ad585509d1cb703f7d9a4fa50e6521a97cf53756ebbfcfd068c7313",
+      "construction": "Sum along the inner dimension of two copies of a scheme with 13 cyclic stages of 62 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 12. 59600 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x14x26_m1612_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x15x17_m1154_Q.json.gz",
+      "format": [
+        7,
+        15,
+        17
+      ],
+      "rank": 1154,
+      "class": "Q",
+      "sha256": "fce145341ae97b31ec2b57f1406300b96d0bc5844e5690de37aab56275c6e9f6",
+      "json_sha256": "ea4c75c9b60164ee76a8ee273a28423e635b071a632f76beea4d06efe879c8f4",
+      "construction": "8 cyclic stages of 62 products and a shared two-column correction of 15 + 20 + 7 products, joined along the inner dimension with the 7x8x17 scheme.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_3.zt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/mini11_4.zt",
+        "https://github.com/compxed/fmm-4x4x6/blob/eec185e189d809d7a97093c2936d3ff221139418/schemes/balanced/7x8x17_m616_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2. 21563 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x15x17_m1154_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/cyclic_windows/7x22x32_m3008_Q.json.gz",
+      "format": [
+        7,
+        22,
+        32
+      ],
+      "rank": 3008,
+      "class": "Q",
+      "sha256": "d1e62dd1f564fd645bf3d6a490d81ae3cd4967d3ff6c74a41598630681fd0775",
+      "json_sha256": "9de4d4b90daccf2b0db6e95c737b4e517e93ba9df098816a9c9bb930e7252b43",
+      "construction": "16 cyclic stages of 62 products, joined along the inner dimension with the 7x15x32 scheme.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/frames.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/windows.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/scale.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/moves.txt",
+        "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/construction/cyclic_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/eec185e189d809d7a97093c2936d3ff221139418/schemes/variants/7x15x32_m2016_ZT.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2. 70697 nonzero coefficients.",
+      "contribution": {
+        "published": "2026-12-31",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b7a6a0b01567dd339f5397a6f3728dc315a2762d/schemes/cyclic_windows/7x22x32_m3008_Q.json.gz"
+      }
+    }
+  ]
+}

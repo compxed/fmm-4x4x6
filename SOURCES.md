@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Cyclic windows and the odd-column correction
+
+Bartosz Paprzycki's [cyclic rectangle](CYCLIC.md) and 600-product scheme for ⟨7,7,19⟩ supply the local stage and correction. The [construction notes](construction/cyclic_windows/README.md#sources) describe the small integer tensors, selected frames, coefficient simplifications and inputs to the sums. The [family proof](construction/cyclic_windows/README.md#proof-for-all-widths) uses the existing width-16 integer scheme and explicit tensors for widths 17 through 31.
+
 ## Matching output directions and trilinear aggregation
 
 Bartosz Paprzycki aligned small templates, eliminated dependent pairs of factors and implemented an independent generator for even trilinear aggregation and restrictions. The [construction notes](construction/frames/README.md) describe the method and the [sources](construction/frames/SOURCES.md) identify the mathematical descriptions, input coefficients, modifications and licences.

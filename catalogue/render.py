@@ -9,6 +9,10 @@ ROOT = HERE.parent
 # Each row belongs to one family, including descendants filed with their parent.
 # The last two fields describe the method and link to its construction notes.
 FAMILIES = [
+    ("Cyclic windows",
+     {"cyclic windows", "cyclic windows with a column correction", "sum with cyclic windows"},
+     "Overlap seven-vector windows, correct two columns together at odd widths and join blocks",
+     "construction/cyclic_windows/README.md"),
     ("Output directions and aggregation",
      {"matched output directions", "aligned output groups", "even aggregation",
       "restricted aggregation", "sum with aggregated blocks", "reduced block sum",

@@ -4,7 +4,7 @@
 
 Each row gives the product count, coefficient class, method and [three encodings](../README.md#coefficient-conventions) of one scheme. Download compressed files with the raw download button. The verifier reads them directly. The [exporter](../construction/encode_blocks.py) writes plain text and Maple files.
 
-[Output directions and aggregation](../construction/frames/README.md) · [Paired blocks](../construction/paired_blocks/README.md) · [Balanced coefficients](../construction/balanced/README.md) · [Measures and source files](../construction/balanced/results.csv)
+[Cyclic windows](../construction/cyclic_windows/README.md) · [Output directions and aggregation](../construction/frames/README.md) · [Paired blocks](../construction/paired_blocks/README.md) · [Balanced coefficients](../construction/balanced/README.md) · [Measures and source files](../construction/balanced/results.csv)
 
 ## By smallest dimension
 
@@ -637,12 +637,22 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨7,7,12⟩ | **398** | Q | aligned block pairs | [JSON](../schemes/balanced/7x7x12_m398_Q.json.gz) · [TXT](../schemes/balanced/7x7x12_398.txt.gz) · [Maple](maple/balanced/7x7x12_rank398_tensor.mpl.gz) |
 | ⟨7,7,15⟩ | **483** | ZT | projection and elimination | [JSON](../schemes/reduced/7x7x15_m483_ZT.json.gz) · [TXT](../schemes/reduced/7x7x15_483.txt.gz) · [Maple](maple/reduced/7x7x15_rank483_tensor.mpl.gz) |
 | ⟨7,7,16⟩ | **496** | ZT | projection and elimination | [JSON](../schemes/balanced/7x7x16_m496_ZT.json.gz) · [TXT](../schemes/balanced/7x7x16_496.txt.gz) · [Maple](maple/balanced/7x7x16_rank496_tensor.mpl.gz) |
-| ⟨7,7,17⟩ | **545** | ZT | projection and elimination | [JSON](../schemes/balanced/7x7x17_m545_ZT.json.gz) · [TXT](../schemes/balanced/7x7x17_545.txt.gz) · [Maple](maple/balanced/7x7x17_rank545_tensor.mpl.gz) |
-| ⟨7,7,26⟩ | **838** | Q | sum of reduced blocks | [JSON](../schemes/balanced/7x7x26_m838_Q.json.gz) · [TXT](../schemes/balanced/7x7x26_838.txt.gz) · [Maple](maple/balanced/7x7x26_rank838_tensor.mpl.gz) |
-| ⟨7,7,27⟩ | **869** | Q | sum of reduced blocks | [JSON](../schemes/balanced/7x7x27_m869_Q.json.gz) · [TXT](../schemes/balanced/7x7x27_869.txt.gz) · [Maple](maple/balanced/7x7x27_rank869_tensor.mpl.gz) |
-| ⟨7,7,28⟩ | **894** | Q | sum of reduced blocks | [JSON](../schemes/balanced/7x7x28_m894_Q.json.gz) · [TXT](../schemes/balanced/7x7x28_894.txt.gz) · [Maple](maple/balanced/7x7x28_rank894_tensor.mpl.gz) |
-| ⟨7,7,29⟩ | **932** | ZT | axis split | [JSON](../schemes/balanced/7x7x29_m932_ZT.json.gz) · [TXT](../schemes/balanced/7x7x29_932.txt.gz) · [Maple](maple/balanced/7x7x29_rank932_tensor.mpl.gz) |
-| ⟨7,7,30⟩ | **958** | ZT | axis split | [JSON](../schemes/balanced/7x7x30_m958_ZT.json.gz) · [TXT](../schemes/balanced/7x7x30_958.txt.gz) · [Maple](maple/balanced/7x7x30_rank958_tensor.mpl.gz) |
+| ⟨7,7,17⟩ | **538** | Q | cyclic windows with a column correction | [JSON](../schemes/cyclic_windows/7x7x17_m538_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x7x17_538.txt.gz) · [Maple](maple/cyclic_windows/7x7x17_rank538_tensor.mpl.gz) |
+| ⟨7,7,18⟩ | **558** | Q | cyclic windows | [JSON](../schemes/cyclic_windows/7x7x18_m558_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x7x18_558.txt.gz) · [Maple](maple/cyclic_windows/7x7x18_rank558_tensor.mpl.gz) |
+| ⟨7,7,19⟩ | **600** | Q | cyclic windows with a column correction | [JSON](../schemes/cyclic_windows/7x7x19_m600_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x7x19_600.txt.gz) · [Maple](maple/cyclic_windows/7x7x19_rank600_tensor.mpl.gz) |
+| ⟨7,7,20⟩ | **620** | Q | cyclic windows | [JSON](../schemes/cyclic_windows/7x7x20_m620_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x7x20_620.txt.gz) · [Maple](maple/cyclic_windows/7x7x20_rank620_tensor.mpl.gz) |
+| ⟨7,7,21⟩ | **662** | Q | cyclic windows with a column correction | [JSON](../schemes/cyclic_windows/7x7x21_m662_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x7x21_662.txt.gz) · [Maple](maple/cyclic_windows/7x7x21_rank662_tensor.mpl.gz) |
+| ⟨7,7,22⟩ | **682** | Q | cyclic windows | [JSON](../schemes/cyclic_windows/7x7x22_m682_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x7x22_682.txt.gz) · [Maple](maple/cyclic_windows/7x7x22_rank682_tensor.mpl.gz) |
+| ⟨7,7,23⟩ | **724** | Q | cyclic windows with a column correction | [JSON](../schemes/cyclic_windows/7x7x23_m724_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x7x23_724.txt.gz) · [Maple](maple/cyclic_windows/7x7x23_rank724_tensor.mpl.gz) |
+| ⟨7,7,24⟩ | **744** | Q | cyclic windows | [JSON](../schemes/cyclic_windows/7x7x24_m744_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x7x24_744.txt.gz) · [Maple](maple/cyclic_windows/7x7x24_rank744_tensor.mpl.gz) |
+| ⟨7,7,25⟩ | **786** | Q | cyclic windows with a column correction | [JSON](../schemes/cyclic_windows/7x7x25_m786_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x7x25_786.txt.gz) · [Maple](maple/cyclic_windows/7x7x25_rank786_tensor.mpl.gz) |
+| ⟨7,7,26⟩ | **806** | Q | cyclic windows | [JSON](../schemes/cyclic_windows/7x7x26_m806_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x7x26_806.txt.gz) · [Maple](maple/cyclic_windows/7x7x26_rank806_tensor.mpl.gz) |
+| ⟨7,7,27⟩ | **848** | Q | cyclic windows with a column correction | [JSON](../schemes/cyclic_windows/7x7x27_m848_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x7x27_848.txt.gz) · [Maple](maple/cyclic_windows/7x7x27_rank848_tensor.mpl.gz) |
+| ⟨7,7,28⟩ | **868** | Q | cyclic windows | [JSON](../schemes/cyclic_windows/7x7x28_m868_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x7x28_868.txt.gz) · [Maple](maple/cyclic_windows/7x7x28_rank868_tensor.mpl.gz) |
+| ⟨7,7,29⟩ | **910** | Q | cyclic windows with a column correction | [JSON](../schemes/cyclic_windows/7x7x29_m910_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x7x29_910.txt.gz) · [Maple](maple/cyclic_windows/7x7x29_rank910_tensor.mpl.gz) |
+| ⟨7,7,30⟩ | **930** | Q | cyclic windows | [JSON](../schemes/cyclic_windows/7x7x30_m930_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x7x30_930.txt.gz) · [Maple](maple/cyclic_windows/7x7x30_rank930_tensor.mpl.gz) |
+| ⟨7,7,31⟩ | **972** | Q | cyclic windows with a column correction | [JSON](../schemes/cyclic_windows/7x7x31_m972_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x7x31_972.txt.gz) · [Maple](maple/cyclic_windows/7x7x31_rank972_tensor.mpl.gz) |
+| ⟨7,7,32⟩ | **992** | Q | cyclic windows | [JSON](../schemes/cyclic_windows/7x7x32_m992_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x7x32_992.txt.gz) · [Maple](maple/cyclic_windows/7x7x32_rank992_tensor.mpl.gz) |
 | ⟨7,8,11⟩ | **421** | Q | folded | [JSON](../schemes/balanced/7x8x11_m421_Q.json.gz) · [TXT](../schemes/balanced/7x8x11_421.txt.gz) · [Maple](maple/balanced/7x8x11_rank421_tensor.mpl.gz) |
 | ⟨7,8,12⟩ | **450** | Q | folded | [JSON](../schemes/reduced/7x8x12_m450_Q.json.gz) · [TXT](../schemes/reduced/7x8x12_450.txt.gz) · [Maple](maple/reduced/7x8x12_rank450_tensor.mpl.gz) |
 | ⟨7,8,13⟩ | **494** | Q | folded | [JSON](../schemes/balanced/7x8x13_m494_Q.json.gz) · [TXT](../schemes/balanced/7x8x13_494.txt.gz) · [Maple](maple/balanced/7x8x13_rank494_tensor.mpl.gz) |
@@ -699,10 +709,15 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨7,13,29⟩ | **1678** | Q | balanced grouped blocks | [JSON](../schemes/paired_blocks/7x13x29_m1678_Q.json.gz) · [TXT](../schemes/paired_blocks/7x13x29_1678.txt.gz) · [Maple](maple/paired_blocks/7x13x29_rank1678_tensor.mpl.gz) |
 | ⟨7,13,32⟩ | **1837** | Q | aligned output groups | [JSON](../schemes/frames/7x13x32_m1837_Q.json.gz) · [TXT](../schemes/frames/7x13x32_1837.txt.gz) · [Maple](maple/frames/7x13x32_rank1837_tensor.mpl.gz) |
 | ⟨7,14,14⟩ | **903** | Q | aligned output groups | [JSON](../schemes/frames/7x14x14_m903_Q.json.gz) · [TXT](../schemes/frames/7x14x14_903.txt.gz) · [Maple](maple/frames/7x14x14_rank903_tensor.mpl.gz) |
-| ⟨7,14,22⟩ | **1378** | Q | aligned output groups | [JSON](../schemes/frames/7x14x22_m1378_Q.json.gz) · [TXT](../schemes/frames/7x14x22_1378.txt.gz) · [Maple](maple/frames/7x14x22_rank1378_tensor.mpl.gz) |
+| ⟨7,14,17⟩ | **1076** | Q | sum with cyclic windows | [JSON](../schemes/cyclic_windows/7x14x17_m1076_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x14x17_1076.txt.gz) · [Maple](maple/cyclic_windows/7x14x17_rank1076_tensor.mpl.gz) |
+| ⟨7,14,18⟩ | **1116** | Q | sum with cyclic windows | [JSON](../schemes/cyclic_windows/7x14x18_m1116_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x14x18_1116.txt.gz) · [Maple](maple/cyclic_windows/7x14x18_rank1116_tensor.mpl.gz) |
+| ⟨7,14,19⟩ | **1200** | Q | sum with cyclic windows | [JSON](../schemes/cyclic_windows/7x14x19_m1200_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x14x19_1200.txt.gz) · [Maple](maple/cyclic_windows/7x14x19_rank1200_tensor.mpl.gz) |
+| ⟨7,14,20⟩ | **1240** | Q | sum with cyclic windows | [JSON](../schemes/cyclic_windows/7x14x20_m1240_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x14x20_1240.txt.gz) · [Maple](maple/cyclic_windows/7x14x20_rank1240_tensor.mpl.gz) |
+| ⟨7,14,22⟩ | **1364** | Q | sum with cyclic windows | [JSON](../schemes/cyclic_windows/7x14x22_m1364_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x14x22_1364.txt.gz) · [Maple](maple/cyclic_windows/7x14x22_rank1364_tensor.mpl.gz) |
+| ⟨7,14,26⟩ | **1612** | Q | sum with cyclic windows | [JSON](../schemes/cyclic_windows/7x14x26_m1612_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x14x26_1612.txt.gz) · [Maple](maple/cyclic_windows/7x14x26_rank1612_tensor.mpl.gz) |
 | ⟨7,14,27⟩ | **1655** | Q | balanced grouped blocks | [JSON](../schemes/paired_blocks/7x14x27_m1655_Q.json.gz) · [TXT](../schemes/paired_blocks/7x14x27_1655.txt.gz) · [Maple](maple/paired_blocks/7x14x27_rank1655_tensor.mpl.gz) |
 | ⟨7,14,31⟩ | **1868** | ZT | elimination | [JSON](../schemes/balanced/7x14x31_m1868_ZT.json.gz) · [TXT](../schemes/balanced/7x14x31_1868.txt.gz) · [Maple](maple/balanced/7x14x31_rank1868_tensor.mpl.gz) |
-| ⟨7,15,17⟩ | **1161** | ZT | block sum | [JSON](../schemes/balanced/7x15x17_m1161_ZT.json.gz) · [TXT](../schemes/balanced/7x15x17_1161.txt.gz) · [Maple](maple/balanced/7x15x17_rank1161_tensor.mpl.gz) |
+| ⟨7,15,17⟩ | **1154** | Q | sum with cyclic windows | [JSON](../schemes/cyclic_windows/7x15x17_m1154_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x15x17_1154.txt.gz) · [Maple](maple/cyclic_windows/7x15x17_rank1154_tensor.mpl.gz) |
 | ⟨7,15,31⟩ | **1995** | ZT | projection and elimination | [JSON](../schemes/balanced/7x15x31_m1995_ZT.json.gz) · [TXT](../schemes/balanced/7x15x31_1995.txt.gz) · [Maple](maple/balanced/7x15x31_rank1995_tensor.mpl.gz) |
 | ⟨7,15,32⟩ | **2016** | ZT | cyclic | [JSON](../schemes/variants/7x15x32_m2016_ZT.json.gz) · [TXT](../schemes/variants/7x15x32_2016.txt.gz) · [Maple](maple/variants/7x15x32_rank2016_tensor.mpl.gz) |
 | ⟨7,16,17⟩ | **1230** | Q | grouped grid blocks | [JSON](../schemes/balanced/7x16x17_m1230_Q.json.gz) · [TXT](../schemes/balanced/7x16x17_1230.txt.gz) · [Maple](maple/balanced/7x16x17_rank1230_tensor.mpl.gz) |
@@ -718,6 +733,7 @@ Each row gives the product count, coefficient class, method and [three encodings
 | ⟨7,20,20⟩ | **1755** | Q | balanced grouped blocks | [JSON](../schemes/paired_blocks/7x20x20_m1755_Q.json.gz) · [TXT](../schemes/paired_blocks/7x20x20_1755.txt.gz) · [Maple](maple/paired_blocks/7x20x20_rank1755_tensor.mpl.gz) |
 | ⟨7,20,22⟩ | **1938** | Z | grouped blocks | [JSON](../schemes/balanced/7x20x22_m1938_Z.json.gz) · [TXT](../schemes/balanced/7x20x22_1938.txt.gz) · [Maple](maple/balanced/7x20x22_rank1938_tensor.mpl.gz) |
 | ⟨7,20,28⟩ | **2418** | Q | balanced grouped blocks | [JSON](../schemes/paired_blocks/7x20x28_m2418_Q.json.gz) · [TXT](../schemes/paired_blocks/7x20x28_2418.txt.gz) · [Maple](maple/paired_blocks/7x20x28_rank2418_tensor.mpl.gz) |
+| ⟨7,22,32⟩ | **3008** | Q | sum with cyclic windows | [JSON](../schemes/cyclic_windows/7x22x32_m3008_Q.json.gz) · [TXT](../schemes/cyclic_windows/7x22x32_3008.txt.gz) · [Maple](maple/cyclic_windows/7x22x32_rank3008_tensor.mpl.gz) |
 | ⟨7,25,32⟩ | **3421** | Q | sum of rectangular blocks | [JSON](../schemes/frames/7x25x32_m3421_Q.json.gz) · [TXT](../schemes/frames/7x25x32_3421.txt.gz) · [Maple](maple/frames/7x25x32_rank3421_tensor.mpl.gz) |
 | ⟨7,26,26⟩ | **2939** | Q | balanced grouped blocks | [JSON](../schemes/paired_blocks/7x26x26_m2939_Q.json.gz) · [TXT](../schemes/paired_blocks/7x26x26_2939.txt.gz) · [Maple](maple/paired_blocks/7x26x26_rank2939_tensor.mpl.gz) |
 | ⟨7,26,27⟩ | **3026** | Q | flip and pair elimination | [JSON](../schemes/balanced/7x26x27_m3026_Q.json.gz) · [TXT](../schemes/balanced/7x26x27_3026.txt.gz) · [Maple](maple/balanced/7x26x27_rank3026_tensor.mpl.gz) |

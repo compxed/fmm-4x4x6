@@ -2,6 +2,8 @@
 
     python3 verify.py                       # all three encodings of current schemes
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
+    python3 verify.py --cyclic-windows         # 7x7xn windows and sums in all three encodings
+    python3 verify.py --cyclic-windows-mmc     # dense JSON for the same schemes
     python3 verify.py --frames                 # aligned output groups and aggregation
     python3 verify.py --frames-mmc             # dense JSON for the same schemes
     python3 verify.py --paired-blocks          # grouped products, pair reductions and sums
@@ -3816,6 +3818,46 @@ COMPRESSED.update(FRAMES)
 DENOMINATORS.update(FRAMES)
 
 
+# Cyclic windows and inner-dimension sums. These expectations are independent
+# of the generator, catalogue, and MMC index.
+CYCLIC_WINDOWS = {
+    (7, 7, 17, 538): 2,
+    (7, 7, 18, 558): 420,
+    (7, 7, 19, 600): 420,
+    (7, 7, 20, 620): 6,
+    (7, 7, 21, 662): 12,
+    (7, 7, 22, 682): 12,
+    (7, 7, 23, 724): 120,
+    (7, 7, 24, 744): 6,
+    (7, 7, 25, 786): 12,
+    (7, 7, 26, 806): 12,
+    (7, 7, 27, 848): 60,
+    (7, 7, 28, 868): 6,
+    (7, 7, 29, 910): 72,
+    (7, 7, 30, 930): 12,
+    (7, 7, 31, 972): 24,
+    (7, 7, 32, 992): 2,
+    (7, 14, 17, 1076): 2,
+    (7, 14, 18, 1116): 420,
+    (7, 14, 19, 1200): 420,
+    (7, 14, 20, 1240): 6,
+    (7, 14, 22, 1364): 12,
+    (7, 14, 26, 1612): 12,
+    (7, 15, 17, 1154): 2,
+    (7, 22, 32, 3008): 2,
+}
+BEFORE_WINDOWS = BOUNDS
+for _s in CYCLIC_WINDOWS:
+    _old = _CURRENT.get(_s[:3])
+    if _old is not None and _old[3] <= _s[3]:
+        raise ValueError(f"expected a strict product reduction for {_s}")
+    _CURRENT[_s[:3]] = _s
+HISTORY += tuple(s for s in BEFORE_WINDOWS if _CURRENT[s[:3]] != s)
+BOUNDS = tuple(sorted(_CURRENT.values()))
+COMPRESSED.update(CYCLIC_WINDOWS)
+DENOMINATORS.update(CYCLIC_WINDOWS)
+
+
 def open_ascii(path):
     if path.suffix == ".gz":
         return gzip.open(path, "rt", encoding="ascii")
@@ -4143,6 +4185,8 @@ def maple_filename(m, k, n, r):
 
 def selected_name(spec, formatter):
     """Path within schemes/ or catalogue/maple/ for the selected coefficients."""
+    if spec in CYCLIC_WINDOWS:
+        return "cyclic_windows/" + formatter(*spec)
     if spec in FRAMES:
         return "frames/" + formatter(*spec)
     if spec in PAIRED_BLOCKS:
@@ -4222,6 +4266,9 @@ def main():
     parser.add_argument("--jobs", type=int, default=1, help="number of files to verify concurrently")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
+    group.add_argument("--cyclic-windows", dest="group", action="store_const",
+                       const=CYCLIC_WINDOWS, help="7x7xn windows and sums in all three encodings")
+    group.add_argument("--cyclic-windows-mmc", action="store_true", help="7x7xn windows and sums in MMC JSON")
     group.add_argument("--frames", dest="group", action="store_const",
                        const=FRAMES, help="output groups and aggregation in all three encodings")
     group.add_argument("--frames-mmc", action="store_true", help="output groups and aggregation in MMC JSON")
@@ -4337,6 +4384,8 @@ def main():
             return 1
         print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
         return 0
+    if args.cyclic_windows_mmc:
+        args.group, args.mmc = CYCLIC_WINDOWS, True
     if args.frames_mmc:
         args.group, args.mmc = FRAMES, True
     if args.paired_blocks_mmc:
@@ -4371,7 +4420,7 @@ def main():
     known = {}
     files = []
     current = (args.group is None or args.group is BALANCED or args.group is PAIRED_BLOCKS
-               or args.group is FRAMES)
+               or args.group is FRAMES or args.group is CYCLIC_WINDOWS)
     if args.group is HISTORY:
         # A plain file can have both an intermediate variant and a newer
         # selection. Include each historical path exactly once.
@@ -4404,7 +4453,7 @@ def main():
             if args.mmc and formatter is not mmc_filename:
                 continue
             name = formatter(*spec)
-            if current:
+            if current or (args.group is HISTORY and spec in FRAMES):
                 name = selected_name(spec, formatter)
             elif args.group is BLOCK_REDUCTIONS or args.group is ARCHIVED:
                 name = before_balancing(spec, formatter)
