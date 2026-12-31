@@ -9,6 +9,18 @@ ROOT = HERE.parent
 # Each row belongs to one family, including descendants filed with their parent.
 # The last two fields describe the method and link to its construction notes.
 FAMILIES = [
+    ("Four-edge cycle", {"four-edge cycle"},
+     "Lift four frames around a cycle and balance the three factors",
+     "construction/block_reductions/README.md#four-edge-cycle"),
+    ("Shared directions", {"shared directions"},
+     "Align subspaces of two blocks and eliminate dependent pairs",
+     "construction/block_reductions/README.md#shared-directions"),
+    ("LITA restrictions and sums", {"LITA restriction", "LITA and pair elimination", "sum of restricted blocks"},
+     "Restrict a square product, eliminate terms and join rectangular blocks",
+     "construction/block_reductions/README.md#restrictions-and-sums"),
+    ("Block reductions and refinements", {"block simplification", "grouped block reduction", "coefficient refinement"},
+     "Group shared factors and simplify coefficients by exact transformations",
+     "construction/block_reductions/README.md#coefficient-refinements"),
     ("Triangles", {"triangle"},
      "Match incident triples, then correct the residual in 12 blocks", "CONSTRUCTION.md"),
     ("Interpolation", {"interpolation"},
@@ -132,7 +144,7 @@ def views():
 
     overview = ["| Construction family | Method |", "|---|---|"]
     groups = ["# Schemes by construction",
-              "[Browse by dimension](README.md) · [CSV](results.csv) · "
+              "[Browse by dimension](README.md) · [CSV](results.csv) · [Archive](../archive/README.md) · "
               "[How the schemes are found](../README.md#how-the-schemes-are-found)",
               "Each format appears once. Products count ordered bilinear multiplications. "
               "See [coefficient classes](../README.md#coefficient-conventions).",

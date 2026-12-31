@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Cycles, block reductions and coefficient refinements
+
+The [construction notes](construction/block_reductions/README.md) describe Bartosz Paprzycki’s four-edge cycle, shared directions, rectangular restrictions and exact coefficient transformations. The [input credits](construction/block_reductions/SOURCES.md) cover the component schemes, the LITA generators, the recorded transformations and the [licence notices](construction/block_reductions/notices/). The [archive](archive/README.md) preserves the earlier entries and their references.
+
 ## Interpolation and aligned blocks
 
 Bartosz Paprzycki's [schemes and reduction certificates](construction/interpolation_pairs/README.md) combine interpolation, paired blocks, changes of basis and sums. The [input manifest](construction/interpolation_pairs/inputs.csv) records the source and SHA-256 of every local input. The [provenance notes](construction/interpolation_pairs/SOURCES.md) trace two intermediate products to Srikanth Putumbaka's recombinations, explain how to check the original hashes and document our separate builds of ⟨8,11,14⟩ and ⟨8,12,15⟩ from small seeds.
