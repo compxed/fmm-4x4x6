@@ -1,0 +1,383 @@
+{
+  "10x11x12": {
+    "oriented": [
+      12,
+      11,
+      10
+    ],
+    "partial_rank": 838,
+    "final_rank": 838,
+    "rows": [
+      6,
+      6
+    ],
+    "cols": [
+      3,
+      4,
+      3
+    ],
+    "active_indices": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        1,
+        2,
+        4,
+        6
+      ]
+    ],
+    "outer": "construction/pair_reductions/outer/2x3x7_35.json.gz",
+    "permutation": [
+      0,
+      2,
+      1
+    ],
+    "inner": {
+      "3x5x6": "construction/coordinates/blocks/seeds/3x5x6_68.txt",
+      "4x5x6": "construction/coordinates/blocks/pencils/4x5x6_m90_ZT.json.gz",
+      "3x3x6": "construction/coordinates/blocks/seeds/3x3x6_40.txt",
+      "3x4x6": "construction/coordinates/blocks/seeds/3x4x6_54.txt"
+    }
+  },
+  "11x13x14": {
+    "oriented": [
+      14,
+      11,
+      13
+    ],
+    "partial_rank": 1263,
+    "final_rank": 1263,
+    "rows": [
+      7,
+      7
+    ],
+    "cols": [
+      4,
+      5,
+      4
+    ],
+    "active_indices": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        1,
+        2,
+        4,
+        6
+      ]
+    ],
+    "outer": "construction/pair_reductions/outer/2x3x7_35.json.gz",
+    "permutation": [
+      0,
+      2,
+      1
+    ],
+    "inner": {
+      "4x5x7": "construction/block_sums/inputs/4x5x7_104.txt",
+      "5x5x7": "construction/cyclic_families/blocks/5x7x5_m127_ZT.json.gz",
+      "3x4x7": "construction/coordinates/blocks/seeds/3x4x7_63.txt",
+      "3x5x7": "construction/cyclic_families/blocks/5x7x3_m79_ZT.json.gz",
+      "4x4x7": "construction/coordinates/blocks/seeds/4x4x7_85.txt"
+    }
+  },
+  "5x13x27": {
+    "oriented": [
+      5,
+      13,
+      27
+    ],
+    "partial_rank": 1161,
+    "final_rank": 1161,
+    "rows": [
+      2,
+      3
+    ],
+    "cols": [
+      9,
+      9,
+      9
+    ],
+    "active_indices": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        0,
+        3,
+        5
+      ]
+    ],
+    "outer": "construction/pair_reductions/outer/2x3x7_35.json.gz",
+    "permutation": [
+      0,
+      2,
+      1
+    ],
+    "inner": {
+      "2x5x9": "construction/seeds/2x5x9_71.txt",
+      "3x5x9": "construction/coordinates/blocks/pencils/3x5x9_m102_ZT.json.gz",
+      "3x4x9": "schemes/variants/3x4x9_m80_Q.json.gz",
+      "2x4x9": "construction/coordinates/blocks/seeds/2x4x9_58.txt",
+      "2x3x9": "construction/interpolation_pairs/inputs/2x3x9.json.gz"
+    }
+  },
+  "7x13x27": {
+    "oriented": [
+      7,
+      13,
+      27
+    ],
+    "partial_rank": 1546,
+    "final_rank": 1546,
+    "rows": [
+      3,
+      4
+    ],
+    "cols": [
+      9,
+      9,
+      9
+    ],
+    "active_indices": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        0,
+        3,
+        5
+      ]
+    ],
+    "outer": "construction/pair_reductions/outer/2x3x7_35.json.gz",
+    "permutation": [
+      0,
+      2,
+      1
+    ],
+    "inner": {
+      "3x5x9": "construction/coordinates/blocks/pencils/3x5x9_m102_ZT.json.gz",
+      "4x5x9": "https://github.com/dronperminov/FastMatrixMultiplication/blob/8e63d7055ba069f383fd67d16b3e4ac46bfc4828/schemes/results/ZT/4x5x9_m132_ZT.json",
+      "4x4x9": "construction/coordinates/blocks/seeds/4x4x9_104.txt",
+      "3x4x9": "schemes/variants/3x4x9_m80_Q.json.gz",
+      "2x4x9": "construction/coordinates/blocks/seeds/2x4x9_58.txt"
+    }
+  },
+  "8x10x27": {
+    "oriented": [
+      8,
+      10,
+      27
+    ],
+    "partial_rank": 1330,
+    "final_rank": 1330,
+    "rows": [
+      4,
+      4
+    ],
+    "cols": [
+      9,
+      9,
+      9
+    ],
+    "active_indices": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        3,
+        5
+      ]
+    ],
+    "outer": "construction/pair_reductions/outer/2x3x7_35.json.gz",
+    "permutation": [
+      0,
+      2,
+      1
+    ],
+    "inner": {
+      "4x4x9": "construction/coordinates/blocks/seeds/4x4x9_104.txt",
+      "3x4x9": "schemes/variants/3x4x9_m80_Q.json.gz",
+      "2x4x9": "construction/coordinates/blocks/seeds/2x4x9_58.txt"
+    }
+  },
+  "8x22x22": {
+    "oriented": [
+      8,
+      22,
+      22
+    ],
+    "partial_rank": 2342,
+    "final_rank": 2342,
+    "rows": [
+      4,
+      4
+    ],
+    "cols": [
+      6,
+      4,
+      6,
+      6
+    ],
+    "active_indices": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "outer": "construction/pair_reductions/inner/2x4x4_m26_ZT.json.gz",
+    "permutation": [
+      0,
+      1,
+      2
+    ],
+    "inner": {
+      "4x6x6": "construction/cyclic_families/blocks/4x6x6_m105_ZT.json.gz",
+      "4x4x6": "schemes/variants/4x4x6_m72_Q.json.gz",
+      "4x4x10": "construction/coordinates/blocks/pencils/4x4x10_m115_ZT.json.gz"
+    }
+  },
+  "8x25x26": {
+    "oriented": [
+      8,
+      26,
+      25
+    ],
+    "partial_rank": 3083,
+    "final_rank": 3083,
+    "rows": [
+      4,
+      4
+    ],
+    "cols": [
+      8,
+      9,
+      8
+    ],
+    "active_indices": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        0,
+        3,
+        5
+      ]
+    ],
+    "outer": "construction/pair_reductions/outer/2x3x7_35.json.gz",
+    "permutation": [
+      0,
+      2,
+      1
+    ],
+    "inner": {
+      "4x8x10": "Strassen x 2x4x5_m32",
+      "4x9x10": "construction/block_sums/inputs/4x9x10_250.txt",
+      "4x8x8": "construction/block_sums/inputs/4x8x8_180.txt",
+      "4x8x9": "construction/coordinates/blocks/seeds/4x8x9_206.txt",
+      "4x4x8": "construction/block_sums/inputs/4x4x8_95.txt"
+    }
+  }
+}

@@ -2,6 +2,10 @@
 
     python3 verify.py                       # all three encodings of current schemes
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
+    python3 verify.py --block-reductions       # cycles, block reductions and refinements
+    python3 verify.py --block-reductions-mmc   # just their JSON files
+    python3 verify.py --archive                # retired entries in all three encodings
+    python3 verify.py --archive-mmc            # just their JSON files
     python3 verify.py --interpolation-pairs      # all encodings, including alternatives
     python3 verify.py --interpolation-pairs-mmc  # only their MMC JSON files
     python3 verify.py --six-pairs           # shared and direct 7x11x12 in three encodings
@@ -2095,12 +2099,201 @@ for _spec in DENOMINATOR24:
                   f"catalogue/maple/denominator24/{_fmt}_rank{_r}_tensor.mpl.gz"):
         EXTRA_FILES[_path] = (_spec, 24, "Q")
 
-# A dimension can have several predecessors. Keep the lowest count in the index.
+# Expected ranks and denominators are independent of the catalogue and builders.
+BLOCK_REDUCTIONS = {
+    (3, 4, 11, 100): 6,
+    (3, 4, 15, 134): 6,
+    (3, 4, 16, 143): 6,
+    (3, 4, 21, 188): 6,
+    (3, 4, 22, 197): 6,
+    (3, 4, 23, 206): 6,
+    (3, 4, 26, 232): 6,
+    (3, 6, 15, 200): 1,
+    (3, 7, 15, 231): 1,
+    (3, 8, 9, 160): 6,
+    (3, 9, 9, 182): 6,
+    (3, 9, 11, 221): 6,
+    (3, 9, 15, 299): 60,
+    (3, 11, 16, 383): 6,
+    (3, 14, 15, 462): 1,
+    (3, 16, 18, 623): 6,
+    (4, 4, 4, 48): 2,
+    (4, 7, 9, 184): 120,
+    (4, 19, 21, 1033): 1,
+    (5, 6, 13, 270): 1,
+    (5, 7, 14, 346): 1,
+    (5, 8, 22, 610): 468720,
+    (5, 13, 27, 1161): 6,
+    (6, 7, 15, 420): 1,
+    (6, 7, 31, 873): 72,
+    (6, 7, 32, 899): 468720,
+    (6, 8, 16, 504): 6,
+    (6, 16, 33, 1892): 6,
+    (6, 16, 34, 1988): 6,
+    (6, 16, 36, 2055): 6,
+    (6, 21, 29, 2155): 8,
+    (6, 27, 29, 2788): 8,
+    (7, 7, 15, 483): 1,
+    (7, 8, 12, 450): 2,
+    (7, 8, 27, 994): 6,
+    (7, 8, 43, 1574): 24,
+    (7, 13, 27, 1546): 120,
+    (7, 17, 40, 2950): 2,
+    (8, 8, 11, 471): 2,
+    (8, 8, 13, 552): 8,
+    (8, 9, 33, 1470): 39060,
+    (8, 10, 27, 1330): 120,
+    (8, 10, 31, 1549): 12960,
+    (8, 10, 33, 1648): 12960,
+    (8, 10, 35, 1747): 12960,
+    (8, 11, 18, 990): 2,
+    (8, 11, 27, 1460): 120,
+    (8, 12, 32, 1842): 6,
+    (8, 12, 33, 1892): 6,
+    (8, 12, 36, 2070): 6,
+    (8, 14, 18, 1251): 2,
+    (8, 15, 35, 2502): 2,
+    (8, 16, 24, 1842): 2,
+    (8, 16, 33, 2480): 120,
+    (8, 22, 22, 2342): 2,
+    (8, 25, 26, 3083): 60,
+    (8, 25, 36, 4205): 2,
+    (8, 33, 33, 5003): 2,
+    (9, 21, 28, 3003): 24,
+    (9, 24, 24, 2880): 48,
+    (9, 24, 32, 3888): 6,
+    (9, 26, 32, 4292): 6,
+    (9, 28, 32, 4536): 12,
+    (9, 32, 32, 5184): 36,
+    (10, 11, 12, 838): 4,
+    (10, 11, 35, 2339): 12960,
+    (10, 15, 33, 2917): 1,
+    (10, 16, 33, 3124): 1,
+    (10, 16, 36, 3381): 1,
+    (10, 22, 36, 4556): 4,
+    (11, 13, 14, 1263): 2,
+    (12, 13, 32, 2919): 60,
+    (12, 16, 26, 2860): 2,
+    (12, 16, 32, 3456): 12,
+    (12, 17, 32, 3720): 72,
+    (13, 14, 27, 2930): 4,
+    (13, 14, 30, 3192): 1,
+    (13, 15, 33, 3739): 12,
+    (13, 16, 27, 3244): 120,
+    (13, 16, 33, 3985): 60,
+    (13, 16, 37, 4462): 78120,
+    (13, 16, 39, 4709): 78120,
+    (14, 14, 20, 2352): 4200,
+    (14, 14, 21, 2475): 54400,
+    (14, 15, 33, 3974): 60,
+    (14, 15, 39, 4737): 120,
+    (14, 22, 36, 6153): 4,
+    (15, 16, 35, 4715): 78120,
+    (16, 16, 28, 4028): 1008,
+    (16, 16, 29, 4185): 50400,
+    (16, 17, 45, 6769): 12,
+    (16, 18, 24, 3840): 6,
+    (16, 20, 33, 5925): 4,
+    (16, 26, 35, 7998): 8,
+    (16, 27, 32, 7488): 77760,
+    (16, 28, 36, 8670): 4,
+    (16, 30, 34, 8856): 2,
+    (17, 19, 19, 3322): 420,
+    (17, 20, 20, 3751): 1440,
+    (17, 22, 26, 5484): 8,
+    (17, 24, 28, 6280): 8,
+    (18, 19, 19, 3416): 8400,
+    (18, 22, 22, 4766): 5940,
+    (18, 22, 28, 6048): 2,
+    (19, 19, 34, 6644): 420,
+    (19, 19, 35, 6738): 8400,
+    (19, 21, 21, 4358): 1624,
+    (19, 21, 25, 5391): 1624,
+    (19, 22, 22, 4874): 5940,
+    (19, 22, 28, 6432): 26153820,
+    (19, 27, 33, 9096): 8,
+    (20, 24, 24, 6080): 7920,
+    (21, 23, 23, 5586): 792,
+    (21, 24, 24, 6197): 7920,
+    (21, 24, 30, 7997): 7920,
+    (21, 24, 33, 8717): 7920,
+    (21, 26, 26, 7510): 3432,
+    (21, 28, 33, 10431): 8,
+    (21, 32, 32, 11340): 24,
+    (22, 22, 30, 7472): 5940,
+    (22, 26, 26, 7610): 3432,
+    (22, 32, 32, 11828): 1008,
+    (23, 25, 25, 7022): 6660,
+    (23, 26, 26, 7736): 3432,
+    (23, 26, 29, 9008): 3432,
+    (23, 26, 35, 10822): 3432,
+    (23, 28, 28, 9265): 13104,
+    (24, 28, 28, 9372): 13104,
+    (25, 26, 34, 11030): 17160,
+    (25, 27, 27, 8682): 9020,
+    (25, 27, 33, 11119): 18040,
+    (25, 27, 36, 12080): 35232120,
+    (25, 28, 28, 9507): 13104,
+    (25, 30, 30, 11268): 16380,
+    (25, 31, 36, 14289): 35232120,
+    (26, 30, 30, 11382): 16380,
+    (27, 29, 29, 10582): 1320,
+    (27, 29, 35, 13370): 1320,
+    (27, 30, 30, 11526): 16380,
+    (27, 30, 36, 14366): 32760,
+    (27, 32, 32, 13535): 6720,
+    (28, 32, 32, 13656): 6720,
+    (29, 31, 31, 12738): 2184,
+    (29, 32, 32, 13809): 6720,
+    (29, 32, 33, 14737): 6720,
+}
+REFINED = {s: DENOMINATORS[s] for s in BLOCK_REDUCTIONS if s in DENOMINATORS}
+COMPRESSED.update({s: d for s, d in BLOCK_REDUCTIONS.items() if s not in REFINED})
+DENOMINATORS.update(BLOCK_REDUCTIONS)
+TERNARY = TERNARY | {
+    (3, 6, 15, 200),
+    (3, 7, 15, 231),
+    (3, 14, 15, 462),
+    (5, 6, 13, 270),
+    (5, 7, 14, 346),
+    (6, 7, 15, 420),
+    (7, 7, 15, 483),
+    (13, 14, 30, 3192),
+}
+
+# The archive selects the last published coefficients for each retired format.
+# Exclude the whole format from the live index, including any older ranks.
+ARCHIVED = (
+    (6, 8, 17, 539),
+    (7, 9, 22, 894),
+    (7, 13, 17, 1022),
+    (8, 10, 26, 1312),
+    (8, 10, 29, 1458),
+    (11, 34, 36, 7643),
+    (11, 35, 35, 7655),
+    (11, 35, 36, 7806),
+    (11, 36, 36, 7943),
+    (12, 17, 35, 4127),
+    (12, 34, 35, 7899),
+    (12, 34, 36, 8030),
+    (16, 18, 20, 3294),
+    (16, 18, 35, 5641),
+    (16, 29, 36, 9016),
+    (19, 22, 31, 7088),
+    (20, 24, 31, 8020),
+    (21, 27, 27, 8248),
+    (22, 28, 30, 9815),
+)
+
+# Keep the lowest count for each active dimension.
 _ALL = tuple(ORIGINAL) + tuple(COMPRESSED)
 _CURRENT = {}
 for _s in _ALL:
     _CURRENT[_s[:3]] = min(_s, _CURRENT.get(_s[:3], _s))
-HISTORY = tuple(s for s in _ALL if _CURRENT[s[:3]] != s)
+for _spec in ARCHIVED:
+    if _CURRENT.pop(_spec[:3]) != _spec:
+        raise ValueError(f"archive rank mismatch for {_spec}")
+HISTORY = tuple(s for s in _ALL if _CURRENT.get(s[:3]) != s)
 BOUNDS = tuple(sorted(_CURRENT.values()))
 
 
@@ -2238,9 +2431,11 @@ def parse(path, m, k, n, rank, *, family_312=False):
     spec = (m, k, n, rank)
     expected = DENOMINATORS.get(spec)
     ternary = spec in TERNARY or path.name == "3x4x8_75_ZT.txt"
-    if spec in BEFORE_REBUILD and path.parent.name != "rebuilt":
+    if spec in REFINED and path.parent.name != "reduced":
+        expected = REFINED[spec]
+    if spec in BEFORE_REBUILD and path.parent.name not in ("rebuilt", "reduced"):
         expected = BEFORE_REBUILD[spec]
-    if spec in VARIANT_SPECS and path.parent.name not in ("variants", "rebuilt"):
+    if spec in VARIANT_SPECS and path.parent.name not in ("variants", "rebuilt", "reduced"):
         expected = PREVIOUS_DENOMINATORS[spec]
         ternary = spec in PREVIOUS_TERNARY
     if path.is_relative_to(ROOT):
@@ -2426,6 +2621,13 @@ def maple_filename(m, k, n, r):
 
 def selected_name(spec, formatter):
     """Path within schemes/ or catalogue/maple/ for the selected coefficients."""
+    if spec in REFINED:
+        return "reduced/" + Path(formatter(*spec)).name.removesuffix(".gz") + ".gz"
+    return previous_name(spec, formatter)
+
+
+def previous_name(spec, formatter):
+    """Path of the selection before the block reductions."""
     name = variant_name(spec, formatter)
     if spec in BEFORE_REBUILD:
         return "rebuilt/" + Path(name).name.removesuffix(".gz") + ".gz"
@@ -2488,6 +2690,12 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--blocks", dest="group", action="store_const", const=BLOCKS,
                        help="all new and revised block schemes")
+    group.add_argument("--block-reductions", dest="group", action="store_const",
+                       const=BLOCK_REDUCTIONS, help="cycles, reduced blocks and coefficient refinements")
+    group.add_argument("--block-reductions-mmc", action="store_true", help="their JSON files only")
+    group.add_argument("--archive", dest="group", action="store_const", const=ARCHIVED,
+                       help="retired entries in all three encodings")
+    group.add_argument("--archive-mmc", action="store_true", help="retired JSON files only")
     group.add_argument("--interpolation-pairs", dest="group", action="store_const",
                        const=INTERPOLATION_PAIRS, help="check the aligned blocks and both rescalings")
     group.add_argument("--interpolation-pairs-mmc", action="store_true",
@@ -2586,6 +2794,10 @@ def main():
             return 1
         print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
         return 0
+    if args.block_reductions_mmc:
+        args.group, args.mmc = BLOCK_REDUCTIONS, True
+    if args.archive_mmc:
+        args.group, args.mmc = ARCHIVED, True
     if args.interpolation_pairs_mmc:
         args.group, args.mmc = INTERPOLATION_PAIRS, True
     if args.six_pairs_mmc:
@@ -2609,11 +2821,11 @@ def main():
     specs = args.group or BOUNDS
     known = {}
     files = []
-    current = args.group is None or args.group is REBUILT
+    current = args.group is None or args.group is BLOCK_REDUCTIONS or args.group is ARCHIVED
     if args.group is HISTORY:
         # A plain file can have both an intermediate variant and a newer
         # selection. Include each historical path exactly once.
-        specs = tuple(dict.fromkeys(HISTORY + VARIANT_SPECS + REPLACED))
+        specs = tuple(dict.fromkeys(HISTORY + VARIANT_SPECS + REPLACED + tuple(REFINED)))
         for spec in REPLACED_QUOTIENTS:
             for folder, formatter in (("schemes", filename), ("schemes", mmc_filename),
                                       ("catalogue/maple", maple_filename)):
@@ -2634,20 +2846,23 @@ def main():
             name = formatter(*spec)
             if current:
                 name = selected_name(spec, formatter)
+            elif args.group is REBUILT:
+                name = previous_name(spec, formatter)
             elif args.group is FAMILY_349 or (args.group is COORDINATES and spec in REPLACED_COORDINATES):
                 name = variant_name(spec, formatter)
-            elif args.group is HISTORY and spec in VARIANT_SPECS and (spec in HISTORY or spec in BEFORE_REBUILD):
+            elif args.group is HISTORY and spec in VARIANT_SPECS and (
+                    spec in HISTORY or spec in BEFORE_REBUILD or spec in REFINED):
                 prior = variant_name(spec, formatter)
                 known[Path(prior).name] = spec
                 files.append(root / folder / prior)
-            if args.group is HISTORY and spec in HISTORY and spec in BEFORE_REBUILD:
-                # The last equal-count rebuild is now a higher-count predecessor.
-                prior = selected_name(spec, formatter)
+            if args.group is HISTORY and spec in BEFORE_REBUILD and (spec in HISTORY or spec in REFINED):
+                prior = previous_name(spec, formatter)
                 known[Path(prior).name] = spec
                 files.append(root / folder / prior)
             known[Path(name).name] = spec
-            if spec in VARIANT_SPECS:
+            if spec in VARIANT_SPECS or spec in REFINED:
                 known[Path(name).name.removesuffix(".gz")] = spec
+                known[Path(name).name.removesuffix(".gz") + ".gz"] = spec
             known[formatter(*spec)] = spec
             files.append(root / folder / name)
             if args.group is INTERPOLATION_PAIRS and spec in DENOMINATOR24:

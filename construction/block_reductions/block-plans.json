@@ -1,0 +1,597 @@
+{
+  "4x19x21": {
+    "rank": 1033,
+    "op": "atom",
+    "file_sha256": "0ab2aabc8769c1e6150bae4e7bf3ce9265b6b651166df1f5df5c7b50fae07901",
+    "method": "grouped products",
+    "outer": "75 eliminacja-par/2x3x7_35_v21.json.gz (0, 2, 1) 35 16 127",
+    "inner": [
+      "2x7x7",
+      "2x6x7",
+      "2x2x7"
+    ],
+    "active": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        0,
+        3,
+        5
+      ]
+    ],
+    "plan": "4 19 21 1033 75 2,2, 7,7,7, 0 2253"
+  },
+  "6x21x29": {
+    "rank": 2155,
+    "op": "atom",
+    "file_sha256": "912135a2c29b48aa5a08f9f7b231dc329117e5f9f06ddf43ce8d2c4289b28e28",
+    "method": "grouped products",
+    "outer": "22 compxed/construction/pair_reductions/inner/2x5x7_m55_ZT.json.gz (0, 2, 1) 55 48 127",
+    "inner": [
+      "3x3x6",
+      "3x5x6",
+      "3x6x6"
+    ],
+    "active": null,
+    "plan": "6 21 29 2164 22 3,3, 6,6,6,6,5, 3 0"
+  },
+  "6x27x29": {
+    "rank": 2788,
+    "op": "atom",
+    "file_sha256": "fc86ed0b82c15364cce6603fc1a34d4ff3164cfcd25e61dff012061f697d37f9",
+    "method": "grouped products",
+    "outer": "51 compxed/construction/seeds/2x5x9_71.txt (0, 2, 1) 71 62 511",
+    "inner": [
+      "3x3x6",
+      "3x6x6",
+      "3x5x6",
+      "3x5x9",
+      "3x3x5"
+    ],
+    "active": null,
+    "plan": "6 27 29 2806 51 3,3, 6,6,5,6,6, 3 0"
+  },
+  "8x10x31": {
+    "rank": 1549,
+    "op": "atom",
+    "file_sha256": "141ab163ee426d903887df4764d2f4abca351f8b851aba1b412e0427f4c05687",
+    "method": "grouped products",
+    "outer": "75 eliminacja-par/2x3x7_35_v21.json.gz (0, 2, 1) 35 16 127",
+    "inner": [
+      "3x4x13",
+      "4x4x13",
+      "3x4x9",
+      "4x4x9",
+      "3x4x8"
+    ],
+    "active": null,
+    "plan": "8 31 10 1549 75 4,4, 3,4,3, 4 41"
+  },
+  "8x10x33": {
+    "rank": 1648,
+    "op": "atom",
+    "file_sha256": "c39bcce9a624f2d5c0e50898c60ccafdbc3dac075e1a85699485c0802751a5e8",
+    "method": "grouped products",
+    "outer": "3 compxed/construction/interpolation_pairs/inputs/2x3x11.json.gz (0, 2, 1) 55 16 1593",
+    "inner": [
+      "3x4x15",
+      "4x4x9",
+      "3x4x9",
+      "4x4x15",
+      "3x4x6"
+    ],
+    "active": null,
+    "plan": "8 33 10 1648 3 4,4, 4,3,3, 3 0"
+  },
+  "8x10x35": {
+    "rank": 1747,
+    "op": "atom",
+    "file_sha256": "225829203460555d0aae35880686316828a7cea446171c6ef081a623d42fa7b5",
+    "method": "grouped products",
+    "outer": "75 eliminacja-par/2x3x7_35_v21.json.gz (0, 2, 1) 35 16 127",
+    "inner": [
+      "3x4x17",
+      "4x4x17",
+      "3x4x9",
+      "4x4x9",
+      "3x4x16"
+    ],
+    "active": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        1,
+        2,
+        4,
+        6
+      ],
+      [
+        1,
+        2,
+        4,
+        6
+      ],
+      [
+        1,
+        2,
+        4,
+        6
+      ],
+      [
+        1,
+        2,
+        4,
+        6
+      ],
+      [
+        1,
+        2,
+        4,
+        6
+      ],
+      [
+        1,
+        2,
+        4,
+        6
+      ],
+      [
+        1,
+        2,
+        4,
+        6
+      ]
+    ],
+    "plan": "8 35 10 1747 75 4,4, 3,4,3, 0 7671"
+  },
+  "10x11x35": {
+    "rank": 2339,
+    "op": "atom",
+    "file_sha256": "bc5108f47ecdbacade458106e01ab7908f70d7031788af5203bd209c00259618",
+    "method": "grouped products",
+    "outer": "62 compxed/construction/seeds/3x4x8_75_ZT.txt (0, 2, 1) 75 30 255",
+    "inner": [
+      "3x4x9",
+      "4x4x9",
+      "3x3x8",
+      "2x4x8",
+      "3x3x9",
+      "3x4x8"
+    ],
+    "active": null,
+    "plan": "10 11 35 2339 62 3,4,3, 9,9,8,9, 1 176"
+  },
+  "17x20x20": {
+    "rank": 3751,
+    "op": "atom",
+    "file_sha256": "aa7db2069b8297f062bb436b7073cb590186c650d2b97b463b93cd0305ab7bb0",
+    "method": "LITA + reductions/17x20x20.json"
+  },
+  "18x19x19": {
+    "rank": 3416,
+    "op": "atom",
+    "file_sha256": "3dd89e579a9fd4e34631b2528f507e6697d9e0ffd279e327e086a51279d6fc02",
+    "method": "rebuild_18x19x19.py"
+  },
+  "19x19x34": {
+    "rank": 6644,
+    "op": "+",
+    "children": [
+      "17x19x19",
+      "17x19x19"
+    ],
+    "axis": 3,
+    "parts": [
+      17,
+      17
+    ]
+  },
+  "17x19x19": {
+    "rank": 3322,
+    "op": "atom",
+    "file_sha256": "6d571af73108db52014ff7ad56489ce8247417446ccb4ac51d3028d6ecbed48b",
+    "method": "LITA or grouped products, see lita.json and groups.json"
+  },
+  "19x19x35": {
+    "rank": 6738,
+    "op": "+",
+    "children": [
+      "17x19x19",
+      "18x19x19"
+    ],
+    "axis": 3,
+    "parts": [
+      17,
+      18
+    ]
+  },
+  "19x21x25": {
+    "rank": 5391,
+    "op": "+",
+    "children": [
+      "4x19x21",
+      "19x21x21"
+    ],
+    "axis": 3,
+    "parts": [
+      4,
+      21
+    ]
+  },
+  "19x21x21": {
+    "rank": 4358,
+    "op": "atom",
+    "file_sha256": "1bacd0db9bddf1706b2690ef78f8760002fd6080bd49e631361231f2b8f7f35a",
+    "method": "LITA or grouped products, see lita.json and groups.json"
+  },
+  "19x22x22": {
+    "rank": 4874,
+    "op": "atom",
+    "file_sha256": "27f5b3fed5448c558fe91e966ad764828ccf7c0e52daa83bdce5119aa348160b",
+    "method": "LITA + reductions/19x22x22.json"
+  },
+  "19x27x33": {
+    "rank": 9096,
+    "op": "atom",
+    "file_sha256": "b5a6c88cc0222db400747c44bfffa06b37c5e0c16a31902e7ef861470900f5cc",
+    "method": "grouped products",
+    "outer": "14 compxed/construction/pair_reductions/inner/2x3x6_m30_ZT.json.gz (0, 2, 1) 30 15 35",
+    "inner": [
+      "9x9x9",
+      "9x10x12",
+      "9x9x10",
+      "9x9x12"
+    ],
+    "active": null,
+    "plan": "19 27 33 9096 14 10,9, 12,12,9, 4 56"
+  },
+  "21x24x24": {
+    "rank": 6197,
+    "op": "atom",
+    "file_sha256": "c981a90b9d0be7c1f4dd4ffc4945a54af0292f6a4d2fa845e72cf3bd0b2a931e",
+    "method": "LITA + reductions/21x24x24.json"
+  },
+  "21x24x30": {
+    "rank": 7997,
+    "op": "+",
+    "children": [
+      "6x21x24",
+      "21x24x24"
+    ],
+    "axis": 3,
+    "parts": [
+      6,
+      24
+    ]
+  },
+  "6x21x24": {
+    "rank": 1800,
+    "op": "atom",
+    "file_sha256": "c7f73f002c7e49f9cec7336caa6464cbb4bd536a7c6db5432f412d887c05d296",
+    "method": "[['*', (2, 7, 4), (3, 3, 6)]]"
+  },
+  "21x24x33": {
+    "rank": 8717,
+    "op": "+",
+    "children": [
+      "9x21x24",
+      "21x24x24"
+    ],
+    "axis": 3,
+    "parts": [
+      9,
+      24
+    ]
+  },
+  "9x21x24": {
+    "rank": 2520,
+    "op": "atom",
+    "file_sha256": "eb56b414c8740aa67e45cbc39a115124fd435e1acab74accc62c58c01005477b",
+    "method": "[['*', (3, 3, 6), (3, 7, 4)]]"
+  },
+  "21x28x33": {
+    "rank": 10431,
+    "op": "atom",
+    "file_sha256": "d726a419d6502a278c257b117b09dcf8b26cf91d14950abf4fabddeab1558943",
+    "method": "grouped products",
+    "outer": "75 eliminacja-par/2x3x7_35_v21.json.gz (0, 2, 1) 35 16 127",
+    "inner": [
+      "9x9x15",
+      "9x10x18",
+      "6x9x15",
+      "6x10x15",
+      "6x10x18",
+      "6x9x18",
+      "9x10x15"
+    ],
+    "active": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    ],
+    "plan": "33 21 28 10431 75 3,18,3, 7,10,1, 0 2634"
+  },
+  "23x26x26": {
+    "rank": 7736,
+    "op": "atom",
+    "file_sha256": "07fa67c24825fefc5751961f2e021db9b018b3a5c850a749a1f30e627b2ab0f6",
+    "method": "LITA + reductions/23x26x26.json"
+  },
+  "23x26x29": {
+    "rank": 9008,
+    "op": "+",
+    "children": [
+      "3x23x26",
+      "23x26x26"
+    ],
+    "axis": 3,
+    "parts": [
+      3,
+      26
+    ]
+  },
+  "3x23x26": {
+    "rank": 1272,
+    "op": "atom",
+    "file_sha256": "f2f7be3a51bfcc29bfbf2832b44f62521338df8a6631edbea299a961f2648608",
+    "method": "compxed/schemes/rebuilt/3x23x26_m1272_Q.json.gz"
+  },
+  "23x26x35": {
+    "rank": 10822,
+    "op": "+",
+    "children": [
+      "9x23x26",
+      "23x26x26"
+    ],
+    "axis": 3,
+    "parts": [
+      9,
+      26
+    ]
+  },
+  "9x23x26": {
+    "rank": 3086,
+    "op": "atom",
+    "file_sha256": "a7df81dbf41bd52c86bf379de5c116c4d259c2d6b506973d9b9c91a29fb62762",
+    "method": "compxed/schemes/9x23x26_m3086_Q.json.gz"
+  },
+  "25x26x34": {
+    "rank": 11030,
+    "op": "+",
+    "children": [
+      "8x25x26",
+      "25x26x26"
+    ],
+    "axis": 3,
+    "parts": [
+      8,
+      26
+    ]
+  },
+  "8x25x26": {
+    "rank": 3083,
+    "op": "atom",
+    "file_sha256": "24d80d1579324e18f177d8dbebd6a3484432ec51522e32963caa3eeb3149d8dd",
+    "method": "LITA or grouped products, see lita.json and groups.json"
+  },
+  "25x26x26": {
+    "rank": 7947,
+    "op": "atom",
+    "file_sha256": "7d9b7a8f917d32e9953f68af20604ce511f77f03a0443f50e7bedf6a838153d5",
+    "method": "LITA or grouped products, see lita.json and groups.json"
+  },
+  "25x27x33": {
+    "rank": 11119,
+    "op": "+",
+    "children": [
+      "6x25x27",
+      "25x27x27"
+    ],
+    "axis": 3,
+    "parts": [
+      6,
+      27
+    ]
+  },
+  "6x25x27": {
+    "rank": 2437,
+    "op": "atom",
+    "file_sha256": "9803430546f37dc54f72cf94c6ef4ec41888b8d1dbe4fb4fa596e5a56cc4bd42",
+    "method": "compxed/construction/blocks/unequal.json with a substituted block"
+  },
+  "25x27x27": {
+    "rank": 8682,
+    "op": "atom",
+    "file_sha256": "8c938d12f0daac5979b7699dc46eeeb866f78f1b6d1aa5d3159526f0e8a58f21",
+    "method": "LITA or grouped products, see lita.json and groups.json"
+  },
+  "25x27x36": {
+    "rank": 12080,
+    "op": "+",
+    "children": [
+      "9x25x27",
+      "25x27x27"
+    ],
+    "axis": 3,
+    "parts": [
+      9,
+      27
+    ]
+  },
+  "9x25x27": {
+    "rank": 3398,
+    "op": "atom",
+    "file_sha256": "46b52fb367bde3312e71a3525756eff61b7a48bbf8ed1e09f00278a7dc81a724",
+    "method": "compxed/schemes/variants/9x25x27_m3398_Q.json.gz"
+  },
+  "25x28x28": {
+    "rank": 9507,
+    "op": "atom",
+    "file_sha256": "dd175ca1175e21f12a5645cb29bdb7b0160bdbeaa632677a1cc243031e0542c6",
+    "method": "LITA + reductions/25x28x28.json"
+  },
+  "25x31x36": {
+    "rank": 14289,
+    "op": "+",
+    "children": [
+      "4x25x36",
+      "25x27x36"
+    ],
+    "axis": 2,
+    "parts": [
+      4,
+      27
+    ]
+  },
+  "4x25x36": {
+    "rank": 2209,
+    "op": "atom",
+    "file_sha256": "753a0aacf7ef4e273a598a5f7dd443f30397d52718350ead047d4b57f6668d94",
+    "method": "[['*', (2, 5, 6), (2, 5, 6)]]"
+  },
+  "27x29x35": {
+    "rank": 13370,
+    "op": "+",
+    "children": [
+      "6x27x29",
+      "27x29x29"
+    ],
+    "axis": 3,
+    "parts": [
+      6,
+      29
+    ]
+  },
+  "27x29x29": {
+    "rank": 10582,
+    "op": "atom",
+    "file_sha256": "9cf44fa0586a4d90071b63cc6733cbac76c9c3a770d768f56da586dde7394a91",
+    "method": "LITA or grouped products, see lita.json and groups.json"
+  },
+  "27x30x30": {
+    "rank": 11526,
+    "op": "atom",
+    "file_sha256": "1fd6eef8d86c54034bc75b731ad102caedb75f1f75da2774cb5bee9333b94a32",
+    "method": "LITA + reductions/27x30x30.json"
+  },
+  "27x30x36": {
+    "rank": 14366,
+    "op": "+",
+    "children": [
+      "6x27x30",
+      "27x30x30"
+    ],
+    "axis": 3,
+    "parts": [
+      6,
+      30
+    ]
+  },
+  "6x27x30": {
+    "rank": 2840,
+    "op": "atom",
+    "file_sha256": "c59ac496295f62d8930d151bfbb6cc1de528d4a524eb9f72bcaef5c6f745eeb5",
+    "method": "2x5x9 (71) * 3x3x6 (40)"
+  },
+  "29x32x32": {
+    "rank": 13809,
+    "op": "atom",
+    "file_sha256": "3783ec2cf14e2cb2b08a5add1a047b8a95abb32be42182e038205cabce5e8dc7",
+    "method": "LITA + reductions/29x32x32.json"
+  },
+  "29x32x33": {
+    "rank": 14737,
+    "op": "+",
+    "children": [
+      "1x29x32",
+      "29x32x32"
+    ],
+    "axis": 3,
+    "parts": [
+      1,
+      32
+    ]
+  },
+  "1x29x32": {
+    "rank": 928,
+    "op": "plain"
+  },
+  "9x21x28": {
+    "rank": 3003,
+    "op": "atom",
+    "plan": "9 21 28 3003 38 3,3,3, 6,6,6,4,6, 3 0",
+    "outer": "38 compxed/construction/pair_reductions/inner/3x5x7_m79_ZT.json.gz (0, 2, 1) 79 75 127",
+    "inner": [
+      "3x3x6",
+      "3x4x9",
+      "3x3x4"
+    ],
+    "active": null
+  },
+  "19x22x28": {
+    "rank": 6432,
+    "op": "+",
+    "children": [
+      "19x22x22",
+      "6x19x22"
+    ],
+    "axis": 3,
+    "parts": [
+      22,
+      6
+    ]
+  }
+}

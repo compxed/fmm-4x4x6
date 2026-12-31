@@ -1,0 +1,52 @@
+format,products,source,details
+2x2x2,7,Strassen,
+2x4x4,26,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/construction/coordinates/blocks/seeds/2x4x4_26.txt,
+2x4x5,32,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/construction/interpolation_pairs/inputs/2x4x5.json.gz,local auxiliary scheme
+3x4x4,38,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/construction/coordinates/blocks/seeds/3x4x4_38.txt,
+3x4x8,72,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/construction/quotients/inputs/3x4x8_72.txt.gz,see construction/interpolation_pairs/SOURCES.md
+3x4x9,80,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/variants/3x4x9_m80_Q.json.gz,
+3x4x10,90,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/variants/3x4x10_m90_Q.json.gz,
+3x4x21,188,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/variants/3x4x21_m188_Q.json.gz,
+3x4x22,197,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/variants/3x4x22_m197_Q.json.gz,
+3x7x7,111,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/construction/seeds/3x7x7_111.txt,
+3x8x20,336,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/rebuilt/3x8x20_m336_Q.json.gz,
+3x9x20,394,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/3x9x20_m394_ZT.json.gz,
+4x4x8,95,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/construction/coordinates/blocks/seeds/4x4x8_95.txt,
+4x4x21,243,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/rebuilt/4x4x21_m243_Q.json.gz,
+4x4x22,254,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/rebuilt/4x4x22_m254_Q.json.gz,
+4x7x7,144,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/construction/coordinates/cuts/inputs/4x7x7_m144_Q.json.gz,
+4x8x8,180,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/construction/coordinates/blocks/seeds/4x8x8_180.txt,
+4x8x10,224,*,2x2x2=7 2x4x5=32
+4x8x20,448,+,4x8x10=224 4x8x10=224
+4x9x20,480,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/variants/4x9x20_m480_ZT.json.gz,
+5x8x8,230,S,3x4x4=38 3x4x4=38 3x4x4=38 3x4x4=38 2x4x4=26 2x4x4=26 2x4x4=26
+6x7x12,336,https://fmm.univ-lille.fr/6x7x12_tensor.mpl.bz2,Lille
+6x7x15,420,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/variants/6x7x15_m420_ZT.json.gz,
+6x7x17,482,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/6x7x17_m482_Q.json.gz,
+6x8x16,504,*,2x2x2=7 3x4x8=72
+6x8x17,536,S,3x4x9=80 3x4x8=72 3x4x9=80 3x4x8=72 3x4x9=80 3x4x8=72 3x4x9=80
+6x8x18,560,*,2x2x2=7 3x4x9=80
+6x8x19,600,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/6x8x19_m600_Q.json.gz,
+6x8x20,630,*,2x2x2=7 3x4x10=90
+7x7x12,398,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/7x7x12_m398_Q.json.gz,
+7x7x15,483,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/7x7x15_m483_ZT.json.gz,
+7x7x16,496,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/variants/7x7x16_m496_ZT.json.gz,
+7x7x17,545,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/7x7x17_m545_ZT.json.gz,
+7x7x19,607,+,7x7x3=111 7x7x16=496
+7x7x20,640,+,7x7x4=144 7x7x16=496
+7x8x16,596,S,4x4x8=95 4x4x8=95 4x4x8=95 4x4x8=95 3x4x8=72 3x4x8=72 3x4x8=72
+7x8x17,616,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/variants/7x8x17_m616_ZT.json.gz,
+7x8x18,656,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/7x8x18_m656_Q.json.gz,
+7x8x19,697,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/7x8x19_m697_Q.json.gz,
+7x8x20,730,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/7x8x20_m730_Q.json.gz,
+8x8x17,696,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/8x8x17_m696_ZT.json.gz,
+8x8x18,711,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/variants/8x8x18_m711_ZT.json.gz,
+8x8x22,891,+,8x8x4=180 8x8x18=711
+8x8x23,941,+,8x8x5=230 8x8x18=711
+8x9x22,989,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/8x9x22_m989_Q.json,
+8x9x23,1020,https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/schemes/8x9x23_m1020_Q.json,
+8x10x14,724,https://github.com/dronperminov/FastMatrixMultiplication/blob/fc12bd2757a0b997804e3c03f2ca405115c5c188/schemes/known/MerlijnW70_fmm_schemes/8x10x14_m724_ZT.json,Git blob 8c83f0fbdd4f3bb09d240367e7eded88c6999259
+8x12x12,720,family/cycle.py,head_2x3x3 or head_3x3x2 times tail_4x4x4
+8x12x14,840,https://github.com/dronperminov/FastMatrixMultiplication/blob/fc12bd2757a0b997804e3c03f2ca405115c5c188/schemes/results/Q/8x12x14_m840_c38820_Q.json,Git blob 9e2a17e132b663e7f8f00d007c2c088fc6ffd76d
+9x10x12,668,https://github.com/sriputumbaka/fmm-verified-table/blob/main/schemes/9x10x12_m668_Q.json.gz,dronperminov_FastMatrixMultiplication/repo/schemes/results/Q/9x10x12_m668_Q.json
+9x12x14,940,https://github.com/sriputumbaka/fmm-verified-table/blob/main/schemes/9x12x14_m940_Q.json.gz,dronperminov_FastMatrixMultiplication/repo/schemes/results/Q/9x12x14_m940_Q.json

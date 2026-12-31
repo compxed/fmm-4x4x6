@@ -1,0 +1,23 @@
+# Construction notes and attribution
+
+This batch builds on [Bartosz Paprzycki's exact matrix multiplication collection](https://github.com/compxed/fmm-4x4x6/tree/f69b65c6597cc4c811cc0a0b88ddd76384a38643), the FMM-140 construction records and subsequent computations. [Earlier source records](https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/SOURCES.md) document earlier dependencies. A file's host or collector may differ from its author. The public input data retain their authors' respective terms. Source licences and attribution records are in [notices](notices/). The input labels identify the source material in the original experiments. The field `credit_as_listed` preserves the supplied attribution. A catalogue entry can credit a collection maintainer. Check the linked source for the authors of individual schemes.
+
+## Cycles, grouped products and coefficient choices
+
+* The four-edge cycle uses t = 2 and a change of coordinates. The family generator is in `cycle.py`. The chosen member uses coefficients with magnitudes 1 and 1/2.
+* The shared-direction construction uses two aligned copies of a block. The certificates in `pairs/` record the shared subspaces, crop and relations among pairs of factors. [Sources of the inner blocks](pair-inputs.csv) include the collection above, [FastMatrixMultiplication](https://github.com/dronperminov/FastMatrixMultiplication), and [Srikanth Putumbaka's verified table](https://github.com/sriputumbaka/fmm-verified-table).
+* The FMM-140 inputs, original attributions, upstream locations and hashes are listed in [inputs.csv](inputs.csv). They include contributions from Wayde Lyle, the DeepMind teams and the authors named in each source. Elementary operations include changes of basis and adjustments to individual summands that preserve the product of the three scalars. [Operation records](operations.json) accompany the final coefficients. Earlier input identifiers are retained for attribution.
+* [Grouped products](groups.json) combine terms sharing a proportional output, factor the resulting bilinear map, and place a smaller matrix product inside each group. The records refer to [the repository inputs](https://github.com/compxed/fmm-4x4x6/tree/f69b65c6597cc4c811cc0a0b88ddd76384a38643/construction). [Block plans](block-plans.json) give axes, group parameters and sum layouts. These research records document selected transformations. The final JSON files are the complete specification of each algorithm.
+* The ⟨4,19,21⟩ grouping uses the 76-product ⟨2,7,7⟩ of J. Stapleton. The ⟨19,27,33⟩ layout groups blocks with costs 486, 668, 534 and 600 with respective multiplicities 1, 6, 3 and 5. The 534-product input is from [AlphaTensor](https://github.com/google-deepmind/alphatensor). The 668-product input is recorded in [the interpolation inventory](https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/construction/interpolation_pairs/inputs.csv). Additional inputs come from [MatMulCatalog](https://github.com/solven-eu/matmulcatalog_schemes/tree/2bcd58c76315e0d6a55ec136bbdd531a483121e2) and the [seed inventory](https://github.com/compxed/fmm-4x4x6/blob/f69b65c6597cc4c811cc0a0b88ddd76384a38643/construction/seeds/grouped_sources.csv).
+
+## LITA restrictions and elimination
+
+The square formulas are from [Kirill Khoruzhii, Luzian Serafin, Patrick Gelß and Sebastian Pokutta, Local Improvements to Trilinear Aggregation](https://github.com/khoruzhii/lita/tree/1486ce42b393f689f509ecd79717f8bc98a9d57b). [Restriction parameters](lita.json) refer to the order in the upstream generators, starting at zero. The ⟨22,22,30⟩ construction combines ⟨22,22,22⟩ with ⟨8,22,22⟩. The ⟨19,22,28⟩ construction joins ⟨19,22,22⟩ and ⟨6,19,22⟩ on the last dimension.
+
+For ⟨18,19,19⟩ impose yᵀA = 0 on the odd LITA construction with y consisting of nine ones, −7 and nine ones. In tr(ABC), adding zyᵀ to the third matrix leaves the value unchanged. Substitution for coordinates of z eliminates terms. To reproduce the certificate exactly, use NumPy and [the specified upstream generator](https://github.com/khoruzhii/lita/blob/1486ce42b393f689f509ecd79717f8bc98a9d57b/scripts/lita_odd.py).
+
+```sh
+python3 construction/block_reductions/rebuild_18x19x19.py /path/to/lita/scripts/lita_odd.py
+```
+
+The files in `reductions/` record the hashes, changes of basis and elimination coefficients. When two outputs are proportional, one may replace Vᵢ by Vᵢ + xVⱼ and Uⱼ by Uⱼ + yUᵢ with xWᵢ + yWⱼ = 0. If the resulting Uᵢ⊗Vᵢ satisfy a linear relation with coefficients λᵢ and λₚ = 1, replace Wᵢ by Wᵢ − λᵢWₚ for i ≠ p and remove term p. Cyclic permutations give the other two choices of the factor pair.
