@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Coefficient balancing
+
+The [input paths and SHA-256 digests](construction/balanced/results.csv) identify each source in [Bartosz Paprzycki’s earlier catalogue](https://github.com/compxed/fmm-4x4x6/tree/a2a2c75d87e7230f66d44634d4ad037ad9a61002). The [transformation log](construction/balanced/operations.json.gz) records the changes of basis, pair operations and term scalings from the coefficient audit and subsequent refinements. Product counts and input order are unchanged. The sources and attribution terms below continue to apply to the underlying schemes. See [reconstruction and selection criteria](construction/balanced/README.md).
+
 ## Cycles, block reductions and coefficient refinements
 
 The [construction notes](construction/block_reductions/README.md) describe Bartosz Paprzycki’s four-edge cycle, shared directions, rectangular restrictions and exact coefficient transformations. The [input credits](construction/block_reductions/SOURCES.md) cover the component schemes, the LITA generators, the recorded transformations and the [licence notices](construction/block_reductions/notices/). The [archive](archive/README.md) preserves the earlier entries and their references.

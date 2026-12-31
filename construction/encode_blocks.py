@@ -66,7 +66,7 @@ def main():
     for fmt in args.formats or files:
         path=files[fmt]
         for name,raw in export(read(path)):
-            if path.parent.name in ('variants', 'rebuilt', 'reduced'):
+            if path.parent.name in ('variants', 'rebuilt', 'reduced', 'balanced'):
                 name = str(Path(name).parent / path.parent.name / Path(name).name)
             if args.out:
                 p=args.out/name

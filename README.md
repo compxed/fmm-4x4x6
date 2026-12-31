@@ -4,18 +4,22 @@ Bartosz Paprzycki · **[Browse by dimension](catalogue/README.md)** · **[Browse
 
 A format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Each scheme gives an explicit upper bound on the number of ordered bilinear products. Every format has a full set of coefficients in JSON, TXT and Maple.
 
-**31 December 2026.** A [four-edge cycle](construction/block_reductions/README.md#four-edge-cycle) gives [⟨4,4,4⟩ in **48 products**](schemes/4x4x4_m48_Q.json.gz) with coefficients in {0, ±1, ±1/2}. Restricting a square scheme gives [⟨18,19,19⟩ in **3,416**](schemes/18x19x19_m3416_Q.json.gz). A related restriction and a six-column block give [⟨19,22,28⟩ in **6,432**](schemes/19x22x28_m6432_Q.json.gz).
+**31 December 2026.** [Balancing the coefficients](construction/balanced/README.md) keeps each product count fixed. For [⟨5,8,19⟩](schemes/balanced/5x8x19_m526_Q.json.gz) the common denominator drops from 468,720 to 84. For [⟨19,20,28⟩](schemes/balanced/19x20x28_m5761_Q.json.gz) the number of nonzero entries drops from 1,327,663 to 354,266.
 
-[Cycles, block reductions and refinements](construction/block_reductions/README.md) · [Coefficient files](construction/block_reductions/README.md#schemes) · [Sources](construction/block_reductions/SOURCES.md) · [MMC index for this release](construction/block_reductions/matmulcatalog-index.json)
+[Coefficient measures and files](construction/balanced/results.csv) · [Reconstruction](construction/balanced/README.md#reproduction) · [MMC index for this release](construction/balanced/matmulcatalog-index.json)
 
 <details>
 <summary>Earlier releases and construction notes</summary>
+
+**31 December 2026.** A [four-edge cycle](construction/block_reductions/README.md#four-edge-cycle) gives [⟨4,4,4⟩ in **48 products**](schemes/4x4x4_m48_Q.json.gz) with coefficients in {0, ±1, ±1/2}. Restricting a square scheme gives [⟨18,19,19⟩ in **3,416**](schemes/18x19x19_m3416_Q.json.gz). A related restriction and a six-column block give [⟨19,22,28⟩ in **6,432**](schemes/19x22x28_m6432_Q.json.gz).
+
+[Cycles, block reductions and refinements](construction/block_reductions/README.md) · [Coefficient files](construction/block_reductions/README.md#schemes) · [Sources](construction/block_reductions/SOURCES.md) · [MMC index for this release](construction/block_reductions/matmulcatalog-index.json)
 
 **30 December 2026.** [Interpolation and aligned blocks](construction/interpolation_pairs/README.md) add **42 formats** and lower the product counts for **32 others**. Six matching pairs and a seventh shared direction save 28 products across two copies of a block. This gives [⟨14,22,22⟩ in **3,980** products](schemes/14x22x22_m3980_Q.json.gz) and [⟨16,22,22⟩ in **4,432**](schemes/16x22x22_m4432_Q.json.gz).
 
 [All results and coefficients](construction/interpolation_pairs/README.md#schemes) · [Block origins](construction/interpolation_pairs/SOURCES.md) · [MMC index for this release](construction/interpolation_pairs/matmulcatalog-index.json) · [Reconstruction and verification](construction/interpolation_pairs/README.md#reproduction)
 
-**30 December 2026.** [Two schemes for ⟨7,11,12⟩](construction/six_pairs/README.md) each use **615 products** over ℤ[1/2]. The catalogue selects [`shared`](schemes/7x11x12_m615_Q.json.gz) with **3,213 additions and 118 scalings**. The [`direct` variant](schemes/direct/7x11x12_m615_Q.json.gz) uses **3,209 additions and 142 scalings**. These counts include subtractions.
+**30 December 2026.** [Two schemes for ⟨7,11,12⟩](construction/six_pairs/README.md) each use **615 products** over ℤ[1/2]. The original addition plan uses [`shared`](schemes/7x11x12_m615_Q.json.gz) with **3,213 additions and 118 scalings**. The [`direct` variant](schemes/direct/7x11x12_m615_Q.json.gz) uses **3,209 additions and 142 scalings**. These counts include subtractions.
 
 [Coefficients and addition plans](construction/six_pairs/README.md#files) · [How six pairs save six products](construction/six_pairs/README.md#six-matching-pairs) · [MMC index for both variants](construction/six_pairs/matmulcatalog-index.json)
 
@@ -46,7 +50,7 @@ The earlier [block substitutions and pair eliminations](construction/replacement
 
 [All 215 results](construction/replacements/results.csv) · [MMC index for this release](construction/replacements/matmulcatalog-index.json) · [Reconstruction and verification](construction/replacements/README.md#reproduction)
 
-The [grid and elimination release](construction/family_349/README.md) covers 16 lower product counts, 57 sparser coefficient sets at equal counts and [⟨9,23,35⟩ in **4,167** products](schemes/9x23x35_m4167_Q.json.gz). The selected [⟨3,4,9⟩ scheme](schemes/variants/3x4x9_m80_Q.json.gz) has **80 products**, a least common denominator of **6** and **1,226 nonzero coefficients**. [All 74 results](construction/family_349/results.csv) · [JSON index](construction/family_349/matmulcatalog-index.json) · [Reconstruction](construction/family_349/README.md#reproduction)
+The [grid and elimination release](construction/family_349/README.md) covers 16 lower product counts, 57 sparser coefficient sets at equal counts and [⟨9,23,35⟩ in **4,167** products](schemes/9x23x35_m4167_Q.json.gz). That release’s [⟨3,4,9⟩ scheme](schemes/variants/3x4x9_m80_Q.json.gz) has **80 products**, a least common denominator of **6** and **1,226 nonzero coefficients**. [All 74 results](construction/family_349/results.csv) · [JSON index](construction/family_349/matmulcatalog-index.json) · [Reconstruction](construction/family_349/README.md#reproduction)
 
 The [earlier grouped 2×3×4 release](construction/grouped_234/README.md) contains eleven schemes with least common denominator 4. Its [coefficient files](construction/grouped_234/README.md#schemes), [JSON index](construction/grouped_234/matmulcatalog-index.json) and [reconstruction](construction/grouped_234/README.md#reproduction) preserve that release.
 
@@ -91,6 +95,7 @@ The search is for triples of factors that make this identity hold for every A an
 17. **Look beyond identical pairs.** At the [intersection of two interpolation blocks](construction/interpolation_pairs/README.md#seven-shared-directions), a linear combination of three pairs fits the same two planes as six individual pairs. Four matching positions in the 4×4×4 factor give four additional eliminations.
 18. **Lift a cycle through four frames.** Each edge supplies four choices of paired columns and three terms per choice. [Changing coordinates and rescaling](construction/block_reductions/README.md#four-edge-cycle) keeps all 48 products and leaves 783 nonzero coefficients.
 19. **Cut a square scheme along a hyperplane.** The restriction makes certain changes to the third factor invisible in the trace. Use that freedom to cancel terms, then search for [linear relations among the remaining pairs](construction/block_reductions/README.md#restrictions-and-sums).
+20. **Balance the coefficients at fixed rank.** For [⟨6,21,29⟩](construction/balanced/README.md#operations), a sequence of changes of basis removes 25,759 nonzero coefficients and two scalar multiplications. The 2,155 ordered products remain unchanged.
 
 ## Catalogue by construction
 
@@ -139,13 +144,15 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 
 The [4×4×6 scheme](schemes/variants/4x4x6_m72_Q.json.gz) uses 72 products and 954 nonzeros with common denominator 2. The [earlier coefficients](schemes/4x4x6_m72_Q.json) remain available for the original construction.
 
+The [balanced 3×4×9 scheme](schemes/balanced/3x4x9_m80_Q.json.gz) has 80 products, 1,225 nonzeros and common denominator 6. The [balanced 7×11×12 scheme](schemes/balanced/7x11x12_m615_Q.json.gz) uses the shared construction. Its original [addition plans](construction/six_pairs/README.md) remain with the files they implement.
+
 The [archive](archive/README.md) lists retired formats separately. Earlier releases keep their file paths so that their constructions and citations remain reproducible.
 
-The [equal-count variants](construction/coordinates/SCHEMES.md#same-count) use fewer nonzero coefficients or a smaller common denominator. For ⟨3,17,23⟩, the [842-product scheme](schemes/3x17x23_m842_Q.json.gz) has common denominator 60. The [843-product scheme](schemes/3x17x23_m843_ZT.json.gz) uses integer coefficients.
+The [equal-count variants](construction/coordinates/SCHEMES.md#same-count) use fewer nonzero coefficients or a smaller common denominator. For ⟨3,17,23⟩, the [842-product scheme](schemes/balanced/3x17x23_m842_Q.json.gz) has common denominator 60. The [843-product scheme](schemes/3x17x23_m843_ZT.json.gz) uses integer coefficients.
 
 For ⟨13,16,29⟩ the 3,549-product scheme requires 3 to be invertible in addition to 2. For ⟨17,23,32⟩ the 6,835-product scheme requires 5 in addition to 2 and 3. The [3,552-product](schemes/13x16x29_m3552_Q.json.gz) and [6,842-product](schemes/17x23x32_m6842_Q.json.gz) schemes remain available. See also the [two scalings for ⟨7,8,30⟩ and ⟨7,8,31⟩](construction/interpolation_pairs/README.md#two-scalings).
 
-The [15 revised formats](construction/derived/README.md#earlier-coefficients) retain their earlier files. Seven have a new prime in the denominators of the selected coefficients.
+The [15 revised formats](construction/derived/README.md#earlier-coefficients) retain their earlier files. Seven used a new prime in the denominators of that release.
 
 ## Verification
 
@@ -155,8 +162,13 @@ Run the following from the repository root with Python 3.10 or later. The [indep
 # Check one file
 python3 verify.py schemes/4x4x4_m48_Q.json.gz
 
-# Check the latest release in all three encodings or in JSON alone
+# Check balanced coefficients and replay selected transformations
 g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check
+python3 verify.py --balanced --kernel /tmp/fmm-check --jobs 3
+python3 verify.py --balanced-mmc --kernel /tmp/fmm-check --jobs 3
+python3 construction/balanced/rebuild.py 3x4x9 6x21x29
+
+# Check the earlier cycles and block reductions
 python3 verify.py --block-reductions --kernel /tmp/fmm-check --jobs 3
 python3 verify.py --block-reductions-mmc --kernel /tmp/fmm-check --jobs 3
 

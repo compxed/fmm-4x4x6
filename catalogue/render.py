@@ -113,8 +113,8 @@ def table(entries):
         links = (f"[JSON](../{row['json']}) · [TXT](../{row['txt']}) · "
                  f"[Maple]({row['maple'].removeprefix('catalogue/')})")
         if row["method"] == "interpolation and VW merging":
-            links += " · [Both variants](../construction/six_pairs/README.md)"
-        if row["json"] in {"schemes/7x8x30_m1099_Q.json.gz", "schemes/7x8x31_m1128_Q.json.gz"}:
+            links += " · [Original addition plans](../construction/six_pairs/README.md)"
+        if row["format"] in {"7x8x30", "7x8x31"}:
             links += " · [D = 24](../construction/interpolation_pairs/README.md#two-scalings)"
         lines.append(f"| {fmt} | **{row['products']}** | "
                      f"{row['coefficient_class']} | {row['method']} | {links} |")
@@ -147,7 +147,7 @@ def views():
               "[Browse by dimension](README.md) · [CSV](results.csv) · [Archive](../archive/README.md) · "
               "[How the schemes are found](../README.md#how-the-schemes-are-found)",
               "Each format appears once. Products count ordered bilinear multiplications. "
-              "See [coefficient classes](../README.md#coefficient-conventions).",
+              "See [coefficient classes](../README.md#coefficient-conventions) and [balancing](../construction/balanced/README.md).",
               " · ".join(f"[{t}](#{anchor(t)})" for t, *_ in FAMILIES)]
     for title, _, description, notes in FAMILIES:
         entries = families[title]

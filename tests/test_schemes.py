@@ -93,8 +93,11 @@ class MMCTests(unittest.TestCase):
             self.assertEqual(rebuilt, {Path(verify.previous_name(s, name)).name
                                        for s in verify.REPLACED})
             reduced = {f.name for f in (verify.ROOT / folder / "reduced").glob(ext+".gz")}
-            self.assertEqual(reduced, {Path(verify.selected_name(s, name)).name
+            self.assertEqual(reduced, {Path(verify.before_balancing(s, name)).name
                                        for s in verify.REFINED})
+            balanced = {f.name for f in (verify.ROOT / folder / "balanced").glob(ext+".gz")}
+            self.assertEqual(balanced, {Path(verify.selected_name(s, name)).name
+                                        for s in verify.BALANCED})
         for entry, spec in zip(index["schemes"], specs):
             m, k, n, rank = spec
             cls = "ZT" if spec in verify.TERNARY else "Z" if verify.DENOMINATORS[spec] == 1 else "Q"
@@ -235,6 +238,13 @@ class EncodingTests(unittest.TestCase):
         current = collect()
         self.assertEqual(current, {verify.ROOT / r[k] for r in rows for k in ("txt", "json", "maple")})
         self.assertEqual(collect("--mmc"), {verify.ROOT / r["json"] for r in rows})
+        prior = {verify.ROOT / folder / verify.before_balancing(spec, fn)
+                 for spec in verify.BOUNDS
+                 for folder, fn in (("schemes", verify.filename), ("schemes", verify.mmc_filename),
+                                    ("catalogue/maple", verify.maple_filename))}
+        self.assertEqual(collect("--balanced"), current - prior)
+        self.assertEqual(collect("--balanced-mmc"), {p for p in current - prior if ".json" in p.suffixes})
+        self.assertTrue(prior - current <= collect("--history"))
         for flag, manifest in (("--block-reductions", "construction/block_reductions/results.csv"),
                                ("--archive", "archive/results.csv")):
             with (verify.ROOT / manifest).open() as src:
@@ -243,41 +253,41 @@ class EncodingTests(unittest.TestCase):
             self.assertEqual(collect(flag), expected)
             self.assertEqual(collect(flag + "-mmc"), {verify.ROOT / r["json"] for r in batch})
             if flag == "--archive":
-                self.assertTrue(expected.isdisjoint(current))
+                self.assertTrue(expected.isdisjoint(prior))
                 self.assertTrue(expected <= collect("--history"))
             else:
-                self.assertTrue(expected <= current)
+                self.assertTrue(expected <= prior)
         pairs = collect("--six-pairs")
         self.assertEqual(len(pairs), 6)
-        self.assertEqual(len(pairs & current), 3)
+        self.assertEqual(len(pairs & prior), 3)
         self.assertEqual(collect("--six-pairs-mmc"), {p for p in pairs if ".json" in p.suffixes})
         release = collect("--coordinates")
         self.assertEqual(len(release), 193 * 3)
         grouped = collect("--grouped-234")
         self.assertEqual(len(grouped), 33)
-        self.assertEqual(len(grouped - current), 9 * 3)
-        self.assertTrue((grouped - current) <= collect("--history"))
+        self.assertEqual(len(grouped - prior), 9 * 3)
+        self.assertTrue((grouped - prior) <= collect("--history"))
         family = collect("--family-349")
         self.assertEqual(len(family), 74 * 3)
-        self.assertEqual(len(family - current), 26 * 3)
-        self.assertTrue((family - current) <= collect("--history"))
+        self.assertEqual(len(family - prior), 26 * 3)
+        self.assertTrue((family - prior) <= collect("--history"))
         rebuilt = collect("--rebuilt")
         self.assertEqual(len(rebuilt), 215 * 3)
-        self.assertEqual(len(rebuilt - current), 27 * 3)
-        self.assertTrue((rebuilt - current) <= collect("--history"))
+        self.assertEqual(len(rebuilt - prior), 27 * 3)
+        self.assertTrue((rebuilt - prior) <= collect("--history"))
         cycles = collect("--two-periods")
         self.assertEqual(len(cycles), 51 * 3)
-        self.assertEqual(len(cycles - current), 3)
-        self.assertTrue((cycles - current) <= collect("--history"))
+        self.assertEqual(len(cycles - prior), 3)
+        self.assertTrue((cycles - prior) <= collect("--history"))
         for flag, size in (("--cyclic-families", 3), ("--pair-reductions", 64)):
             paths = collect(flag)
             self.assertEqual(len(paths), size * 3)
-            self.assertTrue((paths - current) <= collect("--history"))
+            self.assertTrue((paths - prior) <= collect("--history"))
             self.assertEqual(collect(flag + "-mmc"), {p for p in paths if ".json" in p.suffixes})
         aligned = collect("--interpolation-pairs")
         active_pairs = set(verify.INTERPOLATION_PAIRS).intersection(verify.BOUNDS)
-        self.assertEqual(len(aligned & current), 3 * len(active_pairs))
-        self.assertEqual(aligned - current - collect("--history"),
+        self.assertEqual(len(aligned & prior), 3 * len(active_pairs))
+        self.assertEqual(aligned - prior - collect("--history"),
                          {verify.ROOT / path for path in verify.EXTRA_FILES if "/denominator24/" in path})
         self.assertEqual(collect("--interpolation-pairs-mmc"), {p for p in aligned if ".json" in p.suffixes})
         self.assertEqual(collect("--two-periods-mmc"), {p for p in cycles if ".json" in p.suffixes})
@@ -286,21 +296,66 @@ class EncodingTests(unittest.TestCase):
         self.assertEqual(collect("--family-349-mmc"), {p for p in family if ".json" in p.suffixes})
         self.assertEqual(collect("--grouped-234-mmc"), {p for p in grouped if ".json" in p.suffixes})
         self.assertEqual(collect("--grouped-234-extras"), {verify.ROOT / p for p in verify.GROUPED_234_EXTRAS})
-        self.assertEqual(len(release - current), 57 * 3)
-        self.assertTrue((release - current) <= collect("--history"))
+        self.assertEqual(len(release - prior), 57 * 3)
+        self.assertTrue((release - prior) <= collect("--history"))
         self.assertEqual(collect("--coordinates-mmc"), {p for p in release if ".json" in p.suffixes})
         history = collect("--history")
-        groups = (verify.HISTORY, verify.VARIANT_SPECS, verify.REPLACED_QUOTIENTS, verify.REPLACED, verify.REFINED)
+        groups = (verify.HISTORY, verify.VARIANT_SPECS, verify.REPLACED_QUOTIENTS, verify.REPLACED, verify.REFINED, verify.BALANCED)
         self.assertEqual(len(history), sum(map(len, groups)) * 3)
         self.assertFalse(history & current)
         self.assertEqual(collect("--alternatives"), {verify.ROOT / r for r in verify.ALTERNATIVES})
+
+    def assert_release_sources(self, released, current):
+        """Check release identity through the recorded source of a balanced entry."""
+        with (verify.ROOT / "construction/balanced/results.csv").open() as stream:
+            sources = {r["json"]: r for r in csv.DictReader(stream)}
+        self.assertEqual(len(released), len(current))
+        for before, after in zip(released, current, strict=True):
+            if after["path"] not in sources:
+                self.assertEqual(before, after)
+                continue
+            row = sources[after["path"]]
+            for key in ("format", "rank", "class"):
+                self.assertEqual(before[key], after[key])
+            self.assertEqual((before["path"], before["sha256"]), (row["source"], row["source_sha256"]))
+            self.assertEqual((after["sha256"], after["json_sha256"]), (row["sha256"], row["json_sha256"]))
+
+    def test_balanced(self):
+        from construction.balanced import rebuild
+        root = verify.ROOT
+        index = json.loads((root / "matmulcatalog-index.json").read_bytes())["schemes"]
+        release = root / "construction/balanced"
+        part = json.loads((release / "matmulcatalog-index.json").read_bytes())["schemes"]
+        self.assertEqual(part, [e for e in index if (*e["format"], e["rank"]) in verify.BALANCED])
+        with (release / "results.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        ops = json.loads(gzip.decompress((release / "operations.json.gz").read_bytes()))
+        self.assertEqual([r["format"] for r in rows], list(ops))
+        self.assertEqual(len(rows), len(verify.BALANCED))
+        for row, entry in zip(rows, part, strict=True):
+            key = row["format"]
+            spec = (*entry["format"], entry["rank"])
+            self.assertEqual(key, "x".join(map(str, entry["format"])))
+            self.assertEqual(int(row["D_after"]), verify.BALANCED[spec])
+            self.assertEqual(int(row["D_before"]), verify.BEFORE_BALANCING[spec])
+            self.assertEqual(int(row["D_before"]) % int(row["D_after"]), 0)
+            changes = [Fraction(row[m+"_before"]) - Fraction(row[m+"_after"])
+                       for m in ("D", "H", "NNZ", "S", "NU", "FR")]
+            self.assertGreaterEqual(min(changes), 0)
+            self.assertGreater(max(changes), 0)
+            self.assertEqual(row["json"], entry["path"])
+            self.assertEqual(row["sha256"], entry["sha256"])
+            self.assertEqual(row["json_sha256"], entry["json_sha256"])
+            self.assertEqual(row["source"], "schemes/" + verify.before_balancing(spec, verify.mmc_filename))
+            if key in {"3x4x9", "8x8x11", "3x10x23", "7x8x11"}:
+                self.assertEqual(rebuild.rebuild(row, ops[key]), gzip.decompress((root / row["json"]).read_bytes()))
 
     def test_block_reductions_and_archive(self):
         root = verify.ROOT
         release = root / "construction/block_reductions"
         index = json.loads((root / "matmulcatalog-index.json").read_bytes())["schemes"]
         part = json.loads((release / "matmulcatalog-index.json").read_bytes())["schemes"]
-        self.assertEqual(part, [e for e in index if (*e["format"], e["rank"]) in verify.BLOCK_REDUCTIONS])
+        self.assert_release_sources(part, [e for e in index if (*e["format"], e["rank"]) in verify.BLOCK_REDUCTIONS])
         archive = json.loads((root / "archive/entries.json").read_bytes())["schemes"]
         self.assertEqual([(*e["format"], e["rank"]) for e in archive], list(verify.ARCHIVED))
         self.assertTrue({tuple(e["format"]) for e in archive}.isdisjoint(tuple(e["format"]) for e in index))
@@ -310,7 +365,7 @@ class EncodingTests(unittest.TestCase):
                     self.assertEqual((r["json"], r["sha256"]), (entry["path"], entry["sha256"]))
                     self.assertEqual(hashlib.sha256((root / r["json"]).read_bytes()).hexdigest(), r["sha256"])
                     spec = (*entry["format"], entry["rank"])
-                    self.assertEqual(int(r["denominator_lcm"]), verify.DENOMINATORS[spec])
+                    self.assertEqual(int(r["denominator_lcm"]), verify.BEFORE_BALANCING[spec])
 
     def test_interpolation_pairs(self):
         from construction.interpolation_pairs.rule import verify_rule
@@ -323,7 +378,7 @@ class EncodingTests(unittest.TestCase):
             rows = list(csv.DictReader(src))
         self.assertEqual({(*map(int, row["format"].split("x")), int(row["products"])):
                           int(row["denominator_lcm"]) for row in rows}, verify.INTERPOLATION_PAIRS)
-        self.assertEqual([e for e in part if "/denominator24/" not in e["path"]
+        self.assert_release_sources([e for e in part if "/denominator24/" not in e["path"]
                           and (*e["format"], e["rank"]) in verify.BOUNDS],
                          [e for e in index["schemes"] if (*e["format"], e["rank"]) in verify.INTERPOLATION_PAIRS])
         with (root / "alternatives.csv").open() as src:
@@ -338,7 +393,7 @@ class EncodingTests(unittest.TestCase):
         index = json.loads((verify.ROOT / "matmulcatalog-index.json").read_bytes())
         part = json.loads((rebuild.HERE / "matmulcatalog-index.json").read_bytes())
         active = [e for e in part["schemes"] if (*e["format"], e["rank"]) in verify.BOUNDS]
-        self.assertEqual(active, [e for e in index["schemes"]
+        self.assert_release_sources(active, [e for e in index["schemes"]
                                   if (*e["format"], e["rank"]) in verify.PAIR_REDUCTIONS])
         rows = rebuild.RESULTS
         self.assertEqual(sum(int(r["equations"]) for r in rows.values()), 7002256326)
@@ -355,7 +410,7 @@ class EncodingTests(unittest.TestCase):
 
         index = json.loads((verify.ROOT / "matmulcatalog-index.json").read_bytes())
         part = json.loads((family.HERE / "matmulcatalog-index.json").read_bytes())
-        self.assertEqual(part["schemes"], [e for e in index["schemes"]
+        self.assert_release_sources(part["schemes"], [e for e in index["schemes"]
                                            if (*e["format"], e["rank"]) in verify.CYCLIC_FAMILIES])
         for a, b, n, m in verify.CYCLIC_FAMILIES:
             self.assertEqual(family.plan(f"{a}x{b}-ZT", n)[5], m)
@@ -375,7 +430,7 @@ class EncodingTests(unittest.TestCase):
         part = json.loads((root / "matmulcatalog-index.json").read_bytes())
         active = [e for e in part["schemes"] if (*e["format"], e["rank"]) in verify.BOUNDS]
         self.assertEqual(len(active), 50)
-        self.assertEqual(active, [e for e in index["schemes"]
+        self.assert_release_sources(active, [e for e in index["schemes"]
                                   if (*e["format"], e["rank"]) in verify.TWO_PERIODS])
         self.assertEqual(verify.check_family_312_bound(), 42)
         with (root / "family/residues.csv").open() as stream:
@@ -401,7 +456,7 @@ class EncodingTests(unittest.TestCase):
         part = json.loads((root / "matmulcatalog-index.json").read_bytes())
         selected = set(verify.BOUNDS) - set(verify.REFINED)
         active = [e for e in part["schemes"] if (*e["format"], e["rank"]) in selected]
-        self.assertEqual(active, [e for e in index["schemes"]
+        self.assert_release_sources(active, [e for e in index["schemes"]
                                   if (*e["format"], e["rank"]) in verify.REBUILT.keys() & selected])
         with (root / "independence.csv").open() as stream:
             ranks = list(csv.DictReader(stream))
@@ -436,7 +491,7 @@ class EncodingTests(unittest.TestCase):
         selected = set(verify.BOUNDS) - set(verify.REPLACED) - set(verify.REFINED)
         active = [e for e in part["schemes"] if (*e["format"], e["rank"]) in selected]
         self.assertEqual(len(active), 48)
-        self.assertEqual(active, [e for e in index["schemes"]
+        self.assert_release_sources(active, [e for e in index["schemes"]
                                   if (*e["format"], e["rank"]) in specs.keys() & selected])
         with (root / "independence.csv").open() as f:
             ranks = {r["format"]: r for r in csv.DictReader(f)}
@@ -453,7 +508,8 @@ class EncodingTests(unittest.TestCase):
                     self.assertEqual(hashlib.sha256(data).hexdigest(), r["sha256"])
                 self.assertEqual(hashlib.sha256(gzip.decompress(data)).hexdigest(), r[key+"_sha256"])
         spec = (3, 4, 9, 80)
-        for file, scale, nnz in [(verify.selected_name(spec, verify.mmc_filename), 6, 1226),
+        for file, scale, nnz in [(verify.selected_name(spec, verify.mmc_filename), 6, 1225),
+                                 (verify.before_balancing(spec, verify.mmc_filename), 6, 1226),
                                  (verify.mmc_filename(*spec), 468720, 3159)]:
             path = verify.ROOT / "schemes" / file
             self.assertEqual(lcm(*verify.parse(path, *spec)[1]), scale)
@@ -477,7 +533,7 @@ class EncodingTests(unittest.TestCase):
         index = json.loads((verify.ROOT / "matmulcatalog-index.json").read_bytes())
         part = json.loads((root / "matmulcatalog-index.json").read_bytes())
         active = [s for s in part["schemes"] if (*s["format"], s["rank"]) in verify.BOUNDS]
-        self.assertEqual(active, [s for s in index["schemes"] if (*s["format"], s["rank"]) in specs])
+        self.assert_release_sources(active, [s for s in index["schemes"] if (*s["format"], s["rank"]) in specs])
         self.assertEqual([s["path"] for s in part["schemes"]], [r["json"] for r in rows])
         for r in rows:
             for field in ("json", "txt", "maple"):
@@ -768,7 +824,7 @@ class EncodingTests(unittest.TestCase):
         index = "matmulcatalog-index.json"
         current = json.loads((verify.ROOT / index).read_bytes())["schemes"]
         variants = json.loads((folder / index).read_bytes())["schemes"]
-        self.assertEqual([e for e in current if e["format"] == [7, 11, 12]], variants[:1])
+        self.assert_release_sources(variants[:1], [e for e in current if e["format"] == [7, 11, 12]])
         a = [(i*i + 7*i) % 31 - 13 for i in range(77)]
         b = [(i**3 + 3*i) % 37 - 16 for i in range(132)]
         expected = [sum(a[i*11+h] * b[h*12+j] for h in range(11))

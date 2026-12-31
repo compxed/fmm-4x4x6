@@ -1,6 +1,6 @@
 # Two 615-product schemes for 7×11×12
 
-Both schemes multiply a 7 × 11 matrix by an 11 × 12 matrix in **615 ordered products**. All coefficients are in {0, ±½, ±1}. The identity holds over any ring in which 2 is invertible, including matrix rings. The [main catalogue](../../matmulcatalog-index.json) selects `shared`. The [MMC index for this construction](matmulcatalog-index.json) includes both variants with paths relative to the repository root.
+Both schemes multiply a 7 × 11 matrix by an 11 × 12 matrix in **615 ordered products**. All coefficients are in {0, ±½, ±1}. The identity holds over any ring in which 2 is invertible, including matrix rings. The [main catalogue](../../matmulcatalog-index.json) selects a [balanced version of shared](../../schemes/balanced/7x11x12_m615_Q.json.gz). The addition plans below apply to the two original files. The [MMC index for this construction](matmulcatalog-index.json) includes both variants with paths relative to the repository root.
 
 ## Files
 
