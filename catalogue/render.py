@@ -9,6 +9,12 @@ ROOT = HERE.parent
 # Each row belongs to one family, including descendants filed with their parent.
 # The last two fields describe the method and link to its construction notes.
 FAMILIES = [
+    ("Output directions and aggregation",
+     {"matched output directions", "aligned output groups", "even aggregation",
+      "restricted aggregation", "sum with aggregated blocks", "reduced block sum",
+      "sum of rectangular blocks", "sum of aligned blocks"},
+     "Match output lines across rectangular blocks or restrict a trilinear aggregation",
+     "construction/frames/README.md"),
     ("Paired blocks", {"balanced grouped blocks", "elimination of factor pairs",
                        "block sum after reduction", "sum of balanced blocks",
                        "shortened grouped blocks", "aligned block factors"},

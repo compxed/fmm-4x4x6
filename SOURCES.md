@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Matching output directions and trilinear aggregation
+
+Bartosz Paprzycki aligned small templates, eliminated dependent pairs of factors and implemented an independent generator for even trilinear aggregation and restrictions. The [construction notes](construction/frames/README.md) describe the method and the [sources](construction/frames/SOURCES.md) identify the mathematical descriptions, input coefficients, modifications and licences.
+
 ## Paired blocks, elimination and sums
 
 Bartosz Paprzycki combined grouped products, exact elimination of dependent factor pairs and block sums. The [construction notes](construction/paired_blocks/README.md), [input records](construction/paired_blocks/inputs.csv) and [external blocks](construction/paired_blocks/sum_inputs.csv) identify the transformations and components. The [credits and licences](construction/paired_blocks/SOURCES.md) include the contributions of Srikanth Putumbaka, Aviv Orly, Andrew Perminov, Haotian He, Greg Sidebottom, the LITA authors and the Matrix Multiplication Catalog contributors.

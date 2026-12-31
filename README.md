@@ -4,12 +4,16 @@ Bartosz Paprzycki · **[Browse by dimension](catalogue/README.md)** · **[Browse
 
 A format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Each scheme gives an explicit upper bound on the number of ordered bilinear products. Every format has a full set of coefficients in JSON, TXT and Maple.
 
-**31 December 2026.** [Pair elimination in grouped blocks](construction/paired_blocks/README.md) gives [⟨5,7,23⟩ in **567 products**](schemes/paired_blocks/5x7x23_m567_ZT.json.gz) with coefficients in {0, ±1} and [⟨10,23,32⟩ in **4,226 products**](schemes/paired_blocks/10x23x32_m4226_Z.json.gz) with integer coefficients of magnitude at most 2. For [⟨20,27,31⟩ in **9,046 products**](schemes/paired_blocks/20x27x31_m9046_Q.json.gz), balancing reduces the common denominator from 14,336 to 8.
+**31 December 2026.** [Matching output directions](construction/frames/README.md#matching-output-directions) gives [⟨19,25,28⟩ in **7,375 products**](schemes/frames/19x25x28_m7375_Q.json.gz). A [restriction of trilinear aggregation](construction/frames/README.md#even-aggregation-and-restrictions) gives [⟨20,22,22⟩ in **4,952 products**](schemes/frames/20x22x22_m4952_Q.json.gz). The [⟨13,14,17⟩ scheme in **1,906 products**](schemes/frames/13x14x17_m1906_Z.json.gz) has integer coefficients of magnitude at most 2.
 
-[Construction and files](construction/paired_blocks/README.md#schemes) · [Coefficient measures](construction/paired_blocks/coefficients.csv) · [Sources](construction/paired_blocks/SOURCES.md) · [MMC index for this release](construction/paired_blocks/matmulcatalog-index.json)
+[Construction and files](construction/frames/README.md) · [Coefficient measures](construction/frames/coefficients.csv) · [Sources](construction/frames/SOURCES.md) · [MMC index for this release](construction/frames/matmulcatalog-index.json)
 
 <details>
 <summary>Earlier releases and construction notes</summary>
+
+**31 December 2026.** [Pair elimination in grouped blocks](construction/paired_blocks/README.md) gives [⟨5,7,23⟩ in **567 products**](schemes/paired_blocks/5x7x23_m567_ZT.json.gz) with coefficients in {0, ±1} and [⟨10,23,32⟩ in **4,226 products**](schemes/paired_blocks/10x23x32_m4226_Z.json.gz) with integer coefficients of magnitude at most 2. For [⟨20,27,31⟩ in **9,046 products**](schemes/paired_blocks/20x27x31_m9046_Q.json.gz), balancing reduces the common denominator from 14,336 to 8.
+
+[Construction and files](construction/paired_blocks/README.md#schemes) · [Coefficient measures](construction/paired_blocks/coefficients.csv) · [Sources](construction/paired_blocks/SOURCES.md) · [MMC index for this release](construction/paired_blocks/matmulcatalog-index.json)
 
 **31 December 2026.** [Balancing the coefficients](construction/balanced/README.md) keeps each product count fixed. For [⟨5,8,19⟩](schemes/balanced/5x8x19_m526_Q.json.gz) the common denominator drops from 468,720 to 84. For [⟨19,20,28⟩](schemes/balanced/19x20x28_m5761_Q.json.gz) the number of nonzero entries drops from 1,327,663 to 354,266.
 
@@ -107,6 +111,7 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 
 | Construction family | Method |
 |---|---|
+| [Output directions and aggregation](catalogue/by_method.md#output-directions-and-aggregation) | Match output lines across rectangular blocks or restrict a trilinear aggregation · [Notes](construction/frames/README.md) |
 | [Paired blocks](catalogue/by_method.md#paired-blocks) | Group shared factors, eliminate dependent products and reuse the simplified blocks · [Notes](construction/paired_blocks/README.md) |
 | [Four-edge cycle](catalogue/by_method.md#four-edge-cycle) | Lift four frames around a cycle and balance the three factors · [Notes](construction/block_reductions/README.md#four-edge-cycle) |
 | [Shared directions](catalogue/by_method.md#shared-directions) | Align subspaces of two blocks and eliminate dependent pairs · [Notes](construction/block_reductions/README.md#shared-directions) |
@@ -167,8 +172,15 @@ Run the following from the repository root with Python 3.10 or later. The [indep
 # Check one file
 python3 verify.py schemes/4x4x4_m48_Q.json.gz
 
-# Check paired blocks in all three encodings or in MMC JSON alone
+# Check output groups and aggregation with a standalone C++17 and GMP verifier
+python3 construction/frames/verify.py 13x14x17 19x25x28 20x22x22
+python3 construction/frames/verify.py --all
+
+# Check all three encodings of the same release
 g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check
+python3 verify.py --frames --kernel /tmp/fmm-check --jobs 2
+
+# Check paired blocks in all three encodings or in MMC JSON alone
 python3 verify.py --paired-blocks --kernel /tmp/fmm-check --jobs 3
 python3 verify.py --paired-blocks-mmc --kernel /tmp/fmm-check --jobs 3
 

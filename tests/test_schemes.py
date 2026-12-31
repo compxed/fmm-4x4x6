@@ -86,7 +86,9 @@ class MMCTests(unittest.TestCase):
                                   ("catalogue/maple", "*.mpl", verify.maple_filename)):
             actual = {f.name for pattern in (ext, ext+".gz") for f in (verify.ROOT / folder).glob(pattern)}
             self.assertEqual(actual, {name(*s) for s in specs + list(verify.HISTORY)
-                                      if s not in verify.PAIRED_BLOCKS})
+                                      if s not in verify.PAIRED_BLOCKS and s not in verify.FRAMES})
+            frames = {f.name for f in (verify.ROOT / folder / "frames").glob(ext+".gz")}
+            self.assertEqual(frames, {name(*s) for s in verify.FRAMES})
             paired = {f.name for f in (verify.ROOT / folder / "paired_blocks").glob(ext+".gz")}
             self.assertEqual(paired, {name(*s) for s in verify.PAIRED_BLOCKS})
             variants = {f.name for f in (verify.ROOT / folder / "variants").glob(ext+".gz")}
@@ -200,10 +202,10 @@ class EncodingTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(gzip.decompress(data)).hexdigest(), r[key+"_sha256"])
         self.assertEqual(counts, verify.COORDINATES)
         earlier = set(counts) - set(verify.BOUNDS)
-        self.assertEqual(len(earlier), 42)
+        self.assertEqual(len(earlier), 43)
         self.assertTrue(earlier <= set(verify.HISTORY))
         self.assertTrue({s[:3] for s in verify.GROUPED_234} <= {s[:3] for s in earlier})
-        self.assertTrue({s[:3] for s in earlier} <= {s[:3] for s in (*verify.GROUPED_234, *verify.FAMILY_349, *verify.REBUILT, *verify.TWO_PERIODS, *verify.PAIR_REDUCTIONS, *verify.INTERPOLATION_PAIRS, *verify.BLOCK_REDUCTIONS, *verify.PAIRED_BLOCKS, *verify.ARCHIVED)})
+        self.assertTrue({s[:3] for s in earlier} <= {s[:3] for s in (*verify.GROUPED_234, *verify.FAMILY_349, *verify.REBUILT, *verify.TWO_PERIODS, *verify.PAIR_REDUCTIONS, *verify.INTERPOLATION_PAIRS, *verify.BLOCK_REDUCTIONS, *verify.PAIRED_BLOCKS, *verify.FRAMES, *verify.ARCHIVED)})
         with (root / "alternatives.csv").open() as stream:
             alternatives = list(csv.DictReader(stream))
         self.assertEqual(len(alternatives), 41)
@@ -249,8 +251,12 @@ class EncodingTests(unittest.TestCase):
         self.assertEqual(paired, {verify.ROOT / r[k] for r in rows if "/paired_blocks/" in r["json"]
                                   for k in ("txt", "json", "maple")})
         self.assertEqual(collect("--paired-blocks-mmc"), {p for p in paired if ".json" in p.suffixes})
+        frames = collect("--frames")
+        self.assertEqual(frames, {verify.ROOT / r[k] for r in rows if "/frames/" in r["json"]
+                                  for k in ("txt", "json", "maple")})
+        self.assertEqual(collect("--frames-mmc"), {p for p in frames if ".json" in p.suffixes})
         balanced = collect("--balanced")
-        self.assertEqual(balanced - collect("--history"), current - prior - paired)
+        self.assertEqual(balanced - collect("--history"), current - prior - paired - frames)
         self.assertEqual(collect("--balanced-mmc"), {p for p in balanced if ".json" in p.suffixes})
         self.assertTrue(prior - current <= collect("--history"))
         for flag, manifest in (("--block-reductions", "construction/block_reductions/results.csv"),
@@ -327,6 +333,22 @@ class EncodingTests(unittest.TestCase):
                 self.assertEqual(before[key], after[key])
             self.assertEqual((before["path"], before["sha256"]), (row["source"], row["source_sha256"]))
             self.assertEqual((after["sha256"], after["json_sha256"]), (row["sha256"], row["json_sha256"]))
+
+    def test_frames(self):
+        root = verify.ROOT
+        release = root / "construction/frames"
+        index = json.loads((root / "matmulcatalog-index.json").read_bytes())["schemes"]
+        part = json.loads((release / "matmulcatalog-index.json").read_bytes())["schemes"]
+        self.assertEqual(part, [e for e in index if (*e["format"], e["rank"]) in verify.FRAMES])
+        with (release / "results.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual([(*e["format"], e["rank"]) for e in part], list(verify.FRAMES))
+        for row, entry in zip(rows, part, strict=True):
+            spec = (*entry["format"], entry["rank"])
+            self.assertEqual(int(row["denominator_lcm"]), verify.FRAMES[spec])
+            self.assertEqual(row["json"], entry["path"])
+            self.assertEqual(row["sha256"], entry["sha256"])
+            self.assertEqual(row["json_sha256"], entry["json_sha256"])
 
     def test_paired_blocks(self):
         root = verify.ROOT
