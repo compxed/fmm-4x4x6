@@ -1,0 +1,10 @@
+id,source
+mm00460b6,https://github.com/solven-eu/matmulcatalog_schemes/blob/6871f49fe203bc474c29032c2a3ddc8230b71445/schemes/derived/section7/3x3x7-r49-derived-00460b6.json
+mm1dc9946,https://github.com/solven-eu/matmulcatalog_schemes/blob/6871f49fe203bc474c29032c2a3ddc8230b71445/schemes/bud-bases/section10/2x3x10-r50-perminov_serbase_ZT-1dc9946.json
+mmb7666c1,https://github.com/solven-eu/matmulcatalog_schemes/blob/6871f49fe203bc474c29032c2a3ddc8230b71445/schemes/known/section7/5x6x7-r150-kauers_2026-b7666c1.json
+mmc197868,https://github.com/solven-eu/matmulcatalog_schemes/blob/6871f49fe203bc474c29032c2a3ddc8230b71445/schemes/known/section6/3x4x6-r54-alphaevolve-c197868.json
+mmd246191,https://github.com/solven-eu/matmulcatalog_schemes/blob/6871f49fe203bc474c29032c2a3ddc8230b71445/schemes/derived/section6/3x3x6-r40-derived-d246191.json
+up19d55d1,https://github.com/dronperminov/FastMatrixMultiplication/blob/8e63d7055ba069f383fd67d16b3e4ac46bfc4828/schemes/results/ZT/4x5x11_m160_ZT.json
+up22eb6d6,https://github.com/dronperminov/FastMatrixMultiplication/blob/8e63d7055ba069f383fd67d16b3e4ac46bfc4828/schemes/results/ZT/5x5x11_m195_ZT.json
+up27e5428,https://github.com/dronperminov/FastMatrixMultiplication/blob/8e63d7055ba069f383fd67d16b3e4ac46bfc4828/schemes/results/ZT/4x5x13_m191_ZT.json
+up8bf5239,https://github.com/dronperminov/FastMatrixMultiplication/blob/8e63d7055ba069f383fd67d16b3e4ac46bfc4828/schemes/results/serendipitous_base/2x3x10_m50_1c35691894244181e2226845a95573b86a02dca9_ZT.json

@@ -1,0 +1,30 @@
+block,release,format,products,upstream_inputs
+10x18x19,r15,10x18x19,1993,"matmulcatalog (commit 703a136), schemes/known/section6/3x3x6-r40-smirnov13-d246191.json; matmulcatalog (commit 703a136), schemes/known/section6/3x4x6-r54-perminov_ZT-7a45d75.json; matmulcatalog (commit 703a136), schemes/known/section6/4x4x6-r73-perminov_ZT-5bb1a46.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json"
+11x24x27,r12,11x24x27,3971,"Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/3x4x9_m83_ZT.json; matmulcatalog (commit 703a136), schemes/known/section9/4x4x9-r104-smirnov22-9759674.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json"
+11x24x28,r16,11x24x28,4157,"Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/3x4x10_m92_ZT.json; Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/3x4x9_m83_ZT.json; Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/4x4x10_m115_ZT.json; matmulcatalog (commit 703a136), schemes/known/section9/4x4x9-r104-smirnov22-9759674.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json"
+11x24x29,r12,11x24x29,4294,"Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/3x4x10_m92_ZT.json; Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/4x4x10_m115_ZT.json; matmulcatalog (commit 703a136), schemes/known/section9/4x4x9-r104-smirnov22-9759674.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json"
+12x14x24,r16,12x14x24,2323,"matmulcatalog (commit 703a136), schemes/bud-bases/section5/4x4x5-r61-perminov_serbase_ZT-88d4f4e.json; matmulcatalog (commit 703a136), schemes/known/section4/4x4x4-r48-dumas_pernet_sedoglavic_2025-929db4e.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json"
+12x21x23,r18,12x21x23,3230,"matmulcatalog (commit 703a136), schemes/known/section6/3x3x6-r40-smirnov13-d246191.json"
+12x24x31,r10,12x24x31,4824,"Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/4x4x10_m115_ZT.json Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/3x4x6_m54_ZT.json; Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/4x4x10_m115_ZT.json; matmulcatalog (commit 703a136), schemes/derived/section6/3x3x6-r40-derived-d246191.json; matmulcatalog (commit 703a136), schemes/derived/section7/3x3x7-r49-derived-00460b6.json; matmulcatalog (commit 703a136), schemes/known/section6/3x3x6-r40-smirnov13-d246191.json"
+12x24x32,r16,12x24x32,4992,"matmulcatalog (commit 703a136), schemes/known/section10/4x4x10-r115-stapleton_2026-496d517.json; matmulcatalog (commit 703a136), schemes/known/section6/3x3x6-r40-smirnov13-d246191.json; matmulcatalog (commit 703a136), schemes/known/section6/3x4x6-r54-perminov_ZT-7a45d75.json"
+15x30x32,r17,15x30x32,7588,"Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/5x5x10_m178_ZT.json; Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/5x5x12_m204_ZT.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json"
+17x21x30,r17,17x21x30,5793,"matmulcatalog (commit 703a136), schemes/bud-bases/section7/5x5x7-r127-perminov_serbase_ZT-9ed9343.json; matmulcatalog (commit 703a136), schemes/known/section7/5x6x7-r150-perminov_ZT-ec170c3.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json"
+2x10x19,r13,2x10x19,279,none
+2x11x12,r12,2x11x12,193,none
+2x11x13,r12,2x11x13,210,none
+2x11x16,r12,2x11x16,254,none
+2x12x14,r12,2x12x14,244,none
+2x12x15,r12,2x12x15,259,none
+2x12x16,r12,2x12x16,275,none
+2x12x23,r13,2x12x23,400,none
+2x12x32,r13,2x12x32,549,none
+2x15x32,r13,2x15x32,680,none
+2x17x21,r13,2x17x21,505,none
+2x17x28,r13,2x17x28,669,none
+2x18x21,r13,2x18x21,533,none
+2x21x28,r13,2x21x28,821,none
+2x6x13,r12,2x6x13,120,none
+7x18x32,r14,7x18x32,2429,"matmulcatalog (commit 703a136), schemes/bud-bases/section6/2x5x6-r47-perminov_serbase_Z-5962adf.json; matmulcatalog (commit 703a136), schemes/bud-bases/section6/2x6x6-r56-perminov_serbase_ZT-7fdebe7.json; matmulcatalog (commit 703a136), schemes/bud-bases/section6/3x5x6-r68-perminov_serbase_ZT-653a60a.json; matmulcatalog (commit 703a136), schemes/derived/section6/3x6x6-r80-derived-7d5d79d.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json"
+8x18x18,r15,8x18x18,1510,"matmulcatalog (commit 703a136), schemes/constructed/section6/2x3x6-r30-hk71-1456e77.json; matmulcatalog (commit 703a136), schemes/known/section6/3x3x6-r40-smirnov13-d246191.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json"
+8x21x23,r15,8x21x23,2305,"matmulcatalog (commit 703a136), schemes/bud-bases/section5/2x3x5-r25-perminov_serbase_ZT-13e3092.json; matmulcatalog (commit 703a136), schemes/bud-bases/section5/3x3x5-r36-perminov_serbase_ZT-4e7c37e.json; matmulcatalog (commit 703a136), schemes/constructed/section6/2x3x6-r30-hk71-1456e77.json; matmulcatalog (commit 703a136), schemes/derived/section7/3x7x4-r63-derived-3ccde91.json; matmulcatalog (commit 703a136), schemes/known/section6/3x3x6-r40-smirnov13-d246191.json"
+9x20x24,r12,9x20x24,2439,"matmulcatalog (commit 703a136), schemes/known/section6/3x4x6-r54-perminov_ZT-7a45d75.json; matmulcatalog (commit 703a136), schemes/known/section7/3x4x7-r63-dumas_pernet_sedoglavic_2025-ac0e1ad.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json"

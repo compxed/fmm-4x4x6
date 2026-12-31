@@ -1,0 +1,122 @@
+{
+  "10x10x22": [
+    1309,
+    "941aedebf282d71c26822dc6a862cae0b48e16007cb7b2f02976e3b7f1e4be76",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/schemes/variants/10x10x22_m1309_ZT.json.gz"
+  ],
+  "20x22x22": [
+    4952,
+    "e313dcc142bd0040e64253296be9b1857c9f953d2fd11c2d932fe37d90e0f3f9",
+    "local generator many.apply(22, 1)"
+  ],
+  "22x24x24": [
+    6282,
+    "103bded65c03ed81b591af0b5176432b08349946b18ea8c15d32c514195d7d78",
+    "local generator many.apply(24, 1)"
+  ],
+  "24x26x26": [
+    7828,
+    "8e1d4909b7fb569882d56a904eb627e705e5f132ae701902e444cf7ec578bb7e",
+    "local generator many.apply(26, 1)"
+  ],
+  "26x28x28": [
+    9606,
+    "d6216a3ea66bdb545a1d17905e6c7230b2322113b3f9c62bb8f0cf22786e9739",
+    "local generator many.apply(28, 1)"
+  ],
+  "2x5x6": [
+    47,
+    "ca1a2dbafe2b01f0edbc568320d71c93c9f771e589afea82e16f84bc84403e70",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/construction/coordinates/blocks/seeds/2x5x6_47.txt"
+  ],
+  "3x11x24": [
+    552,
+    "81b9a900ce78a3e0f360ffab34f8188aaca8ad1a587a38e2a071fffedd6740b8",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/schemes/variants/3x11x24_m552_ZT.json.gz"
+  ],
+  "3x20x22": [
+    937,
+    "d9a0be5d79a51a0b643b8407c023b51f008a103ccd7d6600fd12a8e1fcd0e18f",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/schemes/balanced/3x20x22_m937_Q.json.gz"
+  ],
+  "3x26x28": [
+    1550,
+    "e4bbd616c80411b78f72cb5eef75350e2fa6841305eb918a4a8d70f82c565bc2",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/schemes/balanced/3x26x28_m1550_Q.json.gz"
+  ],
+  "3x4x6": [
+    54,
+    "fed3c057ca24b362e6c7a5a186a47ccaca21b30c2d3e87cd7350d98d5b13d30d",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/construction/coordinates/blocks/seeds/3x4x6_54.txt"
+  ],
+  "3x4x9": [
+    80,
+    "2374047813cf5aaa64d630d9b867f8493c50b4522cf97b3be0122f4dc4ebe7b3",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/schemes/balanced/3x4x9_m80_Q.json.gz"
+  ],
+  "5x24x24": [
+    1814,
+    "44214953c7a15e2fb5bf67a89a547ccf59f5ab161aaabc5b66b01aee1deec2f2",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/schemes/balanced/5x24x24_m1814_Q.json.gz"
+  ],
+  "2x3x3": [
+    15,
+    "9368e094b4e3bd1e60805cf13c1267c98ccdd35d3b7b54cd4edc97c1af92934c",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/construction/coordinates/blocks/seeds/2x3x3_15.txt"
+  ],
+  "2x3x4": [
+    20,
+    "b5b8dba8768ce1cc2afe664614161296e1a543d2ed4f61b10b293a280c008514",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/construction/coordinates/blocks/pencils/2x3x4_m20_ZT.json.gz"
+  ],
+  "3x3x4": [
+    29,
+    "7a4747be97d5dc2818ecd299aa6050cc038334c7a0de4489638ea6b793c394e0",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/construction/coordinates/blocks/seeds/3x3x4_29.txt"
+  ],
+  "3x3x6": [
+    40,
+    "28c7463ea709624e2517cf7a183d43b55accce450d96970f57bd6face52e9117",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/construction/coordinates/blocks/seeds/3x3x6_40.txt"
+  ],
+  "3x4x4": [
+    38,
+    "48c8f0bfbeded976ff9c86c2682b41cd0e22da73fa2da603fe6e8bff9e7a33e9",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/construction/coordinates/blocks/seeds/3x4x4_38.txt"
+  ],
+  "3x5x7": [
+    79,
+    "d2245105d3975658e561923436fc65f0983597cdb515df4f5ef7bed196ea1bd6",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/construction/cyclic_families/blocks/5x7x3_m79_ZT.json.gz"
+  ],
+  "3x5x8": [
+    90,
+    "40c19db4e051afe3e8af7207e207da0cf3cc0623d18eee82ad1a206d8a01bcc2",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/construction/block_sums/inputs/3x5x8_90.txt"
+  ],
+  "3x8x9": [
+    160,
+    "0aca4bc0a873071e72139cc266569367f0f73cd636bb56623f0af1b241fa93c5",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/schemes/balanced/3x8x9_m160_Q.json.gz"
+  ],
+  "4x5x7": [
+    104,
+    "d4696f0cb5e2cd53c4e6555cf4bc9a2924175448e76d4671eb8a62c207332c2c",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/construction/block_sums/inputs/4x5x7_104.txt"
+  ],
+  "4x6x7": [
+    123,
+    "92f2343948cac0e5039ae9723d9ef88edea7c0d9b9eb7fd6fc801802f7df1a4f",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/construction/coordinates/blocks/pencils/4x6x7_m123_ZT.json.gz"
+  ],
+  "5x6x7": [
+    150,
+    "d073e08ace885ec6b15b0a2b8f717701f8df90384176322b51a14f71862a9c91",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/construction/block_sums/inputs/5x6x7_150.txt"
+  ],
+  "6x8x14": [
+    441,
+    "223d8123abf839994d1f13e3349036992431f4e3dc423369e4709c2b9b692183",
+    "https://github.com/compxed/fmm-4x4x6/blob/b737de4bb372f74c121c99edc162b3a1073f8aa5/construction/interpolation_pairs/inputs/6x8x14.json.gz"
+  ]
+}
