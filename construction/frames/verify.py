@@ -42,12 +42,17 @@ def main():
     names = [name.replace("×", "x") for name in args.formats]
     if set(names) - rows.keys():
         parser.error(f"unknown formats {sorted(set(names) - rows.keys())}")
+    check_rows(rows[k] for k in (rows if args.all else names))
+
+
+def check_rows(rows):
+    """Compile the exact checker once for a sequence of result records."""
     with tempfile.TemporaryDirectory() as work:
         exe = Path(work) / "check"
         subprocess.run(["g++", "-std=c++17", "-O3", HERE / "exact.cpp",
                         "-lgmpxx", "-lgmp", "-o", exe], check=True)
-        for k in rows if args.all else names:
-            verify(exe, rows[k])
+        for row in rows:
+            verify(exe, row)
 
 
 if __name__ == "__main__":
