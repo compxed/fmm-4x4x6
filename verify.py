@@ -2,6 +2,8 @@
 
     python3 verify.py                       # all three encodings of current schemes
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
+    python3 verify.py --paired-blocks          # grouped products, pair reductions and sums
+    python3 verify.py --paired-blocks-mmc      # their dense JSON files
     python3 verify.py --balanced              # all three balanced encodings
     python3 verify.py --balanced-mmc          # balanced JSON only
     python3 verify.py --block-reductions       # cycles, block reductions and refinements
@@ -3280,6 +3282,244 @@ if not BALANCED.keys() <= set(BOUNDS) or any(
 DENOMINATORS.update(BALANCED)
 
 
+# Register the product counts and denominator checks independently of the CSV
+# and MMC index. Keep earlier paths available to their release selectors.
+PAIRED_BLOCKS = {
+    (4, 11, 17, 515): 2,
+    (4, 12, 19, 608): 6,
+    (4, 12, 27, 861): 1,
+    (4, 12, 29, 923): 2,
+    (4, 12, 30, 952): 1,
+    (4, 15, 23, 901): 1,
+    (4, 15, 25, 981): 2,
+    (4, 15, 27, 1056): 2,
+    (4, 16, 21, 879): 1,
+    (4, 17, 21, 930): 1,
+    (4, 17, 22, 980): 2,
+    (4, 17, 28, 1240): 1,
+    (4, 18, 23, 1068): 10,
+    (4, 18, 25, 1158): 10,
+    (4, 18, 29, 1341): 1,
+    (4, 18, 31, 1431): 10,
+    (4, 19, 21, 1029): 1,
+    (4, 19, 27, 1315): 30,
+    (5, 7, 23, 567): 1,
+    (5, 9, 17, 520): 8,
+    (5, 9, 19, 577): 8,
+    (5, 9, 20, 605): 8,
+    (5, 11, 17, 634): 8,
+    (5, 11, 19, 708): 8,
+    (5, 12, 19, 762): 2,
+    (5, 12, 24, 931): 8,
+    (5, 12, 27, 1062): 8,
+    (5, 12, 29, 1135): 8,
+    (5, 14, 21, 971): 8,
+    (5, 14, 26, 1207): 60,
+    (5, 14, 27, 1238): 120,
+    (5, 15, 22, 1094): 1,
+    (5, 15, 29, 1403): 8,
+    (5, 16, 17, 914): 8,
+    (5, 16, 18, 946): 8,
+    (5, 16, 20, 1061): 2,
+    (5, 16, 21, 1104): 8,
+    (5, 16, 24, 1239): 1,
+    (5, 16, 28, 1445): 2,
+    (5, 16, 32, 1641): 36,
+    (5, 17, 22, 1238): 8,
+    (5, 17, 26, 1463): 8,
+    (5, 18, 20, 1178): 8,
+    (5, 18, 23, 1350): 8,
+    (5, 18, 26, 1528): 8,
+    (5, 19, 20, 1257): 8,
+    (5, 19, 21, 1310): 6,
+    (5, 19, 23, 1436): 1,
+    (5, 19, 24, 1481): 40,
+    (5, 19, 27, 1671): 40,
+    (5, 19, 32, 1966): 36,
+    (5, 20, 20, 1319): 8,
+    (5, 20, 21, 1375): 8,
+    (5, 20, 23, 1499): 1,
+    (5, 20, 24, 1540): 1,
+    (5, 20, 32, 2043): 2,
+    (5, 21, 21, 1439): 24,
+    (5, 21, 23, 1562): 40,
+    (5, 21, 27, 1836): 120,
+    (5, 21, 29, 1946): 8,
+    (5, 21, 30, 1980): 8,
+    (5, 21, 31, 2085): 8,
+    (5, 21, 32, 2145): 8,
+    (5, 22, 23, 1644): 8,
+    (5, 23, 23, 1712): 8,
+    (5, 23, 27, 1997): 40,
+    (5, 23, 28, 2067): 8,
+    (5, 24, 27, 2058): 40,
+    (5, 24, 28, 2128): 8,
+    (5, 24, 32, 2433): 1,
+    (5, 26, 27, 2265): 24,
+    (5, 27, 27, 2349): 24,
+    (5, 27, 28, 2419): 24,
+    (5, 27, 30, 2561): 40,
+    (5, 27, 32, 2760): 8,
+    (5, 28, 28, 2505): 8,
+    (5, 28, 30, 2650): 1,
+    (5, 28, 31, 2763): 2,
+    (5, 32, 32, 3219): 36,
+    (6, 10, 23, 878): 8,
+    (6, 12, 17, 770): 8,
+    (6, 14, 20, 1063): 8,
+    (6, 14, 27, 1400): 24,
+    (6, 15, 17, 969): 8,
+    (6, 15, 29, 1565): 8,
+    (6, 16, 19, 1146): 2,
+    (6, 16, 32, 1842): 36,
+    (6, 17, 20, 1289): 8,
+    (6, 22, 22, 1784): 8,
+    (6, 24, 29, 2467): 8,
+    (6, 28, 29, 2901): 1,
+    (7, 8, 24, 879): 6,
+    (7, 9, 19, 774): 8,
+    (7, 9, 28, 1136): 72,
+    (7, 10, 26, 1178): 120,
+    (7, 10, 27, 1216): 120,
+    (7, 10, 29, 1316): 24,
+    (7, 11, 20, 1005): 8,
+    (7, 11, 22, 1100): 72,
+    (7, 12, 14, 764): 2,
+    (7, 12, 24, 1251): 8,
+    (7, 12, 28, 1474): 120,
+    (7, 13, 21, 1234): 8,
+    (7, 13, 26, 1513): 120,
+    (7, 13, 29, 1678): 120,
+    (7, 14, 27, 1655): 120,
+    (7, 16, 21, 1483): 2,
+    (7, 16, 24, 1671): 2,
+    (7, 16, 32, 2207): 60,
+    (7, 20, 20, 1755): 180,
+    (7, 20, 28, 2418): 180,
+    (7, 26, 26, 2939): 12,
+    (7, 27, 28, 3239): 24,
+    (7, 27, 29, 3353): 6,
+    (7, 28, 28, 3335): 180,
+    (7, 32, 32, 4258): 60,
+    (8, 9, 21, 942): 6,
+    (8, 9, 28, 1252): 12,
+    (8, 10, 25, 1256): 120,
+    (8, 11, 20, 1112): 2,
+    (8, 11, 22, 1218): 1,
+    (8, 11, 23, 1266): 1,
+    (8, 11, 31, 1690): 36,
+    (8, 12, 31, 1797): 1,
+    (8, 14, 19, 1344): 2,
+    (8, 14, 26, 1779): 120,
+    (8, 14, 29, 1979): 120,
+    (8, 15, 27, 1960): 120,
+    (8, 16, 22, 1696): 6,
+    (8, 16, 31, 2366): 120,
+    (8, 19, 27, 2456): 120,
+    (8, 19, 29, 2654): 1440,
+    (8, 19, 32, 2914): 120,
+    (8, 20, 31, 2951): 60,
+    (8, 22, 23, 2429): 2,
+    (8, 24, 28, 3119): 60,
+    (8, 28, 28, 3598): 60,
+    (9, 9, 23, 1133): 8,
+    (9, 12, 23, 1481): 8,
+    (9, 15, 29, 2268): 8,
+    (9, 20, 27, 2799): 8,
+    (9, 21, 28, 3001): 8,
+    (9, 21, 29, 3092): 8,
+    (9, 23, 24, 2820): 288,
+    (9, 23, 29, 3431): 8,
+    (9, 23, 30, 3484): 8,
+    (9, 23, 32, 3791): 8,
+    (9, 28, 29, 4159): 1,
+    (9, 29, 30, 4440): 8,
+    (9, 29, 31, 4634): 8,
+    (9, 29, 32, 4756): 2,
+    (9, 30, 31, 4717): 8,
+    (10, 13, 20, 1626): 1,
+    (10, 14, 22, 1901): 1,
+    (10, 14, 28, 2357): 1,
+    (10, 14, 29, 2464): 1,
+    (10, 14, 30, 2518): 1,
+    (10, 14, 32, 2678): 2,
+    (10, 15, 19, 1743): 1,
+    (10, 15, 23, 2081): 1,
+    (10, 16, 23, 2231): 1,
+    (10, 17, 22, 2263): 1,
+    (10, 17, 27, 2748): 1,
+    (10, 18, 27, 2860): 1,
+    (10, 18, 29, 3060): 1,
+    (10, 19, 27, 3054): 1,
+    (10, 19, 28, 3159): 2,
+    (10, 20, 23, 2742): 1,
+    (10, 20, 26, 3066): 1,
+    (10, 20, 31, 3607): 1,
+    (10, 23, 23, 3130): 1,
+    (10, 23, 27, 3628): 1,
+    (10, 23, 28, 3742): 1,
+    (10, 23, 31, 4132): 1,
+    (10, 23, 32, 4226): 1,
+    (10, 24, 31, 4257): 1,
+    (10, 32, 32, 5854): 2,
+    (11, 16, 32, 3309): 12,
+    (12, 16, 31, 3393): 12,
+    (12, 18, 23, 2820): 288,
+    (12, 21, 29, 4090): 8,
+    (12, 28, 29, 5424): 1105920,
+    (14, 15, 22, 2760): 2,
+    (14, 20, 23, 3733): 1,
+    (14, 28, 28, 6214): 8,
+    (15, 18, 23, 3492): 8,
+    (15, 24, 29, 5671): 8,
+    (17, 27, 28, 7107): 8,
+    (17, 28, 28, 7388): 120,
+    (18, 20, 28, 5512): 2,
+    (18, 21, 28, 5759): 8,
+    (18, 25, 28, 6911): 8,
+    (18, 29, 32, 8915): 64,
+    (19, 21, 24, 5157): 1624,
+    (19, 21, 25, 5387): 1624,
+    (19, 24, 27, 6792): 16,
+    (19, 25, 25, 6611): 1624,
+    (19, 25, 27, 7133): 25984,
+    (19, 25, 30, 7841): 103936,
+    (19, 26, 27, 7399): 39513600,
+    (19, 26, 28, 7647): 8,
+    (19, 27, 28, 7880): 8,
+    (19, 27, 32, 8824): 8,
+    (19, 28, 29, 8538): 8,
+    (20, 26, 32, 9011): 24,
+    (20, 27, 29, 8503): 5820416,
+    (20, 27, 31, 9046): 8,
+    (21, 27, 32, 9621): 72,
+    (21, 29, 32, 10426): 792,
+    (21, 30, 30, 10070): 72,
+    (22, 22, 28, 6914): 356400,
+    (22, 22, 29, 7197): 4105728,
+    (22, 23, 30, 7842): 4105728,
+    (22, 28, 31, 10106): 356400,
+    (22, 29, 30, 10182): 4105728,
+    (22, 30, 32, 11200): 4105728,
+    (24, 29, 30, 10708): 119880,
+}
+TERNARY = TERNARY.union({
+    (5, 7, 23, 567),
+    (9, 28, 29, 4159),
+    (10, 17, 22, 2263),
+})
+BEFORE_PAIRED_BLOCKS = BOUNDS
+for _s in PAIRED_BLOCKS:
+    _old = _CURRENT.get(_s[:3])
+    if _old is not None and _old[3] <= _s[3]:
+        raise ValueError(f"expected a strict product reduction for {_s}")
+    _CURRENT[_s[:3]] = _s
+HISTORY += tuple(s for s in BEFORE_PAIRED_BLOCKS if _CURRENT[s[:3]] != s)
+BOUNDS = tuple(sorted(_CURRENT.values()))
+COMPRESSED.update(PAIRED_BLOCKS)
+DENOMINATORS.update(PAIRED_BLOCKS)
+
+
 def open_ascii(path):
     if path.suffix == ".gz":
         return gzip.open(path, "rt", encoding="ascii")
@@ -3607,6 +3847,8 @@ def maple_filename(m, k, n, r):
 
 def selected_name(spec, formatter):
     """Path within schemes/ or catalogue/maple/ for the selected coefficients."""
+    if spec in PAIRED_BLOCKS:
+        return "paired_blocks/" + formatter(*spec)
     if spec in BALANCED:
         name = before_balancing(spec, formatter)
         return "balanced/" + Path(name).name.removesuffix(".gz") + ".gz"
@@ -3682,6 +3924,9 @@ def main():
     parser.add_argument("--jobs", type=int, default=1, help="number of files to verify concurrently")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
+    group.add_argument("--paired-blocks", dest="group", action="store_const",
+                       const=PAIRED_BLOCKS, help="paired block schemes in all three encodings")
+    group.add_argument("--paired-blocks-mmc", action="store_true", help="paired block JSON only")
     group.add_argument("--balanced", dest="group", action="store_const",
                        const=BALANCED, help="balanced coefficients in all three encodings")
     group.add_argument("--balanced-mmc", action="store_true", help="balanced JSON files only")
@@ -3791,6 +4036,8 @@ def main():
             return 1
         print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
         return 0
+    if args.paired_blocks_mmc:
+        args.group, args.mmc = PAIRED_BLOCKS, True
     if args.balanced_mmc:
         args.group, args.mmc = BALANCED, True
     if args.block_reductions_mmc:
@@ -3820,7 +4067,7 @@ def main():
     specs = args.group or BOUNDS
     known = {}
     files = []
-    current = args.group is None or args.group is BALANCED
+    current = args.group is None or args.group is BALANCED or args.group is PAIRED_BLOCKS
     if args.group is HISTORY:
         # A plain file can have both an intermediate variant and a newer
         # selection. Include each historical path exactly once.
@@ -3829,7 +4076,10 @@ def main():
             for folder, formatter in (("schemes", filename), ("schemes", mmc_filename),
                                       ("catalogue/maple", maple_filename)):
                 if not args.mmc or formatter is mmc_filename:
-                    name = before_balancing(spec, formatter)
+                    # For superseded ranks the loop below already visits the
+                    # unbalanced version. Keep its balanced counterpart here.
+                    name = (selected_name(spec, formatter) if spec in HISTORY
+                            else before_balancing(spec, formatter))
                     known[Path(name).name] = spec
                     files.append(ROOT / folder / name)
         for spec in REPLACED_QUOTIENTS:

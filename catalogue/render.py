@@ -9,6 +9,11 @@ ROOT = HERE.parent
 # Each row belongs to one family, including descendants filed with their parent.
 # The last two fields describe the method and link to its construction notes.
 FAMILIES = [
+    ("Paired blocks", {"balanced grouped blocks", "elimination of factor pairs",
+                       "block sum after reduction", "sum of balanced blocks",
+                       "shortened grouped blocks", "aligned block factors"},
+     "Group shared factors, eliminate dependent products and reuse the simplified blocks",
+     "construction/paired_blocks/README.md"),
     ("Four-edge cycle", {"four-edge cycle"},
      "Lift four frames around a cycle and balance the three factors",
      "construction/block_reductions/README.md#four-edge-cycle"),

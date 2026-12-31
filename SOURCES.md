@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Paired blocks, elimination and sums
+
+Bartosz Paprzycki combined grouped products, exact elimination of dependent factor pairs and block sums. The [construction notes](construction/paired_blocks/README.md), [input records](construction/paired_blocks/inputs.csv) and [external blocks](construction/paired_blocks/sum_inputs.csv) identify the transformations and components. The [credits and licences](construction/paired_blocks/SOURCES.md) include the contributions of Srikanth Putumbaka, Aviv Orly, Andrew Perminov, Haotian He, Greg Sidebottom, the LITA authors and the Matrix Multiplication Catalog contributors.
+
 ## Coefficient balancing
 
 The [input paths and SHA-256 digests](construction/balanced/results.csv) identify each source in [Bartosz Paprzycki’s earlier catalogue](https://github.com/compxed/fmm-4x4x6/tree/a2a2c75d87e7230f66d44634d4ad037ad9a61002). The [transformation log](construction/balanced/operations.json.gz) records the changes of basis, pair operations and term scalings from the coefficient audit and subsequent refinements. Product counts and input order are unchanged. The sources and attribution terms below continue to apply to the underlying schemes. See [reconstruction and selection criteria](construction/balanced/README.md).
