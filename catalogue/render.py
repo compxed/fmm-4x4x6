@@ -1,14 +1,26 @@
 """Generate the catalogue views and the README construction guide from results.csv."""
 import argparse
 import csv
+import io
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+
+import verify
+
 # Each row belongs to one family, including descendants filed with their parent.
 # The last two fields describe the method and link to its construction notes.
 FAMILIES = [
+    ("Odd windows and coefficient refinements",
+     {"odd window projection", "denominator reduction for a projected grid", "dyadic window frame",
+      "extended rectangular window with a column correction"},
+     "Project one column, share its correction or reduce denominators by changing coordinates",
+     "construction/odd_windows/README.md"),
     ("Window projections and compositions",
      {"projected window", "aligned window blocks", "sum with window blocks",
       "tensor product with window blocks", "unequal window blocks", "sum with projected windows",
@@ -131,23 +143,69 @@ def anchor(title):
     return title.lower().replace(" ", "-")
 
 
-def table(entries):
-    lines = ["| Format | Products | Class | Method | Coefficients |",
-             "|---|---:|---|---|---|"]
+def other_coefficients():
+    """Use the same historical paths as the independent verifier."""
+    for spec in verify.RING_VARIANTS:
+        denominator = verify.DENOMINATORS[spec]
+        cls = "Q" if denominator > 1 else "ZT" if spec in verify.TERNARY else "Z"
+        yield {
+            "format": "x".join(map(str, spec[:3])),
+            "products": str(spec[3]),
+            "coefficient_class": cls,
+            "denominator_lcm": str(denominator),
+            "json": "schemes/" + verify.selected_name(spec, verify.mmc_filename),
+            "txt": "schemes/" + verify.selected_name(spec, verify.filename),
+            "maple": "catalogue/maple/" + verify.selected_name(spec, verify.maple_filename),
+        }
+
+
+def cell(row, selected):
+    count = row["products"]
+    if selected:
+        count = f"**{count}**"
+    cls = row["coefficient_class"]
+    label = "" if cls == "Q" else " " + cls
+    return (f"{count}{label} [JSON](../{row['json']}) [TXT](../{row['txt']}) "
+            f"[Maple]({row['maple'].removeprefix('catalogue/')})")
+
+
+def table(entries, variants):
+    lines = ["| Format | Integer | Fractional | Method |", "|---|---|---|---|"]
     for row in entries:
         fmt = "⟨" + row["format"].replace("x", ",") + "⟩"
-        links = (f"[JSON](../{row['json']}) · [TXT](../{row['txt']}) · "
-                 f"[Maple]({row['maple'].removeprefix('catalogue/')})")
-        if row["method"] == "interpolation and VW merging":
-            links += " · [Original addition plans](../construction/six_pairs/README.md)"
-        lines.append(f"| {fmt} | **{row['products']}** | "
-                     f"{row['coefficient_class']} | {row['method']} | {links} |")
+        method = row["method"]
+        if method == "interpolation and VW merging":
+            method += " · [Original addition plans](../construction/six_pairs/README.md)"
+        fractional = row["coefficient_class"] == "Q"
+        columns = ["", ""]
+        columns[fractional] = cell(row, True)
+        if other := variants.get(row["format"]):
+            if (other["coefficient_class"] == "Q") == fractional or int(other["products"]) < int(row["products"]):
+                raise ValueError(f"Invalid coefficient alternative for {fmt}")
+            columns[not fractional] = cell(other, False)
+        lines.append(f"| {fmt} | {columns[0]} | {columns[1]} | {method} |".replace("|  |", "| |"))
     return "\n".join(lines)
+
+
+GUIDE = ("**Bold** counts and the method refer to the selection in the [main CSV](results.csv) "
+         "and [JSON index](../matmulcatalog-index.json). Integer schemes use ternary (ZT) or other "
+         "integer (Z) coefficients. Fractional schemes (Q) require an invertible common denominator. "
+         "An empty cell means no variant is listed in that class. "
+         "[Additional files and denominators](ring_variants.csv) · "
+         "[Coefficient conventions](../README.md#coefficient-conventions)")
 
 
 def views():
     with (HERE / "results.csv").open(encoding="utf-8", newline="") as src:
         rows = list(csv.DictReader(src))
+    variants = {r["format"]: r for r in other_coefficients()}
+    stream = io.StringIO()
+    fields = ("format", "products", "coefficient_class", "denominator_lcm", "json", "txt", "maple")
+    writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(variants.values())
+    yield HERE / "ring_variants.csv", None, None, stream.getvalue().removesuffix("\n")
+
     dimensions = defaultdict(list)
     families = defaultdict(list)
     by_method = {m: title for title, methods, _, _ in FAMILIES for m in methods}
@@ -161,17 +219,16 @@ def views():
         dimensions[min(fmt)].append(row)
 
     links = " · ".join(f"[{i}](#dimension-{i})" for i in dimensions)
-    dims = ["## By smallest dimension", links]
+    dims = ["## By smallest dimension", GUIDE, links]
     for i, entries in dimensions.items():
-        dims.extend([f"### Dimension {i}", table(entries)])
+        dims.extend([f"### Dimension {i}", table(entries, variants)])
     yield HERE / "README.md", "## By smallest dimension", None, "\n\n".join(dims)
 
     overview = ["| Construction family | Method |", "|---|---|"]
     groups = ["# Schemes by construction",
               "[Browse by dimension](README.md) · [CSV](results.csv) · [Archive](../archive/README.md) · "
               "[How the schemes are found](../README.md#how-the-schemes-are-found)",
-              "Each format appears once. Products count ordered bilinear multiplications. "
-              "See [coefficient classes](../README.md#coefficient-conventions) and [balancing](../construction/balanced/README.md).",
+              GUIDE,
               " · ".join(f"[{t}](#{anchor(t)})" for t, *_ in FAMILIES)]
     for title, _, description, notes in FAMILIES:
         entries = families[title]
@@ -179,7 +236,7 @@ def views():
             raise ValueError(f"Empty family {title}")
         overview.append(f"| [{title}](catalogue/by_method.md#{anchor(title)}) "
                         f"| {description} · [Notes]({notes}) |")
-        groups.extend([f"## {title}", f"[Construction notes](../{notes})", table(entries)])
+        groups.extend([f"## {title}", f"[Construction notes](../{notes})", table(entries, variants)])
     yield HERE / "by_method.md", None, None, "\n\n".join(groups)
     yield ROOT / "README.md", "| Construction family |", "\n\n## ", "\n".join(overview)
 

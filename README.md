@@ -4,14 +4,26 @@ Bartosz Paprzycki · **[Browse by dimension](catalogue/README.md)** · **[Browse
 
 A format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Each scheme gives an explicit upper bound on the number of ordered bilinear products. Every format has a full set of coefficients in JSON, TXT and Maple.
 
+Both catalogue views show **integer** and **fractional** schemes side by side when available. The [main CSV](catalogue/results.csv) and [MMC index](matmulcatalog-index.json) select one scheme per format. The [additional files](catalogue/ring_variants.csv) keep the other coefficient class accessible.
+
+**1 January 2027.** [Odd cyclic windows](construction/odd_windows/README.md) give the following bound over $\mathbb Q$ for all positive integers $a,b$ and $k>\max(a,b)$.
+
+$$
+R(a,b,2k-1)\le k\big((a+1)(b+1)-2\big)-(a+b-1).
+$$
+
+One column constraint creates $a+b-1$ disjoint groups of dependent products. This gives [⟨10,16,33⟩ in **3,120 products**](schemes/odd_windows/10x16x33_m3120_Q.json.gz) and [⟨13,16,33⟩ in **3,984**](schemes/odd_windows/13x16x33_m3984_Q.json.gz). For ⟨10,16,33⟩ the [integer scheme](schemes/10x16x33_m3124_Z.json.gz) takes 3,124 products. The common denominator is now 12 for ⟨4,4,16⟩ and 2 for ⟨4,7,15⟩ and ⟨4,7,16⟩ at unchanged product counts.
+
+[Family proof](construction/odd_windows/PROOF.md) · [Coefficients and earlier versions](construction/odd_windows/README.md#coefficients) · [Reconstruction and verification](construction/odd_windows/README.md#reconstruction-and-verification) · [MMC release index](construction/odd_windows/matmulcatalog-index.json)
+
+<details>
+<summary>Earlier releases and construction notes</summary>
+
 **1 January 2027.** [Window projections and compositions](construction/window_derivatives/README.md) give [⟨4,7,15⟩ in **294 products**](schemes/window_derivatives/4x7x15_m294_Q.json.gz). Projecting the width-16 window removes four terms. Six linear relations among pairs of input forms remove six more. In [⟨13,14,28⟩](schemes/window_derivatives/13x14x28_m2979_Q.json.gz), aligning the edges of unequal Strassen blocks exposes eleven relations and leaves **2,979 products**.
 
 The [⟨22,22,23⟩ input](construction/window_derivatives/README.md#trilinear-aggregation) uses 5,415 products from an independent trilinear aggregation. It gives [⟨22,22,29⟩ in 7,189](schemes/window_derivatives/22x22x29_m7189_Q.json.gz), [⟨22,28,29⟩ in 9,481](schemes/window_derivatives/22x28x29_m9481_Q.json.gz) and [⟨22,29,31⟩ in 10,488](schemes/window_derivatives/22x29x31_m10488_Q.json.gz).
 
 [All schemes in this release](catalogue/by_method.md#window-projections-and-compositions) · [Reconstruction and verification](construction/window_derivatives/README.md#reconstruction-and-verification) · [Coefficient changes](construction/window_derivatives/balancing.csv) · [MMC release index](construction/window_derivatives/matmulcatalog-index.json)
-
-<details>
-<summary>Earlier releases and construction notes</summary>
 
 **1 January 2027.** [Rectangular cyclic windows](construction/rectangular_windows/README.md) give bounds for every width $n=2k+e$ with $e\in\{0,1\}$ in three families over $\mathbb Q$.
 
@@ -127,6 +139,7 @@ The search is for triples of factors that make this identity hold for every A an
 21. **Share the odd column across two outputs.** The difference of two nested projections singles out one coordinate. Pairing the other six reduces the [correction](construction/cyclic_windows/README.md#odd-widths) to a 7 × 3 by 3 × 2 product and seven individual products.
 22. **Use different window sizes.** Keep both signs up to the longer of two [cyclic windows](construction/rectangular_windows/GEOMETRY.md). For ⟨7,8,19⟩ the orientation (8,7) shares three pairs across two outputs and uses 678 products.
 23. **Align the shorter edges.** Move selected coordinates to the edge of a larger block before embedding it. The resulting [pair relations](construction/window_derivatives/README.md#pair-elimination-and-aligned-blocks) let one product replace several contributions to the output.
+24. **Project out one column.** Identify two column forms in a cyclic window. Their [telescoping sums](construction/odd_windows/PROOF.md) give one elimination at each of $a+b-1$ offsets. For larger widths the [shared column correction](construction/rectangular_windows/GEOMETRY.md#sharing-two-outputs) can use fewer products.
 
 ## Catalogue by construction
 
@@ -134,6 +147,7 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 
 | Construction family | Method |
 |---|---|
+| [Odd windows and coefficient refinements](catalogue/by_method.md#odd-windows-and-coefficient-refinements) | Project one column, share its correction or reduce denominators by changing coordinates · [Notes](construction/odd_windows/README.md) |
 | [Window projections and compositions](catalogue/by_method.md#window-projections-and-compositions) | Project a window, align block coordinates and remove dependent products · [Notes](construction/window_derivatives/README.md) |
 | [Rectangular cyclic windows](catalogue/by_method.md#rectangular-cyclic-windows) | Use two window lengths, share the odd-column correction and join column blocks · [Notes](construction/rectangular_windows/README.md) |
 | [Cyclic windows](catalogue/by_method.md#cyclic-windows) | Overlap seven-vector windows, correct two columns together at odd widths and join blocks · [Notes](construction/cyclic_windows/README.md) |
@@ -174,7 +188,7 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 
 ## Reading the results
 
-**Products** counts the multiplications in the linked scheme. The table gives the coefficient class, construction method and links to all three encodings.
+The **Integer** and **Fractional** columns each show the lowest product count found in that class among selected and superseded schemes for the format. The bold count, method and construction group refer to the current selection. Each cell links to its own JSON, TXT and Maple files. A blank cell means that no such variant is listed. Integer includes both ZT and Z. Fractional includes Q only.
 
 **The coefficient ring matters.** The 182-product scheme for ⟨4,4,16⟩ and the 297-product scheme for ⟨4,4,26⟩ require 2 and 3 to be invertible. For rings where only 2 is known to be invertible, use the [187-product](schemes/4x4x16_m187_Q.json) and [302-product](schemes/4x4x26_m302_Q.json) alternatives. For ⟨3,8,27⟩, the 462 products require 2 to be invertible. The [476-product scheme](schemes/3x8x27_m476_ZT.json.gz) has ternary coefficients.
 
@@ -197,6 +211,14 @@ Run the following from the repository root with Python 3.10 or later. The [indep
 ~~~sh
 # Check one file
 python3 verify.py schemes/4x4x4_m48_Q.json.gz
+
+# Check odd windows and reconstruct the selected files
+python3 construction/odd_windows/verify.py --all --encodings --pairs --jobs 3
+python3 construction/odd_windows/rebuild.py --all
+python3 verify.py --odd-windows --jobs 3
+
+# Check the additional coefficient class in both catalogue views
+python3 verify.py --ring-variants --jobs 3
 
 # Check direct projections and block compositions with C++17 and GMP
 python3 construction/window_derivatives/verify.py --encodings --pairs 4x7x15 13x14x28
@@ -366,7 +388,7 @@ python3 construction/dependencies/check.py --survey current --jobs 3
 python3 catalogue/render.py
 ~~~
 
-These commands reconstruct 90 block sums, replay 25 elimination certificates, repeat both rank surveys and check the two catalogue views against the CSV. After updating the CSV, run `python3 catalogue/render.py --write` to refresh both views and the construction guide above.
+These commands reconstruct 90 block sums, replay 25 elimination certificates, repeat both rank surveys and check the two catalogue views against the CSV and registered history. After updating the selections, run `python3 catalogue/render.py --write` to refresh both views and the construction guide above.
 
 </details>
 

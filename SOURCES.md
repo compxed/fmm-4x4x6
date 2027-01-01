@@ -1,5 +1,11 @@
 # Sources and data provenance
 
+## Odd windows and coefficient refinements
+
+Bartosz Paprzycki derived the [telescoping identity](construction/odd_windows/PROOF.md) from the rectangular window construction. The [plans](construction/odd_windows/plans) record the frames, correction parameters and coefficient operations. Shared column corrections use the [rectangular input schemes](construction/rectangular_windows/inputs.csv). The [earlier selections and SHA-256 digests](construction/odd_windows/recipes.csv) include the balanced ⟨4,4,16⟩ input.
+
+The search for compatible subspaces and for small denominators at individual primes was motivated by [The arithmetic tensor curve, Part I, sections 2 and 4](https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.pdf). The window proof and [trace certificates](construction/odd_windows/README.md#denominator-certificates) use elementary identities over the rationals.
+
 ## Window projections and compositions
 
 Bartosz Paprzycki projected even-width windows, aligned the coordinates of uneven blocks, eliminated dependent products and assembled the resulting schemes. The [recipes](construction/window_derivatives/recipes.csv) and [input manifest](construction/window_derivatives/inputs.csv) identify each component, including the independent 5,415-product trilinear aggregation. See the [credits and licences](construction/window_derivatives/SOURCES.md) for additional blocks and the [coefficient changes](construction/window_derivatives/balancing.csv) for the term scalings and block substitution.

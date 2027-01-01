@@ -89,7 +89,10 @@ class MMCTests(unittest.TestCase):
             self.assertEqual(actual, {name(*s) for s in specs + list(verify.HISTORY)
                                       if s not in verify.PAIRED_BLOCKS and s not in verify.FRAMES
                                       and s not in verify.CYCLIC_WINDOWS and s not in verify.RECTANGULAR_WINDOWS
-                                      and s not in verify.WINDOW_DERIVATIVES})
+                                      and s not in verify.WINDOW_DERIVATIVES
+                                      and (s not in verify.ODD_WINDOWS or s in verify.WINDOW_REFINEMENTS)})
+            odd = {f.name for f in (verify.ROOT / folder / "odd_windows").glob(ext+".gz")}
+            self.assertEqual(odd, {name(*s) for s in verify.ODD_WINDOWS})
             derivatives = {f.name for f in (verify.ROOT / folder / "window_derivatives").glob(ext+".gz")}
             self.assertEqual(derivatives, {name(*s) for s in verify.WINDOW_DERIVATIVES})
             rectangular = {f.name for f in (verify.ROOT / folder / "rectangular_windows").glob(ext+".gz")}
@@ -275,12 +278,20 @@ class EncodingTests(unittest.TestCase):
                                        for k in ("txt", "json", "maple")})
         self.assertEqual(collect("--rectangular-windows-mmc"), {p for p in rectangular if ".json" in p.suffixes})
         derivatives = collect("--window-derivatives")
-        self.assertEqual(derivatives, {verify.ROOT / r[k] for r in rows if "/window_derivatives/" in r["json"]
+        self.assertEqual(derivatives - collect("--history"), {verify.ROOT / r[k] for r in rows if "/window_derivatives/" in r["json"]
                                        for k in ("txt", "json", "maple")})
         self.assertEqual(collect("--window-derivatives-mmc"), {p for p in derivatives if ".json" in p.suffixes})
+        odd = collect("--odd-windows")
+        self.assertEqual(odd, {verify.ROOT / r[k] for r in rows if "/odd_windows/" in r["json"]
+                               for k in ("txt", "json", "maple")})
+        self.assertEqual(collect("--odd-windows-mmc"), {p for p in odd if ".json" in p.suffixes})
+        with (verify.ROOT / "catalogue/ring_variants.csv").open() as src:
+            alternatives = {verify.ROOT / r[k] for r in csv.DictReader(src) for k in ("txt", "json", "maple")}
+        self.assertEqual(collect("--ring-variants"), alternatives)
+        self.assertTrue(alternatives <= collect("--history"))
         balanced = collect("--balanced")
         self.assertEqual(balanced - collect("--history"),
-                         current - prior - paired - frames - windows - rectangular - derivatives)
+                         current - prior - paired - frames - windows - rectangular - derivatives - odd)
         self.assertEqual(collect("--balanced-mmc"), {p for p in balanced if ".json" in p.suffixes})
         self.assertTrue(prior - current <= collect("--history"))
         for flag, manifest in (("--block-reductions", "construction/block_reductions/results.csv"),
@@ -338,7 +349,8 @@ class EncodingTests(unittest.TestCase):
         self.assertTrue((release - prior) <= collect("--history"))
         self.assertEqual(collect("--coordinates-mmc"), {p for p in release if ".json" in p.suffixes})
         history = collect("--history")
-        groups = (verify.HISTORY, verify.VARIANT_SPECS, verify.REPLACED_QUOTIENTS, verify.REPLACED, verify.REFINED, verify.BALANCED)
+        groups = (verify.HISTORY, verify.VARIANT_SPECS, verify.REPLACED_QUOTIENTS, verify.REPLACED,
+                  verify.REFINED, verify.BALANCED, verify.WINDOW_REFINEMENTS)
         self.assertEqual(len(history), sum(map(len, groups)) * 3)
         self.assertFalse(history & current)
         self.assertEqual(collect("--alternatives"), {verify.ROOT / r for r in verify.ALTERNATIVES})
@@ -357,6 +369,26 @@ class EncodingTests(unittest.TestCase):
                 self.assertEqual(before[key], after[key])
             self.assertEqual((before["path"], before["sha256"]), (row["source"], row["source_sha256"]))
             self.assertEqual((after["sha256"], after["json_sha256"]), (row["sha256"], row["json_sha256"]))
+
+    def test_odd_windows(self):
+        from construction.odd_windows import rebuild
+
+        self.check_release("odd_windows", verify.ODD_WINDOWS)
+        prior = {s[:3]: s for s in verify.BEFORE_ODD_WINDOWS}
+        for spec, d in verify.ODD_WINDOWS.items():
+            previous = prior[spec[:3]]
+            if spec == previous:
+                self.assertLess(d, verify.WINDOW_REFINEMENTS[spec])
+            else:
+                self.assertLess(spec[3], previous[3])
+                self.assertIn(previous, verify.HISTORY)
+        for spec in verify.WINDOW_REFINEMENTS:
+            key = "x".join(map(str, spec[:3]))
+            current = verify.ROOT / "schemes" / verify.selected_name(spec, verify.mmc_filename)
+            earlier = verify.ROOT / "schemes" / verify.before_odd_windows(spec, verify.mmc_filename)
+            self.assertEqual(rebuild.reconstruct(key), gzip.decompress(current.read_bytes()))
+            self.assertEqual(lcm(*verify.parse(current, *spec)[1]), verify.ODD_WINDOWS[spec])
+            self.assertEqual(lcm(*verify.parse(earlier, *spec)[1]), verify.WINDOW_REFINEMENTS[spec])
 
     def test_window_derivatives(self):
         from construction.window_derivatives import rebuild
@@ -406,8 +438,12 @@ class EncodingTests(unittest.TestCase):
         release = root / "construction" / name
         index = json.loads((root / "matmulcatalog-index.json").read_bytes())["schemes"]
         part = json.loads((release / "matmulcatalog-index.json").read_bytes())["schemes"]
-        self.assertEqual([e for e in part if (*e["format"], e["rank"]) in verify.BOUNDS],
-                         [e for e in index if (*e["format"], e["rank"]) in expected])
+        selected = set(verify.BOUNDS)
+        if name != "odd_windows":
+            selected.difference_update(verify.WINDOW_REFINEMENTS)
+        selected.intersection_update(expected)
+        self.assertEqual([e for e in part if (*e["format"], e["rank"]) in selected],
+                         [e for e in index if (*e["format"], e["rank"]) in selected])
         with (release / "results.csv").open() as f:
             rows = list(csv.DictReader(f))
         self.assertEqual([(*e["format"], e["rank"]) for e in part], list(expected))
@@ -444,8 +480,10 @@ class EncodingTests(unittest.TestCase):
         index = json.loads((root / "matmulcatalog-index.json").read_bytes())["schemes"]
         release = root / "construction/balanced"
         part = json.loads((release / "matmulcatalog-index.json").read_bytes())["schemes"]
-        self.assertEqual([e for e in part if (*e["format"], e["rank"]) in verify.BOUNDS],
-                         [e for e in index if (*e["format"], e["rank"]) in verify.BALANCED])
+        selected = set(verify.BOUNDS) - verify.WINDOW_REFINEMENTS.keys()
+        selected.intersection_update(verify.BALANCED)
+        self.assertEqual([e for e in part if (*e["format"], e["rank"]) in selected],
+                         [e for e in index if (*e["format"], e["rank"]) in selected])
         with (release / "results.csv").open() as f:
             rows = list(csv.DictReader(f))
         ops = json.loads(gzip.decompress((release / "operations.json.gz").read_bytes()))
@@ -555,7 +593,7 @@ class EncodingTests(unittest.TestCase):
         index = json.loads((verify.ROOT / "matmulcatalog-index.json").read_bytes())
         part = json.loads((root / "matmulcatalog-index.json").read_bytes())
         active = [e for e in part["schemes"] if (*e["format"], e["rank"]) in verify.BOUNDS]
-        self.assertEqual(len(active), 11)
+        self.assertEqual(len(active), 5)
         self.assert_release_sources(active, [e for e in index["schemes"]
                                   if (*e["format"], e["rank"]) in verify.TWO_PERIODS])
         self.assertEqual(verify.check_family_312_bound(), 42)
@@ -604,7 +642,7 @@ class EncodingTests(unittest.TestCase):
         specs = {(*map(int, r["format"].split("x")), int(r["products"])): int(r["denominator_lcm"])
                  for r in rows}
         self.assertEqual(specs, verify.FAMILY_349)
-        self.assertEqual(len(specs.keys() - set(verify.BOUNDS)), 25)
+        self.assertEqual(len(specs.keys() - set(verify.BOUNDS)), 26)
         self.assertTrue(specs.keys() <= set(verify.BOUNDS + verify.HISTORY))
         self.assertEqual(Counter(r["status"] for r in rows),
                          {"lower_count": 16, "extra": 1, "lower_lcm": 38, "sparser": 19})
@@ -616,7 +654,7 @@ class EncodingTests(unittest.TestCase):
             self.assertEqual(data["licence"], "CC-BY-4.0")
         selected = set(verify.BOUNDS) - set(verify.REPLACED) - set(verify.REFINED)
         active = [e for e in part["schemes"] if (*e["format"], e["rank"]) in selected]
-        self.assertEqual(len(active), 37)
+        self.assertEqual(len(active), 36)
         self.assert_release_sources(active, [e for e in index["schemes"]
                                   if (*e["format"], e["rank"]) in specs.keys() & selected])
         with (root / "independence.csv").open() as f:
@@ -755,7 +793,7 @@ class EncodingTests(unittest.TestCase):
                 digest = hashlib.sha256(gzip.decompress(data)).hexdigest()
                 self.assertEqual(digest, r[key + "_sha256"])
         self.assertEqual(specs, verify.EDGE_GROUPS)
-        self.assertTrue(set(specs) <= set(verify.BOUNDS))
+        self.assertTrue(set(specs) <= set(verify.BOUNDS + verify.HISTORY))
 
     def test_maple_order_and_equations(self):
         for spec in verify.BOUNDS:
@@ -972,15 +1010,30 @@ class EncodingTests(unittest.TestCase):
         ])
         self.assertEqual([(*map(int, r["format"].split("x")), int(r["products"]))
                           for r in rows], list(verify.BOUNDS))
+        with (public.parent / "ring_variants.csv").open() as src:
+            variants = {r["format"]: r for r in csv.DictReader(src)}
+        self.assertEqual([(*map(int, r["format"].split("x")), int(r["products"]))
+                          for r in variants.values()], list(verify.RING_VARIANTS))
         for filename in ["README.md", "by_method.md"]:
             text = (public.parent / filename).read_text(encoding="utf-8")
             table = [line.split("|")[1:-1] for line in text.splitlines()
                      if line.startswith("| ⟨")]
             self.assertEqual(len(table), len(rows))
-            self.assertTrue(all(len(row) == 5 for row in table))
-            self.assertEqual({row[0].strip():row[1].strip() for row in table},
-                             {"⟨"+r["format"].replace("x", ",")+"⟩":"**"+r["products"]+"**"
-                              for r in rows})
+            self.assertTrue(all(len(row) == 4 for row in table))
+            by_format = {row[0].strip(): row for row in table}
+            for r in rows:
+                key = r["format"]
+                row = by_format["⟨"+key.replace("x", ",")+"⟩"]
+                col = 2 if r["coefficient_class"] == "Q" else 1
+                self.assertTrue(row[col].strip().startswith("**"+r["products"]+"**"))
+                self.assertIn(r["json"], row[col])
+                alt = variants.get(key)
+                if alt:
+                    self.assertNotEqual(alt["coefficient_class"] == "Q", col == 2)
+                    self.assertTrue(row[3-col].strip().startswith(alt["products"]+" "))
+                    self.assertIn(alt["json"], row[3-col])
+                else:
+                    self.assertFalse(row[3-col].strip())
             for label in ["Lille", "MMC_Q", "Superseded", "Matched", "| Here |"]:
                 self.assertNotIn(label, text)
 

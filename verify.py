@@ -4997,6 +4997,20 @@ COMPRESSED.update(ODD_WINDOWS)
 DENOMINATORS.update(ODD_WINDOWS)
 
 
+def ring_variants():
+    """Lowest published count in the other coefficient class for each active format."""
+    integral = {s[:3]: DENOMINATORS[s] == 1 for s in BOUNDS}
+    variants = {}
+    for spec in sorted(HISTORY):
+        dims = spec[:3]
+        if dims in integral and spec not in ARCHIVED and (DENOMINATORS[spec] == 1) != integral[dims]:
+            variants.setdefault(dims, spec)
+    return tuple(variants.values())
+
+
+RING_VARIANTS = ring_variants()
+
+
 def open_ascii(path):
     if path.suffix == ".gz":
         return gzip.open(path, "rt", encoding="ascii")
@@ -5421,6 +5435,8 @@ def main():
     parser.add_argument("--jobs", type=int, default=1, help="number of files to verify concurrently")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
+    group.add_argument("--ring-variants", dest="group", action="store_const", const=RING_VARIANTS,
+                       help="verify the alternative integer or fractional files in the catalogue tables")
     group.add_argument("--odd-windows", dest="group", action="store_const",
                        const=ODD_WINDOWS, help="odd windows and coefficient refinements in all three encodings")
     group.add_argument("--odd-windows-mmc", action="store_true", help="odd windows and coefficient refinements in MMC JSON")
@@ -5630,7 +5646,7 @@ def main():
             if args.mmc and formatter is not mmc_filename:
                 continue
             name = formatter(*spec)
-            if args.group is None or args.group is ODD_WINDOWS:
+            if args.group is None or args.group is ODD_WINDOWS or args.group is RING_VARIANTS:
                 name = selected_name(spec, formatter)
             elif previous_release or (args.group is HISTORY and (
                     spec in FRAMES or spec in PAIRED_BLOCKS or spec in CYCLIC_WINDOWS

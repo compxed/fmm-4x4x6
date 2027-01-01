@@ -13,6 +13,8 @@ The second line can use any explicit upper bound on $R(a,h,2)$. Setting $h=0$ me
 
 The argument below uses a finite local identity checked for each ordered pair. The [finite family proof](README.md#finite-proof) gives a separate way to verify the three square families directly from full coefficient tensors.
 
+The [general window proof](../odd_windows/PROOF.md) derives the even identity for any positive $a,b$ with $k>\max(a,b)$. It also projects width $2k$ down to $2k-1$, covering the boundary width $2\max(a,b)+1$.
+
 ## One stage
 
 The [local block](build.py) takes $c$ terms from the first stage of the [cyclic formula](../../CYCLIC.md) with period $D+1$. The change of basis in `loc` forms the two signs from $R_j\pm L_{j+1}$ and gives **both** axes the full list of $2D$ labels. The stored stage has an overall factor of 2 that is divided out when assembling the terms.

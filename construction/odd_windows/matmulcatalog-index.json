@@ -1,0 +1,606 @@
+{
+  "spec": "matmulcatalog-index/1",
+  "name": "Odd windows and coefficient refinements",
+  "authors": [
+    "Bartosz Paprzycki"
+  ],
+  "licence": "CC-BY-4.0",
+  "citation": "Bartosz Paprzycki, Odd windows and coefficient refinements, 2027, https://github.com/compxed/fmm-4x4x6",
+  "layout": "dense-rows",
+  "c_order": "column-major",
+  "schemes": [
+    {
+      "path": "schemes/odd_windows/4x4x16_m182_Q.json.gz",
+      "format": [
+        4,
+        4,
+        16
+      ],
+      "rank": 182,
+      "class": "Q",
+      "sha256": "4c75544886d1e08c55e1d75e66419a92191c16b982548c59e629adc7f0184564",
+      "json_sha256": "2c680f53a4c6e5758feb5c7fedc10e69779918d04c5eeb6015b3708770c5a66d",
+      "construction": "Change bases in the balanced projected grid and rescale the factors to reach common denominator 12 at 182 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/4x4x16.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/balanced/4x4x16_m182_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/denominators.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 12. 5736 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/4x4x16_m182_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/4x6x33_m550_Q.json.gz",
+      "format": [
+        4,
+        6,
+        33
+      ],
+      "rank": 550,
+      "class": "Q",
+      "sha256": "f5a39efcfe98af9ae44196a4f90e9f803dc75ddf6e14943d9d34a1d22ea14bed",
+      "json_sha256": "5bdf0455ce3ad04f288ea7adbdbbada8daab696421030b4107e0c453fbf41f68",
+      "construction": "Share the last column with a rectangular cycle of period 16. The cost is 16 * 33 + 22 ordered products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/4x6x33.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/GEOMETRY.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/inputs.csv"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 12. 21855 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/4x6x33_m550_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/4x7x15_m294_Q.json.gz",
+      "format": [
+        4,
+        7,
+        15
+      ],
+      "rank": 294,
+      "class": "Q",
+      "sha256": "dddb9efcf12ce2a148e92baebd2833503da6c14c3ebc84a9d3a4fab8fd9c4af7",
+      "json_sha256": "e8c40328a1b25521a666aaa056b52d545ce470b0a5ddb1224eb0d77ab1c42836",
+      "construction": "Use a cyclic frame of period 8. Impose one column constraint and remove 10 products by telescoping. Use a dyadic frame and adjust the factors to reach common denominator 2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/4x7x15.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/family.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/frame_search.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/denominators.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2. 4810 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/4x7x15_m294_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/4x7x16_m304_Q.json.gz",
+      "format": [
+        4,
+        7,
+        16
+      ],
+      "rank": 304,
+      "class": "Q",
+      "sha256": "074af8a5416f350a20ba1202a3e29fac5f4abcd58cd0c3b0756168b18aa7f215",
+      "json_sha256": "6e52f9ff0ddf209770f02c630fc875b26e7d329fa0b750b2779369a8d73dbef9",
+      "construction": "Use a cyclic frame of period 8. Use a dyadic frame and adjust the factors to reach common denominator 2.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/4x7x16.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/family.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/frame_search.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/denominators.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2. 5220 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/4x7x16_m304_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/4x7x37_m708_Q.json.gz",
+      "format": [
+        4,
+        7,
+        37
+      ],
+      "rank": 708,
+      "class": "Q",
+      "sha256": "8b597d45e751b0f829b19eb2e3ed202e6c4bb701c91f816ae663ca89b835ebd0",
+      "json_sha256": "5d0417d5a431e16b0caa3828df75692071b5a250cdae79b82655b18dea91f250",
+      "construction": "Share the last column with a rectangular cycle of period 18. The cost is 18 * 38 + 24 ordered products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/4x7x37.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/GEOMETRY.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/inputs.csv"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 120. 33913 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/4x7x37_m708_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/4x7x39_m746_Q.json.gz",
+      "format": [
+        4,
+        7,
+        39
+      ],
+      "rank": 746,
+      "class": "Q",
+      "sha256": "40b6d35f011944522eb7727ff9ad134d61fe7f162848ca5dd78f246b35ddb6fc",
+      "json_sha256": "a4fd8b709331a965b42599a2651563a59dc6b719acd474ae95f5cbca27e3019a",
+      "construction": "Share the last column with a rectangular cycle of period 19. The cost is 19 * 38 + 24 ordered products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/4x7x39.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/GEOMETRY.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/inputs.csv"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 60. 37651 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/4x7x39_m746_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/4x7x41_m784_Q.json.gz",
+      "format": [
+        4,
+        7,
+        41
+      ],
+      "rank": 784,
+      "class": "Q",
+      "sha256": "ee96b47d26ed97f1605782a332016e4790a081eaf04dcd004b6a63beb5317e04",
+      "json_sha256": "2371a5433b1337f51958f128b0a06244d9c5c428c66da6601649eed612841869",
+      "construction": "Share the last column with a rectangular cycle of period 20. The cost is 20 * 38 + 24 ordered products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/4x7x41.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/GEOMETRY.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/inputs.csv"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 12. 25076 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/4x7x41_m784_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/4x7x43_m822_Q.json.gz",
+      "format": [
+        4,
+        7,
+        43
+      ],
+      "rank": 822,
+      "class": "Q",
+      "sha256": "8e84916dbe1ab072e091e94c76ae14cf49eed421c587130aa6c54a969ce109d7",
+      "json_sha256": "6f8eba0fc5048be15468ff30c04893fed4a84cb6b774a82a6b81650e2dd234db",
+      "construction": "Share the last column with a rectangular cycle of period 21. The cost is 21 * 38 + 24 ordered products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/4x7x43.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/GEOMETRY.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/inputs.csv"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2520. 42991 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/4x7x43_m822_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/4x7x45_m860_Q.json.gz",
+      "format": [
+        4,
+        7,
+        45
+      ],
+      "rank": 860,
+      "class": "Q",
+      "sha256": "88d6ff26b181dad3c3e5dbe289a29c0cf5d1c13cf5b1f73f6d934e5bcaf08e8d",
+      "json_sha256": "110a94233c01e92423428f85589bace98927fe21804bf7cc858162c624e84384",
+      "construction": "Share the last column with a rectangular cycle of period 22. The cost is 22 * 38 + 24 ordered products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/4x7x45.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/GEOMETRY.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/inputs.csv"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 12. 33583 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/4x7x45_m860_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/4x7x47_m898_Q.json.gz",
+      "format": [
+        4,
+        7,
+        47
+      ],
+      "rank": 898,
+      "class": "Q",
+      "sha256": "8f2de677dc108c7e7d544a56c4f04a5d1168516eb9b5c8d609ae1d44a97a3fd4",
+      "json_sha256": "c51c80c63e2857a61bea51901a2cf29feb42922d2768a473ebd1485a51628987",
+      "construction": "Share the last column with a rectangular cycle of period 23. The cost is 23 * 38 + 24 ordered products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/4x7x47.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/GEOMETRY.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/inputs.csv"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2520. 46679 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/4x7x47_m898_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/4x8x61_m1318_Q.json.gz",
+      "format": [
+        4,
+        8,
+        61
+      ],
+      "rank": 1318,
+      "class": "Q",
+      "sha256": "cffda89cd90e746c903bc9f145b409fa38a908ffd0f6dee1237691166624a282",
+      "json_sha256": "fe30dd72e171776bbe8768415013a26a523cdc32bf7bd1b18a9bc4b723792371",
+      "construction": "Share the last column with a rectangular cycle of period 30. The cost is 30 * 43 + 28 ordered products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/4x8x61.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/GEOMETRY.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/inputs.csv"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 12. 56608 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/4x8x61_m1318_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/5x7x73_m1686_Q.json.gz",
+      "format": [
+        5,
+        7,
+        73
+      ],
+      "rank": 1686,
+      "class": "Q",
+      "sha256": "52d50a4addd1d97fd893942ece9fad3c07e216c0e7029750129e2de571d0087f",
+      "json_sha256": "8427eedea2a70aa6679628e1d0304d0c391088e6c19d56aaafca24c2fa293969",
+      "construction": "Share the last column with a rectangular cycle of period 36. The cost is 36 * 46 + 30 ordered products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/5x7x73.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/GEOMETRY.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/inputs.csv"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 6. 63668 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/5x7x73_m1686_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/7x8x43_m1518_Q.json.gz",
+      "format": [
+        7,
+        8,
+        43
+      ],
+      "rank": 1518,
+      "class": "Q",
+      "sha256": "4cfc2855e8c7751683b3a34354c0722ccd34a178385d5f6d82668e423664d9f2",
+      "json_sha256": "5d96921fee3f1c93819aeee2d1bee21c18997724ffcb08981e91649c2569da78",
+      "construction": "Share the last column with a rectangular cycle of period 21. The cost is 21 * 70 + 48 ordered products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/7x8x43.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/GEOMETRY.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/inputs.csv"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2520. 120912 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/7x8x43_m1518_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/8x10x33_m1619_Q.json.gz",
+      "format": [
+        8,
+        10,
+        33
+      ],
+      "rank": 1619,
+      "class": "Q",
+      "sha256": "8c008002e8c8cdc4696df58e457f8af9098dc484c4ea9f0c8804b774ebf5ebfc",
+      "json_sha256": "4de58ee114835dc78641a7163b0af9a3ccef34cfd596529d4209bb877609100c",
+      "construction": "Share the last column with a rectangular cycle of period 16. The cost is 16 * 97 + 67 ordered products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/8x10x33.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/GEOMETRY.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/inputs.csv"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 360. 131258 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/8x10x33_m1619_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/8x10x35_m1716_Q.json.gz",
+      "format": [
+        8,
+        10,
+        35
+      ],
+      "rank": 1716,
+      "class": "Q",
+      "sha256": "cca65cdbd302510b49d5bd0e5eececd14eccc555b8fc6506ebea650842cb7bcf",
+      "json_sha256": "df561f623b431b2810aa68e768cdc7daf3f747f8e92b872df22afb4f6c2cc932",
+      "construction": "Share the last column with a rectangular cycle of period 17. The cost is 17 * 97 + 67 ordered products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/8x10x35.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/GEOMETRY.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/inputs.csv"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 360. 143122 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/8x10x35_m1716_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/10x11x35_m2300_Q.json.gz",
+      "format": [
+        10,
+        11,
+        35
+      ],
+      "rank": 2300,
+      "class": "Q",
+      "sha256": "040bcf5b1bb7091d70ff31c80723f8447f990e87ef9782bf40bc1d374377b6d9",
+      "json_sha256": "1ed40e170836259fddc9ba0f5ab734bf772c03e26a735a56344634f4dedc3cd2",
+      "construction": "Share the last column with a rectangular cycle of period 17. The cost is 17 * 130 + 90 ordered products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/10x11x35.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/GEOMETRY.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/inputs.csv"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 720. 213744 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/10x11x35_m2300_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/10x16x33_m3120_Q.json.gz",
+      "format": [
+        10,
+        16,
+        33
+      ],
+      "rank": 3120,
+      "class": "Q",
+      "sha256": "eecca5a58f7681c577c83a56f0548b20fe24e3dcf5ba5b1386c652e80e0fc079",
+      "json_sha256": "0fab3c3016734131b63693a0ed7ddb6d08529ba9f8f0f1d29f27c0c7d664a84f",
+      "construction": "Use a cyclic frame of period 17. Impose one column constraint and remove 25 products by telescoping.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/10x16x33.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/family.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 120. 236438 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/10x16x33_m3120_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/11x16x35_m3576_Q.json.gz",
+      "format": [
+        11,
+        16,
+        35
+      ],
+      "rank": 3576,
+      "class": "Q",
+      "sha256": "e7010cf00507db65889933601749374112d60d9061cb5ec7ab2d56a0ce1cca15",
+      "json_sha256": "f45d240c99725a6d27332682f3280c2d5b50a6c736da731439de36d4c5a50777",
+      "construction": "Share the last column with a rectangular cycle of period 17. The cost is 17 * 202 + 142 ordered products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/11x16x35.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/GEOMETRY.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/inputs.csv"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 120. 295262 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/11x16x35_m3576_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/13x16x33_m3984_Q.json.gz",
+      "format": [
+        13,
+        16,
+        33
+      ],
+      "rank": 3984,
+      "class": "Q",
+      "sha256": "157657d4ae637c132d3abfce9f5d18937e6948c316b6f968014dc2dbcb1593b6",
+      "json_sha256": "d2af0e0c02a1d21765b6dda2e75dadc722c2f9068dc958dc8e58300c6a170761",
+      "construction": "Use a cyclic frame of period 17. Impose one column constraint and remove 28 products by telescoping.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/13x16x33.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/family.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 5040. 271270 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/13x16x33_m3984_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/13x16x37_m4421_Q.json.gz",
+      "format": [
+        13,
+        16,
+        37
+      ],
+      "rank": 4421,
+      "class": "Q",
+      "sha256": "ea0b6e630041bd79b2fd8453dca02bbbd3c73c15533cd0d2e5736bcde662cf4b",
+      "json_sha256": "1b4f8fab1d0dbcb16933d95abefee29efee3a3da8ae1348368b0760fffe3f817",
+      "construction": "Share the last column with a rectangular cycle of period 18. The cost is 18 * 236 + 173 ordered products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/13x16x37.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/GEOMETRY.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/inputs.csv"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 240240. 415493 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/13x16x37_m4421_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/13x16x39_m4657_Q.json.gz",
+      "format": [
+        13,
+        16,
+        39
+      ],
+      "rank": 4657,
+      "class": "Q",
+      "sha256": "786bd5f6ba9de2a1daf358e99dc4e26b5d3d2e5a37c09dc3fff7b2cdcad930e7",
+      "json_sha256": "7d688fcf547a12f531ad3dc2f0d099cd273fd96a73f351e302f828be3b8187d3",
+      "construction": "Share the last column with a rectangular cycle of period 19. The cost is 19 * 236 + 173 ordered products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/13x16x39.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/GEOMETRY.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/inputs.csv"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 720720. 500233 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/13x16x39_m4657_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/odd_windows/14x15x39_m4694_Q.json.gz",
+      "format": [
+        14,
+        15,
+        39
+      ],
+      "rank": 4694,
+      "class": "Q",
+      "sha256": "bcfcfef2eef441dd5ed26a6476907791179592775ecc2bc542e653d194c1e243",
+      "json_sha256": "7494dfb79bc75046ebb6262e50c08bc6e220a241e2c162fa245774abe383049e",
+      "construction": "Share the last column with a rectangular cycle of period 19. The cost is 19 * 238 + 172 ordered products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/plans/14x15x39.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/odd_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/GEOMETRY.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/construction/rectangular_windows/inputs.csv"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2520. 509604 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/ae12baee5b041f176eeb0528a0413643dc389ef3/schemes/odd_windows/14x15x39_m4694_Q.json.gz"
+      }
+    }
+  ]
+}

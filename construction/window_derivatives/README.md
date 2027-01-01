@@ -22,7 +22,7 @@ $$
 s\big((a+1)(b+1)-2\big)-(a+b-1).
 $$
 
-This observation is limited to the listed projections. The [all-width bounds](../rectangular_windows/README.md#bounds-for-all-widths) use a separate construction.
+A later [telescoping proof](../odd_windows/PROOF.md) establishes the elimination count for arbitrary positive frame dimensions and every admissible period. The [all-width bounds](../rectangular_windows/README.md#bounds-for-all-widths) use a separate construction.
 
 ## Pair elimination and aligned blocks
 
