@@ -1,0 +1,2 @@
+format,products,method,coefficient_class,denominator_lcm,equations,json,txt,maple,sha256,json_sha256
+7x11x21,1048,grouped blocks,Q,6,2614689,schemes/balanced/7x11x21_m1048_Q.json.gz,schemes/balanced/7x11x21_1048.txt.gz,catalogue/maple/balanced/7x11x21_rank1048_tensor.mpl.gz,6fc4040052a1748e9c062a2b916bd3d0885285b5f346c27f1b0a2d5c956644ab,b039592d0b889bf8e4041d7baf99ef0708376057118b38f59cef05936e42d034

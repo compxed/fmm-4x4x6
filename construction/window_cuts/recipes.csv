@@ -1,0 +1,16 @@
+format,products,method,expression,plan,previous,previous_products,previous_denominator,previous_sha256
+4x7x14,281,intersecting window cuts,304 - 23,construction/window_cuts/plans/4x7x14.json,,,,
+5x7x14,342,intersecting window cuts,368 - 26,construction/window_cuts/plans/5x7x14.json,schemes/balanced/5x7x14_m346_ZT.json.gz,346,1,51e2669550e5a7ec9edf532d1c335c0e412da90cdf8137e9d6e007aae4d99d87
+5x8x16,440,intersecting window cuts,468 - 28,construction/window_cuts/plans/5x8x16.json,,,,
+5x10x20,672,intersecting window cuts,704 - 32,construction/window_cuts/plans/5x10x20.json,schemes/window_derivatives/5x10x20_m677_Q.json.gz,677,420,7338f1d3c534ac418eb158c6edca79228aa20d2260166c37f0f77a578ee374e6
+5x11x21,776,unequal cyclic windows,630 + 75 + 71,construction/window_cuts/plans/5x11x21.json,,,,
+5x13x14,622,sum with intersecting cuts,280 + 342,construction/window_cuts/plans/5x13x14.json,,,,
+5x13x25,1073,unequal cyclic windows,902 + 85 + 86,construction/window_cuts/plans/5x13x25.json,schemes/frames/5x13x25_m1080_Q.json.gz,1080,8,8d4ede47401ac1a50c3a72ee8a4428fb7f856d838197268da8db7def04af016a
+5x13x26,1110,intersecting window cuts,1148 - 38,construction/window_cuts/plans/5x13x26.json,schemes/balanced/5x13x26_m1114_ZT.json.gz,1114,1,ed5ae59d9ae623dd8d2f269f595cfcfb59862ef8a12433cae49733ceaa69691d
+5x14x28,1280,intersecting window cuts,1320 - 40,construction/window_cuts/plans/5x14x28.json,schemes/window_derivatives/5x14x28_m1283_Q.json.gz,1283,4620,b6ffc12b3caa5a58e86ca0fb108f1e6b7369af0eeba3d8b3608c2b6e6513dd97
+5x19x20,1252,sum with intersecting cuts,580 + 672,construction/window_cuts/plans/5x19x20.json,schemes/paired_blocks/5x19x20_m1257_Q.json.gz,1257,8,2538b5190e321352dd0de8a982c573c8aaab4267aadf17d7854dd73772d11dfa
+7x10x20,908,intersecting window cuts,946 - 38,construction/window_cuts/plans/7x10x20.json,schemes/window_derivatives/7x10x20_m912_Q.json.gz,912,420,06c52b665f866d4ebd7f6a7f825a528b85d0cfc8f132bba0ccffe0dedc8d8c79
+7x11x21,1047,unequal cyclic windows,846 + 105 + 96,construction/window_cuts/plans/7x11x21.json,schemes/balanced/7x11x21_m1048_Q.json.gz,1048,6,6fc4040052a1748e9c062a2b916bd3d0885285b5f346c27f1b0a2d5c956644ab
+7x11x22,1088,intersecting window cuts,1128 - 40,construction/window_cuts/plans/7x11x22.json,schemes/window_derivatives/7x11x22_m1091_Q.json.gz,1091,420,d593690959c8e4d1821b02a38e9c01f488e2badfb81268cfd30426266e3641e2
+7x13x25,1446,unequal cyclic windows,1210 + 119 + 117,construction/window_cuts/plans/7x13x25.json,,,,
+7x13x26,1496,intersecting window cuts,1540 - 44,construction/window_cuts/plans/7x13x26.json,schemes/window_derivatives/7x13x26_m1497_Q.json.gz,1497,4620,d2285dedc340f4611e266b2038114b8de338c9d99669c111705fb4be827c2b7f

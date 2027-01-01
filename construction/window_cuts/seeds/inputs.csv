@@ -1,0 +1,5 @@
+format,products,file,sha256,url,author,licence
+2x5x11,86,2x5x11-r86.json,d5837041090d9d546f867c7559a1216259d72749419071f38a8a4a812ee8ef13,https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r12/2x5x11-r86.json,Aviv Orly,CC-BY-4.0
+2x5x9,71,2x5x9-r71.json,398a5f9b4885fcb7b015204e78c9401fa64b270c4bab1117c65352f6dd4ef966,https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r12/2x5x9-r71.json,Aviv Orly,CC-BY-4.0
+2x7x11,117,2x7x11-r117.json,1c629e0912d98e6b18d146378d3270536dce09368ecb4eda8481217e9002629d,https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r12/2x7x11-r117.json,Aviv Orly,CC-BY-4.0
+2x7x9,96,2x7x9-r96.json,43e5408e343e570a7c9f0cba0ed0f5bb895e4c17c73f724c195d713e61a070d7,https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r12/2x7x9-r96.json,Aviv Orly,CC-BY-4.0

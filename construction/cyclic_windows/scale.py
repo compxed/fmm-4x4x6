@@ -62,7 +62,7 @@ def denoms(q, D, prof):
     return tuple(F(q.numerator if i == j else 1, ds[i]) for i in range(3))
 
 
-def balance(rows, dims):
+def balance(rows, dims, *, choose=denoms):
     D0 = lcm(*(c.denominator for _, c, *_ in rows))
     D = 1
     for p, e in factors(D0).items():
@@ -75,7 +75,7 @@ def balance(rows, dims):
 
     lut = {}
     for tag, c, *r in rows:
-        t = denoms(c, D, tuple(map(profile, r)))
+        t = choose(c, D, tuple(map(profile, r)))
         assert t[0] * t[1] * t[2] == c
         for j, v in enumerate(r):
             line = [0] * (dims[j] * dims[(j + 1) % 3])
