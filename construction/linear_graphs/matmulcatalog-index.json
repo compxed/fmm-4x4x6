@@ -1,0 +1,92 @@
+{
+  "spec": "matmulcatalog-index/1",
+  "name": "Shared sums for 3×5×n",
+  "authors": [
+    "Bartosz Paprzycki"
+  ],
+  "licence": "CC-BY-4.0",
+  "citation": "Bartosz Paprzycki, Shared sums for 3×5×n, 2027, https://github.com/compxed/fmm-4x4x6",
+  "layout": "dense-rows",
+  "c_order": "column-major",
+  "schemes": [
+    {
+      "path": "schemes/linear_graphs/3x5x17_m190_Q.json.gz",
+      "format": [
+        3,
+        5,
+        17
+      ],
+      "rank": 190,
+      "class": "Q",
+      "sha256": "b1828b179318c31d547453fbaf1d0aea00f8a30a8756a63bbb115ac06e0ac1f7",
+      "json_sha256": "dcc77a3c74c486b0b6d18996984d2f5fee626d38f9c6880a49d7d05044bd07b6",
+      "construction": "Reuse the 190-product cyclic window with common denominator 6 and share sums in all three maps.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/609d5cd70c92c0134ab099d0133e7d71103a1333/construction/linear_graphs/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/609d5cd70c92c0134ab099d0133e7d71103a1333/construction/linear_graphs/check.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/609d5cd70c92c0134ab099d0133e7d71103a1333/construction/linear_graphs/graphs/3x5x17_190_denominator.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/609d5cd70c92c0134ab099d0133e7d71103a1333/construction/cyclic_cuts/seeds/3x5x17_190Q.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Common denominator 6. The supplied graph uses 975 additions or subtractions. This product count was already known in the project.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/609d5cd70c92c0134ab099d0133e7d71103a1333/schemes/linear_graphs/3x5x17_m190_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/linear_graphs/3x5x21_m233_Q.json.gz",
+      "format": [
+        3,
+        5,
+        21
+      ],
+      "rank": 233,
+      "class": "Q",
+      "sha256": "9f08b1cd38baed5959fb39ddbb8b0add36abc01345230a1442414e31d18e632c",
+      "json_sha256": "5ea101ebb0280f8a5c9361a44823f8dc2df2d2248c124531db01d8799024a52f",
+      "construction": "Split the columns into 14 and 7, combine 154 and 79 products, then change bases and share sums.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/609d5cd70c92c0134ab099d0133e7d71103a1333/construction/linear_graphs/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/609d5cd70c92c0134ab099d0133e7d71103a1333/construction/linear_graphs/check.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/609d5cd70c92c0134ab099d0133e7d71103a1333/construction/linear_graphs/graphs/3x5x21_233_additions.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/609d5cd70c92c0134ab099d0133e7d71103a1333/construction/linear_graphs/basis.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/609d5cd70c92c0134ab099d0133e7d71103a1333/schemes/rectangular_windows/3x5x14_154.txt.gz",
+        "https://fmm.univ-lille.fr/3x5x7.html"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Common denominator 60. The supplied graph uses 1193 additions or subtractions. This product count was already known in the project.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/609d5cd70c92c0134ab099d0133e7d71103a1333/schemes/linear_graphs/3x5x21_m233_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/linear_graphs/3x5x23_m255_Q.json.gz",
+      "format": [
+        3,
+        5,
+        23
+      ],
+      "rank": 255,
+      "class": "Q",
+      "sha256": "21657cee48ebcb381fdebb96c42455bf637514aaaac723ebb0a4c57a344cfb81",
+      "json_sha256": "b464805e663191659ae079d5975956274c3e502b68340c17f8baa960fe9dc380",
+      "construction": "Split the columns into 16 and 7, combine 176 and 79 products, then change bases and share sums.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/609d5cd70c92c0134ab099d0133e7d71103a1333/construction/linear_graphs/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/609d5cd70c92c0134ab099d0133e7d71103a1333/construction/linear_graphs/check.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/609d5cd70c92c0134ab099d0133e7d71103a1333/construction/linear_graphs/graphs/3x5x23_255_additions.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/609d5cd70c92c0134ab099d0133e7d71103a1333/construction/linear_graphs/basis.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/609d5cd70c92c0134ab099d0133e7d71103a1333/schemes/rectangular_windows/3x5x16_176.txt.gz",
+        "https://fmm.univ-lille.fr/3x5x7.html"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Common denominator 6. The supplied graph uses 1233 additions or subtractions. This product count was already known in the project.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/609d5cd70c92c0134ab099d0133e7d71103a1333/schemes/linear_graphs/3x5x23_m255_Q.json.gz"
+      }
+    }
+  ]
+}

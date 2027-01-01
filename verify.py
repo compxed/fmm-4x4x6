@@ -5551,6 +5551,17 @@ COMPRESSED.update(INTEGER_LAYER_PRIMARY)
 TERNARY |= frozenset(s for s in INTEGER_LAYER_PRIMARY if INTEGER_LAYER_FILES[s][1] == "ZT")
 
 
+# Three column splits. Each format has a second graph chosen for FP32 accuracy.
+LINEAR_GRAPHS = {(3, 5, 17, 190): 6, (3, 5, 21, 233): 60, (3, 5, 23, 255): 6}
+for _spec, _den in LINEAR_GRAPHS.items():
+    if _spec[:3] in _CURRENT:
+        raise ValueError(f"duplicate current format {_spec[:3]}")
+    _CURRENT[_spec[:3]] = _spec
+    DENOMINATORS[_spec] = _den
+COMPRESSED.update(LINEAR_GRAPHS)
+BOUNDS = tuple(sorted(_CURRENT.values()))
+
+
 def ring_variants():
     """Lowest published count in the other coefficient class for each active format."""
     integral = {s[:3]: DENOMINATORS[s] == 1 for s in BOUNDS}
@@ -5927,6 +5938,16 @@ def maple_filename(m, k, n, r):
     return f"{m}x{k}x{n}_rank{r}_tensor.mpl" + (".gz" if (m,k,n,r) in COMPRESSED else "")
 
 
+# Register the extra paths independently of the files and their CSV metadata.
+# The additions variant for width 17 has denominator 60, the main selection 6.
+for _spec in LINEAR_GRAPHS:
+    for _kind in (("accuracy", "additions") if _spec[2] == 17 else ("accuracy",)):
+        for _dir, _formatter in (("schemes", filename), ("schemes", mmc_filename),
+                                 ("catalogue/maple", maple_filename)):
+            _path = f"{_dir}/linear_graphs/{_kind}/{_formatter(*_spec)}"
+            EXTRA_FILES[_path] = (_spec, 6 if _spec[2] == 23 else 60, "Q")
+
+
 def diagonal_name(spec, formatter):
     m, k, n, r = spec
     if formatter is mmc_filename:
@@ -5975,6 +5996,8 @@ def ring_coefficients(spec):
 
 def selected_name(spec, formatter):
     """Path within schemes/ or catalogue/maple/ for the selected coefficients."""
+    if spec in LINEAR_GRAPHS:
+        return "linear_graphs/" + formatter(*spec)
     if spec in INTEGER_LAYER_PRIMARY:
         return integer_layer_name(spec, formatter)
     if spec in CYCLIC_CUT_PRIMARY:

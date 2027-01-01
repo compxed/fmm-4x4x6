@@ -6,6 +6,10 @@ Each entry describes the schemes as published on that date. For the current choi
 
 ## 1 January 2027
 
+### Shared sums for 3×5×n
+
+The [catalogue](construction/linear_graphs/README.md) now lists ⟨3,5,17⟩ in 190 products, ⟨3,5,21⟩ in 233 and ⟨3,5,23⟩ in 255. These counts were already known in the project. The release includes evaluation graphs, coefficient alternatives and a reproducible FP32 comparison. The [extension bound](construction/linear_graphs/BOUND.md) treats the separate questions of retaining input forms and retaining whole terms.
+
 ### Integer layers and block sums
 
 The [integer schemes](construction/integer_layers/README.md) add 19 formats and improve the main selection for [⟨11,15,30⟩](schemes/integer_layers/11x15x30_m2952_ZT.json.gz) from 3,016 to 2,952 products and [⟨11,15,31⟩](schemes/integer_layers/11x15x31_m3087_ZT.json.gz) from 3,120 to 3,087. For 136 other formats, the catalogue shows an integer alternative alongside the lower fractional count. Eleven of these replace earlier integer alternatives.

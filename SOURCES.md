@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Shared sums for 3×5×n
+
+The [input list and construction](construction/linear_graphs/README.md#inputs-and-changes-of-basis) identify the earlier window schemes, the small blocks from the Lille collection, the existing reference coefficients and the [basis changes](construction/linear_graphs/basis.json). The published graphs share partial sums in the two input maps and the output map.
+
 ## Integer layers and block sums
 
 The [input notes](construction/integer_layers/INPUTS.md) and [source manifest](construction/integer_layers/sources.csv) identify each input, including two distinct 54-product schemes for ⟨3,4,6⟩. The [plans](construction/integer_layers/plans.json) specify the layer maps, coordinate permutations and exact pair relations for the published [coefficients](construction/integer_layers/results.csv).

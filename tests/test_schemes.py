@@ -91,8 +91,10 @@ class MMCTests(unittest.TestCase):
                                       and s not in verify.CYCLIC_WINDOWS and s not in verify.RECTANGULAR_WINDOWS
                                       and s not in verify.WINDOW_DERIVATIVES and s not in verify.WINDOW_CUTS
                                       and s not in verify.DIAGONAL_PRIMARY and s not in verify.CYCLIC_CUT_PRIMARY
-                                      and s not in verify.INTEGER_LAYER_PRIMARY
+                                      and s not in verify.INTEGER_LAYER_PRIMARY and s not in verify.LINEAR_GRAPHS
                                       and (s not in verify.ODD_WINDOWS or s in verify.WINDOW_REFINEMENTS)})
+            graph_files = {f.name for f in (verify.ROOT / folder / "linear_graphs").glob(ext+".gz")}
+            self.assertEqual(graph_files, {name(*s) for s in verify.LINEAR_GRAPHS})
             layers = {f.name for f in (verify.ROOT / folder / "integer_layers").glob(ext+".gz")}
             self.assertEqual(layers, {Path(verify.integer_layer_name(s, name)).name for s in verify.INTEGER_LAYERS})
             cyclic = {f.name for f in (verify.ROOT / folder / "cyclic_cuts").glob(ext+".gz")}
@@ -400,6 +402,9 @@ class EncodingTests(unittest.TestCase):
                 self.assertEqual(before[key], after[key])
             self.assertEqual((before["path"], before["sha256"]), (row["source"], row["source_sha256"]))
             self.assertEqual((after["sha256"], after["json_sha256"]), (row["sha256"], row["json_sha256"]))
+
+    def test_linear_graphs(self):
+        self.check_release("linear_graphs", verify.LINEAR_GRAPHS)
 
     def test_integer_layers(self):
         self.check_release("integer_layers", verify.INTEGER_LAYERS)

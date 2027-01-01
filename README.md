@@ -52,6 +52,7 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 
 | Construction family | Method |
 |---|---|
+| [Shared sums for 3×5×n](catalogue/by_method.md#shared-sums-for-3×5×n) | Split the columns and reuse partial sums in the two input maps and the output map · [Notes](construction/linear_graphs/README.md) |
 | [Integer layers and block sums](catalogue/by_method.md#integer-layers-and-block-sums) | Fit a smaller product to the surviving layers of each outer term, then eliminate dependent pairs · [Notes](construction/integer_layers/README.md) |
 | [Cyclic cuts](catalogue/by_method.md#cyclic-cuts) | Project a shared prefix and use equal sums of pairs of factors to eliminate products · [Notes](construction/cyclic_cuts/README.md) |
 | [Odd windows and coefficient refinements](catalogue/by_method.md#odd-windows-and-coefficient-refinements) | Project one column, share its correction or reduce denominators by changing coordinates · [Notes](construction/odd_windows/README.md) |
@@ -106,6 +107,8 @@ The [balanced 3×4×9 scheme](schemes/balanced/3x4x9_m80_Q.json.gz) has 80 produ
 The [archive](archive/README.md) keeps retired schemes at their original ranks. A format can return to the active catalogue with fewer products. Earlier releases keep their file paths so that their constructions and citations remain reproducible.
 
 The [equal-count variants](construction/coordinates/SCHEMES.md#same-count) use fewer nonzero coefficients or a smaller common denominator. For ⟨3,17,23⟩, the [842-product scheme](schemes/balanced/3x17x23_m842_Q.json.gz) has common denominator 60. The [843-product scheme](schemes/3x17x23_m843_ZT.json.gz) uses integer coefficients.
+
+[Shared sums for ⟨3,5,n⟩](construction/linear_graphs/README.md) give several ways to evaluate the same product count. At width 21, one graph uses 1,193 additions and another uses 1,349 with lower measured FP32 error. A [bound on extending smaller schemes](construction/linear_graphs/BOUND.md) shows how many old forms or complete terms a larger scheme can retain.
 
 For ⟨13,16,29⟩ the 3,549-product scheme requires 3 to be invertible in addition to 2. For ⟨17,23,32⟩ the 6,835-product scheme requires 5 in addition to 2 and 3. The [3,552-product](schemes/13x16x29_m3552_Q.json.gz) and [6,842-product](schemes/17x23x32_m6842_Q.json.gz) schemes remain available. See also the [two scalings of the earlier ⟨7,8,30⟩ and ⟨7,8,31⟩ schemes](construction/interpolation_pairs/README.md#two-scalings).
 

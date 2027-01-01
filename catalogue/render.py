@@ -16,6 +16,9 @@ import verify
 # Each row belongs to one family, including descendants filed with their parent.
 # The last two fields describe the method and link to its construction notes.
 FAMILIES = [
+    ("Shared sums for 3×5×n", {"linear graph"},
+     "Split the columns and reuse partial sums in the two input maps and the output map",
+     "construction/linear_graphs/README.md"),
     ("Integer layers and block sums",
      {"layered integer product", "seven integer blocks", "integer block sum", "integer projection"},
      "Fit a smaller product to the surviving layers of each outer term, then eliminate dependent pairs",
@@ -191,6 +194,8 @@ def table(entries, variants, alternatives):
     for row in entries:
         fmt = "⟨" + row["format"].replace("x", ",") + "⟩"
         method = row["method"]
+        if method == "linear graph":
+            method += " · [Graphs and variants](../construction/linear_graphs/README.md)"
         if method == "interpolation and VW merging":
             method += " · [Original addition plans](../construction/six_pairs/README.md)"
         fractional = row["coefficient_class"] == "Q"
