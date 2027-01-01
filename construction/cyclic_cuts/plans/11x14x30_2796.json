@@ -1,0 +1,19 @@
+{
+  "shape": [
+    11,
+    14,
+    30
+  ],
+  "rule": [
+    "S",
+    0,
+    6,
+    7,
+    15
+  ],
+  "blocks": {
+    "6x7x15": "../seeds/6x7x15_420_block.json.gz",
+    "5x7x15": "../plans/5x7x15_372.json"
+  },
+  "file": "../../../schemes/cyclic_cuts/11x14x30_m2796_Z.json.gz"
+}

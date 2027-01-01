@@ -1,0 +1,16 @@
+{
+  "shape": [
+    9,
+    18,
+    22
+  ],
+  "rule": [
+    "c",
+    4
+  ],
+  "blocks": {
+    "4x9x18": "../plans/4x9x18_448.json",
+    "9x18x18": "../seeds/9x18x18_1600_block.json.gz"
+  },
+  "file": "../../../schemes/cyclic_cuts/9x18x22_m2048_Q.json.gz"
+}

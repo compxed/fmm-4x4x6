@@ -1,0 +1,16 @@
+{
+  "shape": [
+    3,
+    29,
+    30
+  ],
+  "rule": [
+    "b",
+    14
+  ],
+  "blocks": {
+    "3x14x30": "../seeds/3x14x30_870_block.json.gz",
+    "3x15x30": "../plans/3x15x30_947.json"
+  },
+  "file": "../../../schemes/cyclic_cuts/3x29x30_m1817_Q.json.gz"
+}

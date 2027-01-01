@@ -1,0 +1,242 @@
+format,products,method,calculation,inputs,plan,selection
+3x8x15,265,two cyclic cuts,4*8*6 + 2*9 + 55,seeds/3x3x8_55Q.json.gz,plans/3x8x15_265.json,main
+3x8x16,282,two cyclic cuts,4*8*7 + 2*9 + 40,seeds/2x3x8_40Q.json.gz,plans/3x8x16_282.json,main
+3x9x16,316,two cyclic cuts,4*9*6 + 2*10 + 80,seeds/3x4x9_80Q.json.gz,plans/3x9x16_316.json,main
+3x9x17,335,two cyclic cuts,4*9*7 + 2*10 + 63,seeds/3x3x9_63Q.json.gz,plans/3x9x17_335.json,main
+3x9x17,340,three cyclic cuts,4*9*8 + 2*10 + 45 - 6 - 7,seeds/2x3x9_45Z.json.gz,plans/3x9x17_340.json,integer alternative
+3x9x18,353,two cyclic cuts,4*9*8 + 2*10 + 45,seeds/2x3x9_45Z.json.gz,plans/3x9x18_353.json,main
+3x10x18,395,three cyclic cuts,4*10*8 + 2*11 + 69 - 9 - 7,seeds/3x3x10_69Z.json.gz,plans/3x10x18_395.json,integer alternative
+3x10x19,411,two cyclic cuts,4*10*8 + 2*11 + 69,seeds/3x3x10_69Z.json.gz,plans/3x10x19_411.json,main
+3x10x20,432,two cyclic cuts,4*10*9 + 2*11 + 50,seeds/2x3x10_50Q.json.gz,plans/3x10x20_432.json,main
+3x10x20,439,cyclic prefix quotient,354 + 9 + 76,seeds/3x3x11_76Q.json.gz,plans/3x10x20_439.json,integer alternative
+3x11x19,458,three cyclic cuts,4*11*8 + 2*12 + 101 - 12 - 7,seeds/3x4x11_101Z.json.gz,plans/3x11x19_458.json,integer alternative
+3x11x20,477,two cyclic cuts,4*11*8 + 2*12 + 101,seeds/3x4x11_101Z.json.gz,plans/3x11x20_477.json,integer alternative
+3x11x21,496,two cyclic cuts,4*11*9 + 2*12 + 76,seeds/3x3x11_76Q.json.gz,plans/3x11x21_496.json,main
+3x11x21,505,cyclic prefix quotient,385 + 12 + 108,seeds/3x4x12_108_prefix.json.gz,plans/3x11x21_505.json,integer alternative
+3x11x22,519,two cyclic cuts,4*11*10 + 2*12 + 55,seeds/2x3x11_55Q.json.gz,plans/3x11x22_519.json,main
+3x12x20,524,three cyclic cuts,4*12*8 + 2*13 + 136 - 15 - 7,seeds/3x5x12_136Z.json.gz,plans/3x12x20_524.json,integer alternative
+3x12x21,542,two cyclic cuts,4*12*8 + 2*13 + 132,seeds/3x5x12_132Q.json.gz,plans/3x12x21_542.json,main
+3x12x21,546,two cyclic cuts,4*12*8 + 2*13 + 136,seeds/3x5x12_136Z.json.gz,plans/3x12x21_546.json,integer alternative
+3x12x22,566,two cyclic cuts,4*12*9 + 2*13 + 108,seeds/3x4x12_108Q.json.gz,plans/3x12x22_566.json,main
+3x12x22,578,cyclic prefix quotient,416 + 15 + 147,seeds/3x5x13_147_prefix.json.gz,plans/3x12x22_578.json,integer alternative
+3x12x23,586,two cyclic cuts,4*12*10 + 2*13 + 80,seeds/3x3x12_80Q.json.gz,plans/3x12x23_586.json,main
+3x12x24,614,two cyclic cuts,4*12*11 + 2*13 + 60,seeds/2x3x12_60Q.json.gz,plans/3x12x24_614.json,main
+3x13x21,595,three cyclic cuts,4*13*8 + 2*14 + 176 - 18 - 7,seeds/3x6x13_176Z.json.gz,plans/3x13x21_595.json,integer alternative
+3x13x22,620,two cyclic cuts,4*13*8 + 2*14 + 176,seeds/3x6x13_176Z.json.gz,plans/3x13x22_620.json,integer alternative
+3x13x23,642,two cyclic cuts,4*13*9 + 2*14 + 146,seeds/3x5x13_146Q.json.gz,plans/3x13x23_642.json,main
+3x13x25,689,two cyclic cuts,4*13*11 + 2*14 + 89,seeds/3x3x13_89Q.json.gz,plans/3x13x25_689.json,main
+3x13x25,700,three cyclic cuts,4*13*12 + 2*14 + 65 - 6 - 11,seeds/2x3x13_65Z.json.gz,plans/3x13x25_700.json,integer alternative
+3x13x26,717,two cyclic cuts,4*13*12 + 2*14 + 65,seeds/2x3x13_65Z.json.gz,plans/3x13x26_717.json,main
+3x14x22,669,three cyclic cuts,4*14*8 + 2*15 + 219 - 21 - 7,seeds/3x7x14_219Z.json.gz,plans/3x14x22_669.json,integer alternative
+3x14x23,697,two cyclic cuts,4*14*8 + 2*15 + 219,seeds/3x7x14_219Z.json.gz,plans/3x14x23_697.json,integer alternative
+3x14x25,744,two cyclic cuts,4*14*10 + 2*15 + 154,seeds/3x5x14_154Q.json.gz,plans/3x14x25_744.json,main
+3x14x26,772,two cyclic cuts,4*14*11 + 2*15 + 126,seeds/3x4x14_126Q.json.gz,plans/3x14x26_772.json,main
+3x14x26,780,three cyclic cuts,4*14*12 + 2*15 + 98 - 9 - 11,seeds/3x3x14_98Z.json.gz,plans/3x14x26_780.json,integer alternative
+3x14x27,797,two cyclic cuts,4*14*12 + 2*15 + 95,seeds/3x3x14_95Q.json.gz,plans/3x14x27_797.json,main
+3x14x27,800,two cyclic cuts,4*14*12 + 2*15 + 98,seeds/3x3x14_98Z.json.gz,plans/3x14x27_800.json,integer alternative
+3x14x28,828,two cyclic cuts,4*14*13 + 2*15 + 70,seeds/2x3x14_70Q.json.gz,plans/3x14x28_828.json,main
+3x14x28,840,cyclic prefix quotient,726 + 9 + 105,seeds/3x3x15_105_prefix.json.gz,plans/3x14x28_840.json,integer alternative
+3x15x16,522,sum with cyclic cuts,240 + 282,seeds/3x7x16_240Q.json.gz | plans/3x8x16_282.json,plans/3x15x16_522.json,main
+3x15x27,857,two cyclic cuts,4*15*11 + 2*16 + 165,seeds/3x5x15_165Q.json.gz,plans/3x15x27_857.json,main
+3x15x27,866,three cyclic cuts,4*15*12 + 2*16 + 137 - 12 - 11,seeds/3x4x15_137Z.json.gz,plans/3x15x27_866.json,integer alternative
+3x15x28,886,two cyclic cuts,4*15*12 + 2*16 + 134,seeds/3x4x15_134Q.json.gz,plans/3x15x28_886.json,main
+3x15x28,889,two cyclic cuts,4*15*12 + 2*16 + 137,seeds/3x4x15_137Z.json.gz,plans/3x15x28_889.json,integer alternative
+3x15x29,915,two cyclic cuts,4*15*13 + 2*16 + 103,seeds/3x3x15_103Q.json.gz,plans/3x15x29_915.json,main
+3x15x29,931,cyclic prefix quotient,773 + 12 + 146,seeds/3x4x16_146_prefix.json.gz,plans/3x15x29_931.json,integer alternative
+3x15x30,947,two cyclic cuts,4*15*14 + 2*16 + 75,seeds/2x3x15_75Q.json.gz,plans/3x15x30_947.json,main
+3x16x16,556,sum with cyclic cuts,240 + 316,seeds/3x7x16_240Q.json.gz | plans/3x9x16_316.json,plans/3x16x16_556.json,main
+3x16x28,956,three cyclic cuts,4*16*12 + 2*17 + 180 - 15 - 11,seeds/3x5x16_180Z.json.gz,plans/3x16x28_956.json,integer alternative
+3x16x29,978,two cyclic cuts,4*16*12 + 2*17 + 176,seeds/3x5x16_176Q.json.gz,plans/3x16x29_978.json,main
+3x16x29,982,two cyclic cuts,4*16*12 + 2*17 + 180,seeds/3x5x16_180Z.json.gz,plans/3x16x29_982.json,integer alternative
+3x16x30,1009,two cyclic cuts,4*16*13 + 2*17 + 143,seeds/3x4x16_143Q.json.gz,plans/3x16x30_1009.json,main
+3x16x30,1027,cyclic prefix quotient,820 + 15 + 192,seeds/3x5x17_192_prefix.json.gz,plans/3x16x30_1027.json,integer alternative
+3x16x31,1039,two cyclic cuts,4*16*14 + 2*17 + 109,seeds/3x3x16_109Q.json.gz,plans/3x16x31_1039.json,main
+3x16x32,1074,two cyclic cuts,4*16*15 + 2*17 + 80,seeds/2x3x16_80Q.json.gz,plans/3x16x32_1074.json,main
+3x17x17,631,sum with cyclic cuts,296 + 335,seeds/3x8x17_296_block.json.gz | plans/3x9x17_335.json,plans/3x17x17_631.json,main
+3x17x18,659,sum with cyclic cuts,306 + 353,seeds/3x8x18_306Q.json.gz | seeds/3x9x18_353_block.json.gz,plans/3x17x18_659.json,main
+3x17x20,743,sum with prefix quotients,304 + 439,seeds/3x7x20_304_block.json.gz | plans/3x10x20_439.json,plans/3x17x20_743.json,integer alternative
+3x17x29,1042,two cyclic cuts,4*17*11 + 2*18 + 258,seeds/3x7x17_258Q.json.gz,plans/3x17x29_1042.json,main
+3x17x29,1053,three cyclic cuts,4*17*12 + 2*18 + 230 - 18 - 11,seeds/3x6x17_230Z.json.gz,plans/3x17x29_1053.json,integer alternative
+3x17x30,1082,two cyclic cuts,4*17*12 + 2*18 + 230,seeds/3x6x17_230Z.json.gz,plans/3x17x30_1082.json,integer alternative
+3x17x31,1110,two cyclic cuts,4*17*13 + 2*18 + 190,seeds/3x5x17_190Q.json.gz,plans/3x17x31_1110.json,main
+3x17x32,1140,two cyclic cuts,4*17*14 + 2*18 + 152,seeds/3x4x17_152Q.json.gz,plans/3x17x32_1140.json,main
+3x18x21,824,sum with prefix quotients,319 + 505,seeds/3x7x21_319_block.json.gz | plans/3x11x21_505.json,plans/3x18x21_824.json,integer alternative
+3x18x29,1102,three cyclic cuts,4*18*11 + 2*19 + 306 - 24 - 10,seeds/3x8x18_306Q.json.gz,plans/3x18x29_1102.json,main
+3x18x30,1136,two cyclic cuts,4*18*11 + 2*19 + 306,seeds/3x8x18_306Q.json.gz,plans/3x18x30_1136.json,main
+3x18x30,1145,three cyclic cuts,4*18*12 + 2*19 + 275 - 21 - 11,seeds/3x7x18_275Z.json.gz,plans/3x18x30_1145.json,integer alternative
+3x18x31,1172,two cyclic cuts,4*18*12 + 2*19 + 270,seeds/3x7x18_270Q.json.gz,plans/3x18x31_1172.json,main
+3x18x31,1177,two cyclic cuts,4*18*12 + 2*19 + 275,seeds/3x7x18_275Z.json.gz,plans/3x18x31_1177.json,integer alternative
+3x19x21,852,sum with cyclic cuts,356 + 496,seeds/3x8x21_356_block.json.gz | plans/3x11x21_496.json,plans/3x19x21_852.json,main
+3x19x31,1241,three cyclic cuts,4*19*12 + 2*20 + 324 - 24 - 11,seeds/3x8x19_324Q.json.gz,plans/3x19x31_1241.json,main
+3x19x31,1253,three cyclic cuts,4*19*12 + 2*20 + 336 - 24 - 11,seeds/3x8x19_336Z.json.gz,plans/3x19x31_1253.json,integer alternative
+3x19x32,1276,two cyclic cuts,4*19*12 + 2*20 + 324,seeds/3x8x19_324Q.json.gz,plans/3x19x32_1276.json,main
+3x21x22,981,sum with cyclic cuts,462 + 519,seeds/3x10x22_462_block.json.gz | plans/3x11x22_519.json,plans/3x21x22_981.json,main
+3x22x22,1028,sum with cyclic cuts,462 + 566,seeds/3x10x22_462_block.json.gz | plans/3x12x22_566.json,plans/3x22x22_1028.json,main
+3x23x23,1125,sum with cyclic cuts,539 + 586,seeds/3x11x23_539_block.json.gz | plans/3x12x23_586.json,plans/3x23x23_1125.json,main
+3x23x24,1166,sum with cyclic cuts,552 + 614,seeds/3x11x24_552_block.json.gz | plans/3x12x24_614.json,plans/3x23x24_1166.json,main
+3x25x25,1325,sum with cyclic cuts,636 + 689,seeds/3x12x25_636_block.json.gz | plans/3x13x25_689.json,plans/3x25x25_1325.json,main
+3x25x26,1367,sum with cyclic cuts,650 + 717,seeds/3x12x26_650_block.json.gz | seeds/3x13x26_717_block.json.gz,plans/3x25x26_1367.json,main
+3x25x28,1493,sum with prefix quotients,653 + 840,seeds/3x11x28_653_block.json.gz | plans/3x14x28_840.json,plans/3x25x28_1493.json,integer alternative
+3x26x26,1422,sum with cyclic cuts,650 + 772,seeds/3x12x26_650_block.json.gz | plans/3x14x26_772.json,plans/3x26x26_1422.json,main
+3x27x27,1538,sum with cyclic cuts,741 + 797,seeds/3x13x27_741_block.json.gz | plans/3x14x27_797.json,plans/3x27x27_1538.json,main
+3x27x28,1584,sum with cyclic cuts,756 + 828,seeds/3x13x28_756_block.json.gz | plans/3x14x28_828.json,plans/3x27x28_1584.json,main
+3x27x29,1645,sum with cyclic cuts,730 + 915,seeds/3x12x29_730_block.json.gz | plans/3x15x29_915.json,plans/3x27x29_1645.json,main
+3x28x28,1642,sum with cyclic cuts,756 + 886,seeds/3x13x28_756_block.json.gz | plans/3x15x28_886.json,plans/3x28x28_1642.json,main
+3x29x29,1769,sum with cyclic cuts,854 + 915,seeds/3x14x29_854_block.json.gz | plans/3x15x29_915.json,plans/3x29x29_1769.json,main
+3x29x30,1817,sum with cyclic cuts,870 + 947,seeds/3x14x30_870_block.json.gz | plans/3x15x30_947.json,plans/3x29x30_1817.json,main
+3x30x30,1879,sum with cyclic cuts,870 + 1009,seeds/3x14x30_870_block.json.gz | plans/3x16x30_1009.json,plans/3x30x30_1879.json,main
+3x31x31,2014,sum with cyclic cuts,975 + 1039,seeds/3x15x31_975_block.json.gz | plans/3x16x31_1039.json,plans/3x31x31_2014.json,main
+3x31x32,2066,sum with cyclic cuts,992 + 1074,seeds/3x15x32_992_block.json.gz | plans/3x16x32_1074.json,plans/3x31x32_2066.json,main
+3x32x32,2132,sum with cyclic cuts,992 + 1140,seeds/3x15x32_992_block.json.gz | plans/3x17x32_1140.json,plans/3x32x32_2132.json,main
+4x7x13,262,two cyclic cuts,5*7*5 + 3*8 + 63,seeds/3x4x7_63Q.json.gz,plans/4x7x13_262.json,main
+4x7x13,263,two cyclic cuts,5*7*5 + 3*8 + 64,seeds/3x4x7_64Z.json.gz,plans/4x7x13_263.json,integer alternative
+4x7x14,279,two cyclic cuts,5*7*6 + 3*8 + 45,seeds/2x4x7_45Q.json.gz,plans/4x7x14_279.json,main
+4x9x18,448,two cyclic cuts,5*9*8 + 3*10 + 58,seeds/2x4x9_58Q.json.gz,plans/4x9x18_448.json,main
+4x10x19,523,two cyclic cuts,5*10*8 + 3*11 + 90,seeds/3x4x10_90Q.json.gz,plans/4x10x19_523.json,main
+4x10x20,547,two cyclic cuts,5*10*9 + 3*11 + 64,seeds/2x4x10_64Q.json.gz,plans/4x10x20_547.json,main
+4x11x22,656,two cyclic cuts,5*11*10 + 3*12 + 70,seeds/2x4x11_70Z.json.gz,plans/4x11x22_656.json,main
+4x13x26,905,two cyclic cuts,5*13*12 + 3*14 + 83,seeds/2x4x13_83Q.json.gz,plans/4x13x26_905.json,main
+5x7x13,324,three cyclic cuts,6*7*6 + 4*8 + 55 - 10 - 5,seeds/2x5x7_55Z.json.gz,plans/5x7x13_324.json,integer alternative
+5x7x14,339,two cyclic cuts,6*7*6 + 4*8 + 55,seeds/2x5x7_55Z.json.gz,plans/5x7x14_339.json,main
+5x7x15,372,cyclic prefix quotient,299 + 10 + 63,seeds/2x5x8_63Q.json.gz,plans/5x7x15_372.json,integer alternative
+5x8x15,414,two cyclic cuts,6*8*6 + 4*9 + 90,seeds/3x5x8_90Z.json.gz,plans/5x8x15_414.json,main
+5x8x16,435,two cyclic cuts,6*8*7 + 4*9 + 63,seeds/2x5x8_63Q.json.gz,plans/5x8x16_435.json,main
+5x9x16,496,two cyclic cuts,6*9*6 + 4*10 + 132,seeds/4x5x9_132Z.json.gz,plans/5x9x16_496.json,main
+5x9x17,535,cyclic prefix quotient,369 + 20 + 146,seeds/4x5x10_146_prefix.json.gz,plans/5x9x17_535.json,integer alternative
+5x10x17,582,two cyclic cuts,6*10*6 + 4*11 + 178,seeds/5x5x10_178Z.json.gz,plans/5x10x17_582.json,main
+5x10x19,638,two cyclic cuts,6*10*8 + 4*11 + 114,seeds/3x5x10_114Q.json.gz,plans/5x10x19_638.json,main
+5x10x20,663,two cyclic cuts,6*10*9 + 4*11 + 79,seeds/2x5x10_79Q.json.gz,plans/5x10x20_663.json,main
+5x11x17,647,three cyclic cuts,6*11*6 + 4*12 + 238 - 30 - 5,seeds/5x6x11_238Z.json.gz,plans/5x11x17_647.json,integer alternative
+5x11x18,682,two cyclic cuts,6*11*6 + 4*12 + 238,seeds/5x6x11_238Z.json.gz,plans/5x11x18_682.json,main
+5x11x19,705,two cyclic cuts,6*11*7 + 4*12 + 195,seeds/5x5x11_195Q.json.gz,plans/5x11x19_705.json,main
+5x11x19,727,cyclic prefix quotient,439 + 30 + 258,seeds/5x6x12_258_prefix.json.gz,plans/5x11x19_727.json,integer alternative
+5x11x20,736,two cyclic cuts,6*11*8 + 4*12 + 160,seeds/4x5x11_160Q.json.gz,plans/5x11x20_736.json,main
+5x11x21,767,two cyclic cuts,6*11*9 + 4*12 + 125,seeds/3x5x11_125Q.json.gz,plans/5x11x21_767.json,main
+5x11x22,794,two cyclic cuts,6*11*10 + 4*12 + 86,seeds/2x5x11_86Q.json.gz,plans/5x11x22_794.json,main
+5x12x19,782,two cyclic cuts,6*12*6 + 4*13 + 298,seeds/5x7x12_298Z.json.gz,plans/5x12x19_782.json,integer alternative
+5x13x14,619,sum with cyclic cuts,280 + 339,seeds/5x6x14_280Q.json.gz | seeds/5x7x14_339Q.json.gz,plans/5x13x14_619.json,main
+5x13x19,844,three cyclic cuts,6*13*6 + 4*14 + 365 - 40 - 5,seeds/5x8x13_365Z.json.gz,plans/5x13x19_844.json,integer alternative
+5x13x23,985,two cyclic cuts,6*13*9 + 4*14 + 227,seeds/5x5x13_227Q.json.gz,plans/5x13x23_985.json,main
+5x13x25,1060,two cyclic cuts,6*13*11 + 4*14 + 146,seeds/3x5x13_146Q.json.gz,plans/5x13x25_1060.json,main
+5x13x25,1073,three cyclic cuts,6*13*12 + 4*14 + 102 - 10 - 11,seeds/2x5x13_102Z.json.gz,plans/5x13x25_1073.json,integer alternative
+5x13x26,1094,two cyclic cuts,6*13*12 + 4*14 + 102,seeds/2x5x13_102Z.json.gz,plans/5x13x26_1094.json,main
+5x13x27,1157,cyclic prefix quotient,1037 + 10 + 110,seeds/2x5x14_110Q.json.gz,plans/5x13x27_1157.json,integer alternative
+5x14x21,1004,cyclic quotient restriction,544 + 45 + 465 - 50,seeds/5x9x15_465_prefix.json.gz,plans/5x14x21_1004.json,integer alternative
+5x14x23,1058,three cyclic cuts,6*14*9 + 4*15 + 280 - 30 - 8,seeds/5x6x14_280Q.json.gz,plans/5x14x23_1058.json,main
+5x14x24,1096,two cyclic cuts,6*14*9 + 4*15 + 280,seeds/5x6x14_280Q-alternate.json.gz,plans/5x14x24_1096.json,main
+5x14x25,1138,two cyclic cuts,6*14*10 + 4*15 + 238,seeds/5x5x14_238Q.json.gz,plans/5x14x25_1138.json,main
+5x14x26,1180,two cyclic cuts,6*14*11 + 4*15 + 196,seeds/4x5x14_196Q.json.gz,plans/5x14x26_1180.json,main
+5x14x26,1200,three cyclic cuts,6*14*12 + 4*15 + 158 - 15 - 11,seeds/3x5x14_158Z.json.gz,plans/5x14x26_1200.json,integer alternative
+5x14x27,1222,two cyclic cuts,6*14*12 + 4*15 + 154,seeds/3x5x14_154Q.json.gz,plans/5x14x27_1222.json,main
+5x14x27,1226,two cyclic cuts,6*14*12 + 4*15 + 158,seeds/3x5x14_158Z.json.gz,plans/5x14x27_1226.json,integer alternative
+5x14x28,1262,two cyclic cuts,6*14*13 + 4*15 + 110,seeds/2x5x14_110Q.json.gz,plans/5x14x28_1262.json,main
+5x14x28,1292,cyclic prefix quotient,1108 + 15 + 169,seeds/3x5x15_169_prefix.json.gz,plans/5x14x28_1292.json,integer alternative
+5x15x16,803,sum with cyclic cuts,368 + 435,seeds/5x7x16_368Q.json.gz | plans/5x8x16_435.json,plans/5x15x16_803.json,main
+5x15x26,1271,two cyclic cuts,6*15*10 + 4*16 + 307,seeds/5x6x15_307Q.json.gz,plans/5x15x26_1271.json,main
+5x15x27,1315,two cyclic cuts,6*15*11 + 4*16 + 261,seeds/5x5x15_261Q.json.gz,plans/5x15x27_1315.json,main
+5x15x27,1334,three cyclic cuts,6*15*12 + 4*16 + 221 - 20 - 11,seeds/4x5x15_221Z.json.gz,plans/5x15x27_1334.json,integer alternative
+5x15x28,1365,two cyclic cuts,6*15*12 + 4*16 + 221,seeds/4x5x15_221Z.json.gz,plans/5x15x28_1365.json,main
+5x15x29,1399,two cyclic cuts,6*15*13 + 4*16 + 165,seeds/3x5x15_165Q.json.gz,plans/5x15x29_1399.json,main
+5x15x29,1434,cyclic prefix quotient,1179 + 20 + 235,seeds/4x5x16_235_prefix.json.gz,plans/5x15x29_1434.json,integer alternative
+5x16x27,1396,two cyclic cuts,6*16*10 + 4*17 + 368,seeds/5x7x16_368Q.json.gz,plans/5x16x27_1396.json,main
+5x16x28,1444,two cyclic cuts,6*16*11 + 4*17 + 320,seeds/5x6x16_320Q.json.gz,plans/5x16x28_1444.json,main
+5x16x28,1464,three cyclic cuts,6*16*12 + 4*17 + 280 - 25 - 11,seeds/5x5x16_280Z.json.gz,plans/5x16x28_1464.json,integer alternative
+5x16x29,1492,two cyclic cuts,6*16*12 + 4*17 + 272,seeds/5x5x16_272Q.json.gz,plans/5x16x29_1492.json,main
+5x16x29,1500,two cyclic cuts,6*16*12 + 4*17 + 280,seeds/5x5x16_280Z.json.gz,plans/5x16x29_1500.json,integer alternative
+5x16x30,1540,two cyclic cuts,6*16*13 + 4*17 + 224,seeds/4x5x16_224Q.json.gz,plans/5x16x30_1540.json,main
+5x16x30,1572,cyclic prefix quotient,1250 + 25 + 297,seeds/5x5x17_297_prefix.json.gz,plans/5x16x30_1572.json,integer alternative
+5x16x31,1588,two cyclic cuts,6*16*14 + 4*17 + 176,seeds/3x5x16_176Q.json.gz,plans/5x16x31_1588.json,main
+5x16x32,1634,two cyclic cuts,6*16*15 + 4*17 + 126,seeds/2x5x16_126Q.json.gz,plans/5x16x32_1634.json,main
+5x17x29,1592,two cyclic cuts,6*17*11 + 4*18 + 398,seeds/5x7x17_398Q.json.gz,plans/5x17x29_1592.json,main
+5x17x29,1615,three cyclic cuts,6*17*12 + 4*18 + 360 - 30 - 11,seeds/5x6x17_360Z.json.gz,plans/5x17x29_1615.json,integer alternative
+5x17x30,1656,two cyclic cuts,6*17*12 + 4*18 + 360,seeds/5x6x17_360Z.json.gz,plans/5x17x30_1656.json,main
+5x17x31,1693,two cyclic cuts,6*17*13 + 4*18 + 295,seeds/5x5x17_295Q.json.gz,plans/5x17x31_1693.json,main
+5x17x31,1731,cyclic prefix quotient,1321 + 30 + 380,seeds/5x6x18_380_prefix.json.gz,plans/5x17x31_1731.json,integer alternative
+5x17x32,1742,two cyclic cuts,6*17*14 + 4*18 + 242,seeds/4x5x17_242Q.json.gz,plans/5x17x32_1742.json,main
+5x18x30,1769,three cyclic cuts,6*18*12 + 4*19 + 443 - 35 - 11,seeds/5x7x18_443Z.json.gz,plans/5x18x30_1769.json,integer alternative
+5x18x31,1786,two cyclic cuts,6*18*12 + 4*19 + 414,seeds/5x7x18_414Q.json.gz,plans/5x18x31_1786.json,main
+5x18x31,1815,two cyclic cuts,6*18*12 + 4*19 + 443,seeds/5x7x18_443Z.json.gz,plans/5x18x31_1815.json,integer alternative
+5x18x32,1900,cyclic prefix quotient,1392 + 35 + 473,seeds/5x7x19_473_prefix.json.gz,plans/5x18x32_1900.json,main
+5x19x20,1243,sum with cyclic cuts,580 + 663,seeds/5x9x20_580_block.json.gz | plans/5x10x20_663.json,plans/5x19x20_1243.json,main
+5x19x31,1900,three cyclic cuts,6*19*12 + 4*20 + 503 - 40 - 11,seeds/5x8x19_503Q.json.gz,plans/5x19x31_1900.json,main
+5x19x32,1951,two cyclic cuts,6*19*12 + 4*20 + 503,seeds/5x8x19_503Q.json.gz,plans/5x19x32_1951.json,main
+5x20x20,1316,sum with cyclic cuts,580 + 736,seeds/5x9x20_580_block.json.gz | plans/5x11x20_736.json,plans/5x20x20_1316.json,main
+5x25x26,2082,sum with cyclic cuts,988 + 1094,seeds/5x12x26_988_block.json.gz | seeds/5x13x26_1094_block.json.gz,plans/5x25x26_2082.json,main
+5x26x26,2168,sum with cyclic cuts,988 + 1180,seeds/5x12x26_988_block.json.gz | plans/5x14x26_1180.json,plans/5x26x26_2168.json,main
+5x27x28,2410,sum with cyclic cuts,1148 + 1262,seeds/5x13x28_1148_block.json.gz | plans/5x14x28_1262.json,plans/5x27x28_2410.json,main
+5x31x32,3138,sum with cyclic cuts,1504 + 1634,seeds/5x15x32_1504_block.json.gz | plans/5x16x32_1634.json,plans/5x31x32_3138.json,main
+6x9x17,613,two cyclic cuts,7*9*7 + 5*10 + 122,seeds/3x6x9_122Z.json.gz,plans/6x9x17_613.json,main
+6x14x29,1531,two cyclic cuts,7*14*14 + 5*15 + 84,seeds/1x6x14_84Z.json.gz,plans/6x14x29_1531.json,main
+6x22x29,2371,three cyclic cuts,7*22*7 + 5*23 + 1280 - 96 - 6,seeds/6x16x22_1280Z.json.gz,plans/6x22x29_2371.json,main
+7x9x17,714,three cyclic cuts,8*9*8 + 6*10 + 99 - 14 - 7,seeds/2x7x9_99Z.json.gz,plans/7x9x17_714.json,main
+7x9x18,735,two cyclic cuts,8*9*8 + 6*10 + 99,seeds/2x7x9_99Z.json.gz,plans/7x9x18_735.json,main
+7x9x19,792,cyclic prefix quotient,671 + 14 + 107,seeds/2x7x10_107Q.json.gz,plans/7x9x19_792.json,integer alternative
+7x10x19,863,two cyclic cuts,8*10*8 + 6*11 + 157,seeds/3x7x10_157Q.json.gz,plans/7x10x19_863.json,main
+7x10x19,864,two cyclic cuts,8*10*8 + 6*11 + 158,seeds/3x7x10_158Z.json.gz,plans/7x10x19_864.json,integer alternative
+7x10x20,893,two cyclic cuts,8*10*9 + 6*11 + 107,seeds/2x7x10_107Q.json.gz,plans/7x10x20_893.json,main
+7x11x19,966,three cyclic cuts,8*11*8 + 6*12 + 225 - 28 - 7,seeds/4x7x11_225Z.json.gz,plans/7x11x19_966.json,integer alternative
+7x11x20,1001,two cyclic cuts,8*11*8 + 6*12 + 225,seeds/4x7x11_225Z.json.gz,plans/7x11x20_1001.json,integer alternative
+7x11x21,1037,two cyclic cuts,8*11*9 + 6*12 + 173,seeds/3x7x11_173Q.json.gz,plans/7x11x21_1037.json,main
+7x11x21,1067,cyclic prefix quotient,797 + 28 + 242,seeds/4x7x12_242_prefix.json.gz,plans/7x11x21_1067.json,integer alternative
+7x11x22,1069,two cyclic cuts,8*11*10 + 6*12 + 117,seeds/2x7x11_117Q.json.gz,plans/7x11x22_1069.json,main
+7x12x21,1144,two cyclic cuts,8*12*8 + 6*13 + 298,seeds/5x7x12_298Z.json.gz,plans/7x12x21_1144.json,main
+7x13x21,1243,three cyclic cuts,8*13*8 + 6*14 + 376 - 42 - 7,seeds/6x7x13_376Z.json.gz,plans/7x13x21_1243.json,integer alternative
+7x13x22,1292,two cyclic cuts,8*13*8 + 6*14 + 376,seeds/6x7x13_376Z.json.gz,plans/7x13x22_1292.json,integer alternative
+7x13x23,1342,two cyclic cuts,8*13*9 + 6*14 + 322,seeds/5x7x13_322Q.json.gz,plans/7x13x23_1342.json,main
+7x13x23,1368,cyclic prefix quotient,923 + 42 + 403,seeds/6x7x14_403_prefix.json.gz,plans/7x13x23_1368.json,integer alternative
+7x13x25,1431,two cyclic cuts,8*13*11 + 6*14 + 203,seeds/3x7x13_203Q.json.gz,plans/7x13x25_1431.json,main
+7x13x26,1471,two cyclic cuts,8*13*12 + 6*14 + 139,seeds/2x7x13_139Q.json.gz,plans/7x13x26_1471.json,main
+7x14x22,1392,three cyclic cuts,8*14*8 + 6*15 + 462 - 49 - 7,seeds/7x7x14_462Z.json.gz,plans/7x14x22_1392.json,integer alternative
+7x14x23,1448,two cyclic cuts,8*14*8 + 6*15 + 462,seeds/7x7x14_462Z.json.gz,plans/7x14x23_1448.json,main
+7x14x24,1518,cyclic prefix quotient,986 + 49 + 483,seeds/7x7x15_483_prefix.json.gz,plans/7x14x24_1518.json,main
+7x14x25,1549,two cyclic cuts,8*14*10 + 6*15 + 339,seeds/5x7x14_339Q.json.gz,plans/7x14x25_1549.json,main
+7x14x27,1653,two cyclic cuts,8*14*12 + 6*15 + 219,seeds/3x7x14_219Q.json.gz,plans/7x14x27_1653.json,main
+7x14x28,1695,two cyclic cuts,8*14*13 + 6*15 + 149,seeds/2x7x14_149Q.json.gz,plans/7x14x28_1695.json,main
+7x15x28,1830,two cyclic cuts,8*15*12 + 6*16 + 294,seeds/4x7x15_294Q.json.gz,plans/7x15x28_1830.json,main
+7x15x29,1887,two cyclic cuts,8*15*13 + 6*16 + 231,seeds/3x7x15_231Q.json.gz,plans/7x15x29_1887.json,main
+7x16x27,1878,two cyclic cuts,8*16*10 + 6*17 + 496,seeds/7x7x16_496Q.json.gz,plans/7x16x27_1878.json,main
+7x16x28,1942,two cyclic cuts,8*16*11 + 6*17 + 432,seeds/6x7x16_432Q.json.gz,plans/7x16x28_1942.json,main
+7x16x29,2006,two cyclic cuts,8*16*12 + 6*17 + 368,seeds/5x7x16_368Q.json.gz,plans/7x16x29_2006.json,main
+7x16x31,2134,two cyclic cuts,8*16*14 + 6*17 + 240,seeds/3x7x16_240Q.json.gz,plans/7x16x31_2134.json,main
+7x16x32,2190,two cyclic cuts,8*16*15 + 6*17 + 168,seeds/2x7x16_168Q.json.gz,plans/7x16x32_2190.json,main
+7x17x25,1913,three cyclic cuts,8*17*8 + 6*18 + 794 - 70 - 7,seeds/7x10x17_794Z.json.gz,plans/7x17x25_1913.json,main
+7x17x26,1983,cyclic quotient restriction,1175 + 70 + 815 - 77,seeds/7x10x18_815_prefix.json.gz,plans/7x17x26_1983.json,integer alternative
+7x17x27,2060,cyclic prefix quotient,1175 + 70 + 815,seeds/7x10x18_815_prefix.json.gz,plans/7x17x27_2060.json,main
+7x19x20,1673,sum with cyclic cuts,780 + 893,seeds/7x9x20_780_block.json.gz | plans/7x10x20_893.json,plans/7x19x20_1673.json,main
+7x21x29,2679,three cyclic cuts,8*21*8 + 6*22 + 1308 - 98 - 7,seeds/7x14x21_1308Z.json.gz,plans/7x21x29_2679.json,main
+7x23x31,3123,three cyclic cuts,8*23*8 + 6*24 + 1626 - 112 - 7,seeds/7x16x23_1626Z.json.gz,plans/7x23x31_3123.json,main
+7x25x26,2797,sum with cyclic cuts,1326 + 1471,seeds/7x12x26_1326_block.json.gz | plans/7x13x26_1471.json,plans/7x25x26_2797.json,main
+7x27x28,3235,sum with cyclic cuts,1540 + 1695,seeds/7x13x28_1540_block.json.gz | plans/7x14x28_1695.json,plans/7x27x28_3235.json,main
+8x9x19,871,two cyclic cuts,9*9*9 + 7*10 + 72,seeds/1x8x9_72Z.json.gz,plans/8x9x19_871.json,main
+8x10x20,1007,two cyclic cuts,9*10*9 + 7*11 + 120,seeds/2x8x10_120Z.json.gz,plans/8x10x20_1007.json,main
+8x11x21,1173,two cyclic cuts,9*11*9 + 7*12 + 198,seeds/3x8x11_198Z.json.gz,plans/8x11x21_1173.json,main
+8x11x22,1205,two cyclic cuts,9*11*10 + 7*12 + 131,seeds/2x8x11_131Q.json.gz,plans/8x11x22_1205.json,main
+8x14x28,1910,two cyclic cuts,9*14*13 + 7*15 + 167,seeds/2x8x14_167Q.json.gz,plans/8x14x28_1910.json,main
+9x11x21,1316,three cyclic cuts,10*11*10 + 8*12 + 147 - 18 - 9,seeds/2x9x11_147Z.json.gz,plans/9x11x21_1316.json,integer alternative
+9x11x22,1343,two cyclic cuts,10*11*10 + 8*12 + 147,seeds/2x9x11_147Z.json.gz,plans/9x11x22_1343.json,integer alternative
+9x11x23,1437,cyclic prefix quotient,1259 + 18 + 160,seeds/2x9x12_160_prefix.json.gz,plans/9x11x23_1437.json,main
+9x12x23,1547,two cyclic cuts,10*12*10 + 8*13 + 243,seeds/3x9x12_243Z.json.gz,plans/9x12x23_1547.json,integer alternative
+9x13x23,1692,three cyclic cuts,10*13*10 + 8*14 + 325 - 36 - 9,seeds/4x9x13_325Z.json.gz,plans/9x13x23_1692.json,main
+9x13x24,1737,two cyclic cuts,10*13*10 + 8*14 + 325,seeds/4x9x13_325Z.json.gz,plans/9x13x24_1737.json,main
+9x13x25,1843,cyclic prefix quotient,1457 + 36 + 350,seeds/4x9x14_350_prefix.json.gz,plans/9x13x25_1843.json,integer alternative
+9x14x25,1961,two cyclic cuts,10*14*10 + 8*15 + 441,seeds/5x9x14_441Z.json.gz,plans/9x14x25_1961.json,main
+9x18x22,2048,sum with cyclic cuts,448 + 1600,plans/4x9x18_448.json | seeds/9x18x18_1600_block.json.gz,plans/9x18x22_2048.json,main
+10x13x25,1993,two cyclic cuts,11*13*11 + 9*14 + 294,seeds/3x10x13_294Z.json.gz,plans/10x13x25_1993.json,main
+10x13x26,2034,two cyclic cuts,11*13*12 + 9*14 + 192,seeds/2x10x13_192Q.json.gz,plans/10x13x26_2034.json,main
+10x14x28,2343,two cyclic cuts,11*14*13 + 9*15 + 206,seeds/2x10x14_206Q.json.gz,plans/10x14x28_2343.json,main
+11x12x25,1990,two cyclic cuts,12*12*12 + 10*13 + 132,seeds/1x11x12_132Z.json.gz,plans/11x12x25_1990.json,main
+11x13x25,2196,three cyclic cuts,12*13*12 + 10*14 + 217 - 22 - 11,seeds/2x11x13_217Z.json.gz,plans/11x13x25_2196.json,main
+11x13x26,2222,two cyclic cuts,12*13*12 + 10*14 + 210,seeds/2x11x13_210Q.json.gz,plans/11x13x26_2222.json,main
+11x13x26,2229,two cyclic cuts,12*13*12 + 10*14 + 217,seeds/2x11x13_217Z.json.gz,plans/11x13x26_2229.json,integer alternative
+11x13x27,2359,cyclic prefix quotient,2111 + 22 + 226,seeds/2x11x14_226Q.json.gz,plans/11x13x27_2359.json,integer alternative
+11x14x27,2512,two cyclic cuts,12*14*12 + 10*15 + 346,seeds/3x11x14_346Z.json.gz,plans/11x14x27_2512.json,integer alternative
+11x14x28,2560,two cyclic cuts,12*14*13 + 10*15 + 226,seeds/2x11x14_226Q.json.gz,plans/11x14x28_2560.json,main
+11x14x30,2796,seven blocks with prefix quotients,4*420 + 3*372,seeds/6x7x15_420_block.json.gz | plans/5x7x15_372.json,plans/11x14x30_2796.json,integer alternative
+11x15x28,2773,two cyclic cuts,12*15*12 + 10*16 + 453,seeds/4x11x15_453Z.json.gz,plans/11x15x28_2773.json,main
+11x15x29,2915,cyclic prefix quotient,2397 + 44 + 474,seeds/4x11x16_474_prefix.json.gz,plans/11x15x29_2915.json,main
+11x17x30,3378,two cyclic cuts,12*17*12 + 10*18 + 750,seeds/6x11x17_750Z.json.gz,plans/11x17x30_3378.json,main
+12x13x27,2507,two cyclic cuts,13*13*13 + 11*14 + 156,seeds/1x12x13_156Z.json.gz,plans/12x13x27_2507.json,main
+13x15x30,3411,two cyclic cuts,14*15*14 + 12*16 + 279,seeds/2x13x15_279Z.json.gz,plans/13x15x30_3411.json,main
+13x16x31,3796,two cyclic cuts,14*16*14 + 12*17 + 456,seeds/3x13x16_456Z.json.gz,plans/13x16x31_3796.json,main
+13x17x32,4152,two cyclic cuts,14*17*14 + 12*18 + 604,seeds/4x13x17_604Z.json.gz,plans/13x17x32_4152.json,main
+14x15x31,3793,two cyclic cuts,15*15*15 + 13*16 + 210,seeds/1x14x15_210Z.json.gz,plans/14x15x31_3793.json,main

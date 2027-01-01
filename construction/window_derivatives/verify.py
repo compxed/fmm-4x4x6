@@ -19,9 +19,9 @@ from verify import maple_rows, mmc_rows, text_rows  # noqa: E402
 def records(filename, directory=HERE):
     with (directory / filename).open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    result = {row["format"]: row for row in rows}
+    result = {(row["format"], row["products"]): row for row in rows}
     if not result or len(result) != len(rows):
-        raise ValueError(f"{filename} is empty or contains duplicate formats")
+        raise ValueError(f"{filename} is empty or contains duplicate format and product counts")
     return result
 
 
@@ -85,9 +85,12 @@ def main(directory=HERE):
         ):
             raise ValueError(f"{key} inconsistent counts or denominator")
         row.update(metric)
-    names = list(rows) if args.all else [s.replace("×", "x") for s in args.formats]
-    if set(names) - rows.keys():
-        parser.error(f"unknown formats {sorted(set(names) - rows.keys())}")
+    requested = {s.replace("×", "x") for s in args.formats}
+    unknown = requested - {fmt for fmt, _ in rows}
+    if unknown:
+        parser.error(f"unknown formats {sorted(unknown)}")
+    # Verify both coefficient classes when a format has two product counts.
+    names = [key for key in rows if args.all or key[0] in requested]
     with tempfile.TemporaryDirectory() as work:
         exact = build("exact", work)
         pair = build("pair_rank", work) if args.pairs else None

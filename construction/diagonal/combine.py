@@ -48,7 +48,8 @@ def pads(n, left):
     return [(0, x) for x in left], [(x, y - x) for x, y in zip(left, n)]
 
 
-def compose(n, rule):
+def compose(n, rule, *, lookup=ordered, dtype=np.int64):
+    """Embed supplied coefficient blocks along a split or a seven-product rule."""
     pieces = []
     mode, *values = rule
     if mode in ("a", "b", "c"):
@@ -59,9 +60,9 @@ def compose(n, rule):
             offsets[axis] = start
             sub[axis] = width
             triple = []
-            for k, block in enumerate(ordered(sub)):
+            for k, block in enumerate(lookup(sub)):
                 j = (k + 1) % 3
-                arr = np.zeros((len(block), n[k], n[j]), dtype=np.int64)
+                arr = np.zeros((len(block), n[k], n[j]), dtype=dtype)
                 arr[
                     :,
                     offsets[k] : offsets[k] + sub[k],
@@ -82,9 +83,9 @@ def compose(n, rule):
                 )
                 sub.append(positions[side][k][1])
             triple = []
-            for k, block in enumerate(ordered(sub)):
+            for k, block in enumerate(lookup(sub)):
                 j = (k + 1) % 3
-                arr = np.zeros((len(block), n[k], n[j]), dtype=np.int64)
+                arr = np.zeros((len(block), n[k], n[j]), dtype=dtype)
                 for x, y in zip(*matrices[k].nonzero()):
                     i, h = positions[x][k]
                     u, w = positions[y][j]
