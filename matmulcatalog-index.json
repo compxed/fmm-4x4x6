@@ -11912,6 +11912,32 @@
       }
     },
     {
+      "path": "schemes/window_cuts/4x7x14_m281_Q.json.gz",
+      "format": [
+        4,
+        7,
+        14
+      ],
+      "rank": 281,
+      "class": "Q",
+      "sha256": "f7d2988f6ff4e41f3e9449955f0f59d6350fdde03dbcc2e7498485afd9e8e853",
+      "json_sha256": "3c8642b18fd5442985abf62a88dcf5cc7c0c184cae712c11c2aaf0b99c552134",
+      "construction": "Remove a dual pair of column labels at the same position of a period-8 window. The common group cancels. The count is 304 - 23.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/4x7x14.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/INTERSECTIONS.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/cross.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2. 5541 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/schemes/window_cuts/4x7x14_m281_Q.json.gz"
+      }
+    },
+    {
       "path": "schemes/odd_windows/4x7x15_m294_Q.json.gz",
       "format": [
         4,
@@ -16227,27 +16253,29 @@
       }
     },
     {
-      "path": "schemes/balanced/5x7x14_m346_ZT.json.gz",
+      "path": "schemes/window_cuts/5x7x14_m342_Q.json.gz",
       "format": [
         5,
         7,
         14
       ],
-      "rank": 346,
-      "class": "ZT",
-      "sha256": "51e2669550e5a7ec9edf532d1c335c0e412da90cdf8137e9d6e007aae4d99d87",
-      "json_sha256": "aa04a99d53fc7d530c0aeafd4bea6f1878713df4cb3abbd2f0756edf504be441",
-      "construction": "Apply pair transformations to the 346-product scheme (projection and elimination).",
+      "rank": 342,
+      "class": "Q",
+      "sha256": "f933e83d78fb105b00a6d90a5cc79e53cba21cf3618a6773af93634f0560d30a",
+      "json_sha256": "0e0de53bd20158b9322c3b106352b3dc312daef682d1d7a3643a8ebdc11e3f0e",
+      "construction": "Remove a dual pair of column labels at the same position of a period-8 window. The common group cancels. The count is 368 - 26.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/a2a2c75d87e7230f66d44634d4ad037ad9a61002/schemes/reduced/5x7x14_m346_ZT.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/construction/balanced/operations.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/construction/balanced/results.csv"
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/5x7x14.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/INTERSECTIONS.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/cross.py"
       ],
       "claim": "unknown",
-      "note": "Ordered products. Least common denominator 1. 4858 nonzero coefficients.",
+      "note": "Ordered products. Least common denominator 6. 7260 nonzero coefficients.",
       "contribution": {
-        "published": "2026-12-31",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/schemes/balanced/5x7x14_m346_ZT.json.gz"
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/schemes/window_cuts/5x7x14_m342_Q.json.gz"
       }
     },
     {
@@ -16834,6 +16862,32 @@
       "contribution": {
         "published": "2026-12-31",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/schemes/balanced/5x8x15_m416_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/window_cuts/5x8x16_m440_Q.json.gz",
+      "format": [
+        5,
+        8,
+        16
+      ],
+      "rank": 440,
+      "class": "Q",
+      "sha256": "421f6e8e7f000169e666e56549fe0d94073b8dd63b1ae459603330dd79e72bf6",
+      "json_sha256": "c6d3da408892474cd69abfc051dc55f8d64e1139adbf2faa4b3fba6ca11a3ca7",
+      "construction": "Remove a dual pair of column labels at the same position of a period-9 window. The common group cancels. The count is 468 - 28.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/5x8x16.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/INTERSECTIONS.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/cross.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2. 10183 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/schemes/window_cuts/5x8x16_m440_Q.json.gz"
       }
     },
     {
@@ -17780,33 +17834,29 @@
       }
     },
     {
-      "path": "schemes/window_derivatives/5x10x20_m677_Q.json.gz",
+      "path": "schemes/window_cuts/5x10x20_m672_Q.json.gz",
       "format": [
         5,
         10,
         20
       ],
-      "rank": 677,
+      "rank": 672,
       "class": "Q",
-      "sha256": "7338f1d3c534ac418eb158c6edca79228aa20d2260166c37f0f77a578ee374e6",
-      "json_sha256": "83fb661c062306d868ccfe7a919a2ce605e1862da147feccec42aa95f80476ee",
-      "construction": "Split the inner dimension into 2 and 8 and join the two ordered block schemes.",
+      "sha256": "3cc2fc25b9e4c14a787a1353fdd3438db8d180cfa0abc0a5c943ca2da6646a27",
+      "json_sha256": "ff504d7638f0cce66046ab64b36bb6bcc3eb2fc217a5511cf53b3bc9ff1d869d",
+      "construction": "Remove a dual pair of column labels at the same position of a period-11 window. The common group cancels. The count is 704 - 32.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/README.md",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/recipes.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/plans.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/inputs.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/rebuild.py",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/SOURCES.md",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/inputs/2x5x6_m47.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/inputs/2x5x8_m63.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/schemes/rectangular_windows/5x8x20_m520_Q.json.gz"
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/5x10x20.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/INTERSECTIONS.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/cross.py"
       ],
       "claim": "unknown",
-      "note": "Ordered products. Least common denominator 420. 16285 nonzero coefficients.",
+      "note": "Ordered products. Least common denominator 2. 21395 nonzero coefficients.",
       "contribution": {
         "published": "2027-01-01",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/schemes/window_derivatives/5x10x20_m677_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/schemes/window_cuts/5x10x20_m672_Q.json.gz"
       }
     },
     {
@@ -18268,6 +18318,34 @@
       "contribution": {
         "published": "2027-01-01",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/schemes/window_derivatives/5x11x20_m737_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/window_cuts/5x11x21_m776_Q.json.gz",
+      "format": [
+        5,
+        11,
+        21
+      ],
+      "rank": 776,
+      "class": "Q",
+      "sha256": "890b3cdd2ccc9b03791391f32fbd29f4dab5c2dab0117bfbc862af27c72072f2",
+      "json_sha256": "93f8aa5cbaa337fad95cf12555adeab231f651c2d98cf5a07771e968e6d8e3dd",
+      "construction": "Close a gap of three positions between cycles of lengths 12 and 9 using the 2x5x9 block by Aviv Orly. The three costs are 630 + 75 + 71.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/5x11x21.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/UNEQUAL.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/unequal.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/seeds/2x5x9-r71.json",
+        "https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r12/2x5x9-r71.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2. 23660 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/schemes/window_cuts/5x11x21_m776_Q.json.gz"
       }
     },
     {
@@ -18901,6 +18979,34 @@
       }
     },
     {
+      "path": "schemes/window_cuts/5x13x14_m622_Q.json.gz",
+      "format": [
+        5,
+        13,
+        14
+      ],
+      "rank": 622,
+      "class": "Q",
+      "sha256": "8e7c2c904b690d35b65838037f29f2c725cb389f4d5646ae32d7ba0f99c22bc5",
+      "json_sha256": "1d080a17c3e0a1958b1dbc51746db6dc4a4d04aa1927630c4aeec1f9ca71f3a3",
+      "construction": "Split the inner dimension into 6 and 7. Add an even window and a window with two intersecting cuts for 280 + 342 products.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/5x13x14.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/INTERSECTIONS.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/cross.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/5x6x14.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/5x7x14.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 30. 12972 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/schemes/window_cuts/5x13x14_m622_Q.json.gz"
+      }
+    },
+    {
       "path": "schemes/window_derivatives/5x13x15_m664_Q.json.gz",
       "format": [
         5,
@@ -19150,52 +19256,57 @@
       }
     },
     {
-      "path": "schemes/frames/5x13x25_m1080_Q.json.gz",
+      "path": "schemes/window_cuts/5x13x25_m1073_Q.json.gz",
       "format": [
         5,
         13,
         25
       ],
-      "rank": 1080,
+      "rank": 1073,
       "class": "Q",
-      "sha256": "8d4ede47401ac1a50c3a72ee8a4428fb7f856d838197268da8db7def04af016a",
-      "json_sha256": "edbe6da7a2f31e39f5fe0c43567f9bedaf571dbc1770a0921f4989a4e780b5de",
-      "construction": "Group proportional output factors and factor each restricted input pairing.",
+      "sha256": "2298809f8b62a1310b4d1ee5904ff2753e802de8aa900d97193067792cf4c9ea",
+      "json_sha256": "1eebad31ac95604f8509a0e21691437044f210e24b2fc0d1692daf9f82684d35",
+      "construction": "Close a gap of three positions between cycles of lengths 14 and 11 using the 2x5x11 block by Aviv Orly. The three costs are 902 + 85 + 86.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/4f6a3b23ee7df3ef582101ecc146a455c6ad0f4e/construction/frames/SOURCES.md",
-        "https://github.com/compxed/fmm-4x4x6/blob/4f6a3b23ee7df3ef582101ecc146a455c6ad0f4e/construction/frames/grid/plans.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/4f6a3b23ee7df3ef582101ecc146a455c6ad0f4e/construction/frames/grid/inputs.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/4f6a3b23ee7df3ef582101ecc146a455c6ad0f4e/construction/frames/grid/rebuild.py"
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/5x13x25.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/UNEQUAL.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/unequal.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/seeds/2x5x11-r86.json",
+        "https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r12/2x5x11-r86.json"
       ],
       "claim": "unknown",
-      "note": "Ordered products. Least common denominator 8. 43826 nonzero coefficients.",
+      "note": "Ordered products. Least common denominator 2. 42647 nonzero coefficients.",
       "contribution": {
-        "published": "2026-12-31",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/4f6a3b23ee7df3ef582101ecc146a455c6ad0f4e/schemes/frames/5x13x25_m1080_Q.json.gz"
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/schemes/window_cuts/5x13x25_m1073_Q.json.gz"
       }
     },
     {
-      "path": "schemes/balanced/5x13x26_m1114_ZT.json.gz",
+      "path": "schemes/window_cuts/5x13x26_m1110_Q.json.gz",
       "format": [
         5,
         13,
         26
       ],
-      "rank": 1114,
-      "class": "ZT",
-      "sha256": "ed5ae59d9ae623dd8d2f269f595cfcfb59862ef8a12433cae49733ceaa69691d",
-      "json_sha256": "23d8420dffab4d4323bb77153da865380edbac59daa14662a94500a33181a5a3",
-      "construction": "Apply pair transformations to the 1114-product scheme (elimination).",
+      "rank": 1110,
+      "class": "Q",
+      "sha256": "56ddfcc6261c2287fc3c4b06a182dd36956a98d0bf0bc979f00596f1773b631b",
+      "json_sha256": "e79fbea61176ad36fc1869df6b4bb6599a1e567a469e8f8fea3cd9c95c56fca1",
+      "construction": "Remove a dual pair of column labels at the same position of a period-14 window. The common group cancels. The count is 1148 - 38.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/a2a2c75d87e7230f66d44634d4ad037ad9a61002/schemes/variants/5x13x26_m1114_ZT.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/construction/balanced/operations.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/construction/balanced/results.csv"
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/5x13x26.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/INTERSECTIONS.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/cross.py"
       ],
       "claim": "unknown",
-      "note": "Ordered products. Least common denominator 1. 22635 nonzero coefficients.",
+      "note": "Ordered products. Least common denominator 6. 45847 nonzero coefficients.",
       "contribution": {
-        "published": "2026-12-31",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/schemes/balanced/5x13x26_m1114_ZT.json.gz"
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/schemes/window_cuts/5x13x26_m1110_Q.json.gz"
       }
     },
     {
@@ -19669,33 +19780,29 @@
       }
     },
     {
-      "path": "schemes/window_derivatives/5x14x28_m1283_Q.json.gz",
+      "path": "schemes/window_cuts/5x14x28_m1280_Q.json.gz",
       "format": [
         5,
         14,
         28
       ],
-      "rank": 1283,
+      "rank": 1280,
       "class": "Q",
-      "sha256": "b6ffc12b3caa5a58e86ca0fb108f1e6b7369af0eeba3d8b3608c2b6e6513dd97",
-      "json_sha256": "d608c12f1d23bf85e11e181c90f52159cb7e6ae8fab4c3853a6472b517fe9851",
-      "construction": "Split the inner dimension into 2 and 12 and join the two ordered block schemes.",
+      "sha256": "43bdc44d314b33878f91482b31c19cf942e3d39ec118963525744e8850d673ba",
+      "json_sha256": "61d1cd0e215786c16e6135a7546a6291cb615ec5b8f0a8ffb35950a5e6dcad41",
+      "construction": "Remove a dual pair of column labels at the same position of a period-15 window. The common group cancels. The count is 1320 - 40.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/README.md",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/recipes.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/plans.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/inputs.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/rebuild.py",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/SOURCES.md",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/inputs/2x5x11_m86.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/inputs/2x5x6_m47.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/schemes/rectangular_windows/5x12x28_m1064_Q.json.gz"
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/5x14x28.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/INTERSECTIONS.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/cross.py"
       ],
       "claim": "unknown",
-      "note": "Ordered products. Least common denominator 4620. 40455 nonzero coefficients.",
+      "note": "Ordered products. Least common denominator 6. 53274 nonzero coefficients.",
       "contribution": {
         "published": "2027-01-01",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/schemes/window_derivatives/5x14x28_m1283_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/schemes/window_cuts/5x14x28_m1280_Q.json.gz"
       }
     },
     {
@@ -20913,27 +21020,31 @@
       }
     },
     {
-      "path": "schemes/paired_blocks/5x19x20_m1257_Q.json.gz",
+      "path": "schemes/window_cuts/5x19x20_m1252_Q.json.gz",
       "format": [
         5,
         19,
         20
       ],
-      "rank": 1257,
+      "rank": 1252,
       "class": "Q",
-      "sha256": "2538b5190e321352dd0de8a982c573c8aaab4267aadf17d7854dd73772d11dfa",
-      "json_sha256": "38865493811f79542321551406be7863632250b92419b36cb47753605185c105",
-      "construction": "Grouped 2x3x4 with one flip. Simplify the coefficients using exact transformations.",
+      "sha256": "357d1faeb3633b5f449b189a8c7e1284af7491a193eb86e2cd317bfceb978f1f",
+      "json_sha256": "cc597bc09eafcb0d06cfa1ea9d307fa62fc6a35176cce47b1e909b46b8307e8a",
+      "construction": "Split the inner dimension into 9 and 10. Add an even window and a window with two intersecting cuts for 580 + 672 products.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/d35fff499e299080ee70788529d11439ebeba0df/construction/paired_blocks/SOURCES.md",
-        "https://github.com/compxed/fmm-4x4x6/blob/d35fff499e299080ee70788529d11439ebeba0df/construction/paired_blocks/dependencies.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/d35fff499e299080ee70788529d11439ebeba0df/construction/paired_blocks/initial_plans.json"
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/5x19x20.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/INTERSECTIONS.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/cross.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/5x9x20.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/5x10x20.json"
       ],
       "claim": "unknown",
-      "note": "Ordered products. Least common denominator 8. 45457 nonzero coefficients.",
+      "note": "Ordered products. Least common denominator 6. 39312 nonzero coefficients.",
       "contribution": {
-        "published": "2026-12-31",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/d35fff499e299080ee70788529d11439ebeba0df/schemes/paired_blocks/5x19x20_m1257_Q.json.gz"
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/schemes/window_cuts/5x19x20_m1252_Q.json.gz"
       }
     },
     {
@@ -28057,32 +28168,29 @@
       }
     },
     {
-      "path": "schemes/window_derivatives/7x10x20_m912_Q.json.gz",
+      "path": "schemes/window_cuts/7x10x20_m908_Q.json.gz",
       "format": [
         7,
         10,
         20
       ],
-      "rank": 912,
+      "rank": 908,
       "class": "Q",
-      "sha256": "06c52b665f866d4ebd7f6a7f825a528b85d0cfc8f132bba0ccffe0dedc8d8c79",
-      "json_sha256": "46d5359400e6a8ddb403a2ecd4f2d11da096033de61d5f7d7f5aa33204be0281",
-      "construction": "Split the inner dimension into 2 and 8 and join the two ordered block schemes.",
+      "sha256": "0860eb9932bce2d4d1e7fcd22ec841efc08fe66425f81e7c697729c5e21f6b42",
+      "json_sha256": "23f91f2ccb8d52092f117cdc8a47bc053995546c318a723e2c3ac583fbd45c9f",
+      "construction": "Remove a dual pair of column labels at the same position of a period-11 window. The common group cancels. The count is 946 - 38.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/README.md",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/recipes.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/plans.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/inputs.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/rebuild.py",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/SOURCES.md",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/inputs/2x7x20_m212.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/schemes/rectangular_windows/7x8x20_m700_Q.json.gz"
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/7x10x20.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/INTERSECTIONS.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/cross.py"
       ],
       "claim": "unknown",
-      "note": "Ordered products. Least common denominator 420. 33135 nonzero coefficients.",
+      "note": "Ordered products. Least common denominator 6. 29577 nonzero coefficients.",
       "contribution": {
         "published": "2027-01-01",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/schemes/window_derivatives/7x10x20_m912_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/schemes/window_cuts/7x10x20_m908_Q.json.gz"
       }
     },
     {
@@ -28556,57 +28664,57 @@
       }
     },
     {
+      "path": "schemes/window_cuts/7x11x21_m1047_Q.json.gz",
       "format": [
         7,
         11,
         21
       ],
-      "rank": 1048,
+      "rank": 1047,
       "class": "Q",
-      "path": "schemes/balanced/7x11x21_m1048_Q.json.gz",
-      "sha256": "6fc4040052a1748e9c062a2b916bd3d0885285b5f346c27f1b0a2d5c956644ab",
-      "json_sha256": "b039592d0b889bf8e4041d7baf99ef0708376057118b38f59cef05936e42d034",
-      "construction": "Apply pair transformations and term rescalings to the 1048-product scheme (grouped blocks).",
-      "claim": "unknown",
-      "note": "Ordered products. Least common denominator 6. 28495 nonzero coefficients.",
-      "contribution": {
-        "published": "2026-12-31",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/schemes/balanced/7x11x21_m1048_Q.json.gz"
-      },
+      "sha256": "269734e6d5c9d6696c3690ad7da43268fe13d25b8699a5dcad15abe952484863",
+      "json_sha256": "5c95e27cce159825d1d946be308ef17bba16e066653d1e7f5bf4c697b9c7c0bd",
+      "construction": "Close a gap of three positions between cycles of lengths 12 and 9 using the 2x7x9 block by Aviv Orly. The three costs are 846 + 105 + 96.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/a2a2c75d87e7230f66d44634d4ad037ad9a61002/schemes/7x11x21_m1048_Q.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/construction/balanced/operations.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/construction/balanced/results.csv"
-      ]
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/7x11x21.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/UNEQUAL.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/unequal.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/seeds/2x7x9-r96.json",
+        "https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r12/2x7x9-r96.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 210. 43534 nonzero coefficients. The 1048-product scheme with denominator 6 is available at schemes/balanced/7x11x21_m1048_Q.json.gz.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/schemes/window_cuts/7x11x21_m1047_Q.json.gz"
+      }
     },
     {
-      "path": "schemes/window_derivatives/7x11x22_m1091_Q.json.gz",
+      "path": "schemes/window_cuts/7x11x22_m1088_Q.json.gz",
       "format": [
         7,
         11,
         22
       ],
-      "rank": 1091,
+      "rank": 1088,
       "class": "Q",
-      "sha256": "d593690959c8e4d1821b02a38e9c01f488e2badfb81268cfd30426266e3641e2",
-      "json_sha256": "6ede1ea4f019a62117df81429345ea9c89dbbcfcbbb47772da0becbb39a9f2f7",
-      "construction": "Split the inner dimension into 2 and 9 and join the two ordered block schemes.",
+      "sha256": "7e498b77c3b664556ad707db0bb78d74699a32f44da84327588cea6a5594c6f3",
+      "json_sha256": "83669b22a731393e40acafbfd544f33033defe53b00fbd54337b50a762265ae7",
+      "construction": "Remove a dual pair of column labels at the same position of a period-12 window. The common group cancels. The count is 1128 - 40.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/README.md",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/recipes.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/plans.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/inputs.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/rebuild.py",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/SOURCES.md",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/inputs/2x6x7_m65.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/inputs/2x7x16_m168.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/schemes/rectangular_windows/7x9x22_m858_Q.json.gz"
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/7x11x22.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/INTERSECTIONS.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/cross.py"
       ],
       "claim": "unknown",
-      "note": "Ordered products. Least common denominator 420. 34204 nonzero coefficients.",
+      "note": "Ordered products. Least common denominator 6. 37218 nonzero coefficients.",
       "contribution": {
         "published": "2027-01-01",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/schemes/window_derivatives/7x11x22_m1091_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/schemes/window_cuts/7x11x22_m1088_Q.json.gz"
       }
     },
     {
@@ -29497,33 +29605,57 @@
       }
     },
     {
-      "path": "schemes/window_derivatives/7x13x26_m1497_Q.json.gz",
+      "path": "schemes/window_cuts/7x13x25_m1446_Q.json.gz",
+      "format": [
+        7,
+        13,
+        25
+      ],
+      "rank": 1446,
+      "class": "Q",
+      "sha256": "6459ce3554886bb75a25a2487ba9505748d719b4c89b8f9597967b6b5faf8a7b",
+      "json_sha256": "41842647e4fcf4ac302c0bf0c141daa3e14fb81d132044c5afbbe1a93c6b82d0",
+      "construction": "Close a gap of three positions between cycles of lengths 14 and 11 using the 2x7x11 block by Aviv Orly. The three costs are 1210 + 119 + 117.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/7x13x25.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/UNEQUAL.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/unequal.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/seeds/2x7x11-r117.json",
+        "https://github.com/avivorly/matmul-explicit-schemes/blob/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r12/2x7x11-r117.json"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 6. 70948 nonzero coefficients.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/schemes/window_cuts/7x13x25_m1446_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/window_cuts/7x13x26_m1496_Q.json.gz",
       "format": [
         7,
         13,
         26
       ],
-      "rank": 1497,
+      "rank": 1496,
       "class": "Q",
-      "sha256": "d2285dedc340f4611e266b2038114b8de338c9d99669c111705fb4be827c2b7f",
-      "json_sha256": "6315cdd72e1ac50ad73588069e94d1d3ac3ffce7c7e2a4566aca4dacc85513d7",
-      "construction": "Split the inner dimension into 2 and 11 and join the two ordered block schemes.",
+      "sha256": "d2cc2a13e9d9db4e5f5a6ce8f27ecfadaa7cfd133c16b27a1590eaca232be4c9",
+      "json_sha256": "db794fd6caa361137122d91559da08a9d1c403dbd355ef76bfea48ca22c21887",
+      "construction": "Remove a dual pair of column labels at the same position of a period-14 window. The common group cancels. The count is 1540 - 44.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/README.md",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/recipes.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/plans.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/inputs.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/rebuild.py",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/SOURCES.md",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/inputs/2x7x10_m107.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/construction/window_derivatives/inputs/2x7x16_m168.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/schemes/rectangular_windows/7x11x26_m1222_Q.json.gz"
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/plans/7x13x26.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/INTERSECTIONS.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/construction/window_cuts/cross.py"
       ],
       "claim": "unknown",
-      "note": "Ordered products. Least common denominator 4620. 55575 nonzero coefficients.",
+      "note": "Ordered products. Least common denominator 6. 64993 nonzero coefficients.",
       "contribution": {
         "published": "2027-01-01",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/schemes/window_derivatives/7x13x26_m1497_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/e8de99a540910f556c553122df63ab74ea777a5b/schemes/window_cuts/7x13x26_m1496_Q.json.gz"
       }
     },
     {

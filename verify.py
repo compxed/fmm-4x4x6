@@ -2,6 +2,8 @@
 
     python3 verify.py                       # all three encodings of current schemes
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
+    python3 verify.py --window-cuts         # intersecting cuts and unequal cycles in three encodings
+    python3 verify.py --window-cuts-mmc     # dense JSON for the same schemes
     python3 verify.py --odd-windows         # odd windows and coefficient refinements in all three encodings
     python3 verify.py --odd-windows-mmc     # dense JSON for the same schemes
     python3 verify.py --window-derivatives         # window derivatives in all three encodings
@@ -4997,6 +4999,36 @@ COMPRESSED.update(ODD_WINDOWS)
 DENOMINATORS.update(ODD_WINDOWS)
 
 
+# Independent product counts and common denominators for both window constructions.
+WINDOW_CUTS = {
+    (4, 7, 14, 281): 2,
+    (5, 7, 14, 342): 6,
+    (5, 8, 16, 440): 2,
+    (5, 10, 20, 672): 2,
+    (5, 11, 21, 776): 2,
+    (5, 13, 14, 622): 30,
+    (5, 13, 25, 1073): 2,
+    (5, 13, 26, 1110): 6,
+    (5, 14, 28, 1280): 6,
+    (5, 19, 20, 1252): 6,
+    (7, 10, 20, 908): 6,
+    (7, 11, 21, 1047): 210,
+    (7, 11, 22, 1088): 6,
+    (7, 13, 25, 1446): 6,
+    (7, 13, 26, 1496): 6,
+}
+BEFORE_WINDOW_CUTS = BOUNDS
+for _s in WINDOW_CUTS:
+    _old = _CURRENT.get(_s[:3])
+    if _old is not None and _old[3] <= _s[3]:
+        raise ValueError(f"expected a strict product reduction for {_s}")
+    _CURRENT[_s[:3]] = _s
+HISTORY += tuple(s for s in BEFORE_WINDOW_CUTS if _CURRENT[s[:3]] != s)
+BOUNDS = tuple(sorted(_CURRENT.values()))
+COMPRESSED.update(WINDOW_CUTS)
+DENOMINATORS.update(WINDOW_CUTS)
+
+
 def ring_variants():
     """Lowest published count in the other coefficient class for each active format."""
     integral = {s[:3]: DENOMINATORS[s] == 1 for s in BOUNDS}
@@ -5155,7 +5187,10 @@ def parse(path, m, k, n, rank, *, family_312=False):
     if path.parent.name == "balanced":
         expected = BALANCED.get(spec)
         ternary = spec in TERNARY
-    if path.parent.name == "odd_windows":
+    if path.parent.name == "window_cuts":
+        expected = WINDOW_CUTS.get(spec)
+        ternary = False
+    elif path.parent.name == "odd_windows":
         expected = ODD_WINDOWS.get(spec)
         ternary = False
     elif path.parent.name in ("rectangular_windows", "window_derivatives") and spec in WINDOW_REFINEMENTS:
@@ -5343,6 +5378,8 @@ def maple_filename(m, k, n, r):
 
 def selected_name(spec, formatter):
     """Path within schemes/ or catalogue/maple/ for the selected coefficients."""
+    if spec in WINDOW_CUTS:
+        return "window_cuts/" + formatter(*spec)
     if spec in ODD_WINDOWS:
         return "odd_windows/" + formatter(*spec)
     return before_odd_windows(spec, formatter)
@@ -5437,6 +5474,9 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--ring-variants", dest="group", action="store_const", const=RING_VARIANTS,
                        help="verify the alternative integer or fractional files in the catalogue tables")
+    group.add_argument("--window-cuts", dest="group", action="store_const", const=WINDOW_CUTS,
+                       help="intersecting cuts and unequal cycles in all three encodings")
+    group.add_argument("--window-cuts-mmc", action="store_true", help="window cuts in MMC JSON")
     group.add_argument("--odd-windows", dest="group", action="store_const",
                        const=ODD_WINDOWS, help="odd windows and coefficient refinements in all three encodings")
     group.add_argument("--odd-windows-mmc", action="store_true", help="odd windows and coefficient refinements in MMC JSON")
@@ -5564,6 +5604,8 @@ def main():
             return 1
         print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
         return 0
+    if args.window_cuts_mmc:
+        args.group, args.mmc = WINDOW_CUTS, True
     if args.odd_windows_mmc:
         args.group, args.mmc = ODD_WINDOWS, True
     if args.window_derivatives_mmc:
@@ -5646,7 +5688,8 @@ def main():
             if args.mmc and formatter is not mmc_filename:
                 continue
             name = formatter(*spec)
-            if args.group is None or args.group is ODD_WINDOWS or args.group is RING_VARIANTS:
+            if (args.group is None or args.group is WINDOW_CUTS or args.group is ODD_WINDOWS
+                    or args.group is RING_VARIANTS):
                 name = selected_name(spec, formatter)
             elif previous_release or (args.group is HISTORY and (
                     spec in FRAMES or spec in PAIRED_BLOCKS or spec in CYCLIC_WINDOWS

@@ -89,8 +89,10 @@ class MMCTests(unittest.TestCase):
             self.assertEqual(actual, {name(*s) for s in specs + list(verify.HISTORY)
                                       if s not in verify.PAIRED_BLOCKS and s not in verify.FRAMES
                                       and s not in verify.CYCLIC_WINDOWS and s not in verify.RECTANGULAR_WINDOWS
-                                      and s not in verify.WINDOW_DERIVATIVES
+                                      and s not in verify.WINDOW_DERIVATIVES and s not in verify.WINDOW_CUTS
                                       and (s not in verify.ODD_WINDOWS or s in verify.WINDOW_REFINEMENTS)})
+            cuts = {f.name for f in (verify.ROOT / folder / "window_cuts").glob(ext+".gz")}
+            self.assertEqual(cuts, {name(*s) for s in verify.WINDOW_CUTS})
             odd = {f.name for f in (verify.ROOT / folder / "odd_windows").glob(ext+".gz")}
             self.assertEqual(odd, {name(*s) for s in verify.ODD_WINDOWS})
             derivatives = {f.name for f in (verify.ROOT / folder / "window_derivatives").glob(ext+".gz")}
@@ -281,6 +283,10 @@ class EncodingTests(unittest.TestCase):
         self.assertEqual(derivatives - collect("--history"), {verify.ROOT / r[k] for r in rows if "/window_derivatives/" in r["json"]
                                        for k in ("txt", "json", "maple")})
         self.assertEqual(collect("--window-derivatives-mmc"), {p for p in derivatives if ".json" in p.suffixes})
+        cuts = collect("--window-cuts")
+        self.assertEqual(cuts, {verify.ROOT / r[k] for r in rows if "/window_cuts/" in r["json"]
+                                for k in ("txt", "json", "maple")})
+        self.assertEqual(collect("--window-cuts-mmc"), {p for p in cuts if ".json" in p.suffixes})
         odd = collect("--odd-windows")
         self.assertEqual(odd, {verify.ROOT / r[k] for r in rows if "/odd_windows/" in r["json"]
                                for k in ("txt", "json", "maple")})
@@ -291,7 +297,7 @@ class EncodingTests(unittest.TestCase):
         self.assertTrue(alternatives <= collect("--history"))
         balanced = collect("--balanced")
         self.assertEqual(balanced - collect("--history"),
-                         current - prior - paired - frames - windows - rectangular - derivatives - odd)
+                         current - prior - paired - frames - windows - rectangular - derivatives - odd - cuts)
         self.assertEqual(collect("--balanced-mmc"), {p for p in balanced if ".json" in p.suffixes})
         self.assertTrue(prior - current <= collect("--history"))
         for flag, manifest in (("--block-reductions", "construction/block_reductions/results.csv"),
@@ -369,6 +375,29 @@ class EncodingTests(unittest.TestCase):
                 self.assertEqual(before[key], after[key])
             self.assertEqual((before["path"], before["sha256"]), (row["source"], row["source_sha256"]))
             self.assertEqual((after["sha256"], after["json_sha256"]), (row["sha256"], row["json_sha256"]))
+
+    def test_window_cuts(self):
+        from construction.window_cuts import cross
+
+        self.check_release("window_cuts", verify.WINDOW_CUTS)
+        prior = {s[:3]: s for s in verify.BEFORE_WINDOW_CUTS}
+        for spec in verify.WINDOW_CUTS:
+            if old := prior.get(spec[:3]):
+                self.assertLess(spec[3], old[3])
+                self.assertIn(old, verify.HISTORY)
+        self.assertEqual(cross.bound(5, 10, 11, {0}, {0}), 672)
+        self.assertEqual(verify.WINDOW_CUTS[7, 11, 21, 1047], 210)
+        self.assertEqual(verify.DENOMINATORS[7, 11, 21, 1048], 6)
+        with (verify.ROOT / "construction/window_cuts/alternatives.csv").open() as f:
+            alternate, = csv.DictReader(f)
+        self.assertEqual((alternate["format"], alternate["products"]), ("7x11x21", "1048"))
+        for name in ("README.md", "by_method.md"):
+            lines = (verify.ROOT / "catalogue" / name).read_text().splitlines()
+            row, = (line for line in lines if line.startswith("| ⟨7,11,21⟩"))
+            for key in ("json", "txt", "maple"):
+                self.assertIn(alternate[key].removeprefix("catalogue/"), row)
+            self.assertIn("(D=210)", row)
+            self.assertIn("(D=6)", row)
 
     def test_odd_windows(self):
         from construction.odd_windows import rebuild

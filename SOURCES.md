@@ -1,5 +1,11 @@
 # Sources and data provenance
 
+## Intersecting cuts and unequal cyclic windows
+
+The [two cuts](construction/window_cuts/INTERSECTIONS.md) and [unequal cycles](construction/window_cuts/UNEQUAL.md) extend the cyclic frame construction. The [recipes](construction/window_cuts/recipes.csv) specify the frames, cuts, sums and previous selections. The [alternative for ⟨7,11,21⟩](construction/window_cuts/alternatives.csv) retains the 1,048-product balanced scheme.
+
+The four boundary products use [Aviv Orly’s r12 release](https://github.com/avivorly/matmul-explicit-schemes/tree/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r12) under [CC BY 4.0](construction/window_cuts/seeds/LICENSE). The [input list](construction/window_cuts/seeds/inputs.csv) gives file-level attribution and digests, with the [original notice](construction/window_cuts/seeds/NOTICE.txt). The construction permutes factors in coefficient space, changes bases for the seven-row cases, substitutes the boundary forms and rescales terms.
+
 ## Odd windows and coefficient refinements
 
 Bartosz Paprzycki derived the [telescoping identity](construction/odd_windows/PROOF.md) from the rectangular window construction. The [plans](construction/odd_windows/plans) record the frames, correction parameters and coefficient operations. Shared column corrections use the [rectangular input schemes](construction/rectangular_windows/inputs.csv). The [earlier selections and SHA-256 digests](construction/odd_windows/recipes.csv) include the balanced ⟨4,4,16⟩ input.

@@ -16,6 +16,10 @@ import verify
 # Each row belongs to one family, including descendants filed with their parent.
 # The last two fields describe the method and link to its construction notes.
 FAMILIES = [
+    ("Intersecting cuts and unequal cyclic windows",
+     {"intersecting window cuts", "sum with intersecting cuts", "unequal cyclic windows"},
+     "Cancel entire groups at intersections, or close a gap with a smaller matrix product",
+     "construction/window_cuts/README.md"),
     ("Odd windows and coefficient refinements",
      {"odd window projection", "denominator reduction for a projected grid", "dyadic window frame",
       "extended rectangular window with a column correction"},
@@ -169,7 +173,7 @@ def cell(row, selected):
             f"[Maple]({row['maple'].removeprefix('catalogue/')})")
 
 
-def table(entries, variants):
+def table(entries, variants, alternatives):
     lines = ["| Format | Integer | Fractional | Method |", "|---|---|---|---|"]
     for row in entries:
         fmt = "⟨" + row["format"].replace("x", ",") + "⟩"
@@ -179,6 +183,13 @@ def table(entries, variants):
         fractional = row["coefficient_class"] == "Q"
         columns = ["", ""]
         columns[fractional] = cell(row, True)
+        if alternate := alternatives.get(row["format"]):
+            if (not fractional or alternate["coefficient_class"] != "Q"
+                    or int(alternate["products"]) <= int(row["products"])
+                    or int(alternate["denominator_lcm"]) >= int(row["denominator_lcm"])):
+                raise ValueError(f"Invalid fractional alternative for {fmt}")
+            columns[1] += (f" (D={row['denominator_lcm']})<br>" + cell(alternate, False)
+                           + f" (D={alternate['denominator_lcm']})")
         if other := variants.get(row["format"]):
             if (other["coefficient_class"] == "Q") == fractional or int(other["products"]) < int(row["products"]):
                 raise ValueError(f"Invalid coefficient alternative for {fmt}")
@@ -190,6 +201,7 @@ def table(entries, variants):
 GUIDE = ("**Bold** counts and the method refer to the selection in the [main CSV](results.csv) "
          "and [JSON index](../matmulcatalog-index.json). Integer schemes use ternary (ZT) or other "
          "integer (Z) coefficients. Fractional schemes (Q) require an invertible common denominator. "
+         "Where two fractional counts are shown, D gives each common denominator. "
          "An empty cell means no variant is listed in that class. "
          "[Additional files and denominators](ring_variants.csv) · "
          "[Coefficient conventions](../README.md#coefficient-conventions)")
@@ -199,6 +211,8 @@ def views():
     with (HERE / "results.csv").open(encoding="utf-8", newline="") as src:
         rows = list(csv.DictReader(src))
     variants = {r["format"]: r for r in other_coefficients()}
+    with (ROOT / "construction/window_cuts/alternatives.csv").open(encoding="utf-8") as src:
+        alternatives = {r["format"]: r for r in csv.DictReader(src)}
     stream = io.StringIO()
     fields = ("format", "products", "coefficient_class", "denominator_lcm", "json", "txt", "maple")
     writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
@@ -221,7 +235,7 @@ def views():
     links = " · ".join(f"[{i}](#dimension-{i})" for i in dimensions)
     dims = ["## By smallest dimension", GUIDE, links]
     for i, entries in dimensions.items():
-        dims.extend([f"### Dimension {i}", table(entries, variants)])
+        dims.extend([f"### Dimension {i}", table(entries, variants, alternatives)])
     yield HERE / "README.md", "## By smallest dimension", None, "\n\n".join(dims)
 
     overview = ["| Construction family | Method |", "|---|---|"]
@@ -236,7 +250,7 @@ def views():
             raise ValueError(f"Empty family {title}")
         overview.append(f"| [{title}](catalogue/by_method.md#{anchor(title)}) "
                         f"| {description} · [Notes]({notes}) |")
-        groups.extend([f"## {title}", f"[Construction notes](../{notes})", table(entries, variants)])
+        groups.extend([f"## {title}", f"[Construction notes](../{notes})", table(entries, variants, alternatives)])
     yield HERE / "by_method.md", None, None, "\n\n".join(groups)
     yield ROOT / "README.md", "| Construction family |", "\n\n## ", "\n".join(overview)
 

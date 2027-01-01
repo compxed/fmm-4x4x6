@@ -85,6 +85,7 @@ format,products,coefficient_class,denominator_lcm,json,txt,maple
 4x12x30,952,Z,1,schemes/paired_blocks/4x12x30_m952_Z.json.gz,schemes/paired_blocks/4x12x30_952.txt.gz,catalogue/maple/paired_blocks/4x12x30_rank952_tensor.mpl.gz
 4x13x29,1004,ZT,1,schemes/balanced/4x13x29_m1004_ZT.json.gz,schemes/balanced/4x13x29_1004.txt.gz,catalogue/maple/balanced/4x13x29_rank1004_tensor.mpl.gz
 4x15x23,902,Q,6,schemes/balanced/4x15x23_m902_Q.json.gz,schemes/balanced/4x15x23_902.txt.gz,catalogue/maple/balanced/4x15x23_rank902_tensor.mpl.gz
+5x7x14,346,ZT,1,schemes/balanced/5x7x14_m346_ZT.json.gz,schemes/balanced/5x7x14_346.txt.gz,catalogue/maple/balanced/5x7x14_rank346_tensor.mpl.gz
 5x7x23,567,ZT,1,schemes/paired_blocks/5x7x23_m567_ZT.json.gz,schemes/paired_blocks/5x7x23_567.txt.gz,catalogue/maple/paired_blocks/5x7x23_rank567_tensor.mpl.gz
 5x7x25,616,ZT,1,schemes/balanced/5x7x25_m616_ZT.json.gz,schemes/balanced/5x7x25_616.txt.gz,catalogue/maple/balanced/5x7x25_rank616_tensor.mpl.gz
 5x7x28,684,ZT,1,schemes/balanced/5x7x28_m684_ZT.json.gz,schemes/balanced/5x7x28_684.txt.gz,catalogue/maple/balanced/5x7x28_rank684_tensor.mpl.gz
@@ -105,6 +106,7 @@ format,products,coefficient_class,denominator_lcm,json,txt,maple
 5x10x30,1008,ZT,1,schemes/balanced/5x10x30_m1008_ZT.json.gz,schemes/balanced/5x10x30_1008.txt.gz,catalogue/maple/balanced/5x10x30_rank1008_tensor.mpl.gz
 5x10x32,1076,ZT,1,schemes/balanced/5x10x32_m1076_ZT.json.gz,schemes/balanced/5x10x32_1076.txt.gz,catalogue/maple/balanced/5x10x32_rank1076_tensor.mpl.gz
 5x11x25,895,ZT,1,schemes/balanced/5x11x25_m895_ZT.json.gz,schemes/balanced/5x11x25_895.txt.gz,catalogue/maple/balanced/5x11x25_rank895_tensor.mpl.gz
+5x13x26,1114,ZT,1,schemes/balanced/5x13x26_m1114_ZT.json.gz,schemes/balanced/5x13x26_1114.txt.gz,catalogue/maple/balanced/5x13x26_rank1114_tensor.mpl.gz
 5x14x25,1168,ZT,1,schemes/balanced/5x14x25_m1168_ZT.json.gz,schemes/balanced/5x14x25_1168.txt.gz,catalogue/maple/balanced/5x14x25_rank1168_tensor.mpl.gz
 5x14x32,1464,Z,1,schemes/balanced/5x14x32_m1464_Z.json.gz,schemes/balanced/5x14x32_1464.txt.gz,catalogue/maple/balanced/5x14x32_rank1464_tensor.mpl.gz
 5x15x22,1094,Z,1,schemes/paired_blocks/5x15x22_m1094_Z.json.gz,schemes/paired_blocks/5x15x22_1094.txt.gz,catalogue/maple/paired_blocks/5x15x22_rank1094_tensor.mpl.gz
