@@ -4,6 +4,15 @@ Bartosz Paprzycki · **[Browse by dimension](catalogue/README.md)** · **[Browse
 
 A format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Each scheme gives an explicit upper bound on the number of ordered bilinear products. Every format has a full set of coefficients in JSON, TXT and Maple.
 
+**1 January 2027.** [Window projections and compositions](construction/window_derivatives/README.md) give [⟨4,7,15⟩ in **294 products**](schemes/window_derivatives/4x7x15_m294_Q.json.gz). Projecting the width-16 window removes four terms. Six linear relations among pairs of input forms remove six more. In [⟨13,14,28⟩](schemes/window_derivatives/13x14x28_m2979_Q.json.gz), aligning the edges of unequal Strassen blocks exposes eleven relations and leaves **2,979 products**.
+
+The [⟨22,22,23⟩ input](construction/window_derivatives/README.md#trilinear-aggregation) uses 5,415 products from an independent trilinear aggregation. It gives [⟨22,22,29⟩ in 7,189](schemes/window_derivatives/22x22x29_m7189_Q.json.gz), [⟨22,28,29⟩ in 9,481](schemes/window_derivatives/22x28x29_m9481_Q.json.gz) and [⟨22,29,31⟩ in 10,488](schemes/window_derivatives/22x29x31_m10488_Q.json.gz).
+
+[All schemes in this release](catalogue/by_method.md#window-projections-and-compositions) · [Reconstruction and verification](construction/window_derivatives/README.md#reconstruction-and-verification) · [Coefficient changes](construction/window_derivatives/balancing.csv) · [MMC release index](construction/window_derivatives/matmulcatalog-index.json)
+
+<details>
+<summary>Earlier releases and construction notes</summary>
+
 **1 January 2027.** [Rectangular cyclic windows](construction/rectangular_windows/README.md) give bounds for every width $n=2k+e$ with $e\in\{0,1\}$ in three families over $\mathbb Q$.
 
 * **⟨5,5,n⟩** uses at most $34k+23e$ products for $n\ge12$.
@@ -13,9 +22,6 @@ A format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Each
 For [⟨8,8,19⟩ in **767 products**](schemes/rectangular_windows/8x8x19_m767_Q.json.gz), simplifying the coefficients reduces the number of nonzero entries from 27,201 to 15,465. The common denominator and largest absolute coefficient are both 2.
 
 [All schemes in this release](catalogue/by_method.md#rectangular-cyclic-windows) · [Generate any width](construction/rectangular_windows/README.md#generate-any-width) · [Coefficient measures](construction/rectangular_windows/coefficients.csv) · [MMC index for this release](construction/rectangular_windows/matmulcatalog-index.json)
-
-<details>
-<summary>Earlier releases and construction notes</summary>
 
 **31 December 2026.** [Cyclic windows for ⟨7,7,n⟩](construction/cyclic_windows/README.md#proof-for-all-widths) give $R_{\mathbb Q}(7,7,n)\le 31n+11(n\bmod 2)$ for every $n\ge16$. For [⟨7,7,19⟩ in **600 products**](schemes/cyclic_windows/7x7x19_m600_Q.json.gz), nine stages of 62 products share a 42-product correction. The largest coefficient magnitude is 8 and the common denominator is 420.
 
@@ -120,6 +126,7 @@ The search is for triples of factors that make this identity hold for every A an
 20. **Balance the coefficients at fixed rank.** For [⟨6,21,29⟩](construction/balanced/README.md#operations), a sequence of changes of basis removes 25,759 nonzero coefficients and two scalar multiplications. The 2,155 ordered products remain unchanged.
 21. **Share the odd column across two outputs.** The difference of two nested projections singles out one coordinate. Pairing the other six reduces the [correction](construction/cyclic_windows/README.md#odd-widths) to a 7 × 3 by 3 × 2 product and seven individual products.
 22. **Use different window sizes.** Keep both signs up to the longer of two [cyclic windows](construction/rectangular_windows/GEOMETRY.md). For ⟨7,8,19⟩ the orientation (8,7) shares three pairs across two outputs and uses 678 products.
+23. **Align the shorter edges.** Move selected coordinates to the edge of a larger block before embedding it. The resulting [pair relations](construction/window_derivatives/README.md#pair-elimination-and-aligned-blocks) let one product replace several contributions to the output.
 
 ## Catalogue by construction
 
@@ -127,6 +134,7 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 
 | Construction family | Method |
 |---|---|
+| [Window projections and compositions](catalogue/by_method.md#window-projections-and-compositions) | Project a window, align block coordinates and remove dependent products · [Notes](construction/window_derivatives/README.md) |
 | [Rectangular cyclic windows](catalogue/by_method.md#rectangular-cyclic-windows) | Use two window lengths, share the odd-column correction and join column blocks · [Notes](construction/rectangular_windows/README.md) |
 | [Cyclic windows](catalogue/by_method.md#cyclic-windows) | Overlap seven-vector windows, correct two columns together at odd widths and join blocks · [Notes](construction/cyclic_windows/README.md) |
 | [Output directions and aggregation](catalogue/by_method.md#output-directions-and-aggregation) | Match output lines across rectangular blocks or restrict a trilinear aggregation · [Notes](construction/frames/README.md) |
@@ -190,6 +198,10 @@ Run the following from the repository root with Python 3.10 or later. The [indep
 # Check one file
 python3 verify.py schemes/4x4x4_m48_Q.json.gz
 
+# Check direct projections and block compositions with C++17 and GMP
+python3 construction/window_derivatives/verify.py --encodings --pairs 4x7x15 13x14x28
+python3 construction/window_derivatives/rebuild.py 4x7x15 13x14x28
+
 # Check the finite base cases for 5x5xn, 6x6xn and 8x8xn with C++17 and GMP
 python3 construction/rectangular_windows/verify.py --families
 
@@ -198,6 +210,7 @@ python3 construction/cyclic_windows/verify.py --family
 
 # Check cyclic windows and their block sums in all three encodings
 g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check
+python3 verify.py --window-derivatives --kernel /tmp/fmm-check --jobs 3
 python3 verify.py --rectangular-windows --kernel /tmp/fmm-check --jobs 3
 python3 verify.py --cyclic-windows --kernel /tmp/fmm-check --jobs 3
 

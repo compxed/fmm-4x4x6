@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Window projections and compositions
+
+Bartosz Paprzycki projected even-width windows, aligned the coordinates of uneven blocks, eliminated dependent products and assembled the resulting schemes. The [recipes](construction/window_derivatives/recipes.csv) and [input manifest](construction/window_derivatives/inputs.csv) identify each component, including the independent 5,415-product trilinear aggregation. See the [credits and licences](construction/window_derivatives/SOURCES.md) for additional blocks and the [coefficient changes](construction/window_derivatives/balancing.csv) for the term scalings and block substitution.
+
 ## Rectangular cyclic windows
 
 Bartosz Paprzycki's [rectangular construction](construction/rectangular_windows/GEOMETRY.md) extends the cyclic stage to two frame dimensions. The [input list](construction/rectangular_windows/inputs.csv) records the source of each small block, including the two integer tensors from the 7 × 7 construction. The [family certificates](construction/rectangular_windows/bases.csv) also use the existing width-14 and width-18 integer schemes, and the 280-product width-12 block from pair reductions. The [saved plans](construction/rectangular_windows/plans.json.gz) record frames, changes of basis and cancellations for reproducible coefficients.

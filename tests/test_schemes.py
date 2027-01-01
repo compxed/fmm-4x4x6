@@ -88,7 +88,10 @@ class MMCTests(unittest.TestCase):
             actual = {f.name for pattern in (ext, ext+".gz") for f in (verify.ROOT / folder).glob(pattern)}
             self.assertEqual(actual, {name(*s) for s in specs + list(verify.HISTORY)
                                       if s not in verify.PAIRED_BLOCKS and s not in verify.FRAMES
-                                      and s not in verify.CYCLIC_WINDOWS and s not in verify.RECTANGULAR_WINDOWS})
+                                      and s not in verify.CYCLIC_WINDOWS and s not in verify.RECTANGULAR_WINDOWS
+                                      and s not in verify.WINDOW_DERIVATIVES})
+            derivatives = {f.name for f in (verify.ROOT / folder / "window_derivatives").glob(ext+".gz")}
+            self.assertEqual(derivatives, {name(*s) for s in verify.WINDOW_DERIVATIVES})
             rectangular = {f.name for f in (verify.ROOT / folder / "rectangular_windows").glob(ext+".gz")}
             self.assertEqual(rectangular, {name(*s) for s in verify.RECTANGULAR_WINDOWS})
             windows = {f.name for f in (verify.ROOT / folder / "cyclic_windows").glob(ext+".gz")}
@@ -208,10 +211,10 @@ class EncodingTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(gzip.decompress(data)).hexdigest(), r[key+"_sha256"])
         self.assertEqual(counts, verify.COORDINATES)
         earlier = set(counts) - set(verify.BOUNDS)
-        self.assertEqual(len(earlier), 71)
+        self.assertEqual(len(earlier), 86)
         self.assertTrue(earlier <= set(verify.HISTORY))
         self.assertTrue({s[:3] for s in verify.GROUPED_234} <= {s[:3] for s in earlier})
-        self.assertTrue({s[:3] for s in earlier} <= {s[:3] for s in (*verify.GROUPED_234, *verify.FAMILY_349, *verify.REBUILT, *verify.TWO_PERIODS, *verify.PAIR_REDUCTIONS, *verify.INTERPOLATION_PAIRS, *verify.BLOCK_REDUCTIONS, *verify.PAIRED_BLOCKS, *verify.FRAMES, *verify.CYCLIC_WINDOWS, *verify.RECTANGULAR_WINDOWS, *verify.ARCHIVED)})
+        self.assertTrue({s[:3] for s in earlier} <= {s[:3] for s in (*verify.GROUPED_234, *verify.FAMILY_349, *verify.REBUILT, *verify.TWO_PERIODS, *verify.PAIR_REDUCTIONS, *verify.INTERPOLATION_PAIRS, *verify.BLOCK_REDUCTIONS, *verify.PAIRED_BLOCKS, *verify.FRAMES, *verify.CYCLIC_WINDOWS, *verify.RECTANGULAR_WINDOWS, *verify.WINDOW_DERIVATIVES, *verify.ARCHIVED)})
         with (root / "alternatives.csv").open() as stream:
             alternatives = list(csv.DictReader(stream))
         self.assertEqual(len(alternatives), 41)
@@ -264,15 +267,20 @@ class EncodingTests(unittest.TestCase):
                           for k in ("txt", "json", "maple")})
         self.assertEqual(collect("--frames-mmc"), {p for p in frames if ".json" in p.suffixes})
         windows = collect("--cyclic-windows")
-        self.assertEqual(windows, {verify.ROOT / r[k] for r in rows if "/cyclic_windows/" in r["json"]
+        self.assertEqual(windows - collect("--history"), {verify.ROOT / r[k] for r in rows if "/cyclic_windows/" in r["json"]
                                    for k in ("txt", "json", "maple")})
         self.assertEqual(collect("--cyclic-windows-mmc"), {p for p in windows if ".json" in p.suffixes})
         rectangular = collect("--rectangular-windows")
-        self.assertEqual(rectangular, {verify.ROOT / r[k] for r in rows if "/rectangular_windows/" in r["json"]
+        self.assertEqual(rectangular - collect("--history"), {verify.ROOT / r[k] for r in rows if "/rectangular_windows/" in r["json"]
                                        for k in ("txt", "json", "maple")})
         self.assertEqual(collect("--rectangular-windows-mmc"), {p for p in rectangular if ".json" in p.suffixes})
+        derivatives = collect("--window-derivatives")
+        self.assertEqual(derivatives, {verify.ROOT / r[k] for r in rows if "/window_derivatives/" in r["json"]
+                                       for k in ("txt", "json", "maple")})
+        self.assertEqual(collect("--window-derivatives-mmc"), {p for p in derivatives if ".json" in p.suffixes})
         balanced = collect("--balanced")
-        self.assertEqual(balanced - collect("--history"), current - prior - paired - frames - windows - rectangular)
+        self.assertEqual(balanced - collect("--history"),
+                         current - prior - paired - frames - windows - rectangular - derivatives)
         self.assertEqual(collect("--balanced-mmc"), {p for p in balanced if ".json" in p.suffixes})
         self.assertTrue(prior - current <= collect("--history"))
         for flag, manifest in (("--block-reductions", "construction/block_reductions/results.csv"),
@@ -349,6 +357,21 @@ class EncodingTests(unittest.TestCase):
                 self.assertEqual(before[key], after[key])
             self.assertEqual((before["path"], before["sha256"]), (row["source"], row["source_sha256"]))
             self.assertEqual((after["sha256"], after["json_sha256"]), (row["sha256"], row["json_sha256"]))
+
+    def test_window_derivatives(self):
+        from construction.window_derivatives import rebuild
+
+        self.check_release("window_derivatives", verify.WINDOW_DERIVATIVES)
+        prior = {s[:3]: s[3] for s in verify.BEFORE_WINDOW_DERIVATIVES}
+        for a, b, c, products in verify.WINDOW_DERIVATIVES:
+            if (a, b, c) in prior:
+                self.assertLess(products, prior[a, b, c])
+                self.assertIn((a, b, c, prior[a, b, c]), verify.HISTORY)
+        self.assertEqual(rebuild.INPUTS["22x22x23"]["products"], "5415")
+        for spec in ((22, 22, 29, 7189), (22, 28, 29, 9481), (22, 29, 31, 10488)):
+            self.assertIn(spec, verify.WINDOW_DERIVATIVES)
+        for key in ("4x7x15", "13x14x28", "7x11x22"):
+            self.assertEqual(rebuild.reconstruct(key), rebuild.read(verify.ROOT / rebuild.RESULTS[key]["json"]))
 
     def test_rectangular_windows(self):
         from construction.rectangular_windows import family
@@ -532,7 +555,7 @@ class EncodingTests(unittest.TestCase):
         index = json.loads((verify.ROOT / "matmulcatalog-index.json").read_bytes())
         part = json.loads((root / "matmulcatalog-index.json").read_bytes())
         active = [e for e in part["schemes"] if (*e["format"], e["rank"]) in verify.BOUNDS]
-        self.assertEqual(len(active), 30)
+        self.assertEqual(len(active), 11)
         self.assert_release_sources(active, [e for e in index["schemes"]
                                   if (*e["format"], e["rank"]) in verify.TWO_PERIODS])
         self.assertEqual(verify.check_family_312_bound(), 42)
@@ -581,7 +604,7 @@ class EncodingTests(unittest.TestCase):
         specs = {(*map(int, r["format"].split("x")), int(r["products"])): int(r["denominator_lcm"])
                  for r in rows}
         self.assertEqual(specs, verify.FAMILY_349)
-        self.assertEqual(len(specs.keys() - set(verify.BOUNDS)), 18)
+        self.assertEqual(len(specs.keys() - set(verify.BOUNDS)), 25)
         self.assertTrue(specs.keys() <= set(verify.BOUNDS + verify.HISTORY))
         self.assertEqual(Counter(r["status"] for r in rows),
                          {"lower_count": 16, "extra": 1, "lower_lcm": 38, "sparser": 19})
@@ -593,7 +616,7 @@ class EncodingTests(unittest.TestCase):
             self.assertEqual(data["licence"], "CC-BY-4.0")
         selected = set(verify.BOUNDS) - set(verify.REPLACED) - set(verify.REFINED)
         active = [e for e in part["schemes"] if (*e["format"], e["rank"]) in selected]
-        self.assertEqual(len(active), 41)
+        self.assertEqual(len(active), 37)
         self.assert_release_sources(active, [e for e in index["schemes"]
                                   if (*e["format"], e["rank"]) in specs.keys() & selected])
         with (root / "independence.csv").open() as f:
@@ -693,7 +716,7 @@ class EncodingTests(unittest.TestCase):
                 digest = hashlib.sha256(gzip.decompress(data)).hexdigest()
                 self.assertEqual(digest, r[label + "_sha256"])
         self.assertEqual(specs, verify.GRID_VARIANTS)
-        self.assertEqual(len(set(specs) - set(verify.BOUNDS)), 12)
+        self.assertEqual(len(set(specs) - set(verify.BOUNDS)), 22)
         self.assertTrue(set(specs) <= set(verify.BOUNDS + verify.HISTORY))
 
     def test_original_and_current_quotient(self):

@@ -9,6 +9,12 @@ ROOT = HERE.parent
 # Each row belongs to one family, including descendants filed with their parent.
 # The last two fields describe the method and link to its construction notes.
 FAMILIES = [
+    ("Window projections and compositions",
+     {"projected window", "aligned window blocks", "sum with window blocks",
+      "tensor product with window blocks", "unequal window blocks", "sum with projected windows",
+      "unequal blocks with projected windows", "window sum with trilinear aggregation"},
+     "Project a window, align block coordinates and remove dependent products",
+     "construction/window_derivatives/README.md"),
     ("Rectangular cyclic windows",
      {"rectangular windows", "rectangular windows with a column correction",
       "column sum with rectangular windows"},

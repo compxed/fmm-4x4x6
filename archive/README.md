@@ -4,7 +4,7 @@
 
 These schemes left the active catalogue on 31 December 2026. The files retain their original paths because earlier release indexes and block constructions use them. The active catalogue and root MMC index exclude these coefficient sets.
 
-On 1 January 2027 three formats returned with [rectangular cyclic windows](../construction/rectangular_windows/README.md). Their current schemes use [858 products for ⟨7,9,22⟩](../schemes/rectangular_windows/7x9x22_m858_Q.json.gz), [1,261 for ⟨8,10,26⟩](../schemes/rectangular_windows/8x10x26_m1261_Q.json.gz) and [1,425 for ⟨8,10,29⟩](../schemes/rectangular_windows/8x10x29_m1425_Q.json.gz). The table below preserves the earlier entries.
+On 1 January 2027 three formats returned with [rectangular cyclic windows](../construction/rectangular_windows/README.md). Their current schemes use [858 products for ⟨7,9,22⟩](../schemes/rectangular_windows/7x9x22_m858_Q.json.gz), [1,261 for ⟨8,10,26⟩](../schemes/rectangular_windows/8x10x26_m1261_Q.json.gz) and [1,425 for ⟨8,10,29⟩](../schemes/rectangular_windows/8x10x29_m1425_Q.json.gz). The [composition for ⟨7,13,17⟩](../schemes/window_derivatives/7x13x17_m1006_Q.json.gz) also returned to the active catalogue with 1,006 products. The table below preserves the earlier entries.
 
 Run the following commands from the repository root. The archive is also covered by `--history`.
 

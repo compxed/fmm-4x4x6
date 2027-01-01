@@ -1,6 +1,6 @@
 # Projections and compositions of rectangular windows
 
-[Results and coefficient paths](results.csv) · [Recipes](recipes.csv) · [Coefficient measures](coefficients.csv) · [Input blocks](inputs.csv) · [Sources](SOURCES.md)
+[Results and coefficient paths](results.csv) · [MMC release index](matmulcatalog-index.json) · [Recipes](recipes.csv) · [Coefficient measures](coefficients.csv) · [Input blocks](inputs.csv) · [Sources](SOURCES.md)
 
 The [⟨4,7,15⟩ scheme](../../schemes/window_derivatives/4x7x15_m294_Q.json.gz) uses **294 ordered products**. Projecting the width-16 window removes four products. Six exact relations among the remaining pairs of input forms eliminate another six. The [⟨10,13,27⟩ scheme](../../schemes/window_derivatives/10x13x27_m2106_Q.json.gz) uses the same idea with a different factor pair. Four products vanish and eighteen relations reduce the cost from 2,128 to **2,106**.
 
