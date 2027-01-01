@@ -16,6 +16,10 @@ import verify
 # Each row belongs to one family, including descendants filed with their parent.
 # The last two fields describe the method and link to its construction notes.
 FAMILIES = [
+    ("Integer layers and block sums",
+     {"layered integer product", "seven integer blocks", "integer block sum", "integer projection"},
+     "Fit a smaller product to the surviving layers of each outer term, then eliminate dependent pairs",
+     "construction/integer_layers/README.md"),
     ("Cyclic cuts",
      {"two cyclic cuts", "three cyclic cuts", "sum with cyclic cuts", "cyclic prefix quotient",
       "cyclic quotient restriction", "sum with prefix quotients", "seven blocks with prefix quotients"},

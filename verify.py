@@ -2,6 +2,8 @@
 
     python3 verify.py                       # all three encodings of current schemes
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
+    python3 verify.py --integer-layers      # layered schemes, integer sums and projections
+    python3 verify.py --integer-layers-mmc  # integer release in MMC JSON
     python3 verify.py --cyclic-cuts         # two and three cuts, restrictions and sums in all encodings
     python3 verify.py --cyclic-cuts-mmc     # all coefficient classes of this release in MMC JSON
     python3 verify.py --diagonal            # paired diagonal schemes including integer alternatives
@@ -5370,6 +5372,185 @@ COMPRESSED.update(CYCLIC_CUT_PRIMARY)
 TERNARY |= frozenset(s for s in CYCLIC_CUT_PRIMARY if CYCLIC_CUT_FILES[s][1] == "ZT")
 
 
+# Retain the expected dimensions, costs and coefficient classes independently of the CSV.
+INTEGER_LAYER_FILES = {
+    (3, 9, 23, 455): (1, "Z"),
+    (3, 9, 24, 475): (1, "Z"),
+    (3, 9, 25, 494): (1, "Z"),
+    (3, 9, 26, 515): (1, "Z"),
+    (3, 9, 31, 616): (1, "Z"),
+    (3, 9, 32, 634): (1, "Z"),
+    (3, 11, 22, 532): (1, "Z"),
+    (3, 12, 18, 478): (1, "Z"),
+    (3, 12, 23, 606): (1, "Z"),
+    (3, 13, 18, 515): (1, "Z"),
+    (3, 13, 31, 864): (1, "Z"),
+    (3, 13, 32, 893): (1, "Z"),
+    (3, 17, 17, 636): (1, "ZT"),
+    (3, 17, 18, 670): (1, "Z"),
+    (3, 17, 19, 700): (1, "Z"),
+    (3, 17, 26, 952): (1, "Z"),
+    (3, 17, 27, 987): (1, "Z"),
+    (3, 18, 18, 706): (1, "Z"),
+    (3, 18, 19, 747): (1, "Z"),
+    (3, 18, 20, 781): (1, "Z"),
+    (3, 19, 19, 788): (1, "Z"),
+    (3, 19, 20, 822): (1, "Z"),
+    (3, 19, 27, 1100): (1, "Z"),
+    (3, 19, 28, 1143): (1, "Z"),
+    (3, 19, 29, 1183): (1, "Z"),
+    (3, 20, 20, 871): (1, "Z"),
+    (3, 20, 22, 954): (1, "Z"),
+    (3, 20, 24, 1027): (1, "Z"),
+    (3, 20, 26, 1115): (1, "Z"),
+    (3, 20, 27, 1162): (1, "Z"),
+    (3, 20, 28, 1200): (1, "Z"),
+    (3, 20, 29, 1245): (1, "Z"),
+    (3, 21, 29, 1304): (1, "Z"),
+    (3, 23, 26, 1278): (1, "Z"),
+    (3, 23, 31, 1520): (1, "Z"),
+    (3, 24, 31, 1579): (1, "Z"),
+    (3, 25, 25, 1336): (1, "Z"),
+    (3, 25, 26, 1387): (1, "Z"),
+    (3, 25, 27, 1428): (1, "Z"),
+    (3, 26, 26, 1434): (1, "Z"),
+    (3, 26, 27, 1494): (1, "Z"),
+    (3, 26, 28, 1542): (1, "Z"),
+    (3, 27, 27, 1553): (1, "Z"),
+    (3, 27, 28, 1600): (1, "Z"),
+    (3, 27, 29, 1660): (1, "Z"),
+    (3, 27, 30, 1727): (1, "Z"),
+    (3, 28, 28, 1667): (1, "Z"),
+    (3, 28, 29, 1726): (1, "Z"),
+    (3, 28, 30, 1778): (1, "Z"),
+    (3, 28, 32, 1885): (1, "Z"),
+    (3, 29, 29, 1789): (1, "Z"),
+    (3, 29, 30, 1847): (1, "Z"),
+    (5, 7, 16, 394): (1, "Z"),
+    (5, 7, 17, 418): (1, "Z"),
+    (5, 7, 18, 443): (1, "Z"),
+    (5, 7, 19, 466): (1, "Z"),
+    (5, 7, 20, 489): (1, "Z"),
+    (5, 7, 21, 515): (1, "Z"),
+    (5, 7, 22, 543): (1, "Z"),
+    (5, 7, 28, 678): (1, "Z"),
+    (5, 8, 19, 532): (1, "Z"),
+    (5, 8, 20, 558): (1, "Z"),
+    (5, 8, 21, 584): (1, "Z"),
+    (5, 8, 27, 747): (1, "Z"),
+    (5, 9, 21, 651): (1, "ZT"),
+    (5, 9, 22, 687): (1, "ZT"),
+    (5, 9, 28, 868): (1, "ZT"),
+    (5, 9, 31, 957): (1, "ZT"),
+    (5, 9, 32, 988): (1, "ZT"),
+    (5, 13, 28, 1196): (1, "Z"),
+    (5, 13, 29, 1241): (1, "Z"),
+    (5, 13, 30, 1285): (1, "Z"),
+    (5, 13, 31, 1321): (1, "Z"),
+    (5, 13, 32, 1364): (1, "Z"),
+    (5, 14, 29, 1336): (1, "Z"),
+    (5, 14, 30, 1384): (1, "Z"),
+    (5, 14, 31, 1433): (1, "Z"),
+    (5, 15, 30, 1483): (1, "Z"),
+    (5, 15, 31, 1534): (1, "Z"),
+    (5, 16, 31, 1626): (1, "Z"),
+    (5, 17, 32, 1789): (1, "Z"),
+    (5, 18, 26, 1542): (1, "Z"),
+    (5, 18, 27, 1602): (1, "Z"),
+    (5, 18, 29, 1727): (1, "Z"),
+    (5, 19, 27, 1679): (1, "ZT"),
+    (5, 22, 31, 2223): (1, "Z"),
+    (5, 24, 26, 2020): (1, "Z"),
+    (5, 25, 25, 2045): (1, "Z"),
+    (5, 25, 27, 2192): (1, "Z"),
+    (5, 26, 26, 2188): (1, "Z"),
+    (5, 27, 28, 2452): (1, "Z"),
+    (7, 9, 20, 833): (1, "ZT"),
+    (7, 9, 21, 870): (1, "ZT"),
+    (7, 9, 22, 918): (1, "ZT"),
+    (7, 9, 23, 957): (1, "ZT"),
+    (7, 9, 24, 984): (1, "ZT"),
+    (7, 9, 25, 1035): (1, "ZT"),
+    (7, 9, 26, 1079): (1, "ZT"),
+    (7, 9, 27, 1123): (1, "ZT"),
+    (7, 9, 28, 1160): (1, "ZT"),
+    (7, 9, 29, 1203): (1, "ZT"),
+    (7, 9, 30, 1230): (1, "ZT"),
+    (7, 9, 31, 1281): (1, "ZT"),
+    (7, 11, 18, 912): (1, "ZT"),
+    (7, 11, 22, 1121): (1, "Z"),
+    (7, 11, 23, 1162): (1, "ZT"),
+    (7, 11, 24, 1200): (1, "ZT"),
+    (7, 11, 25, 1262): (1, "ZT"),
+    (7, 11, 26, 1319): (1, "ZT"),
+    (7, 11, 27, 1366): (1, "ZT"),
+    (7, 11, 28, 1410): (1, "ZT"),
+    (7, 13, 24, 1408): (1, "ZT"),
+    (7, 13, 25, 1481): (1, "ZT"),
+    (7, 13, 26, 1545): (1, "ZT"),
+    (7, 13, 27, 1593): (1, "ZT"),
+    (7, 13, 28, 1650): (1, "ZT"),
+    (7, 13, 29, 1703): (1, "ZT"),
+    (7, 13, 30, 1746): (1, "ZT"),
+    (9, 11, 24, 1470): (1, "ZT"),
+    (9, 11, 25, 1551): (1, "ZT"),
+    (9, 11, 26, 1617): (1, "Z"),
+    (9, 11, 27, 1686): (1, "ZT"),
+    (9, 11, 28, 1736): (1, "ZT"),
+    (9, 11, 29, 1789): (1, "Z"),
+    (9, 11, 30, 1829): (1, "Z"),
+    (9, 11, 31, 1910): (1, "Z"),
+    (9, 17, 19, 1805): (1, "ZT"),
+    (9, 18, 19, 1872): (1, "ZT"),
+    (9, 18, 27, 2586): (1, "ZT"),
+    (9, 18, 31, 2964): (1, "ZT"),
+    (9, 22, 27, 3163): (1, "ZT"),
+    (9, 23, 24, 2862): (1, "ZT"),
+    (9, 23, 27, 3277): (1, "Z"),
+    (9, 24, 27, 3350): (1, "ZT"),
+    (9, 25, 27, 3552): (1, "ZT"),
+    (9, 26, 27, 3691): (1, "ZT"),
+    (10, 16, 30, 2874): (1, "ZT"),
+    (11, 13, 28, 2442): (1, "Z"),
+    (11, 13, 29, 2524): (1, "Z"),
+    (11, 13, 31, 2726): (1, "Z"),
+    (11, 13, 32, 2801): (1, "Z"),
+    (11, 14, 28, 2629): (1, "Z"),
+    (11, 14, 29, 2711): (1, "Z"),
+    (11, 15, 30, 2952): (1, "ZT"),
+    (11, 15, 31, 3087): (1, "ZT"),
+    (11, 16, 30, 3126): (1, "ZT"),
+    (11, 16, 31, 3253): (1, "ZT"),
+    (11, 17, 29, 3288): (1, "Z"),
+    (11, 17, 31, 3500): (1, "Z"),
+    (11, 17, 32, 3593): (1, "Z"),
+    (11, 18, 31, 3654): (1, "ZT"),
+    (11, 18, 32, 3738): (1, "ZT"),
+    (11, 19, 32, 3988): (1, "ZT"),
+    (11, 26, 26, 4453): (1, "ZT"),
+    (12, 14, 32, 3166): (1, "Z"),
+    (13, 21, 23, 3744): (1, "Z"),
+    (18, 18, 31, 5641): (1, "Z"),
+}
+INTEGER_LAYERS = dict.fromkeys(INTEGER_LAYER_FILES, 1)
+BEFORE_INTEGER_LAYERS = BOUNDS
+INTEGER_LAYER_PRIMARY = {}
+INTEGER_LAYER_OTHER = {}
+for _s in INTEGER_LAYERS:
+    _old = _CURRENT.get(_s[:3])
+    if _old and _old[3] <= _s[3]:
+        if DENOMINATORS[_old] == 1 or _old == _s:
+            raise ValueError(f"expected a distinct integer alternative for {_s}")
+        INTEGER_LAYER_OTHER[_s] = 1
+        continue
+    _CURRENT[_s[:3]] = _s
+    INTEGER_LAYER_PRIMARY[_s] = DENOMINATORS[_s] = 1
+HISTORY += tuple(s for s in BEFORE_INTEGER_LAYERS if _CURRENT[s[:3]] != s)
+BOUNDS = tuple(sorted(_CURRENT.values()))
+COMPRESSED.update(INTEGER_LAYER_PRIMARY)
+TERNARY |= frozenset(s for s in INTEGER_LAYER_PRIMARY if INTEGER_LAYER_FILES[s][1] == "ZT")
+
+
 def ring_variants():
     """Lowest published count in the other coefficient class for each active format."""
     integral = {s[:3]: DENOMINATORS[s] == 1 for s in BOUNDS}
@@ -5378,7 +5559,7 @@ def ring_variants():
         dims = spec[:3]
         if dims in integral and spec not in ARCHIVED and (DENOMINATORS[spec] == 1) != integral[dims]:
             variants.setdefault(dims, spec)
-    for group in (DIAGONAL_OTHER, DIAGONAL_REFINEMENTS, CYCLIC_CUT_OTHER):
+    for group in (DIAGONAL_OTHER, DIAGONAL_REFINEMENTS, CYCLIC_CUT_OTHER, INTEGER_LAYER_OTHER):
         for spec, denominator in group.items():
             dims = spec[:3]
             if dims not in integral or (denominator == 1) == integral[dims]:
@@ -5535,7 +5716,12 @@ def parse(path, m, k, n, rank, *, family_312=False):
     if path.parent.name == "balanced":
         expected = BALANCED.get(spec)
         ternary = spec in TERNARY
-    if path.parent.name == "cyclic_cuts" or (
+    if path.parent.name == "integer_layers" or (
+            spec in INTEGER_LAYER_OTHER and (spec not in DENOMINATORS or
+                path.name.removesuffix(".gz").endswith(("_Z.json", "_ZT.json")))):
+        expected, cls = INTEGER_LAYER_FILES[spec]
+        ternary = cls == "ZT"
+    elif path.parent.name == "cyclic_cuts" or (
             spec in CYCLIC_CUT_OTHER and (spec not in DENOMINATORS or
                 path.name.removesuffix(".gz").endswith(("_Z.json", "_ZT.json")))):
         expected, cls = CYCLIC_CUT_FILES[spec]
@@ -5755,7 +5941,16 @@ def cyclic_cut_name(spec, formatter):
     return "cyclic_cuts/" + formatter(*spec).removesuffix(".gz") + ".gz"
 
 
+def integer_layer_name(spec, formatter):
+    m, k, n, r = spec
+    if formatter is mmc_filename:
+        return f"integer_layers/{m}x{k}x{n}_m{r}_{INTEGER_LAYER_FILES[spec][1]}.json.gz"
+    return "integer_layers/" + formatter(*spec).removesuffix(".gz") + ".gz"
+
+
 def ring_name(spec, formatter):
+    if spec in INTEGER_LAYER_OTHER:
+        return integer_layer_name(spec, formatter)
     if spec in CYCLIC_CUT_OTHER:
         return cyclic_cut_name(spec, formatter)
     if spec in DIAGONAL_REFINEMENTS:
@@ -5766,6 +5961,8 @@ def ring_name(spec, formatter):
 
 
 def ring_coefficients(spec):
+    if spec in INTEGER_LAYER_OTHER:
+        return INTEGER_LAYER_FILES[spec]
     if spec in CYCLIC_CUT_OTHER:
         return CYCLIC_CUT_FILES[spec]
     if spec in DIAGONAL_REFINEMENTS:
@@ -5778,6 +5975,8 @@ def ring_coefficients(spec):
 
 def selected_name(spec, formatter):
     """Path within schemes/ or catalogue/maple/ for the selected coefficients."""
+    if spec in INTEGER_LAYER_PRIMARY:
+        return integer_layer_name(spec, formatter)
     if spec in CYCLIC_CUT_PRIMARY:
         return cyclic_cut_name(spec, formatter)
     if spec in DIAGONAL_PRIMARY:
@@ -5878,6 +6077,9 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--ring-variants", dest="group", action="store_const", const=RING_VARIANTS,
                        help="verify the alternative integer or fractional files in the catalogue tables")
+    group.add_argument("--integer-layers", dest="group", action="store_const", const=INTEGER_LAYERS,
+                       help="integer layer products, sums, seven-block products and restrictions")
+    group.add_argument("--integer-layers-mmc", action="store_true", help="integer layers in MMC JSON")
     group.add_argument("--cyclic-cuts", dest="group", action="store_const", const=CYCLIC_CUTS,
                        help="all cyclic cuts and their derivatives, including integer alternatives")
     group.add_argument("--cyclic-cuts-mmc", action="store_true", help="cyclic cuts in MMC JSON")
@@ -6014,6 +6216,8 @@ def main():
             return 1
         print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
         return 0
+    if args.integer_layers_mmc:
+        args.group, args.mmc = INTEGER_LAYERS, True
     if args.cyclic_cuts_mmc:
         args.group, args.mmc = CYCLIC_CUTS, True
     if args.diagonal_mmc:
@@ -6065,7 +6269,7 @@ def main():
                or args.group is FRAMES or args.group is CYCLIC_WINDOWS
                or args.group is RECTANGULAR_WINDOWS or args.group is WINDOW_DERIVATIVES)
     if args.group is HISTORY or args.files:
-        for spec in (*DIAGONAL_OTHER, *DIAGONAL_REFINEMENTS, *CYCLIC_CUT_OTHER):
+        for spec in (*DIAGONAL_OTHER, *DIAGONAL_REFINEMENTS, *CYCLIC_CUT_OTHER, *INTEGER_LAYER_OTHER):
             for folder, formatter in (("schemes", filename), ("schemes", mmc_filename),
                                       ("catalogue/maple", maple_filename)):
                 name = ring_name(spec, formatter)
@@ -6110,7 +6314,9 @@ def main():
                                   ("catalogue/maple", maple_filename)):
             if args.mmc and formatter is not mmc_filename:
                 continue
-            if args.group is CYCLIC_CUTS:
+            if args.group is INTEGER_LAYERS:
+                name = integer_layer_name(spec, formatter)
+            elif args.group is CYCLIC_CUTS:
                 name = cyclic_cut_name(spec, formatter)
             elif args.group is DIAGONAL or (args.group is HISTORY and spec in DIAGONAL_PRIMARY):
                 name = diagonal_name(spec, formatter)
@@ -6159,6 +6365,8 @@ def main():
             if args.group is SIX_PAIRS:
                 files.append(root / folder / "direct" / name)
     files = args.files or files
+    for spec in INTEGER_LAYERS:
+        known[Path(integer_layer_name(spec, mmc_filename)).name.removesuffix(".gz")] = spec
     for spec in CYCLIC_CUTS:
         known[Path(cyclic_cut_name(spec, mmc_filename)).name.removesuffix(".gz")] = spec
     for spec in DIAGONAL:

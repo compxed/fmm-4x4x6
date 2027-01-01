@@ -6,6 +6,14 @@ Each entry describes the schemes as published on that date. For the current choi
 
 ## 1 January 2027
 
+### Integer layers and block sums
+
+The [integer schemes](construction/integer_layers/README.md) add 19 formats and improve the main selection for [⟨11,15,30⟩](schemes/integer_layers/11x15x30_m2952_ZT.json.gz) from 3,016 to 2,952 products and [⟨11,15,31⟩](schemes/integer_layers/11x15x31_m3087_ZT.json.gz) from 3,120 to 3,087. For 136 other formats, the catalogue shows an integer alternative alongside the lower fractional count. Eleven of these replace earlier integer alternatives.
+
+Each outer term uses a smaller product on the layers where both adjacent factors survive. In [⟨9,22,27⟩](schemes/integer_layers/9x22x27_m3163_ZT.json.gz) this gives 3,177 products. Fourteen pair relations reduce the cost to 3,163 with coefficients in $\{-1,0,1\}$. A separate projection gives [⟨9,23,24⟩ in 2,862 products](schemes/integer_layers/9x23x24_m2862_ZT.json.gz).
+
+[Proof and worked example](construction/integer_layers/PROOF.md) · [Recipes](construction/integer_layers/recipes.csv) · [MMC release index](construction/integer_layers/matmulcatalog-index.json)
+
 ### Cyclic cuts
 
 The [new schemes](construction/cyclic_cuts/README.md) add 50 formats, lower the selected product counts in 119 others and supply 72 integer alternatives. The catalogue also keeps earlier fractional files with smaller denominators.

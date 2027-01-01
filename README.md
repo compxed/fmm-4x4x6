@@ -44,6 +44,7 @@ The search is for triples of factors that make this identity hold for every A an
 24. **Project out one column.** Identify two column forms in a cyclic window. Their [telescoping sums](construction/odd_windows/PROOF.md) give one elimination at each of $a+b-1$ offsets. For larger widths the [shared column correction](construction/rectangular_windows/GEOMETRY.md#sharing-two-outputs) can use fewer products.
 25. **Pair boundary corrections.** [Combine two off-diagonal entries](construction/diagonal/PROOF.md) into one output of a smaller matrix product.
 26. **Cut unequal cycles.** [Remove a shared prefix and one long label](construction/cyclic_cuts/PROOF.md), then use equal sums of pairs of factors to eliminate products. A third cut removes the remaining diagonal corrections.
+27. **Fit products to the surviving layers.** [Split each axis into layers](construction/integer_layers/PROOF.md). For each outer term, keep only the layers that contribute on both sides and choose a smaller product for the resulting dimensions.
 
 ## Catalogue by construction
 
@@ -51,8 +52,8 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 
 | Construction family | Method |
 |---|---|
+| [Integer layers and block sums](catalogue/by_method.md#integer-layers-and-block-sums) | Fit a smaller product to the surviving layers of each outer term, then eliminate dependent pairs · [Notes](construction/integer_layers/README.md) |
 | [Cyclic cuts](catalogue/by_method.md#cyclic-cuts) | Project a shared prefix and use equal sums of pairs of factors to eliminate products · [Notes](construction/cyclic_cuts/README.md) |
-| [Paired diagonal corrections](catalogue/by_method.md#paired-diagonal-corrections) | Route a pair of boundary terms to one output and include it in a smaller product · [Notes](construction/diagonal/README.md) |
 | [Odd windows and coefficient refinements](catalogue/by_method.md#odd-windows-and-coefficient-refinements) | Project one column, share its correction or reduce denominators by changing coordinates · [Notes](construction/odd_windows/README.md) |
 | [Window projections and compositions](catalogue/by_method.md#window-projections-and-compositions) | Project a window, align block coordinates and remove dependent products · [Notes](construction/window_derivatives/README.md) |
 | [Rectangular cyclic windows](catalogue/by_method.md#rectangular-cyclic-windows) | Use two window lengths, share the odd-column correction and join column blocks · [Notes](construction/rectangular_windows/README.md) |

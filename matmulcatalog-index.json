@@ -20411,6 +20411,34 @@
       }
     },
     {
+      "path": "schemes/integer_layers/5x15x30_m1483_Z.json.gz",
+      "format": [
+        5,
+        15,
+        30
+      ],
+      "rank": 1483,
+      "class": "Z",
+      "sha256": "86fd71439d35ea23e29611af2510795fb197a251b4ec98f6a5ebbecdc7689756",
+      "json_sha256": "bddb8b4a66b782d0aa4a2211b734d52a90212f544467bd8c0adff7d0d2838d1c",
+      "construction": "Split the last axis after 2 coordinates and sum the two blocks.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/2x5x15_118.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/5x15x28_1365.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 36198 nonzero coefficients. 33082 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/5x15x30_m1483_Z.json.gz"
+      }
+    },
+    {
       "path": "schemes/window_derivatives/5x15x31_m1485_Q.json.gz",
       "format": [
         5,
@@ -21416,6 +21444,42 @@
       "contribution": {
         "published": "2027-01-01",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/schemes/window_derivatives/5x18x27_m1574_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/integer_layers/5x18x29_m1727_Z.json.gz",
+      "format": [
+        5,
+        18,
+        29
+      ],
+      "rank": 1727,
+      "class": "Z",
+      "sha256": "223989b7e0ddc4e898f29ba4c37a7c29658c692a46cfcf4e37b98ecd529cb1ee",
+      "json_sha256": "98accb069e006750ba9a7926f33b8d5eccc37f52f215bac5161377cecb3af133",
+      "construction": "Use the surviving layers of each outer term of 2x4x4 as the dimensions of its inner product. Start with 1737 products. Remove 3 zero terms. Eliminate 7 dependent pairs.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/layers.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/2x4x4_26.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/2x4x7_45.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/2x4x8_51.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/2x5x7_55.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/2x5x8_63.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x7_64.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x8_73.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x5x7_79.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x5x8_90.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 46213 nonzero coefficients. 42614 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/5x18x29_m1727_Z.json.gz"
       }
     },
     {
@@ -23231,6 +23295,34 @@
       "contribution": {
         "published": "2027-01-01",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/schemes/window_derivatives/5x24x32_m2432_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/integer_layers/5x25x25_m2045_Z.json.gz",
+      "format": [
+        5,
+        25,
+        25
+      ],
+      "rank": 2045,
+      "class": "Z",
+      "sha256": "7e275ea4fde09f70e3803c7fecb519d29c363f44b9490bfad2494e5937fe2a07",
+      "json_sha256": "7586e87491e4c6d85d6f99c07c572e4eb141dc7967f2ba40fe87d8dd8151e2a3",
+      "construction": "Split the middle axis after 12 coordinates and sum the two blocks.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/5x12x25_972.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/5x13x25_1073.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 39016 nonzero coefficients. 34801 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/5x25x25_m2045_Z.json.gz"
       }
     },
     {
@@ -38474,6 +38566,36 @@
       }
     },
     {
+      "path": "schemes/integer_layers/9x11x24_m1470_ZT.json.gz",
+      "format": [
+        9,
+        11,
+        24
+      ],
+      "rank": 1470,
+      "class": "ZT",
+      "sha256": "5c993015d63500057b9f0cb38b3871d7721860f3ec58e9cd3f710919a25fc373",
+      "json_sha256": "be026be93160f5f81c69becc3847c8c3712f34f8d2cfedfdd8368ec2a9eb949c",
+      "construction": "Use the surviving layers of each outer term of 3x3x4 as the dimensions of its inner product.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/layers.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x4_29.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x6_42.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x6_54s.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 33411 nonzero coefficients. 30255 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/9x11x24_m1470_ZT.json.gz"
+      }
+    },
+    {
       "path": "schemes/frames/9x11x25_m1481_Q.json.gz",
       "format": [
         9,
@@ -38580,6 +38702,37 @@
       }
     },
     {
+      "path": "schemes/integer_layers/9x11x29_m1789_Z.json.gz",
+      "format": [
+        9,
+        11,
+        29
+      ],
+      "rank": 1789,
+      "class": "Z",
+      "sha256": "d749ad9607ab5e43309dcb61c9123dc198e87c04ae747792f77a040003f50e71",
+      "json_sha256": "1a621f8a0672f4ef57a588c342b6d8e10754389976c0ae8e96ebab4b6eedcd89",
+      "construction": "Use the surviving layers of each outer term of 3x3x5 as the dimensions of its inner product. Start with 1796 products. Eliminate 6 dependent pairs. Another 1 term vanishes.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/layers.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x5_36.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x6_42.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x5_47.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x6_54.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 59999 nonzero coefficients. 56160 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/9x11x29_m1789_Z.json.gz"
+      }
+    },
+    {
       "path": "schemes/rectangular_windows/9x11x30_m1770_Q.json.gz",
       "format": [
         9,
@@ -38604,6 +38757,38 @@
       "contribution": {
         "published": "2027-01-01",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/47b4552b11aaec30545937fc7ae61d17ea776402/schemes/rectangular_windows/9x11x30_m1770_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/integer_layers/9x11x31_m1910_Z.json.gz",
+      "format": [
+        9,
+        11,
+        31
+      ],
+      "rank": 1910,
+      "class": "Z",
+      "sha256": "f708e263b636451dad7b4d4fdb1f09a8ddb6f8a19562abc51132fcdade999f8c",
+      "json_sha256": "6741696dac36342c1759a7e672d0f8197a78b1f2566ac5aa8b90b66e105ef549",
+      "construction": "Use the surviving layers of each outer term of 3x3x5 as the dimensions of its inner product. Start with 1917 products. Eliminate 6 dependent pairs. Another 1 term vanishes.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/layers.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x5_36.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x6_42.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x7_49.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x6_54.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x7_64.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 61450 nonzero coefficients. 57351 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/9x11x31_m1910_Z.json.gz"
       }
     },
     {
@@ -39196,6 +39381,67 @@
       }
     },
     {
+      "path": "schemes/integer_layers/9x17x19_m1805_ZT.json.gz",
+      "format": [
+        9,
+        17,
+        19
+      ],
+      "rank": 1805,
+      "class": "ZT",
+      "sha256": "41a41b75cd45482d4e7519a17bbe0b23252483910996e4ce0ce1c2ef43404579",
+      "json_sha256": "68f49324231b93df7f865bf11533163671075622b48f69d1df6fca5e61e9782e",
+      "construction": "Use the surviving layers of each outer term of 3x3x5 as the dimensions of its inner product. Start with 1811 products. Eliminate 6 dependent pairs.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/layers.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x5_36.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x6_42.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x5_47.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x6_54s.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 40791 nonzero coefficients. 37010 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/9x17x19_m1805_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/integer_layers/9x18x19_m1872_ZT.json.gz",
+      "format": [
+        9,
+        18,
+        19
+      ],
+      "rank": 1872,
+      "class": "ZT",
+      "sha256": "338bad3f84c158ece1521e67ef9abf45d9dfc4151bb5567b64572642e5f418d3",
+      "json_sha256": "56bfb1109b8e25c372ff112f25cf45260925d0d9efa99321565efe262b961571",
+      "construction": "Use the surviving layers of each outer term of 3x3x5 as the dimensions of its inner product.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/layers.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x5_36.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x6_42.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x6_54s.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 44760 nonzero coefficients. 40845 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/9x18x19_m1872_ZT.json.gz"
+      }
+    },
+    {
       "path": "schemes/cyclic_cuts/9x18x22_m2048_Q.json.gz",
       "format": [
         9,
@@ -39220,6 +39466,66 @@
       "contribution": {
         "published": "2027-01-01",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/af7a41084e236b7a1272e144c78a11e305b97cc7/schemes/cyclic_cuts/9x18x22_m2048_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/integer_layers/9x18x27_m2586_ZT.json.gz",
+      "format": [
+        9,
+        18,
+        27
+      ],
+      "rank": 2586,
+      "class": "ZT",
+      "sha256": "bd4625cef74f8436b5e26d46a0756108239351f06988b4dbd270cb4cfb380981",
+      "json_sha256": "3032622ad44b2bd641326008a8fd8ecfce9d7722dd260ad3ddb8b9f5989e0a83",
+      "construction": "Use the surviving layers of each outer term of 3x3x7 as the dimensions of its inner product.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/layers.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x6_42.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x7_49.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x6_54s.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 87467 nonzero coefficients. 82052 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/9x18x27_m2586_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/integer_layers/9x18x31_m2964_ZT.json.gz",
+      "format": [
+        9,
+        18,
+        31
+      ],
+      "rank": 2964,
+      "class": "ZT",
+      "sha256": "f4864db48e327841a405de7eb3745052ba704226049d333a1f7a29d300065396",
+      "json_sha256": "d2964f8017a95a45ea7531476b5bda1407f264ecb266424991704ca33d56cda2",
+      "construction": "Use the surviving layers of each outer term of 3x3x8 as the dimensions of its inner product.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/layers.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x6_42.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x8_56.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x6_54s.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 110805 nonzero coefficients. 104598 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/9x18x31_m2964_ZT.json.gz"
       }
     },
     {
@@ -39412,6 +39718,37 @@
       "contribution": {
         "published": "2026-12-31",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/schemes/balanced/9x22x24_m2688_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/integer_layers/9x22x27_m3163_ZT.json.gz",
+      "format": [
+        9,
+        22,
+        27
+      ],
+      "rank": 3163,
+      "class": "ZT",
+      "sha256": "a41ffd1348c061475a1dbf7b1237bfa37f6a92999d88529faa8c993bb50fbab7",
+      "json_sha256": "a14b119630568acebc74e99e29a84cbcf462017ab9d956b70ec11f29b917b5cd",
+      "construction": "Use the surviving layers of each outer term of 3x6x4 as the dimensions of its inner product. Start with 3177 products. Eliminate 14 dependent pairs.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/layers.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x6_42.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x7_49.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x6_54s.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x7_64.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 96416 nonzero coefficients. 89847 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/9x22x27_m3163_ZT.json.gz"
       }
     },
     {
@@ -42204,6 +42541,36 @@
       }
     },
     {
+      "path": "schemes/integer_layers/10x16x30_m2874_ZT.json.gz",
+      "format": [
+        10,
+        16,
+        30
+      ],
+      "rank": 2874,
+      "class": "ZT",
+      "sha256": "5c68b6b37f9b9ba191d849cc7f29698dcf3d98d1fd67462edbc4dc9a4462ec6e",
+      "json_sha256": "8d73d6839b11a14b5a0498e72907be257c81da32e7868f2177fd9ee50322c00c",
+      "construction": "Use the surviving layers of each outer term of 3x4x6 as the dimensions of its inner product.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/layers.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x5_47.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x6_54s.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/4x4x5_61.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 80148 nonzero coefficients. 74100 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/10x16x30_m2874_ZT.json.gz"
+      }
+    },
+    {
       "path": "schemes/odd_windows/10x16x33_m3120_Q.json.gz",
       "format": [
         10,
@@ -44459,55 +44826,65 @@
       }
     },
     {
-      "path": "schemes/diagonal/11x15x30_m3016_Z.json.gz",
+      "path": "schemes/integer_layers/11x15x30_m2952_ZT.json.gz",
       "format": [
         11,
         15,
         30
       ],
-      "rank": 3016,
-      "class": "Z",
-      "sha256": "5f65aa4602fa4c82a9e02141eac9a0c51b90345369f23c0385339e7caa340ee0",
-      "json_sha256": "e0bba295ca747caeebe2ae237f17f81b7569f1fcc57561b3fe0b9ba997d42a92",
-      "construction": "Split all three dimensions, apply a seven-product outer scheme and trim the zero-padded blocks. Product count 484 + 484 + 420 + 420 + 417 + 417 + 374 = 3016.",
+      "rank": 2952,
+      "class": "ZT",
+      "sha256": "1c2a879f5997b39a5eafa9f3be8692225375ae2a7cc1e0f6fc97832a745c5b32",
+      "json_sha256": "cc57311dea97167b00b1e134c85c7ad7100fd81253db5af40410a7304662a488",
+      "construction": "Use the surviving layers of each outer term of 3x5x5 as the dimensions of its inner product.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
-        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
-        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
-        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/layers.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x6_42.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x6_54s.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x5x5_58.json.gz"
       ],
       "claim": "unknown",
-      "note": "Ordered products. Least common denominator 1. 114373 nonzero coefficients. 108011 direct additions.",
+      "note": "Ordered products. Integer coefficients. 79097 nonzero coefficients. 72863 direct additions.",
       "contribution": {
         "published": "2027-01-01",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/11x15x30_m3016_Z.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/11x15x30_m2952_ZT.json.gz"
       }
     },
     {
-      "path": "schemes/diagonal/11x15x31_m3120_Z.json.gz",
+      "path": "schemes/integer_layers/11x15x31_m3087_ZT.json.gz",
       "format": [
         11,
         15,
         31
       ],
-      "rank": 3120,
-      "class": "Z",
-      "sha256": "da314900077d0b22f3eda1e48873a4725a1cc205750462f254986ee22a41fb40",
-      "json_sha256": "0f4eb3076d7140160e94542853daee370b1666c0163c39e6a53df69447971bb2",
-      "construction": "Split all three dimensions, apply a seven-product outer scheme and trim the zero-padded blocks. Eliminate two further products using the recorded exact dependencies. Product count 510 + 510 + 420 + 420 + 445 + 417 + 400 - 2 = 3120.",
+      "rank": 3087,
+      "class": "ZT",
+      "sha256": "58eca5f2ae9d2856f7bdb8c0447b79a332a47145ec0b0396d699c08948b77219",
+      "json_sha256": "2d1cbbd1ceac77f950eca1ba876d353a097017ace1a79ea66aa6542b0af9ef9e",
+      "construction": "Use the surviving layers of each outer term of 3x5x5 as the dimensions of its inner product.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
-        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
-        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
-        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/layers.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x6_42.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x7_49.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x6_54s.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x7_64.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x5x5_58.json.gz"
       ],
       "claim": "unknown",
-      "note": "Ordered products. Least common denominator 1. 143564 nonzero coefficients. 136983 direct additions.",
+      "note": "Ordered products. Integer coefficients. 80822 nonzero coefficients. 74307 direct additions.",
       "contribution": {
         "published": "2027-01-01",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/11x15x31_m3120_Z.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/11x15x31_m3087_ZT.json.gz"
       }
     },
     {
@@ -44979,6 +45356,39 @@
       ]
     },
     {
+      "path": "schemes/integer_layers/11x17x29_m3288_Z.json.gz",
+      "format": [
+        11,
+        17,
+        29
+      ],
+      "rank": 3288,
+      "class": "Z",
+      "sha256": "c22910692d3943ca0522d2cde46f0cf64736b7ee230e300b47888ebed9745b30",
+      "json_sha256": "5c25b9580c30370b25a248dbd0125896c4f1cb44fd0b7eb5650aada30f7113eb",
+      "construction": "Use the surviving layers of each outer term of 2x2x2 as the dimensions of its inner product. Start with 3290 products. Remove 2 zero terms.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/layers.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/2x2x2_7.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/5x8x15_414.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/5x9x14_441.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/5x9x15_465.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/6x8x14_448.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/6x9x15_537.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 108041 nonzero coefficients. 101146 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/11x17x29_m3288_Z.json.gz"
+      }
+    },
+    {
       "path": "schemes/cyclic_cuts/11x17x30_m3378_Z.json.gz",
       "format": [
         11,
@@ -45004,6 +45414,38 @@
       "contribution": {
         "published": "2027-01-01",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/af7a41084e236b7a1272e144c78a11e305b97cc7/schemes/cyclic_cuts/11x17x30_m3378_Z.json.gz"
+      }
+    },
+    {
+      "path": "schemes/integer_layers/11x17x31_m3500_Z.json.gz",
+      "format": [
+        11,
+        17,
+        31
+      ],
+      "rank": 3500,
+      "class": "Z",
+      "sha256": "0fbdf8728db2ee29be0a819a6cacbb28d653b97b0814e102aee6f4f9b8faeaa4",
+      "json_sha256": "80c425e4e7aecdc75665319e519fed6b1f2ab9f944bc0191bbed315b5db308af",
+      "construction": "Use seven products on unequal blocks with the recorded coordinate order and zero padding.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/5x8x15_414.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/5x9x15_465.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/5x9x16_496.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/6x8x16_510.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/6x9x15_537.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/6x9x16_568.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 171579 nonzero coefficients. 164238 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/11x17x31_m3500_Z.json.gz"
       }
     },
     {
@@ -45065,6 +45507,68 @@
       ]
     },
     {
+      "path": "schemes/integer_layers/11x18x31_m3654_ZT.json.gz",
+      "format": [
+        11,
+        18,
+        31
+      ],
+      "rank": 3654,
+      "class": "ZT",
+      "sha256": "ea6f5f1d8bd28a1e1e4f9faa437faa8ea3c7b2edaa2bca390862df163e560804",
+      "json_sha256": "224a37530183ab0453a0addc4e65a92174b2e2296dbda631395b8eefb8cc4571",
+      "construction": "Use the surviving layers of each outer term of 3x6x5 as the dimensions of its inner product.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/layers.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x6_42.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x7_49.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x6_54s.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x7_64.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x5x6_68.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 108310 nonzero coefficients. 100661 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/11x18x31_m3654_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/integer_layers/11x18x32_m3738_ZT.json.gz",
+      "format": [
+        11,
+        18,
+        32
+      ],
+      "rank": 3738,
+      "class": "ZT",
+      "sha256": "ad0c52a329315914b9466f738a4306151ba40fcd0a141b3a2fbced6656bab320",
+      "json_sha256": "f8444198784918ef921c1dcb2e63e6a69313348f16daaa1e6a1b89da3b5e4f11",
+      "construction": "Use the surviving layers of each outer term of 3x6x4 as the dimensions of its inner product.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/layers.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x3x8_56.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x6_54s.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x8_73.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 179382 nonzero coefficients. 171554 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/11x18x32_m3738_ZT.json.gz"
+      }
+    },
+    {
       "path": "schemes/window_derivatives/11x19x26_m3224_Q.json.gz",
       "format": [
         11,
@@ -45091,6 +45595,38 @@
       "contribution": {
         "published": "2027-01-01",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/schemes/window_derivatives/11x19x26_m3224_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/integer_layers/11x19x32_m3988_ZT.json.gz",
+      "format": [
+        11,
+        19,
+        32
+      ],
+      "rank": 3988,
+      "class": "ZT",
+      "sha256": "e636f1d6e2c3a160c62b0dd4517e5c352dab928e69ad0e7e369193e2935e0b4b",
+      "json_sha256": "c66dcea6da406f4dfa15ba66c459a1e2302707a32742a4b44ae6442978480bdf",
+      "construction": "Use the surviving layers of each outer term of 2x4x4 as the dimensions of its inner product.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/layers.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/2x4x4_26.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/4x5x8_118.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/4x6x8_140.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/5x5x8_144.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/5x6x8_170.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 155678 nonzero coefficients. 147350 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/11x19x32_m3988_ZT.json.gz"
       }
     },
     {
@@ -45281,6 +45817,41 @@
       "contribution": {
         "published": "2027-01-01",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/367c496dc32eaa4b52a0fdf3b2c0c51970f49c36/schemes/window_derivatives/11x22x32_m4472_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/integer_layers/11x26x26_m4453_ZT.json.gz",
+      "format": [
+        11,
+        26,
+        26
+      ],
+      "rank": 4453,
+      "class": "ZT",
+      "sha256": "eead10138c34f6d4b6fd76ce193026b7604bccb86396e3db90fd060b9c4f1af3",
+      "json_sha256": "5b7a916da5e087f67f01ec13886665896ca8ac6e2485b2f6d33ff44cf1fbf8ae",
+      "construction": "Use the surviving layers of each outer term of 3x4x6 as the dimensions of its inner product. Start with 4462 products. Remove 8 zero terms. Eliminate 1 dependent pair.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/layers.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x6_54s.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x4x7_64.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x5x6_68.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x5x7_79.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/4x4x6_73.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/4x4x7_85.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/4x5x6_90.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/4x5x7_104.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 147500 nonzero coefficients. 138308 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/11x26x26_m4453_ZT.json.gz"
       }
     },
     {
@@ -52513,6 +53084,35 @@
       "contribution": {
         "published": "2026-12-31",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/4f6a3b23ee7df3ef582101ecc146a455c6ad0f4e/schemes/frames/18x18x27_m4622_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/integer_layers/18x18x31_m5641_Z.json.gz",
+      "format": [
+        18,
+        18,
+        31
+      ],
+      "rank": 5641,
+      "class": "Z",
+      "sha256": "d84334c5d68f461629367cb0c9d9e4b8bde6b24ce25a5a8012fc05532e70c469",
+      "json_sha256": "0a840de18924dd5f885b5cd60eddcbe12d13374b4f54bb0eb0a5beda8c6538c7",
+      "construction": "Split the last axis after 3 coordinates and sum the two blocks.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/recipes.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/plans.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/2x3x3_15.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/3x9x18_353.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/construction/integer_layers/seeds/6x6x14_329.json.gz"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Integer coefficients. 181596 nonzero coefficients. 169756 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/15d7040c6a39ed330d40a3761e06a5b81d494a0b/schemes/integer_layers/18x18x31_m5641_Z.json.gz"
       }
     },
     {

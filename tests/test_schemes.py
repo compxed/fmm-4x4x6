@@ -91,7 +91,10 @@ class MMCTests(unittest.TestCase):
                                       and s not in verify.CYCLIC_WINDOWS and s not in verify.RECTANGULAR_WINDOWS
                                       and s not in verify.WINDOW_DERIVATIVES and s not in verify.WINDOW_CUTS
                                       and s not in verify.DIAGONAL_PRIMARY and s not in verify.CYCLIC_CUT_PRIMARY
+                                      and s not in verify.INTEGER_LAYER_PRIMARY
                                       and (s not in verify.ODD_WINDOWS or s in verify.WINDOW_REFINEMENTS)})
+            layers = {f.name for f in (verify.ROOT / folder / "integer_layers").glob(ext+".gz")}
+            self.assertEqual(layers, {Path(verify.integer_layer_name(s, name)).name for s in verify.INTEGER_LAYERS})
             cyclic = {f.name for f in (verify.ROOT / folder / "cyclic_cuts").glob(ext+".gz")}
             self.assertEqual(cyclic, {Path(verify.cyclic_cut_name(s, name)).name for s in verify.CYCLIC_CUTS})
             diagonal = {f.name for f in (verify.ROOT / folder / "diagonal").glob(ext+".gz")}
@@ -288,6 +291,11 @@ class EncodingTests(unittest.TestCase):
         self.assertEqual(derivatives - collect("--history"), {verify.ROOT / r[k] for r in rows if "/window_derivatives/" in r["json"]
                                        for k in ("txt", "json", "maple")})
         self.assertEqual(collect("--window-derivatives-mmc"), {p for p in derivatives if ".json" in p.suffixes})
+        layers = collect("--integer-layers")
+        self.assertEqual(layers - collect("--history"),
+                         {verify.ROOT / r[k] for r in rows if "/integer_layers/" in r["json"]
+                          for k in ("txt", "json", "maple")})
+        self.assertEqual(collect("--integer-layers-mmc"), {p for p in layers if ".json" in p.suffixes})
         cyclic_cuts = collect("--cyclic-cuts")
         self.assertEqual(cyclic_cuts - collect("--history"),
                          {verify.ROOT / r[k] for r in rows if "/cyclic_cuts/" in r["json"]
@@ -312,7 +320,7 @@ class EncodingTests(unittest.TestCase):
         self.assertTrue(alternatives <= collect("--history"))
         balanced = collect("--balanced")
         self.assertEqual(balanced - collect("--history"),
-                         current - prior - paired - frames - windows - rectangular - derivatives - odd - cuts - diagonal - cyclic_cuts)
+                         current - prior - paired - frames - windows - rectangular - derivatives - odd - cuts - diagonal - cyclic_cuts - layers)
         self.assertEqual(collect("--balanced-mmc"), {p for p in balanced if ".json" in p.suffixes})
         self.assertTrue(prior - current <= collect("--history"))
         for flag, manifest in (("--block-reductions", "construction/block_reductions/results.csv"),
@@ -372,7 +380,8 @@ class EncodingTests(unittest.TestCase):
         history = collect("--history")
         groups = (verify.HISTORY, verify.VARIANT_SPECS, verify.REPLACED_QUOTIENTS, verify.REPLACED,
                   verify.REFINED, verify.BALANCED, verify.WINDOW_REFINEMENTS,
-                  verify.DIAGONAL_OTHER, verify.DIAGONAL_REFINEMENTS, verify.CYCLIC_CUT_OTHER)
+                  verify.DIAGONAL_OTHER, verify.DIAGONAL_REFINEMENTS, verify.CYCLIC_CUT_OTHER,
+                  verify.INTEGER_LAYER_OTHER)
         self.assertEqual(len(history), sum(map(len, groups)) * 3)
         self.assertFalse(history & current)
         self.assertEqual(collect("--alternatives"), {verify.ROOT / r for r in verify.ALTERNATIVES})
@@ -391,6 +400,33 @@ class EncodingTests(unittest.TestCase):
                 self.assertEqual(before[key], after[key])
             self.assertEqual((before["path"], before["sha256"]), (row["source"], row["source_sha256"]))
             self.assertEqual((after["sha256"], after["json_sha256"]), (row["sha256"], row["json_sha256"]))
+
+    def test_integer_layers(self):
+        self.check_release("integer_layers", verify.INTEGER_LAYERS)
+        earlier = {s[:3]: s for s in verify.BEFORE_INTEGER_LAYERS}
+        selected = {s[:3]: s for s in verify.BOUNDS}
+        for spec in verify.INTEGER_LAYER_PRIMARY:
+            self.assertEqual(selected[spec[:3]], spec)
+            if old := earlier.get(spec[:3]):
+                self.assertLess(spec[3], old[3])
+                self.assertIn(old, verify.HISTORY)
+        for spec in verify.INTEGER_LAYER_OTHER:
+            main = selected[spec[:3]]
+            self.assertGreater(verify.DENOMINATORS[main], 1)
+            self.assertLess(main[3], spec[3])
+            self.assertIn(spec, verify.RING_VARIANTS)
+            self.assertEqual(verify.ring_coefficients(spec)[0], 1)
+        # A previous fractional file shares this count with the new integer one.
+        spec = (3, 21, 29, 1304)
+        self.assertEqual(verify.DENOMINATORS[spec], 8)
+        self.assertIn(spec, verify.HISTORY)
+        path = verify.ROOT / "schemes" / verify.ring_name(spec, verify.mmc_filename)
+        self.assertEqual(lcm(*verify.parse(path, *spec)[1]), 1)
+        with (verify.ROOT / "construction/integer_layers/recipes.csv").open() as f:
+            for row in csv.DictReader(f):
+                self.assertEqual(int(row["initial"]), int(row["start"]) - int(row["zero_before"]))
+                self.assertEqual(int(row["pair_saving"]), int(row["pivots"]) + int(row["zero_after"]))
+                self.assertEqual(int(row["products"]), int(row["initial"]) - int(row["pair_saving"]))
 
     def test_cyclic_cuts(self):
         self.check_release("cyclic_cuts", verify.CYCLIC_CUTS)

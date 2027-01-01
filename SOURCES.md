@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Integer layers and block sums
+
+The [input notes](construction/integer_layers/INPUTS.md) and [source manifest](construction/integer_layers/sources.csv) identify each input, including two distinct 54-product schemes for ⟨3,4,6⟩. The [plans](construction/integer_layers/plans.json) specify the layer maps, coordinate permutations and exact pair relations for the published [coefficients](construction/integer_layers/results.csv).
+
 ## Cyclic cuts
 
 The [family proof](construction/cyclic_cuts/PROOF.md) starts from unequal cyclic windows. The [input notes](construction/cyclic_cuts/INPUTS.md) credit the smaller schemes, their collections and their licences. The [recipes](construction/cyclic_cuts/recipes.csv) link each construction to its exact inputs in the [source manifest](construction/cyclic_cuts/sources.csv).

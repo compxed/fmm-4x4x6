@@ -34,7 +34,21 @@ Omit `--kernel /tmp/fmm-check` to use Python alone with `verify.py`. Some family
 
 ## Construction and reconstruction
 
-Expand a topic to see its commands. The first example checks all three encodings of the cyclic cuts and their pair ranks independently. Reconstruction also reproduces the JSON from the input blocks.
+Expand a topic to see its commands. The integer layer and cyclic cut checkers compare all three encodings and can verify the pair ranks independently. Reconstruction reproduces the JSON from the input blocks.
+
+<details>
+<summary>Integer layers and block sums</summary>
+
+~~~sh
+python3 construction/integer_layers/verify.py --all --encodings --pairs --jobs 3
+python3 construction/integer_layers/rebuild.py --all --jobs 3
+python3 verify.py --integer-layers-mmc
+python3 verify.py --integer-layers
+~~~
+
+Both construction scripts accept a format such as `9x22x27` in place of `--all`. The [recipe guide](construction/integer_layers/README.md#reading-a-recipe) explains the layer choices and elimination counts.
+
+</details>
 
 <details>
 <summary>Cyclic cuts and smaller boundary products</summary>
