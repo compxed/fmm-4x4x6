@@ -45,8 +45,8 @@ def linear_form(weights, tensor):
     return out
 
 
-def products(a, b, r, fr, block):
-    """Emit (a by b, b by N, N by a) coefficient matrices, in that order."""
+def stages(a, b, r, fr):
+    """Yield the shared stages, then return the boundary of UNEQUAL.md, section 5."""
     d, k, L = r+1, b+1, b-r
     if not 1 <= r < b-a:
         raise ValueError("use 1 <= r < b-a")
@@ -99,6 +99,13 @@ def products(a, b, r, fr, block):
     v[:, :r] = v[:, :r].cumsum(axis=1)
     z[:, :r] = z[:, :r].cumsum(axis=1)
     w[:, :r-1] -= w[:, 1:r].copy()
+    return u, Y, v, z, w, g, omega, e, y0
+
+
+def products(a, b, r, fr, block):
+    """Emit (a by b, b by N, N by a) coefficient matrices, in that order."""
+    d, L = r+1, b-r
+    u, Y, v, z, w, g, omega, _, y0 = yield from stages(a, b, r, fr)
     for i in range(a):
         for j in range(b):
             if j < r:

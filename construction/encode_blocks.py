@@ -67,7 +67,7 @@ def main():
         path=files[fmt]
         for name,raw in export(read(path)):
             if path.parent.name in ('variants', 'rebuilt', 'reduced', 'balanced', 'paired_blocks', 'frames', 'cyclic_windows',
-                                    'rectangular_windows', 'window_derivatives', 'odd_windows'):
+                                    'rectangular_windows', 'window_derivatives', 'odd_windows', 'window_cuts', 'diagonal'):
                 name = str(Path(name).parent / path.parent.name / Path(name).name)
             if args.out:
                 p=args.out/name

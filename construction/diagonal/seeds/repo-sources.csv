@@ -1,0 +1,6 @@
+path,source,upstream,local_sha256
+construction/seeds/2x3x5_25.txt,https://github.com/solven-eu/matmulcatalog_schemes/blob/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/known/section5/2x3x5-r25-alphatensor_Z-31f79a7.json,,68b09049b901eeaf7facf1893bcbbef4b2de85138242c4ca4023c5135e024055
+construction/seeds/2x4x5_32.txt,https://github.com/compxed/fmm-4x4x6/blob/1ce33e0f60624e3b8111c04b0cba498095faa308/construction/seeds/2x4x5_32.txt,,ce74604366cb656100bf4e0d627c9241ee90da6daef7b1f1b6cfe313f1843a3a
+construction/seeds/2x4x6_39.txt,https://github.com/compxed/fmm-4x4x6/blob/1ce33e0f60624e3b8111c04b0cba498095faa308/construction/seeds/2x4x6_39.txt,https://github.com/dronperminov/FastMatrixMultiplication/blob/8e63d7055ba069f383fd67d16b3e4ac46bfc4828/schemes/results/ZT/2x4x6_m39_ZT.json,e081b6981f43a13edcc91d192f7511c5e1650c2f2a52abbc0f1196e7d504dfc3
+construction/seeds/2x5x6_47.txt,https://github.com/solven-eu/matmulcatalog_schemes/blob/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/known/section6/2x5x6-r47-alphaevolve-7387644.json,,4e06507e1ab447028144a6b7b83516a15148b792491dae452f29b0ff3ea9b59e
+construction/seeds/2x5x7_55.txt,https://github.com/solven-eu/matmulcatalog_schemes/blob/2bcd58c76315e0d6a55ec136bbdd531a483121e2/schemes/known/section7/2x5x7-r55-perminov_ZT-8c6aace.json,,40b1e0d426fc72e83505d43c6f967d7acf8f406a47393ad8a70d32d0b6952704

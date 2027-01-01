@@ -1,0 +1,43 @@
+format,products,method,calculation,inputs,plan,selection
+3x10x19,417,paired diagonal,336 + 36 + 15 + 15 + 15,2x3x3 + 2x3x3 + 2x3x3,plans/3x10x19.json,main
+3x10x22,486,diagonal direct sum,69 + 417,3x3x10 + 3x10x19,compositions.json,additional construction
+3x13x25,699,paired diagonal,594 + 45 + 15 + 15 + 15 + 15,2x3x3 + 2x3x3 + 2x3x3 + 2x3x3,plans/3x13x25.json,main
+3x14x27,809,paired diagonal,696 + 48 + 15 + 25 + 25,2x3x3 + 2x3x5 + 2x3x5,plans/3x14x27.json,main
+3x16x31,1053,paired diagonal,924 + 54 + 15 + 15 + 15 + 15 + 15,2x3x3 + 2x3x3 + 2x3x3 + 2x3x3 + 2x3x3,plans/3x16x31.json,main
+3x17x19,706,diagonal direct sum,289 + 417,3x7x19 + 3x10x19,compositions.json,integer alternative
+3x25x27,1437,diagonal direct sum,628 + 809,3x11x27 + 3x14x27,compositions.json,integer alternative
+4x7x13,265,paired diagonal,190 + 36 + 39,2x4x6,plans/4x7x13.json,main
+5x7x15,374,diagonal restriction,417 - 37 - 6,"5x8x15 (final, cut 0)",plans/5x7x15.json,integer alternative
+5x8x15,417,paired diagonal,312 + 50 + 55,2x5x7,plans/5x8x15.json,integer alternative
+5x8x21,587,diagonal direct sum,170 + 417,5x6x8 + 5x8x15,compositions.json,integer alternative
+5x8x27,750,diagonal direct sum,333 + 417,5x8x12 + 5x8x15,compositions.json,integer alternative
+5x10x19,643,paired diagonal,512 + 60 + 71,2x5x9,plans/5x10x19.json,main
+5x11x21,774,paired diagonal,630 + 65 + 32 + 47,2x4x5 + 2x5x6,plans/5x11x21.json,main
+5x13x25,1071,paired diagonal,902 + 75 + 47 + 47,2x5x6 + 2x5x6,plans/5x13x25.json,main
+5x14x27,1238,paired diagonal,1056 + 80 + 47 + 55,2x5x6 + 2x5x7,plans/5x14x27.json,main
+5x14x28,1308,diagonal direct sum,70 + 1238,1x5x14 + 5x14x27,compositions.json,integer alternative
+5x14x30,1396,diagonal direct sum,158 + 1238,3x5x14 + 5x14x27,compositions.json,integer alternative
+5x17x31,1715,two diagonal pairs,1378 + 105 + 168 + 32 + 32,4x5x12 + 2x4x5 + 2x4x5,plans/5x17x31.json,main
+5x25x27,2204,diagonal direct sum,966 + 1238,5x11x27 + 5x14x27,compositions.json,integer alternative
+6x9x17,616,paired diagonal,476 + 66 + 74,2x6x8,plans/6x9x17.json,main
+7x9x19,798,diagonal restriction,871 - 65 - 8,"7x10x19 (final, cut 0)",plans/7x9x19.json,integer alternative
+7x10x19,871,paired diagonal,688 + 84 + 99,2x7x9,plans/7x10x19.json,integer alternative
+7x11x21,1044,paired diagonal,846 + 91 + 107,2x7x10,plans/7x11x21.json,main
+7x13x25,1443,paired diagonal,1210 + 105 + 128,2x7x12,plans/7x13x25.json,main
+8x11x21,1178,paired diagonal,954 + 104 + 120,2x8x10,plans/8x11x21.json,main
+9x11x23,1442,diagonal restriction,1553 - 101 - 10,"9x12x23 (base, cut 2)",plans/9x11x23.json,main
+9x12x23,1553,paired diagonal,1280 + 126 + 147,2x9x11,plans/9x12x23.json,integer alternative
+10x13x25,1998,paired diagonal,1672 + 150 + 176,2x10x12,plans/10x13x25.json,main
+11x13x27,2372,diagonal restriction,2529 - 145 - 12,"11x14x27 (base, cut 2)",plans/11x13x27.json,integer alternative
+11x13x29,2534,diagonal block composition,420 + 420 + 329 + 329 + 374 + 346 + 317 - 1,6x7x15 + 6x7x15 + 6x6x14 + 6x6x14 + 5x7x15 + 5x7x14 + 5x6x15,compositions.json,integer alternative
+11x13x30,2625,diagonal block composition,420 + 420 + 420 + 365 + 374 + 317 + 317 - 8,6x7x15 + 6x7x15 + 6x7x15 + 6x6x15 + 5x7x15 + 5x6x15 + 5x6x15,compositions.json,integer alternative
+11x14x27,2529,paired diagonal,2136 + 176 + 217,2x11x13,plans/11x14x27.json,integer alternative
+11x14x29,2728,diagonal block composition,420 + 420 + 420 + 403 + 374 + 346 + 346 - 1,6x7x15 + 6x7x15 + 6x7x15 + 6x7x14 + 5x7x15 + 5x7x14 + 5x7x14,compositions.json,integer alternative
+11x14x30,2802,diagonal block composition,420 + 420 + 420 + 420 + 374 + 374 + 374,6x7x15 + 6x7x15 + 6x7x15 + 6x7x15 + 5x7x15 + 5x7x15 + 5x7x15,compositions.json,integer alternative
+11x15x29,2926,diagonal block composition,484 + 448 + 420 + 420 + 417 + 391 + 346,6x8x15 + 6x8x14 + 6x7x15 + 6x7x15 + 5x8x15 + 5x8x14 + 5x7x14,compositions.json,main
+11x15x30,3016,diagonal block composition,484 + 484 + 420 + 420 + 417 + 417 + 374,6x8x15 + 6x8x15 + 6x7x15 + 6x7x15 + 5x8x15 + 5x8x15 + 5x7x15,compositions.json,main
+11x15x31,3120,diagonal block composition,510 + 510 + 420 + 420 + 445 + 417 + 400 - 2,6x8x16 + 6x8x16 + 6x7x15 + 6x7x15 + 5x8x16 + 5x8x15 + 5x7x16,compositions.json,main
+11x16x30,3187,diagonal block composition,484 + 484 + 484 + 484 + 417 + 417 + 417,6x8x15 + 6x8x15 + 6x8x15 + 6x8x15 + 5x8x15 + 5x8x15 + 5x8x15,compositions.json,integer alternative
+11x16x31,3292,diagonal block composition,510 + 510 + 510 + 484 + 445 + 417 + 417 - 1,6x8x16 + 6x8x16 + 6x8x16 + 6x8x15 + 5x8x16 + 5x8x15 + 5x8x15,compositions.json,integer alternative
+11x17x30,3389,diagonal block composition,537 + 537 + 484 + 484 + 465 + 465 + 417,6x9x15 + 6x9x15 + 6x8x15 + 6x8x15 + 5x9x15 + 5x9x15 + 5x8x15,compositions.json,main
+13x16x31,3817,paired diagonal,3304 + 234 + 279,2x13x15,plans/13x16x31.json,main

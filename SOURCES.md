@@ -1,5 +1,14 @@
 # Sources and data provenance
 
+## Paired diagonal corrections
+
+The [proof](construction/diagonal/PROOF.md) extends the unequal-window identity. The [recipes](construction/diagonal/recipes.csv) specify the smaller products, restrictions and sums. The [input list](construction/diagonal/sources.csv) records a pinned source and a SHA-256 digest for every input file. Local changes include dense conversion, axis permutations, basis changes, substitution of boundary forms, removal of zero terms and exact linear elimination. The seven-product outer schemes in [compositions.json](construction/diagonal/compositions.json) come from this project's earlier work on unequal block splits.
+
+* The project's earlier schemes include blocks from Google DeepMind's AlphaTensor and AlphaEvolve teams. See the [seed provenance](construction/diagonal/seeds/repo-sources.csv) and the original source entries below.
+* The sparse `-r` files in [seeds](construction/diagonal/seeds/) come from [Aviv Orly's r12 collection](https://github.com/avivorly/matmul-explicit-schemes/tree/5409bc96ac7af970e59cacd66c7bc1a17c6e843f/r12). The [CC BY 4.0 licence](construction/diagonal/seeds/LICENSE) and [upstream notice](construction/diagonal/seeds/NOTICE.txt) apply to that contribution.
+* Additional inputs come through [FastMatrixMultiplication](https://github.com/dronperminov/FastMatrixMultiplication/tree/8e63d7055ba069f383fd67d16b3e4ac46bfc4828), maintained by Andrew Perminov. See the [MIT notice](construction/diagonal/seeds/PERMINOV-LICENSE). Individual schemes retain their own attribution, including [Kauers and Wood](https://arxiv.org/abs/2510.19787) for ⟨3,4,8⟩ in 73 products.
+* The [Matrix Multiplication Catalog](https://github.com/solven-eu/matmulcatalog_schemes/tree/ad8cdba44a7c8ea9c8c38b5b32b17e886111edd9) of Benoit Chatain Lacelle and contributors supplies the ⟨5,6,8⟩ block in 170 products credited to Kauers and Wood (2025), and ⟨5,6,15⟩ and ⟨6,6,15⟩ credited there to Perminov (2023). See its [CC BY 4.0 licence](https://github.com/solven-eu/matmulcatalog_schemes/blob/ad8cdba44a7c8ea9c8c38b5b32b17e886111edd9/LICENSE).
+
 ## Intersecting cuts and unequal cyclic windows
 
 The [two cuts](construction/window_cuts/INTERSECTIONS.md) and [unequal cycles](construction/window_cuts/UNEQUAL.md) extend the cyclic frame construction. The [recipes](construction/window_cuts/recipes.csv) specify the frames, cuts, sums and previous selections. The [alternative for ⟨7,11,21⟩](construction/window_cuts/alternatives.csv) retains the 1,048-product balanced scheme.
