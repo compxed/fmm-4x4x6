@@ -2,6 +2,8 @@
 
     python3 verify.py                       # all three encodings of current schemes
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
+    python3 verify.py --odd-windows         # odd windows and coefficient refinements in all three encodings
+    python3 verify.py --odd-windows-mmc     # dense JSON for the same schemes
     python3 verify.py --window-derivatives         # window derivatives in all three encodings
     python3 verify.py --window-derivatives-mmc     # dense JSON for the same schemes
     python3 verify.py --rectangular-windows         # rectangular windows in all three encodings
@@ -4955,6 +4957,46 @@ COMPRESSED.update(WINDOW_DERIVATIVES)
 DENOMINATORS.update(WINDOW_DERIVATIVES)
 
 
+# Odd-width projections, shared column corrections and coefficient refinements.
+# Keep the expected product counts and common denominators independent of the files.
+ODD_WINDOWS = {
+    (4, 4, 16, 182): 12,
+    (4, 6, 33, 550): 12,
+    (4, 7, 15, 294): 2,
+    (4, 7, 16, 304): 2,
+    (4, 7, 37, 708): 120,
+    (4, 7, 39, 746): 60,
+    (4, 7, 41, 784): 12,
+    (4, 7, 43, 822): 2520,
+    (4, 7, 45, 860): 12,
+    (4, 7, 47, 898): 2520,
+    (4, 8, 61, 1318): 12,
+    (5, 7, 73, 1686): 6,
+    (7, 8, 43, 1518): 2520,
+    (8, 10, 33, 1619): 360,
+    (8, 10, 35, 1716): 360,
+    (10, 11, 35, 2300): 720,
+    (10, 16, 33, 3120): 120,
+    (11, 16, 35, 3576): 120,
+    (13, 16, 33, 3984): 5040,
+    (13, 16, 37, 4421): 240240,
+    (13, 16, 39, 4657): 720720,
+    (14, 15, 39, 4694): 2520,
+}
+BEFORE_ODD_WINDOWS = BOUNDS
+# An unchanged rank can have two different coefficient files.
+WINDOW_REFINEMENTS = {s: DENOMINATORS[s] for s in ODD_WINDOWS if s in BEFORE_ODD_WINDOWS}
+for _s, _den in ODD_WINDOWS.items():
+    _old = _CURRENT[_s[:3]]
+    if _old[3] < _s[3] or (_old == _s and _den >= DENOMINATORS[_s]):
+        raise ValueError(f"expected a lower rank or a smaller denominator for {_s}")
+    _CURRENT[_s[:3]] = _s
+HISTORY += tuple(s for s in BEFORE_ODD_WINDOWS if _CURRENT[s[:3]] != s)
+BOUNDS = tuple(sorted(_CURRENT.values()))
+COMPRESSED.update(ODD_WINDOWS)
+DENOMINATORS.update(ODD_WINDOWS)
+
+
 def open_ascii(path):
     if path.suffix == ".gz":
         return gzip.open(path, "rt", encoding="ascii")
@@ -5099,6 +5141,11 @@ def parse(path, m, k, n, rank, *, family_312=False):
     if path.parent.name == "balanced":
         expected = BALANCED.get(spec)
         ternary = spec in TERNARY
+    if path.parent.name == "odd_windows":
+        expected = ODD_WINDOWS.get(spec)
+        ternary = False
+    elif path.parent.name in ("rectangular_windows", "window_derivatives") and spec in WINDOW_REFINEMENTS:
+        expected = WINDOW_REFINEMENTS[spec]
     if path.is_relative_to(ROOT):
         alternative = EXTRA_FILES.get(path.relative_to(ROOT).as_posix())
         if alternative:
@@ -5282,6 +5329,13 @@ def maple_filename(m, k, n, r):
 
 def selected_name(spec, formatter):
     """Path within schemes/ or catalogue/maple/ for the selected coefficients."""
+    if spec in ODD_WINDOWS:
+        return "odd_windows/" + formatter(*spec)
+    return before_odd_windows(spec, formatter)
+
+
+def before_odd_windows(spec, formatter):
+    """Use the original release path even for a fixed-rank refinement."""
     if spec in WINDOW_DERIVATIVES:
         return "window_derivatives/" + formatter(*spec)
     if spec in RECTANGULAR_WINDOWS:
@@ -5367,6 +5421,9 @@ def main():
     parser.add_argument("--jobs", type=int, default=1, help="number of files to verify concurrently")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
+    group.add_argument("--odd-windows", dest="group", action="store_const",
+                       const=ODD_WINDOWS, help="odd windows and coefficient refinements in all three encodings")
+    group.add_argument("--odd-windows-mmc", action="store_true", help="odd windows and coefficient refinements in MMC JSON")
     group.add_argument("--window-derivatives", dest="group", action="store_const",
                        const=WINDOW_DERIVATIVES, help="window derivatives in all three encodings")
     group.add_argument("--window-derivatives-mmc", action="store_true", help="window derivatives in MMC JSON")
@@ -5491,6 +5548,8 @@ def main():
             return 1
         print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
         return 0
+    if args.odd_windows_mmc:
+        args.group, args.mmc = ODD_WINDOWS, True
     if args.window_derivatives_mmc:
         args.group, args.mmc = WINDOW_DERIVATIVES, True
     if args.rectangular_windows_mmc:
@@ -5530,20 +5589,26 @@ def main():
     specs = args.group or BOUNDS
     known = {}
     files = []
-    current = (args.group is None or args.group is BALANCED or args.group is PAIRED_BLOCKS
+    previous_release = (args.group is BALANCED or args.group is PAIRED_BLOCKS
                or args.group is FRAMES or args.group is CYCLIC_WINDOWS
                or args.group is RECTANGULAR_WINDOWS or args.group is WINDOW_DERIVATIVES)
     if args.group is HISTORY:
         # A plain file can have both an intermediate variant and a newer
         # selection. Include each historical path exactly once.
         specs = tuple(dict.fromkeys(HISTORY + VARIANT_SPECS + REPLACED + tuple(REFINED)))
+        for spec in WINDOW_REFINEMENTS:
+            for folder, formatter in (("schemes", filename), ("schemes", mmc_filename),
+                                      ("catalogue/maple", maple_filename)):
+                name = before_odd_windows(spec, formatter)
+                known[Path(name).name] = spec
+                files.append(ROOT / folder / name)
         for spec in BALANCED:
             for folder, formatter in (("schemes", filename), ("schemes", mmc_filename),
                                       ("catalogue/maple", maple_filename)):
                 if not args.mmc or formatter is mmc_filename:
                     # For superseded ranks the loop below already visits the
                     # unbalanced version. Keep its balanced counterpart here.
-                    name = (selected_name(spec, formatter) if spec in HISTORY
+                    name = (before_odd_windows(spec, formatter) if spec in HISTORY
                             else before_balancing(spec, formatter))
                     known[Path(name).name] = spec
                     files.append(ROOT / folder / name)
@@ -5565,10 +5630,12 @@ def main():
             if args.mmc and formatter is not mmc_filename:
                 continue
             name = formatter(*spec)
-            if current or (args.group is HISTORY and (
-                    spec in FRAMES or spec in PAIRED_BLOCKS or spec in CYCLIC_WINDOWS
-                    or spec in RECTANGULAR_WINDOWS)):
+            if args.group is None or args.group is ODD_WINDOWS:
                 name = selected_name(spec, formatter)
+            elif previous_release or (args.group is HISTORY and (
+                    spec in FRAMES or spec in PAIRED_BLOCKS or spec in CYCLIC_WINDOWS
+                    or spec in RECTANGULAR_WINDOWS or spec in WINDOW_DERIVATIVES)):
+                name = before_odd_windows(spec, formatter)
             elif args.group is BLOCK_REDUCTIONS or args.group is ARCHIVED:
                 name = before_balancing(spec, formatter)
             elif args.group is REBUILT:

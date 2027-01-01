@@ -68,6 +68,8 @@ def check(entry, exact, pair):
             fields.update({3: "peak", 4: "nnz"})
             if int(stats[4]) - 2 * int(m) - a * n != int(ref["direct_adds"]):
                 raise ValueError(f"{f}: wrong direct addition count")
+        if "nonunit" in ref and "fractional" in ref:
+            fields.update({5: "nonunit", 6: "fractional"})
         for i, field in fields.items():
             if stats[i] != ref[field]:
                 raise ValueError(f"{f}: wrong {field}")

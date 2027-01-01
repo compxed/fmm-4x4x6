@@ -16,8 +16,8 @@ from construction.rectangular_windows.verify import build, check  # noqa: E402
 from verify import maple_rows, mmc_rows, text_rows  # noqa: E402
 
 
-def records(filename):
-    with (HERE / filename).open(encoding="utf-8") as f:
+def records(filename, directory=HERE):
+    with (directory / filename).open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     result = {row["format"]: row for row in rows}
     if not result or len(result) != len(rows):
@@ -59,7 +59,7 @@ def verify_one(item):
     return result
 
 
-def main():
+def main(directory=HERE):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("formats", nargs="*", help="e.g. 4x7x15 13x14x28")
     parser.add_argument("--all", action="store_true", help="check the complete release")
@@ -74,8 +74,8 @@ def main():
     if args.all == bool(args.formats) or args.jobs < 1:
         parser.error("choose --all or one or more formats and a positive job count")
 
-    rows = records("results.csv")
-    metrics = records("coefficients.csv")
+    rows = records("results.csv", directory)
+    metrics = records("coefficients.csv", directory)
     if rows.keys() != metrics.keys():
         raise ValueError("the coefficient measures and results list different formats")
     for key, row in rows.items():
