@@ -2,6 +2,8 @@
 
     python3 verify.py                       # all three encodings of current schemes
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
+    python3 verify.py --cyclic-cuts         # two and three cuts, restrictions and sums in all encodings
+    python3 verify.py --cyclic-cuts-mmc     # all coefficient classes of this release in MMC JSON
     python3 verify.py --diagonal            # paired diagonal schemes including integer alternatives
     python3 verify.py --diagonal-mmc        # dense JSON for the same schemes
     python3 verify.py --window-cuts         # intersecting cuts and unequal cycles in three encodings
@@ -5103,6 +5105,271 @@ DENOMINATORS.update(DIAGONAL_PRIMARY)
 TERNARY |= frozenset(s for s in DIAGONAL_PRIMARY if DIAGONAL_FILES[s][1] == "ZT")
 
 
+CYCLIC_CUT_FILES = {
+    (3, 8, 15, 265): (12, "Q"),
+    (3, 8, 16, 282): (2, "Q"),
+    (3, 9, 16, 316): (6, "Q"),
+    (3, 9, 17, 335): (2, "Q"),
+    (3, 9, 17, 340): (1, "ZT"),
+    (3, 9, 18, 353): (1, "Z"),
+    (3, 10, 18, 395): (1, "Z"),
+    (3, 10, 19, 411): (1, "Z"),
+    (3, 10, 20, 432): (2, "Q"),
+    (3, 10, 20, 439): (1, "Z"),
+    (3, 11, 19, 458): (1, "Z"),
+    (3, 11, 20, 477): (1, "Z"),
+    (3, 11, 21, 496): (2, "Q"),
+    (3, 11, 21, 505): (1, "Z"),
+    (3, 11, 22, 519): (2, "Q"),
+    (3, 12, 20, 524): (1, "Z"),
+    (3, 12, 21, 542): (30, "Q"),
+    (3, 12, 21, 546): (1, "Z"),
+    (3, 12, 22, 566): (2, "Q"),
+    (3, 12, 22, 578): (1, "Z"),
+    (3, 12, 23, 586): (4, "Q"),
+    (3, 12, 24, 614): (2, "Q"),
+    (3, 13, 21, 595): (1, "Z"),
+    (3, 13, 22, 620): (1, "Z"),
+    (3, 13, 23, 642): (4, "Q"),
+    (3, 13, 25, 689): (4, "Q"),
+    (3, 13, 25, 700): (1, "Z"),
+    (3, 13, 26, 717): (1, "Z"),
+    (3, 14, 22, 669): (1, "Z"),
+    (3, 14, 23, 697): (1, "Z"),
+    (3, 14, 25, 744): (60, "Q"),
+    (3, 14, 26, 772): (2, "Q"),
+    (3, 14, 26, 780): (1, "Z"),
+    (3, 14, 27, 797): (4, "Q"),
+    (3, 14, 27, 800): (1, "Z"),
+    (3, 14, 28, 828): (2, "Q"),
+    (3, 14, 28, 840): (1, "Z"),
+    (3, 15, 16, 522): (2, "Q"),
+    (3, 15, 27, 857): (60, "Q"),
+    (3, 15, 27, 866): (1, "Z"),
+    (3, 15, 28, 886): (6, "Q"),
+    (3, 15, 28, 889): (1, "Z"),
+    (3, 15, 29, 915): (4, "Q"),
+    (3, 15, 29, 931): (1, "Z"),
+    (3, 15, 30, 947): (2, "Q"),
+    (3, 16, 16, 556): (6, "Q"),
+    (3, 16, 28, 956): (1, "Z"),
+    (3, 16, 29, 978): (6, "Q"),
+    (3, 16, 29, 982): (1, "Z"),
+    (3, 16, 30, 1009): (6, "Q"),
+    (3, 16, 30, 1027): (1, "Z"),
+    (3, 16, 31, 1039): (4, "Q"),
+    (3, 16, 32, 1074): (2, "Q"),
+    (3, 17, 17, 631): (2, "Q"),
+    (3, 17, 18, 659): (2, "Q"),
+    (3, 17, 20, 743): (1, "Z"),
+    (3, 17, 29, 1042): (2, "Q"),
+    (3, 17, 29, 1053): (1, "Z"),
+    (3, 17, 30, 1082): (1, "Z"),
+    (3, 17, 31, 1110): (6, "Q"),
+    (3, 17, 32, 1140): (6, "Q"),
+    (3, 18, 21, 824): (1, "Z"),
+    (3, 18, 29, 1102): (2, "Q"),
+    (3, 18, 30, 1136): (2, "Q"),
+    (3, 18, 30, 1145): (1, "Z"),
+    (3, 18, 31, 1172): (420, "Q"),
+    (3, 18, 31, 1177): (1, "Z"),
+    (3, 19, 21, 852): (4, "Q"),
+    (3, 19, 31, 1241): (4, "Q"),
+    (3, 19, 31, 1253): (1, "Z"),
+    (3, 19, 32, 1276): (4, "Q"),
+    (3, 21, 22, 981): (2, "Q"),
+    (3, 22, 22, 1028): (2, "Q"),
+    (3, 23, 23, 1125): (4, "Q"),
+    (3, 23, 24, 1166): (2, "Q"),
+    (3, 25, 25, 1325): (4, "Q"),
+    (3, 25, 26, 1367): (2, "Q"),
+    (3, 25, 28, 1493): (1, "Z"),
+    (3, 26, 26, 1422): (2, "Q"),
+    (3, 27, 27, 1538): (4, "Q"),
+    (3, 27, 28, 1584): (2, "Q"),
+    (3, 27, 29, 1645): (8, "Q"),
+    (3, 28, 28, 1642): (6, "Q"),
+    (3, 29, 29, 1769): (4, "Q"),
+    (3, 29, 30, 1817): (2, "Q"),
+    (3, 30, 30, 1879): (6, "Q"),
+    (3, 31, 31, 2014): (4, "Q"),
+    (3, 31, 32, 2066): (2, "Q"),
+    (3, 32, 32, 2132): (6, "Q"),
+    (4, 7, 13, 262): (2, "Q"),
+    (4, 7, 13, 263): (1, "Z"),
+    (4, 7, 14, 279): (6, "Q"),
+    (4, 9, 18, 448): (6, "Q"),
+    (4, 10, 19, 523): (12, "Q"),
+    (4, 10, 20, 547): (6, "Q"),
+    (4, 11, 22, 656): (1, "Z"),
+    (4, 13, 26, 905): (6, "Q"),
+    (5, 7, 13, 324): (1, "Z"),
+    (5, 7, 14, 339): (1, "Z"),
+    (5, 7, 15, 372): (1, "Z"),
+    (5, 8, 15, 414): (1, "Z"),
+    (5, 8, 16, 435): (30, "Q"),
+    (5, 9, 16, 496): (1, "Z"),
+    (5, 9, 17, 535): (1, "Z"),
+    (5, 10, 17, 582): (1, "Z"),
+    (5, 10, 19, 638): (6, "Q"),
+    (5, 10, 20, 663): (6, "Q"),
+    (5, 11, 17, 647): (1, "Z"),
+    (5, 11, 18, 682): (1, "Z"),
+    (5, 11, 19, 705): (30, "Q"),
+    (5, 11, 19, 727): (1, "Z"),
+    (5, 11, 20, 736): (6, "Q"),
+    (5, 11, 21, 767): (30, "Q"),
+    (5, 11, 22, 794): (6, "Q"),
+    (5, 12, 19, 782): (1, "Z"),
+    (5, 13, 14, 619): (30, "Q"),
+    (5, 13, 19, 844): (1, "Z"),
+    (5, 13, 23, 985): (6, "Q"),
+    (5, 13, 25, 1060): (4, "Q"),
+    (5, 13, 25, 1073): (1, "Z"),
+    (5, 13, 26, 1094): (1, "Z"),
+    (5, 13, 27, 1157): (1, "Z"),
+    (5, 14, 21, 1004): (1, "Z"),
+    (5, 14, 23, 1058): (30, "Q"),
+    (5, 14, 24, 1096): (30, "Q"),
+    (5, 14, 25, 1138): (60, "Q"),
+    (5, 14, 26, 1180): (60, "Q"),
+    (5, 14, 26, 1200): (1, "Z"),
+    (5, 14, 27, 1222): (60, "Q"),
+    (5, 14, 27, 1226): (1, "Z"),
+    (5, 14, 28, 1262): (6, "Q"),
+    (5, 14, 28, 1292): (1, "Z"),
+    (5, 15, 16, 803): (30, "Q"),
+    (5, 15, 26, 1271): (60, "Q"),
+    (5, 15, 27, 1315): (60, "Q"),
+    (5, 15, 27, 1334): (1, "Z"),
+    (5, 15, 28, 1365): (1, "Z"),
+    (5, 15, 29, 1399): (60, "Q"),
+    (5, 15, 29, 1434): (1, "Z"),
+    (5, 16, 27, 1396): (6, "Q"),
+    (5, 16, 28, 1444): (60, "Q"),
+    (5, 16, 28, 1464): (1, "Z"),
+    (5, 16, 29, 1492): (6, "Q"),
+    (5, 16, 29, 1500): (1, "Z"),
+    (5, 16, 30, 1540): (6, "Q"),
+    (5, 16, 30, 1572): (1, "Z"),
+    (5, 16, 31, 1588): (30, "Q"),
+    (5, 16, 32, 1634): (6, "Q"),
+    (5, 17, 29, 1592): (6, "Q"),
+    (5, 17, 29, 1615): (1, "Z"),
+    (5, 17, 30, 1656): (1, "Z"),
+    (5, 17, 31, 1693): (6, "Q"),
+    (5, 17, 31, 1731): (1, "Z"),
+    (5, 17, 32, 1742): (60, "Q"),
+    (5, 18, 30, 1769): (1, "Z"),
+    (5, 18, 31, 1786): (420, "Q"),
+    (5, 18, 31, 1815): (1, "Z"),
+    (5, 18, 32, 1900): (1, "Z"),
+    (5, 19, 20, 1243): (6, "Q"),
+    (5, 19, 31, 1900): (2, "Q"),
+    (5, 19, 32, 1951): (2, "Q"),
+    (5, 20, 20, 1316): (6, "Q"),
+    (5, 25, 26, 2082): (6, "Q"),
+    (5, 26, 26, 2168): (60, "Q"),
+    (5, 27, 28, 2410): (6, "Q"),
+    (5, 31, 32, 3138): (6, "Q"),
+    (6, 9, 17, 613): (1, "Z"),
+    (6, 14, 29, 1531): (1, "ZT"),
+    (6, 22, 29, 2371): (1, "Z"),
+    (7, 9, 17, 714): (1, "Z"),
+    (7, 9, 18, 735): (1, "Z"),
+    (7, 9, 19, 792): (1, "Z"),
+    (7, 10, 19, 863): (4, "Q"),
+    (7, 10, 19, 864): (1, "Z"),
+    (7, 10, 20, 893): (210, "Q"),
+    (7, 11, 19, 966): (1, "Z"),
+    (7, 11, 20, 1001): (1, "Z"),
+    (7, 11, 21, 1037): (420, "Q"),
+    (7, 11, 21, 1067): (1, "Z"),
+    (7, 11, 22, 1069): (6, "Q"),
+    (7, 12, 21, 1144): (1, "Z"),
+    (7, 13, 21, 1243): (1, "Z"),
+    (7, 13, 22, 1292): (1, "Z"),
+    (7, 13, 23, 1342): (420, "Q"),
+    (7, 13, 23, 1368): (1, "Z"),
+    (7, 13, 25, 1431): (12, "Q"),
+    (7, 13, 26, 1471): (30, "Q"),
+    (7, 14, 22, 1392): (1, "Z"),
+    (7, 14, 23, 1448): (1, "Z"),
+    (7, 14, 24, 1518): (1, "Z"),
+    (7, 14, 25, 1549): (6, "Q"),
+    (7, 14, 27, 1653): (30, "Q"),
+    (7, 14, 28, 1695): (30, "Q"),
+    (7, 15, 28, 1830): (30, "Q"),
+    (7, 15, 29, 1887): (30, "Q"),
+    (7, 16, 27, 1878): (6, "Q"),
+    (7, 16, 28, 1942): (30, "Q"),
+    (7, 16, 29, 2006): (30, "Q"),
+    (7, 16, 31, 2134): (30, "Q"),
+    (7, 16, 32, 2190): (6, "Q"),
+    (7, 17, 25, 1913): (1, "Z"),
+    (7, 17, 26, 1983): (1, "Z"),
+    (7, 17, 27, 2060): (1, "Z"),
+    (7, 19, 20, 1673): (210, "Q"),
+    (7, 21, 29, 2679): (1, "Z"),
+    (7, 23, 31, 3123): (1, "Z"),
+    (7, 25, 26, 2797): (30, "Q"),
+    (7, 27, 28, 3235): (30, "Q"),
+    (8, 9, 19, 871): (1, "Z"),
+    (8, 10, 20, 1007): (1, "Z"),
+    (8, 11, 21, 1173): (1, "Z"),
+    (8, 11, 22, 1205): (210, "Q"),
+    (8, 14, 28, 1910): (30, "Q"),
+    (9, 11, 21, 1316): (1, "Z"),
+    (9, 11, 22, 1343): (1, "Z"),
+    (9, 11, 23, 1437): (1, "Z"),
+    (9, 12, 23, 1547): (1, "Z"),
+    (9, 13, 23, 1692): (1, "Z"),
+    (9, 13, 24, 1737): (1, "Z"),
+    (9, 13, 25, 1843): (1, "Z"),
+    (9, 14, 25, 1961): (1, "Z"),
+    (9, 18, 22, 2048): (192, "Q"),
+    (10, 13, 25, 1993): (1, "Z"),
+    (10, 13, 26, 2034): (210, "Q"),
+    (10, 14, 28, 2343): (210, "Q"),
+    (11, 12, 25, 1990): (1, "Z"),
+    (11, 13, 25, 2196): (1, "Z"),
+    (11, 13, 26, 2222): (3, "Q"),
+    (11, 13, 26, 2229): (1, "Z"),
+    (11, 13, 27, 2359): (1, "Z"),
+    (11, 14, 27, 2512): (1, "Z"),
+    (11, 14, 28, 2560): (2310, "Q"),
+    (11, 14, 30, 2796): (1, "Z"),
+    (11, 15, 28, 2773): (1, "Z"),
+    (11, 15, 29, 2915): (1, "Z"),
+    (11, 17, 30, 3378): (1, "Z"),
+    (12, 13, 27, 2507): (1, "Z"),
+    (13, 15, 30, 3411): (1, "Z"),
+    (13, 16, 31, 3796): (1, "Z"),
+    (13, 17, 32, 4152): (1, "Z"),
+    (14, 15, 31, 3793): (1, "Z"),
+}
+CYCLIC_CUTS = {spec: pair[0] for spec, pair in CYCLIC_CUT_FILES.items()}
+BEFORE_CYCLIC_CUTS = BOUNDS
+CYCLIC_CUT_PRIMARY = {}
+CYCLIC_CUT_OTHER = {}
+# Sort by product count within each format, so a second coefficient class
+# in this same release is compared with the cheapest available scheme.
+for _s in sorted(CYCLIC_CUTS):
+    _old = _CURRENT.get(_s[:3])
+    _den = CYCLIC_CUTS[_s]
+    if _old and _old[3] <= _s[3]:
+        if _den != 1 or DENOMINATORS[_old] == 1 or _old == _s:
+            raise ValueError(f"expected a distinct integer alternative for {_s}")
+        CYCLIC_CUT_OTHER[_s] = _den
+        continue
+    _CURRENT[_s[:3]] = _s
+    CYCLIC_CUT_PRIMARY[_s] = DENOMINATORS[_s] = _den
+HISTORY += tuple(s for s in BEFORE_CYCLIC_CUTS if _CURRENT[s[:3]] != s)
+BOUNDS = tuple(sorted(_CURRENT.values()))
+COMPRESSED.update(CYCLIC_CUT_PRIMARY)
+TERNARY |= frozenset(s for s in CYCLIC_CUT_PRIMARY if CYCLIC_CUT_FILES[s][1] == "ZT")
+
+
 def ring_variants():
     """Lowest published count in the other coefficient class for each active format."""
     integral = {s[:3]: DENOMINATORS[s] == 1 for s in BOUNDS}
@@ -5111,10 +5378,13 @@ def ring_variants():
         dims = spec[:3]
         if dims in integral and spec not in ARCHIVED and (DENOMINATORS[spec] == 1) != integral[dims]:
             variants.setdefault(dims, spec)
-    for spec in (*DIAGONAL_OTHER, *DIAGONAL_REFINEMENTS):
-        dims = spec[:3]
-        if dims not in variants or spec[3] < variants[dims][3]:
-            variants[dims] = spec
+    for group in (DIAGONAL_OTHER, DIAGONAL_REFINEMENTS, CYCLIC_CUT_OTHER):
+        for spec, denominator in group.items():
+            dims = spec[:3]
+            if dims not in integral or (denominator == 1) == integral[dims]:
+                continue
+            if dims not in variants or spec[3] < variants[dims][3]:
+                variants[dims] = spec
     return tuple(sorted(variants.values()))
 
 
@@ -5265,7 +5535,12 @@ def parse(path, m, k, n, rank, *, family_312=False):
     if path.parent.name == "balanced":
         expected = BALANCED.get(spec)
         ternary = spec in TERNARY
-    if path.parent.name == "diagonal" or (
+    if path.parent.name == "cyclic_cuts" or (
+            spec in CYCLIC_CUT_OTHER and (spec not in DENOMINATORS or
+                path.name.removesuffix(".gz").endswith(("_Z.json", "_ZT.json")))):
+        expected, cls = CYCLIC_CUT_FILES[spec]
+        ternary = cls == "ZT"
+    elif path.parent.name == "diagonal" or (
             spec in DIAGONAL_OTHER and (spec not in DENOMINATORS
                                         or path.name.endswith(("_ZT.json", "_ZT.json.gz")))):
         expected, cls = DIAGONAL_FILES[spec]
@@ -5473,7 +5748,16 @@ def diagonal_name(spec, formatter):
     return "diagonal/" + formatter(*spec).removesuffix(".gz") + ".gz"
 
 
+def cyclic_cut_name(spec, formatter):
+    m, k, n, r = spec
+    if formatter is mmc_filename:
+        return f"cyclic_cuts/{m}x{k}x{n}_m{r}_{CYCLIC_CUT_FILES[spec][1]}.json.gz"
+    return "cyclic_cuts/" + formatter(*spec).removesuffix(".gz") + ".gz"
+
+
 def ring_name(spec, formatter):
+    if spec in CYCLIC_CUT_OTHER:
+        return cyclic_cut_name(spec, formatter)
     if spec in DIAGONAL_REFINEMENTS:
         return before_odd_windows(spec, formatter)
     if spec in DIAGONAL_OTHER:
@@ -5482,6 +5766,8 @@ def ring_name(spec, formatter):
 
 
 def ring_coefficients(spec):
+    if spec in CYCLIC_CUT_OTHER:
+        return CYCLIC_CUT_FILES[spec]
     if spec in DIAGONAL_REFINEMENTS:
         return DIAGONAL_REFINEMENTS[spec], "Q"
     if spec in DIAGONAL_OTHER:
@@ -5492,6 +5778,8 @@ def ring_coefficients(spec):
 
 def selected_name(spec, formatter):
     """Path within schemes/ or catalogue/maple/ for the selected coefficients."""
+    if spec in CYCLIC_CUT_PRIMARY:
+        return cyclic_cut_name(spec, formatter)
     if spec in DIAGONAL_PRIMARY:
         return diagonal_name(spec, formatter)
     if spec in WINDOW_CUTS:
@@ -5590,6 +5878,9 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--ring-variants", dest="group", action="store_const", const=RING_VARIANTS,
                        help="verify the alternative integer or fractional files in the catalogue tables")
+    group.add_argument("--cyclic-cuts", dest="group", action="store_const", const=CYCLIC_CUTS,
+                       help="all cyclic cuts and their derivatives, including integer alternatives")
+    group.add_argument("--cyclic-cuts-mmc", action="store_true", help="cyclic cuts in MMC JSON")
     group.add_argument("--diagonal", dest="group", action="store_const", const=DIAGONAL,
                        help="all paired diagonal schemes and their derivatives in three encodings")
     group.add_argument("--diagonal-mmc", action="store_true", help="paired diagonal schemes in MMC JSON")
@@ -5723,6 +6014,8 @@ def main():
             return 1
         print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
         return 0
+    if args.cyclic_cuts_mmc:
+        args.group, args.mmc = CYCLIC_CUTS, True
     if args.diagonal_mmc:
         args.group, args.mmc = DIAGONAL, True
     if args.window_cuts_mmc:
@@ -5772,7 +6065,7 @@ def main():
                or args.group is FRAMES or args.group is CYCLIC_WINDOWS
                or args.group is RECTANGULAR_WINDOWS or args.group is WINDOW_DERIVATIVES)
     if args.group is HISTORY or args.files:
-        for spec in (*DIAGONAL_OTHER, *DIAGONAL_REFINEMENTS):
+        for spec in (*DIAGONAL_OTHER, *DIAGONAL_REFINEMENTS, *CYCLIC_CUT_OTHER):
             for folder, formatter in (("schemes", filename), ("schemes", mmc_filename),
                                       ("catalogue/maple", maple_filename)):
                 name = ring_name(spec, formatter)
@@ -5817,7 +6110,9 @@ def main():
                                   ("catalogue/maple", maple_filename)):
             if args.mmc and formatter is not mmc_filename:
                 continue
-            if args.group is DIAGONAL:
+            if args.group is CYCLIC_CUTS:
+                name = cyclic_cut_name(spec, formatter)
+            elif args.group is DIAGONAL or (args.group is HISTORY and spec in DIAGONAL_PRIMARY):
                 name = diagonal_name(spec, formatter)
             elif args.group is RING_VARIANTS:
                 name = ring_name(spec, formatter)
@@ -5864,6 +6159,8 @@ def main():
             if args.group is SIX_PAIRS:
                 files.append(root / folder / "direct" / name)
     files = args.files or files
+    for spec in CYCLIC_CUTS:
+        known[Path(cyclic_cut_name(spec, mmc_filename)).name.removesuffix(".gz")] = spec
     for spec in DIAGONAL:
         known[Path(diagonal_name(spec, mmc_filename)).name.removesuffix(".gz")] = spec
     for spec in COMPRESSED:

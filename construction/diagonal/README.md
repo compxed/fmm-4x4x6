@@ -6,7 +6,7 @@ Two boundary products can be adjusted so that two off-diagonal entries feed a si
 
 ## Reading the files
 
-The [main index](../../matmulcatalog-index.json) selects one scheme per format. The index here includes every construction in this release. The [catalogue](../../catalogue/README.md) shows integer and fractional choices side by side. At equal counts the ternary schemes for 3×10×19 and 5×14×27 are selected. The fractional [417-product](../../schemes/window_derivatives/3x10x19_m417_Q.json.gz) and [1,238-product](../../schemes/paired_blocks/5x14x27_m1238_Q.json.gz) files remain available.
+The [main index](../../matmulcatalog-index.json) selects one scheme per format. The index here includes every construction in this release. The [catalogue](../../catalogue/README.md) shows integer and fractional choices side by side. This release used ternary coefficients for 3×10×19 and 5×14×27 at the same product counts as the preceding fractional schemes. The [cyclic cuts](../cyclic_cuts/README.md) subsequently lowered both counts. The fractional [417-product](../../schemes/window_derivatives/3x10x19_m417_Q.json.gz) and [1,238-product](../../schemes/paired_blocks/5x14x27_m1238_Q.json.gz) files remain available.
 
 For 7×11×21 the [1,048-product alternative](../window_cuts/alternatives.csv) needs only $D=6$. The 1,044-product scheme needs $D=210$. For 3×10×22 the additional sum at 486 illustrates the construction. The selected [fractional scheme](../../schemes/rectangular_windows/3x10x22_m462_Q.json.gz) uses 462 products and the [integer scheme](../../schemes/balanced/3x10x22_m480_ZT.json.gz) uses 480.
 

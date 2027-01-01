@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Cyclic cuts
+
+The [family proof](construction/cyclic_cuts/PROOF.md) starts from unequal cyclic windows. The [input notes](construction/cyclic_cuts/INPUTS.md) credit the smaller schemes, their collections and their licences. The [recipes](construction/cyclic_cuts/recipes.csv) link each construction to its exact inputs in the [source manifest](construction/cyclic_cuts/sources.csv).
+
 ## Paired diagonal corrections
 
 The [proof](construction/diagonal/PROOF.md) extends the unequal-window identity. The [recipes](construction/diagonal/recipes.csv) specify the smaller products, restrictions and sums. The [input list](construction/diagonal/sources.csv) records a pinned source and a SHA-256 digest for every input file. Local changes include dense conversion, axis permutations, basis changes, substitution of boundary forms, removal of zero terms and exact linear elimination. The seven-product outer schemes in [compositions.json](construction/diagonal/compositions.json) come from this project's earlier work on unequal block splits.

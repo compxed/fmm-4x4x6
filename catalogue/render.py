@@ -16,6 +16,11 @@ import verify
 # Each row belongs to one family, including descendants filed with their parent.
 # The last two fields describe the method and link to its construction notes.
 FAMILIES = [
+    ("Cyclic cuts",
+     {"two cyclic cuts", "three cyclic cuts", "sum with cyclic cuts", "cyclic prefix quotient",
+      "cyclic quotient restriction", "sum with prefix quotients", "seven blocks with prefix quotients"},
+     "Project a shared prefix and use equal sums of pairs of factors to eliminate products",
+     "construction/cyclic_cuts/README.md"),
     ("Paired diagonal corrections",
      {"paired diagonal", "two diagonal pairs", "diagonal restriction", "diagonal direct sum",
       "diagonal block composition"},
@@ -187,13 +192,17 @@ def table(entries, variants, alternatives):
         fractional = row["coefficient_class"] == "Q"
         columns = ["", ""]
         columns[fractional] = cell(row, True)
-        if alternate := alternatives.get(row["format"]):
+        earlier = alternatives.get(row["format"], [])
+        if earlier:
+            columns[1] += f" (D={row['denominator_lcm']})"
+        previous = row
+        for alternate in earlier:
             if (not fractional or alternate["coefficient_class"] != "Q"
-                    or int(alternate["products"]) <= int(row["products"])
-                    or int(alternate["denominator_lcm"]) >= int(row["denominator_lcm"])):
+                    or int(alternate["products"]) <= int(previous["products"])
+                    or int(alternate["denominator_lcm"]) >= int(previous["denominator_lcm"])):
                 raise ValueError(f"Invalid fractional alternative for {fmt}")
-            columns[1] += (f" (D={row['denominator_lcm']})<br>" + cell(alternate, False)
-                           + f" (D={alternate['denominator_lcm']})")
+            columns[1] += "<br>" + cell(alternate, False) + f" (D={alternate['denominator_lcm']})"
+            previous = alternate
         if other := variants.get(row["format"]):
             if (other["coefficient_class"] == "Q") == fractional or int(other["products"]) < int(row["products"]):
                 raise ValueError(f"Invalid coefficient alternative for {fmt}")
@@ -205,7 +214,7 @@ def table(entries, variants, alternatives):
 GUIDE = ("**Bold** counts and the method refer to the selection in the [main CSV](results.csv) "
          "and [JSON index](../matmulcatalog-index.json). Integer schemes use ternary (ZT) or other "
          "integer (Z) coefficients. Fractional schemes (Q) require an invertible common denominator. "
-         "Where two fractional counts are shown, D gives each common denominator. "
+         "Where several fractional counts are shown, D gives each common denominator. "
          "An empty cell means no variant is listed in that class. "
          "[Additional files and denominators](ring_variants.csv) · "
          "[Coefficient conventions](../README.md#coefficient-conventions)")
@@ -215,8 +224,13 @@ def views():
     with (HERE / "results.csv").open(encoding="utf-8", newline="") as src:
         rows = list(csv.DictReader(src))
     variants = {r["format"]: r for r in other_coefficients()}
-    with (ROOT / "construction/window_cuts/alternatives.csv").open(encoding="utf-8") as src:
-        alternatives = {r["format"]: r for r in csv.DictReader(src)}
+    alternatives = defaultdict(list)
+    for source in ("cyclic_cuts/denominators.csv", "window_cuts/alternatives.csv"):
+        with (ROOT / "construction" / source).open(encoding="utf-8") as src:
+            for alternative in csv.DictReader(src):
+                alternatives[alternative["format"]].append(alternative)
+    for options in alternatives.values():
+        options.sort(key=lambda r: int(r["products"]))
     stream = io.StringIO()
     fields = ("format", "products", "coefficient_class", "denominator_lcm", "json", "txt", "maple")
     writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
@@ -243,15 +257,14 @@ def views():
     yield HERE / "README.md", "## By smallest dimension", None, "\n\n".join(dims)
 
     overview = ["| Construction family | Method |", "|---|---|"]
+    active = [family for family in FAMILIES if family[0] in families]
     groups = ["# Schemes by construction",
               "[Browse by dimension](README.md) · [CSV](results.csv) · [Archive](../archive/README.md) · "
               "[How the schemes are found](../README.md#how-the-schemes-are-found)",
               GUIDE,
-              " · ".join(f"[{t}](#{anchor(t)})" for t, *_ in FAMILIES)]
-    for title, _, description, notes in FAMILIES:
+              " · ".join(f"[{t}](#{anchor(t)})" for t, *_ in active)]
+    for title, _, description, notes in active:
         entries = families[title]
-        if not entries:
-            raise ValueError(f"Empty family {title}")
         overview.append(f"| [{title}](catalogue/by_method.md#{anchor(title)}) "
                         f"| {description} · [Notes]({notes}) |")
         groups.extend([f"## {title}", f"[Construction notes](../{notes})", table(entries, variants, alternatives)])

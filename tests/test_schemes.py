@@ -90,8 +90,10 @@ class MMCTests(unittest.TestCase):
                                       if s not in verify.PAIRED_BLOCKS and s not in verify.FRAMES
                                       and s not in verify.CYCLIC_WINDOWS and s not in verify.RECTANGULAR_WINDOWS
                                       and s not in verify.WINDOW_DERIVATIVES and s not in verify.WINDOW_CUTS
-                                      and s not in verify.DIAGONAL_PRIMARY
+                                      and s not in verify.DIAGONAL_PRIMARY and s not in verify.CYCLIC_CUT_PRIMARY
                                       and (s not in verify.ODD_WINDOWS or s in verify.WINDOW_REFINEMENTS)})
+            cyclic = {f.name for f in (verify.ROOT / folder / "cyclic_cuts").glob(ext+".gz")}
+            self.assertEqual(cyclic, {Path(verify.cyclic_cut_name(s, name)).name for s in verify.CYCLIC_CUTS})
             diagonal = {f.name for f in (verify.ROOT / folder / "diagonal").glob(ext+".gz")}
             self.assertEqual(diagonal, {Path(verify.diagonal_name(s, name)).name for s in verify.DIAGONAL})
             cuts = {f.name for f in (verify.ROOT / folder / "window_cuts").glob(ext+".gz")}
@@ -286,6 +288,11 @@ class EncodingTests(unittest.TestCase):
         self.assertEqual(derivatives - collect("--history"), {verify.ROOT / r[k] for r in rows if "/window_derivatives/" in r["json"]
                                        for k in ("txt", "json", "maple")})
         self.assertEqual(collect("--window-derivatives-mmc"), {p for p in derivatives if ".json" in p.suffixes})
+        cyclic_cuts = collect("--cyclic-cuts")
+        self.assertEqual(cyclic_cuts - collect("--history"),
+                         {verify.ROOT / r[k] for r in rows if "/cyclic_cuts/" in r["json"]
+                          for k in ("txt", "json", "maple")})
+        self.assertEqual(collect("--cyclic-cuts-mmc"), {p for p in cyclic_cuts if ".json" in p.suffixes})
         diagonal = collect("--diagonal")
         self.assertEqual(diagonal - collect("--history"),
                          {verify.ROOT / r[k] for r in rows if "/diagonal/" in r["json"]
@@ -305,7 +312,7 @@ class EncodingTests(unittest.TestCase):
         self.assertTrue(alternatives <= collect("--history"))
         balanced = collect("--balanced")
         self.assertEqual(balanced - collect("--history"),
-                         current - prior - paired - frames - windows - rectangular - derivatives - odd - cuts - diagonal)
+                         current - prior - paired - frames - windows - rectangular - derivatives - odd - cuts - diagonal - cyclic_cuts)
         self.assertEqual(collect("--balanced-mmc"), {p for p in balanced if ".json" in p.suffixes})
         self.assertTrue(prior - current <= collect("--history"))
         for flag, manifest in (("--block-reductions", "construction/block_reductions/results.csv"),
@@ -365,7 +372,7 @@ class EncodingTests(unittest.TestCase):
         history = collect("--history")
         groups = (verify.HISTORY, verify.VARIANT_SPECS, verify.REPLACED_QUOTIENTS, verify.REPLACED,
                   verify.REFINED, verify.BALANCED, verify.WINDOW_REFINEMENTS,
-                  verify.DIAGONAL_OTHER, verify.DIAGONAL_REFINEMENTS)
+                  verify.DIAGONAL_OTHER, verify.DIAGONAL_REFINEMENTS, verify.CYCLIC_CUT_OTHER)
         self.assertEqual(len(history), sum(map(len, groups)) * 3)
         self.assertFalse(history & current)
         self.assertEqual(collect("--alternatives"), {verify.ROOT / r for r in verify.ALTERNATIVES})
@@ -385,10 +392,32 @@ class EncodingTests(unittest.TestCase):
             self.assertEqual((before["path"], before["sha256"]), (row["source"], row["source_sha256"]))
             self.assertEqual((after["sha256"], after["json_sha256"]), (row["sha256"], row["json_sha256"]))
 
+    def test_cyclic_cuts(self):
+        self.check_release("cyclic_cuts", verify.CYCLIC_CUTS)
+        earlier = {s[:3]: s for s in verify.BEFORE_CYCLIC_CUTS}
+        selected = {s[:3]: s for s in verify.BOUNDS}
+        for spec in verify.CYCLIC_CUT_PRIMARY:
+            self.assertEqual(selected[spec[:3]], spec)
+            if old := earlier.get(spec[:3]):
+                self.assertLess(spec[3], old[3])
+                self.assertIn(old, verify.HISTORY)
+        for spec in verify.CYCLIC_CUT_OTHER:
+            main = selected[spec[:3]]
+            self.assertGreater(verify.DENOMINATORS[main], 1)
+            self.assertLess(main[3], spec[3])
+            self.assertIn(spec, verify.RING_VARIANTS)
+            self.assertEqual(verify.ring_coefficients(spec)[0], 1)
+        # One rank has a historical fractional scheme and a new integer one.
+        spec = (5, 13, 25, 1073)
+        for name, den in ((verify.selected_name, 2), (verify.ring_name, 1)):
+            path = verify.ROOT / "schemes" / name(spec, verify.mmc_filename)
+            self.assertEqual(lcm(*verify.parse(path, *spec)[1]), den)
+
     def test_diagonal(self):
         self.check_release("diagonal", verify.DIAGONAL)
         previous = {s[:3]: s for s in verify.BEFORE_DIAGONAL}
-        main = {s[:3]: s for s in verify.BOUNDS}
+        main = {s[:3]: s for s in verify.BEFORE_CYCLIC_CUTS}
+        current = {s[:3]: s for s in verify.BOUNDS}
         alternatives = {s[:3]: s for s in verify.RING_VARIANTS}
         for spec in verify.DIAGONAL:
             dims = spec[:3]
@@ -396,7 +425,11 @@ class EncodingTests(unittest.TestCase):
                 self.assertLessEqual(main[dims][3], previous[dims][3])
             if spec in verify.DIAGONAL_OTHER:
                 self.assertEqual(main[dims], previous[dims])
-                self.assertLessEqual(alternatives[dims][3], spec[3])
+                best = current[dims]
+                if verify.DENOMINATORS[best] != 1:
+                    best = alternatives[dims]
+                    self.assertEqual(verify.ring_coefficients(best)[0], 1)
+                self.assertLessEqual(best[3], spec[3])
             if spec in verify.DIAGONAL_REFINEMENTS:
                 old_path = verify.ROOT / "schemes" / verify.ring_name(spec, verify.mmc_filename)
                 new_path = verify.ROOT / "schemes" / verify.selected_name(spec, verify.mmc_filename)
@@ -425,6 +458,7 @@ class EncodingTests(unittest.TestCase):
             row, = (line for line in lines if line.startswith("| ⟨7,11,21⟩"))
             for key in ("json", "txt", "maple"):
                 self.assertIn(alternate[key].removeprefix("catalogue/"), row)
+            self.assertIn("(D=420)", row)
             self.assertIn("(D=210)", row)
             self.assertIn("(D=6)", row)
 
