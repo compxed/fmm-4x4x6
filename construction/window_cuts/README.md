@@ -52,7 +52,7 @@ Each shape links to its plan. The counts are upper bounds for ordered products o
 
 ### Two choices for 7×11×21
 
-The main index selects 1,047 products with $D=210$. The [other scheme](alternatives.csv) uses 1,048 products with $D=6$ and works in characteristics 5 and 7 as well. Its files are [JSON](../../schemes/balanced/7x11x21_m1048_Q.json.gz) · [TXT](../../schemes/balanced/7x11x21_1048.txt.gz) · [Maple](../../catalogue/maple/balanced/7x11x21_rank1048_tensor.mpl.gz). The [denominator argument](UNEQUAL.md#6-why-the-denominator-reaches-210) concerns the stated shared-stage construction only.
+The table above records the 1,047-product construction. The main index now selects the [paired correction with 1,044 products](../../schemes/diagonal/7x11x21_m1044_Q.json.gz) at the same $D=210$. The [other scheme](alternatives.csv) uses 1,048 products with $D=6$ and works in characteristics 5 and 7 as well. Its files are [JSON](../../schemes/balanced/7x11x21_m1048_Q.json.gz) · [TXT](../../schemes/balanced/7x11x21_1048.txt.gz) · [Maple](../../catalogue/maple/balanced/7x11x21_rank1048_tensor.mpl.gz). The [denominator argument](UNEQUAL.md#6-why-the-denominator-reaches-210) concerns the stated shared-stage construction only.
 
 The catalogue also keeps the integer alternatives for [5×7×14](../../schemes/balanced/5x7x14_m346_ZT.json.gz) and [5×13×26](../../schemes/balanced/5x13x26_m1114_ZT.json.gz).
 

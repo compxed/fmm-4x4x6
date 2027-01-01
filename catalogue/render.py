@@ -16,6 +16,11 @@ import verify
 # Each row belongs to one family, including descendants filed with their parent.
 # The last two fields describe the method and link to its construction notes.
 FAMILIES = [
+    ("Paired diagonal corrections",
+     {"paired diagonal", "two diagonal pairs", "diagonal restriction", "diagonal direct sum",
+      "diagonal block composition"},
+     "Route a pair of boundary terms to one output and include it in a smaller product",
+     "construction/diagonal/README.md"),
     ("Intersecting cuts and unequal cyclic windows",
      {"intersecting window cuts", "sum with intersecting cuts", "unequal cyclic windows"},
      "Cancel entire groups at intersections, or close a gap with a smaller matrix product",
@@ -150,16 +155,15 @@ def anchor(title):
 def other_coefficients():
     """Use the same historical paths as the independent verifier."""
     for spec in verify.RING_VARIANTS:
-        denominator = verify.DENOMINATORS[spec]
-        cls = "Q" if denominator > 1 else "ZT" if spec in verify.TERNARY else "Z"
+        denominator, cls = verify.ring_coefficients(spec)
         yield {
             "format": "x".join(map(str, spec[:3])),
             "products": str(spec[3]),
             "coefficient_class": cls,
             "denominator_lcm": str(denominator),
-            "json": "schemes/" + verify.selected_name(spec, verify.mmc_filename),
-            "txt": "schemes/" + verify.selected_name(spec, verify.filename),
-            "maple": "catalogue/maple/" + verify.selected_name(spec, verify.maple_filename),
+            "json": "schemes/" + verify.ring_name(spec, verify.mmc_filename),
+            "txt": "schemes/" + verify.ring_name(spec, verify.filename),
+            "maple": "catalogue/maple/" + verify.ring_name(spec, verify.maple_filename),
         }
 
 

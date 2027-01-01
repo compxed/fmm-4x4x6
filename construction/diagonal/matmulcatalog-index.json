@@ -1,0 +1,1133 @@
+{
+  "spec": "matmulcatalog-index/1",
+  "name": "Paired diagonal corrections in unequal cyclic windows",
+  "authors": [
+    "Bartosz Paprzycki"
+  ],
+  "licence": "CC-BY-4.0",
+  "citation": "Bartosz Paprzycki, Paired diagonal corrections in unequal cyclic windows, 2027, https://github.com/compxed/fmm-4x4x6",
+  "layout": "dense-rows",
+  "c_order": "column-major",
+  "schemes": [
+    {
+      "path": "schemes/diagonal/3x10x19_m417_ZT.json.gz",
+      "format": [
+        3,
+        10,
+        19
+      ],
+      "rank": 417,
+      "class": "ZT",
+      "sha256": "eb37b6e8c0ee793c332021725daa19c014312d2023411f77af45f435cbbfd4d4",
+      "json_sha256": "812047cd2de2ae73d108ce553061c416cf12bc857a049fc7a286b85f8d04e489",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 336 + 36 + 15 + 15 + 15 = 417.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/3x10x19.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/3x10x19.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 6409 nonzero coefficients. 5518 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/3x10x19_m417_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/3x10x22_m486_ZT.json.gz",
+      "format": [
+        3,
+        10,
+        22
+      ],
+      "rank": 486,
+      "class": "ZT",
+      "sha256": "4afc9d6ed6a2efa12b252406dc6447910743918e53a899a04ba49e8ef6f94f5f",
+      "json_sha256": "09038708a8f4de1a336afa58b5b9117ddca9ca94fd092136771a5155c46b1288",
+      "construction": "Compose integer schemes by a direct sum of 3x3x10 + 3x10x19 up to axis permutations. Product count 69 + 417 = 486.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 7197 nonzero coefficients. 6159 direct additions. Additional direct sum. The catalogue retains the 480-product integer and 462-product fractional files.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/3x10x22_m486_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/3x13x25_m699_Q.json.gz",
+      "format": [
+        3,
+        13,
+        25
+      ],
+      "rank": 699,
+      "class": "Q",
+      "sha256": "e3ef2b0db39a0459809bed1a2d71736b81b06583698ee2542fa0b9457287c618",
+      "json_sha256": "b77f98b83a7c01303000dffcea7747df73666ba833ce2bf61d4daebbac82788c",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 594 + 45 + 15 + 15 + 15 + 15 = 699.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/3x13x25.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/3x13x25.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2. 15110 nonzero coefficients. 13637 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/3x13x25_m699_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/3x14x27_m809_ZT.json.gz",
+      "format": [
+        3,
+        14,
+        27
+      ],
+      "rank": 809,
+      "class": "ZT",
+      "sha256": "ca38ab20c1eb7aac03067898390e6a5d57278d1294e068eccfaf5ff790f0f804",
+      "json_sha256": "1973512f8fe91a3479dabef2fdc592670df4182fafdc315ed564bb8000f62237",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 696 + 48 + 15 + 25 + 25 = 809.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/3x14x27.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/3x14x27.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 14927 nonzero coefficients. 13228 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/3x14x27_m809_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/3x16x31_m1053_Q.json.gz",
+      "format": [
+        3,
+        16,
+        31
+      ],
+      "rank": 1053,
+      "class": "Q",
+      "sha256": "547deb8f7051ca08f677e83f66825d830ccd896f3fe7df03ecab94591cf1df51",
+      "json_sha256": "833e8e7c5c8caf4428e41a5c0b3c5813d71125c96c48399a73edeabdebad224f",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 924 + 54 + 15 + 15 + 15 + 15 + 15 = 1053.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/3x16x31.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/3x16x31.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2. 28139 nonzero coefficients. 25940 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/3x16x31_m1053_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/3x17x19_m706_ZT.json.gz",
+      "format": [
+        3,
+        17,
+        19
+      ],
+      "rank": 706,
+      "class": "ZT",
+      "sha256": "757fa01185c7a0f204f57c41bd225e4aa7c02f161f973925ab02c88c8ba72700",
+      "json_sha256": "82998a3940c8a2a4d2d383c4cbd560e555e7d0668414679f6e79e2c9f637562b",
+      "construction": "Compose integer schemes by a direct sum of 3x7x19 + 3x10x19 up to axis permutations. Product count 289 + 417 = 706.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 10136 nonzero coefficients. 8667 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/3x17x19_m706_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/3x25x27_m1437_ZT.json.gz",
+      "format": [
+        3,
+        25,
+        27
+      ],
+      "rank": 1437,
+      "class": "ZT",
+      "sha256": "fdd6781a5b7d122ec7e766f23c8c7f00fc55c3e10dab65de1a41bf0ec0492dab",
+      "json_sha256": "f39477e0601b3f27003a56d374f51ed98e6af0a9aac5ce74cbe205915fbd194d",
+      "construction": "Compose integer schemes by a direct sum of 3x11x27 + 3x14x27 up to axis permutations. Product count 628 + 809 = 1437.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 25768 nonzero coefficients. 22813 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/3x25x27_m1437_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/4x7x13_m265_ZT.json.gz",
+      "format": [
+        4,
+        7,
+        13
+      ],
+      "rank": 265,
+      "class": "ZT",
+      "sha256": "ba7dc3ee3666de03e87901f87c35162933ab9dc37f3c9574088941c51979a428",
+      "json_sha256": "fd167739bd0197ba9071056c2af73896835c55e12ad9680bb2abcdc52fb18824",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 190 + 36 + 39 = 265.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/4x7x13.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/4x7x13.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 3663 nonzero coefficients. 3081 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/4x7x13_m265_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/5x7x15_m374_ZT.json.gz",
+      "format": [
+        5,
+        7,
+        15
+      ],
+      "rank": 374,
+      "class": "ZT",
+      "sha256": "d4d7d21d3c6134b54ccf1ab92fb9548f0f641a6b8c638b89de464ff4d4e9021e",
+      "json_sha256": "c3959af425585f0b8ac11aace214232b07a7dad8018eb9f31a99715c6b6970c8",
+      "construction": "Restrict the inner axis of 5x8x15 (final, cut 0) and eliminate exact dependencies between pairs of factors. Product count 417 - 37 - 6 = 374.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/5x7x15.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/project.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/5x7x15.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 5605 nonzero coefficients. 4782 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/5x7x15_m374_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/5x8x15_m417_ZT.json.gz",
+      "format": [
+        5,
+        8,
+        15
+      ],
+      "rank": 417,
+      "class": "ZT",
+      "sha256": "b95eaa07470b0aa450c68da9ca7048b7e85c112a861e0e3d48f41d08c3930355",
+      "json_sha256": "8d463840a0302dc422d731e932679d0861443639ec9ef353a0bf739886a5af0e",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 312 + 50 + 55 = 417.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/5x8x15.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/5x8x15.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 6862 nonzero coefficients. 5953 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/5x8x15_m417_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/5x8x21_m587_ZT.json.gz",
+      "format": [
+        5,
+        8,
+        21
+      ],
+      "rank": 587,
+      "class": "ZT",
+      "sha256": "b379686bb1e3198434dabcca9b8a27b9acffce8ca3ac501d5b2ff9dcee61cf79",
+      "json_sha256": "cbc1ff15dc92bd54b0d03b9f9453d4f314ef6e0b35f0d5804c3bed1b09266045",
+      "construction": "Compose integer schemes by a direct sum of 5x6x8 + 5x8x15 up to axis permutations. Product count 170 + 417 = 587.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 9554 nonzero coefficients. 8275 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/5x8x21_m587_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/5x8x27_m750_ZT.json.gz",
+      "format": [
+        5,
+        8,
+        27
+      ],
+      "rank": 750,
+      "class": "ZT",
+      "sha256": "6c113769a9c6a6721c5e55dc0af908c0a999b15a8f8a781c87df13485abaf583",
+      "json_sha256": "b4a520603072d39f5bc51f9af275cf083411d84bbe3cc8a5152c45e0b9797797",
+      "construction": "Compose integer schemes by a direct sum of 5x8x12 + 5x8x15 up to axis permutations. Product count 333 + 417 = 750.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 13780 nonzero coefficients. 12145 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/5x8x27_m750_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/5x10x19_m643_Q.json.gz",
+      "format": [
+        5,
+        10,
+        19
+      ],
+      "rank": 643,
+      "class": "Q",
+      "sha256": "f9710cd80181fbad718a1bc83a4d6fd9add4820e0ef664fba3649e32daad8802",
+      "json_sha256": "424876f0a2fd7b2e6676d118b68bac3a98da1c15e88b5ce8c95243c017169b97",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 512 + 60 + 71 = 643.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/5x10x19.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/5x10x19.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 6. 15175 nonzero coefficients. 13794 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/5x10x19_m643_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/5x11x21_m774_Q.json.gz",
+      "format": [
+        5,
+        11,
+        21
+      ],
+      "rank": 774,
+      "class": "Q",
+      "sha256": "6ff537380df53b55ba63847903d9f398e301f8d9bc6f31d4c98dfc1f75471801",
+      "json_sha256": "ec751eb0a694c00812b744d7b4581a15f47a8654c675d2718ec4d46ec05955ea",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 630 + 65 + 32 + 47 = 774.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/5x11x21.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/5x11x21.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2. 18735 nonzero coefficients. 17082 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/5x11x21_m774_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/5x13x25_m1071_Q.json.gz",
+      "format": [
+        5,
+        13,
+        25
+      ],
+      "rank": 1071,
+      "class": "Q",
+      "sha256": "e021d536b23a22704e06fbff8f5041559b92ccb9b1846ed51e1babeaf84258b8",
+      "json_sha256": "3eae94d61cee93414f5719e9b8c6b1ac19803e64d21488de27a79824c85a1021",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 902 + 75 + 47 + 47 = 1071.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/5x13x25.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/5x13x25.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2. 30903 nonzero coefficients. 28636 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/5x13x25_m1071_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/5x14x27_m1238_ZT.json.gz",
+      "format": [
+        5,
+        14,
+        27
+      ],
+      "rank": 1238,
+      "class": "ZT",
+      "sha256": "e17cfb4b7cf6aafd862841d974d92961cdae2f76cf3d189ede16d21362a34c2f",
+      "json_sha256": "80e31aa47ce75916b35787b661e971b9ddd6bad14c3f0160a1f54aa03b2bdb8a",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 1056 + 80 + 47 + 55 = 1238.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/5x14x27.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/5x14x27.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 26798 nonzero coefficients. 24187 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/5x14x27_m1238_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/5x14x28_m1308_ZT.json.gz",
+      "format": [
+        5,
+        14,
+        28
+      ],
+      "rank": 1308,
+      "class": "ZT",
+      "sha256": "8c0bd4f5e8e18d5113812d07546d08af0d83f38dd60e8025eaeb8af7620751d7",
+      "json_sha256": "dcba98017a192af452d0ce707050743808ed5cb6eb47e7923a7cef94fdc45b61",
+      "construction": "Compose integer schemes by a direct sum of 1x5x14 + 5x14x27 up to axis permutations. Product count 70 + 1238 = 1308.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 27008 nonzero coefficients. 24252 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/5x14x28_m1308_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/5x14x30_m1396_ZT.json.gz",
+      "format": [
+        5,
+        14,
+        30
+      ],
+      "rank": 1396,
+      "class": "ZT",
+      "sha256": "9777f1e4e94a56bf7899fd376ace661d5335bdc3f9ccf8e1c2722a5809a7010e",
+      "json_sha256": "3c657f07ade6c6e87e2dcb573a370f3c4fc1545756f310e08218715796fd16db",
+      "construction": "Compose integer schemes by a direct sum of 3x5x14 + 5x14x27 up to axis permutations. Product count 158 + 1238 = 1396.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 28362 nonzero coefficients. 25420 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/5x14x30_m1396_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/5x17x31_m1715_Q.json.gz",
+      "format": [
+        5,
+        17,
+        31
+      ],
+      "rank": 1715,
+      "class": "Q",
+      "sha256": "a2ea88a15b4160234c8e50c51b64a4ddab1fe6dc60c0d1e64b1429bd19d3c489",
+      "json_sha256": "0c518e6f4e19ae1ee2acc443e677e4c3a787d8e96d46e80d0be92ab12e011d74",
+      "construction": "Pair the four corrected positions and share twelve columns across both pairs. Use a central 5x4x12 product and two 5x2x4 products. Product count 1378 + 105 + 168 + 32 + 32 = 1715.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/5x17x31.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/5x17x31.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 6. 56938 nonzero coefficients. 53353 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/5x17x31_m1715_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/5x25x27_m2204_ZT.json.gz",
+      "format": [
+        5,
+        25,
+        27
+      ],
+      "rank": 2204,
+      "class": "ZT",
+      "sha256": "64198a54e624dbb4bfd2712114c623b63376615675678516f42eb6b073a9e92f",
+      "json_sha256": "632889e9963f8ba24791823fff65a93cbb56a8ee60a95b1d2c0c6ab2a9f0ba85",
+      "construction": "Compose integer schemes by a direct sum of 5x11x27 + 5x14x27 up to axis permutations. Product count 966 + 1238 = 2204.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 45002 nonzero coefficients. 40459 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/5x25x27_m2204_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/6x9x17_m616_Z.json.gz",
+      "format": [
+        6,
+        9,
+        17
+      ],
+      "rank": 616,
+      "class": "Z",
+      "sha256": "061662e2ef9b66529bdb8e5bd72dab65281deb55ceadb14053d5cb522e32dd7b",
+      "json_sha256": "8ad8c9f5005c85259c638eeff6f6f52a36cb8ffb7d0a4a75f4bc031aa135a795",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 476 + 66 + 74 = 616.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/6x9x17.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/6x9x17.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 11923 nonzero coefficients. 10589 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/6x9x17_m616_Z.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/7x9x19_m798_Z.json.gz",
+      "format": [
+        7,
+        9,
+        19
+      ],
+      "rank": 798,
+      "class": "Z",
+      "sha256": "5f5ed602d94418a079fd7bf2c5283bd12d098d5e4dec51b3a35e949ca6de83e8",
+      "json_sha256": "0a85997de1274505814421c071d2fb863dc04558f16f5d042a0184f693a4606e",
+      "construction": "Restrict the inner axis of 7x10x19 (final, cut 0) and eliminate exact dependencies between pairs of factors. Product count 871 - 65 - 8 = 798.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/7x9x19.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/project.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/7x9x19.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 15822 nonzero coefficients. 14093 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/7x9x19_m798_Z.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/7x10x19_m871_ZT.json.gz",
+      "format": [
+        7,
+        10,
+        19
+      ],
+      "rank": 871,
+      "class": "ZT",
+      "sha256": "7d4bdb0766f3ed16de95c47a2103bf8b46dff6cea9fb3fdf895e3cdbf1052a53",
+      "json_sha256": "de05d400c0ae3da20ec7837597b3f46842ee0c384168c5bc11c406a72060d1db",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 688 + 84 + 99 = 871.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/7x10x19.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/7x10x19.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 17834 nonzero coefficients. 15959 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/7x10x19_m871_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/7x11x21_m1044_Q.json.gz",
+      "format": [
+        7,
+        11,
+        21
+      ],
+      "rank": 1044,
+      "class": "Q",
+      "sha256": "0d7b9e8a8d1a50d8988e958db3aa12c7797ca23760c18bff7a8df156deb4a40d",
+      "json_sha256": "9c6a97529dde98cb6b9465e8c11c3c9a67f3da721034b7bc8f6b974820773290",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 846 + 91 + 107 = 1044.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/7x11x21.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/7x11x21.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 210. 29814 nonzero coefficients. 27579 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/7x11x21_m1044_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/7x13x25_m1443_Q.json.gz",
+      "format": [
+        7,
+        13,
+        25
+      ],
+      "rank": 1443,
+      "class": "Q",
+      "sha256": "9d0626fa28af0cdf2150acf92c45645001d4a221353484d520f6e91254653151",
+      "json_sha256": "d15b1cf4051436abc383115365b5b686a94ecd0023aae15650597803ca3253fe",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 1210 + 105 + 128 = 1443.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/7x13x25.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/7x13x25.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 6. 46020 nonzero coefficients. 42959 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/7x13x25_m1443_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/8x11x21_m1178_Z.json.gz",
+      "format": [
+        8,
+        11,
+        21
+      ],
+      "rank": 1178,
+      "class": "Z",
+      "sha256": "3998ecf9bc84f40b1adf2b34599769ec736b64932568a7553a6ab22c732d15c5",
+      "json_sha256": "52e3b6bd668c4fa4ee174b06953c706bdfd574bcee611e6be6bbf2bb525191f5",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 954 + 104 + 120 = 1178.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/8x11x21.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/8x11x21.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 28173 nonzero coefficients. 25649 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/8x11x21_m1178_Z.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/9x11x23_m1442_Z.json.gz",
+      "format": [
+        9,
+        11,
+        23
+      ],
+      "rank": 1442,
+      "class": "Z",
+      "sha256": "9cd4106dab360674a6604486ed69d0e9aed9d1608f4e71a0d58dbb4c2cf8dc1a",
+      "json_sha256": "31dd1d48dc9d33a54ed02bc7f5350c41e2be788d289aa2400447c586581f1302",
+      "construction": "Restrict the inner axis of 9x12x23 (base, cut 2) and eliminate exact dependencies between pairs of factors. Product count 1553 - 101 - 10 = 1442.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/9x11x23.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/project.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/9x11x23.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 38681 nonzero coefficients. 35590 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/9x11x23_m1442_Z.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/9x12x23_m1553_Z.json.gz",
+      "format": [
+        9,
+        12,
+        23
+      ],
+      "rank": 1553,
+      "class": "Z",
+      "sha256": "d4b2928f4c61dd067ca51eb5db647ce93c16184e06ca6a206f8e120f575249ba",
+      "json_sha256": "ecca11c481f1a1f9bc7f7a0480813481380edc27a88a6dc1b5aa1fc83b8ac3fb",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 1280 + 126 + 147 = 1553.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/9x12x23.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/9x12x23.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 42613 nonzero coefficients. 39300 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/9x12x23_m1553_Z.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/10x13x25_m1998_Z.json.gz",
+      "format": [
+        10,
+        13,
+        25
+      ],
+      "rank": 1998,
+      "class": "Z",
+      "sha256": "50af054cd2dcb9569bce7eb7c43ed328dba9bdda9530efd161cd56c4fa1c0840",
+      "json_sha256": "bbd841ef1df87673966f75063841827b6629b125e30fad07b21b29a1a5909851",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 1672 + 150 + 176 = 1998.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/10x13x25.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/10x13x25.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 68759 nonzero coefficients. 64513 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/10x13x25_m1998_Z.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/11x13x27_m2372_Z.json.gz",
+      "format": [
+        11,
+        13,
+        27
+      ],
+      "rank": 2372,
+      "class": "Z",
+      "sha256": "2586645a6fa047e3eb8b284bd04f87151b4b0ad7e8b6ad53e41be74b463a93e5",
+      "json_sha256": "0a912cb306a72937c67ef9ca8bd531e7e87440b4e6073e061eb822bed777c840",
+      "construction": "Restrict the inner axis of 11x14x27 (base, cut 2) and eliminate exact dependencies between pairs of factors. Product count 2529 - 145 - 12 = 2372.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/11x13x27.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/project.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/11x13x27.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 65575 nonzero coefficients. 60534 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/11x13x27_m2372_Z.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/11x13x29_m2534_ZT.json.gz",
+      "format": [
+        11,
+        13,
+        29
+      ],
+      "rank": 2534,
+      "class": "ZT",
+      "sha256": "56c4f3bb877a00788b8a20c56df0a06a8fd85844b0e86c8a2ca9642ed4d4c015",
+      "json_sha256": "55e7e0db3d68942c5754afd6105cf97686d95d2885e609e0b738d4087b390f41",
+      "construction": "Split all three dimensions, apply a seven-product outer scheme and trim the zero-padded blocks. Product count 420 + 420 + 329 + 329 + 374 + 346 + 317 - 1 = 2534.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 79528 nonzero coefficients. 74141 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/11x13x29_m2534_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/11x13x30_m2625_ZT.json.gz",
+      "format": [
+        11,
+        13,
+        30
+      ],
+      "rank": 2625,
+      "class": "ZT",
+      "sha256": "7abd342b7375d833e46dd245ed6edaf6c98dad375e68a5f5710c422b29d78d8e",
+      "json_sha256": "0057aaed04578be1fc870bb149c90a7ae83e5d0763493cf078f1fa847384bdbe",
+      "construction": "Split all three dimensions, apply a seven-product outer scheme and trim the zero-padded blocks. Product count 420 + 420 + 420 + 365 + 374 + 317 + 317 - 8 = 2625.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 76872 nonzero coefficients. 71292 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/11x13x30_m2625_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/11x14x27_m2529_Z.json.gz",
+      "format": [
+        11,
+        14,
+        27
+      ],
+      "rank": 2529,
+      "class": "Z",
+      "sha256": "91733c49d48b1662577dec4240d66fabe991134da9098671f46865a7983e0003",
+      "json_sha256": "f4c789de50c9901152758ef0b0879faea5a8ba0555548054447a4d3da1015f23",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 2136 + 176 + 217 = 2529.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/11x14x27.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/11x14x27.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 73565 nonzero coefficients. 68210 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/11x14x27_m2529_Z.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/11x14x29_m2728_ZT.json.gz",
+      "format": [
+        11,
+        14,
+        29
+      ],
+      "rank": 2728,
+      "class": "ZT",
+      "sha256": "5c39c26d380daa04a58b942cef8a723ab63c61628eb0221cb36eab290820a6b7",
+      "json_sha256": "6170d0c242c885698efa1812e5c9fea6877750c6c76046b0e9ce3289854b42ee",
+      "construction": "Split all three dimensions, apply a seven-product outer scheme and trim the zero-padded blocks. Product count 420 + 420 + 420 + 403 + 374 + 346 + 346 - 1 = 2728.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 70426 nonzero coefficients. 64651 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/11x14x29_m2728_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/11x14x30_m2802_ZT.json.gz",
+      "format": [
+        11,
+        14,
+        30
+      ],
+      "rank": 2802,
+      "class": "ZT",
+      "sha256": "54332f70d8573216b5243419bb2cf70242200ceb5f5a47e5f3a7c198f584d936",
+      "json_sha256": "40a83e4f39f203aa881a9747f15e41d663bdd56b91ccaf93313d0fc0c0cc65da",
+      "construction": "Split all three dimensions, apply a seven-product outer scheme and trim the zero-padded blocks. Product count 420 + 420 + 420 + 420 + 374 + 374 + 374 = 2802.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 73852 nonzero coefficients. 67918 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/11x14x30_m2802_ZT.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/11x15x29_m2926_Z.json.gz",
+      "format": [
+        11,
+        15,
+        29
+      ],
+      "rank": 2926,
+      "class": "Z",
+      "sha256": "e147c5293a955464c185dcbe45d1b2794e770b56637fd8a1fc964952b93ba986",
+      "json_sha256": "4800a3cbb659a6d800be453964aef8679fc47b6a2da69927617a31f92a7e98f1",
+      "construction": "Split all three dimensions, apply a seven-product outer scheme and trim the zero-padded blocks. Product count 484 + 448 + 420 + 420 + 417 + 391 + 346 = 2926.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 115200 nonzero coefficients. 109029 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/11x15x29_m2926_Z.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/11x15x30_m3016_Z.json.gz",
+      "format": [
+        11,
+        15,
+        30
+      ],
+      "rank": 3016,
+      "class": "Z",
+      "sha256": "5f65aa4602fa4c82a9e02141eac9a0c51b90345369f23c0385339e7caa340ee0",
+      "json_sha256": "e0bba295ca747caeebe2ae237f17f81b7569f1fcc57561b3fe0b9ba997d42a92",
+      "construction": "Split all three dimensions, apply a seven-product outer scheme and trim the zero-padded blocks. Product count 484 + 484 + 420 + 420 + 417 + 417 + 374 = 3016.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 114373 nonzero coefficients. 108011 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/11x15x30_m3016_Z.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/11x15x31_m3120_Z.json.gz",
+      "format": [
+        11,
+        15,
+        31
+      ],
+      "rank": 3120,
+      "class": "Z",
+      "sha256": "da314900077d0b22f3eda1e48873a4725a1cc205750462f254986ee22a41fb40",
+      "json_sha256": "0f4eb3076d7140160e94542853daee370b1666c0163c39e6a53df69447971bb2",
+      "construction": "Split all three dimensions, apply a seven-product outer scheme and trim the zero-padded blocks. Eliminate two further products using the recorded exact dependencies. Product count 510 + 510 + 420 + 420 + 445 + 417 + 400 - 2 = 3120.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 143564 nonzero coefficients. 136983 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/11x15x31_m3120_Z.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/11x16x30_m3187_Z.json.gz",
+      "format": [
+        11,
+        16,
+        30
+      ],
+      "rank": 3187,
+      "class": "Z",
+      "sha256": "c6a941c4778003dbb3664ded869d9171bbf8930b9ab9198d808eb3d6adcfe9c5",
+      "json_sha256": "2acef4d286c338b22ea301c6058644abe60d0f34d5c7caa3eeb2d645a8d752ac",
+      "construction": "Split all three dimensions, apply a seven-product outer scheme and trim the zero-padded blocks. Product count 484 + 484 + 484 + 484 + 417 + 417 + 417 = 3187.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 151201 nonzero coefficients. 144497 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/11x16x30_m3187_Z.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/11x16x31_m3292_Z.json.gz",
+      "format": [
+        11,
+        16,
+        31
+      ],
+      "rank": 3292,
+      "class": "Z",
+      "sha256": "b963dc2c4d1c38913cca69bf1363e5de656ad4224ecf3377d25f5e1f95fc2ad0",
+      "json_sha256": "acc5fea35146c41e44382a885790d63082ba71f105ce9133b0860af092b9f1a0",
+      "construction": "Split all three dimensions, apply a seven-product outer scheme and trim the zero-padded blocks. Product count 510 + 510 + 510 + 484 + 445 + 417 + 417 - 1 = 3292.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 145482 nonzero coefficients. 138557 direct additions. Integer alternative to the fractional scheme selected in the main index.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/11x16x31_m3292_Z.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/11x17x30_m3389_Z.json.gz",
+      "format": [
+        11,
+        17,
+        30
+      ],
+      "rank": 3389,
+      "class": "Z",
+      "sha256": "164b2bb6dc6d87fe30c923285cdb119e07f7405acbc5fe5ae72c45277e8347db",
+      "json_sha256": "dab4ed22ce4088e679957cef2571bad03b00c1dd21c1a7f010c6e47dc2b95075",
+      "construction": "Split all three dimensions, apply a seven-product outer scheme and trim the zero-padded blocks. Product count 537 + 537 + 484 + 484 + 465 + 465 + 417 = 3389.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/compositions.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/combine.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 146531 nonzero coefficients. 139423 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/11x17x30_m3389_Z.json.gz"
+      }
+    },
+    {
+      "path": "schemes/diagonal/13x16x31_m3817_Z.json.gz",
+      "format": [
+        13,
+        16,
+        31
+      ],
+      "rank": 3817,
+      "class": "Z",
+      "sha256": "824cff019470aaca6ab43a9c3abd6259ca1b898c29b8f7d87a841c28aaec541e",
+      "json_sha256": "079355a2988c524931efdef2b58777be93933cc8970a9ef04d3ad576bf9503a1",
+      "construction": "Route both off-diagonal entries to one output and include it in the two-row boundary product. Product count 3304 + 234 + 279 = 3817.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/13x16x31.json",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/assemble.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/construction/diagonal/plans/13x16x31.ops"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 1. 145659 nonzero coefficients. 137622 direct additions.",
+      "contribution": {
+        "published": "2027-01-01",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/820821ae7fef592009f2583d25956c13bb9df0cb/schemes/diagonal/13x16x31_m3817_Z.json.gz"
+      }
+    }
+  ]
+}

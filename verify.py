@@ -2,6 +2,8 @@
 
     python3 verify.py                       # all three encodings of current schemes
     python3 verify.py --kernel ./kernel --jobs 3  # optional C++ acceleration
+    python3 verify.py --diagonal            # paired diagonal schemes including integer alternatives
+    python3 verify.py --diagonal-mmc        # dense JSON for the same schemes
     python3 verify.py --window-cuts         # intersecting cuts and unequal cycles in three encodings
     python3 verify.py --window-cuts-mmc     # dense JSON for the same schemes
     python3 verify.py --odd-windows         # odd windows and coefficient refinements in all three encodings
@@ -5029,6 +5031,78 @@ COMPRESSED.update(WINDOW_CUTS)
 DENOMINATORS.update(WINDOW_CUTS)
 
 
+# Independent counts, denominators and coefficient alphabets for this release.
+# An integer alternative can have the same specification as an older rational
+# file. Never infer the coefficient class from dimensions and rank alone.
+DIAGONAL_FILES = {
+    (3, 10, 19, 417): (1, "ZT"),
+    (3, 10, 22, 486): (1, "ZT"),
+    (3, 13, 25, 699): (2, "Q"),
+    (3, 14, 27, 809): (1, "ZT"),
+    (3, 16, 31, 1053): (2, "Q"),
+    (3, 17, 19, 706): (1, "ZT"),
+    (3, 25, 27, 1437): (1, "ZT"),
+    (4, 7, 13, 265): (1, "ZT"),
+    (5, 7, 15, 374): (1, "ZT"),
+    (5, 8, 15, 417): (1, "ZT"),
+    (5, 8, 21, 587): (1, "ZT"),
+    (5, 8, 27, 750): (1, "ZT"),
+    (5, 10, 19, 643): (6, "Q"),
+    (5, 11, 21, 774): (2, "Q"),
+    (5, 13, 25, 1071): (2, "Q"),
+    (5, 14, 27, 1238): (1, "ZT"),
+    (5, 14, 28, 1308): (1, "ZT"),
+    (5, 14, 30, 1396): (1, "ZT"),
+    (5, 17, 31, 1715): (6, "Q"),
+    (5, 25, 27, 2204): (1, "ZT"),
+    (6, 9, 17, 616): (1, "Z"),
+    (7, 9, 19, 798): (1, "Z"),
+    (7, 10, 19, 871): (1, "ZT"),
+    (7, 11, 21, 1044): (210, "Q"),
+    (7, 13, 25, 1443): (6, "Q"),
+    (8, 11, 21, 1178): (1, "Z"),
+    (9, 11, 23, 1442): (1, "Z"),
+    (9, 12, 23, 1553): (1, "Z"),
+    (10, 13, 25, 1998): (1, "Z"),
+    (11, 13, 27, 2372): (1, "Z"),
+    (11, 13, 29, 2534): (1, "ZT"),
+    (11, 13, 30, 2625): (1, "ZT"),
+    (11, 14, 27, 2529): (1, "Z"),
+    (11, 14, 29, 2728): (1, "ZT"),
+    (11, 14, 30, 2802): (1, "ZT"),
+    (11, 15, 29, 2926): (1, "Z"),
+    (11, 15, 30, 3016): (1, "Z"),
+    (11, 15, 31, 3120): (1, "Z"),
+    (11, 16, 30, 3187): (1, "Z"),
+    (11, 16, 31, 3292): (1, "Z"),
+    (11, 17, 30, 3389): (1, "Z"),
+    (13, 16, 31, 3817): (1, "Z"),
+}
+DIAGONAL = {s: pair[0] for s, pair in DIAGONAL_FILES.items()}
+BEFORE_DIAGONAL = BOUNDS
+DIAGONAL_PRIMARY = {}
+DIAGONAL_REFINEMENTS = {}
+DIAGONAL_OTHER = {}
+for _s, _den in DIAGONAL.items():
+    _old = _CURRENT.get(_s[:3])
+    if _old and _old[3] < _s[3]:
+        if _den != 1 or DENOMINATORS[_old] == 1:
+            raise ValueError(f"expected an integer alternative for {_s}")
+        DIAGONAL_OTHER[_s] = _den
+        continue
+    if _old == _s:
+        if _den != 1 or DENOMINATORS[_old] == 1:
+            raise ValueError(f"expected an integer refinement for {_s}")
+        DIAGONAL_REFINEMENTS[_s] = DENOMINATORS[_old]
+    _CURRENT[_s[:3]] = _s
+    DIAGONAL_PRIMARY[_s] = _den
+HISTORY += tuple(s for s in BEFORE_DIAGONAL if _CURRENT[s[:3]] != s)
+BOUNDS = tuple(sorted(_CURRENT.values()))
+COMPRESSED.update(DIAGONAL_PRIMARY)
+DENOMINATORS.update(DIAGONAL_PRIMARY)
+TERNARY |= frozenset(s for s in DIAGONAL_PRIMARY if DIAGONAL_FILES[s][1] == "ZT")
+
+
 def ring_variants():
     """Lowest published count in the other coefficient class for each active format."""
     integral = {s[:3]: DENOMINATORS[s] == 1 for s in BOUNDS}
@@ -5037,7 +5111,11 @@ def ring_variants():
         dims = spec[:3]
         if dims in integral and spec not in ARCHIVED and (DENOMINATORS[spec] == 1) != integral[dims]:
             variants.setdefault(dims, spec)
-    return tuple(variants.values())
+    for spec in (*DIAGONAL_OTHER, *DIAGONAL_REFINEMENTS):
+        dims = spec[:3]
+        if dims not in variants or spec[3] < variants[dims][3]:
+            variants[dims] = spec
+    return tuple(sorted(variants.values()))
 
 
 RING_VARIANTS = ring_variants()
@@ -5187,7 +5265,16 @@ def parse(path, m, k, n, rank, *, family_312=False):
     if path.parent.name == "balanced":
         expected = BALANCED.get(spec)
         ternary = spec in TERNARY
-    if path.parent.name == "window_cuts":
+    if path.parent.name == "diagonal" or (
+            spec in DIAGONAL_OTHER and (spec not in DENOMINATORS
+                                        or path.name.endswith(("_ZT.json", "_ZT.json.gz")))):
+        expected, cls = DIAGONAL_FILES[spec]
+        ternary = cls == "ZT"
+    elif spec in DIAGONAL_REFINEMENTS and (path.parent.name in ("paired_blocks", "window_derivatives")
+                                          or path.name.endswith(("_Q.json", "_Q.json.gz"))):
+        expected = DIAGONAL_REFINEMENTS[spec]
+        ternary = False
+    elif path.parent.name == "window_cuts":
         expected = WINDOW_CUTS.get(spec)
         ternary = False
     elif path.parent.name == "odd_windows":
@@ -5365,7 +5452,10 @@ def filename(m, k, n, r):
 
 def mmc_filename(m, k, n, r):
     spec = m, k, n, r
-    if spec in VARIANT_SPECS:
+    if spec in DIAGONAL_REFINEMENTS:
+        # Keep the original basename for the earlier fractional release.
+        cls = "Q"
+    elif spec in VARIANT_SPECS:
         cls = "ZT" if spec in PREVIOUS_TERNARY else "Z" if PREVIOUS_DENOMINATORS[spec] == 1 else "Q"
     else:
         cls = "ZT" if spec in TERNARY else "Z" if DENOMINATORS[spec] == 1 else "Q"
@@ -5376,8 +5466,34 @@ def maple_filename(m, k, n, r):
     return f"{m}x{k}x{n}_rank{r}_tensor.mpl" + (".gz" if (m,k,n,r) in COMPRESSED else "")
 
 
+def diagonal_name(spec, formatter):
+    m, k, n, r = spec
+    if formatter is mmc_filename:
+        return f"diagonal/{m}x{k}x{n}_m{r}_{DIAGONAL_FILES[spec][1]}.json.gz"
+    return "diagonal/" + formatter(*spec).removesuffix(".gz") + ".gz"
+
+
+def ring_name(spec, formatter):
+    if spec in DIAGONAL_REFINEMENTS:
+        return before_odd_windows(spec, formatter)
+    if spec in DIAGONAL_OTHER:
+        return diagonal_name(spec, formatter)
+    return selected_name(spec, formatter)
+
+
+def ring_coefficients(spec):
+    if spec in DIAGONAL_REFINEMENTS:
+        return DIAGONAL_REFINEMENTS[spec], "Q"
+    if spec in DIAGONAL_OTHER:
+        return DIAGONAL_FILES[spec]
+    d = DENOMINATORS[spec]
+    return d, "Q" if d > 1 else "ZT" if spec in TERNARY else "Z"
+
+
 def selected_name(spec, formatter):
     """Path within schemes/ or catalogue/maple/ for the selected coefficients."""
+    if spec in DIAGONAL_PRIMARY:
+        return diagonal_name(spec, formatter)
     if spec in WINDOW_CUTS:
         return "window_cuts/" + formatter(*spec)
     if spec in ODD_WINDOWS:
@@ -5474,6 +5590,9 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--ring-variants", dest="group", action="store_const", const=RING_VARIANTS,
                        help="verify the alternative integer or fractional files in the catalogue tables")
+    group.add_argument("--diagonal", dest="group", action="store_const", const=DIAGONAL,
+                       help="all paired diagonal schemes and their derivatives in three encodings")
+    group.add_argument("--diagonal-mmc", action="store_true", help="paired diagonal schemes in MMC JSON")
     group.add_argument("--window-cuts", dest="group", action="store_const", const=WINDOW_CUTS,
                        help="intersecting cuts and unequal cycles in all three encodings")
     group.add_argument("--window-cuts-mmc", action="store_true", help="window cuts in MMC JSON")
@@ -5604,6 +5723,8 @@ def main():
             return 1
         print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
         return 0
+    if args.diagonal_mmc:
+        args.group, args.mmc = DIAGONAL, True
     if args.window_cuts_mmc:
         args.group, args.mmc = WINDOW_CUTS, True
     if args.odd_windows_mmc:
@@ -5650,6 +5771,15 @@ def main():
     previous_release = (args.group is BALANCED or args.group is PAIRED_BLOCKS
                or args.group is FRAMES or args.group is CYCLIC_WINDOWS
                or args.group is RECTANGULAR_WINDOWS or args.group is WINDOW_DERIVATIVES)
+    if args.group is HISTORY or args.files:
+        for spec in (*DIAGONAL_OTHER, *DIAGONAL_REFINEMENTS):
+            for folder, formatter in (("schemes", filename), ("schemes", mmc_filename),
+                                      ("catalogue/maple", maple_filename)):
+                name = ring_name(spec, formatter)
+                base = Path(name).name
+                known[base] = known[base.removesuffix(".gz")] = spec
+                if args.group is HISTORY:
+                    files.append(ROOT / folder / name)
     if args.group is HISTORY:
         # A plain file can have both an intermediate variant and a newer
         # selection. Include each historical path exactly once.
@@ -5687,9 +5817,12 @@ def main():
                                   ("catalogue/maple", maple_filename)):
             if args.mmc and formatter is not mmc_filename:
                 continue
-            name = formatter(*spec)
-            if (args.group is None or args.group is WINDOW_CUTS or args.group is ODD_WINDOWS
-                    or args.group is RING_VARIANTS):
+            if args.group is DIAGONAL:
+                name = diagonal_name(spec, formatter)
+            elif args.group is RING_VARIANTS:
+                name = ring_name(spec, formatter)
+            elif (args.group is None or args.group is WINDOW_CUTS or args.group is ODD_WINDOWS
+                  or (args.group is HISTORY and spec in WINDOW_CUTS)):
                 name = selected_name(spec, formatter)
             elif previous_release or (args.group is HISTORY and (
                     spec in FRAMES or spec in PAIRED_BLOCKS or spec in CYCLIC_WINDOWS
@@ -5701,7 +5834,9 @@ def main():
                 name = previous_name(spec, formatter)
             elif args.group is FAMILY_349 or (args.group is COORDINATES and spec in REPLACED_COORDINATES):
                 name = variant_name(spec, formatter)
-            elif args.group is HISTORY and spec in VARIANT_SPECS and (
+            else:
+                name = formatter(*spec)
+            if args.group is HISTORY and spec in VARIANT_SPECS and (
                     spec in HISTORY or spec in BEFORE_REBUILD or spec in REFINED):
                 prior = variant_name(spec, formatter)
                 known[Path(prior).name] = spec
@@ -5721,13 +5856,16 @@ def main():
             if spec in BALANCED:
                 old_name = Path(before_balancing(spec, formatter)).name
                 known[old_name] = known[old_name.removesuffix(".gz")] = spec
-            known[formatter(*spec)] = spec
+            if spec in DENOMINATORS:
+                known[formatter(*spec)] = spec
             files.append(root / folder / name)
             if args.group is INTERPOLATION_PAIRS and spec in DENOMINATOR24:
                 files.append(root / folder / "denominator24" / name)
             if args.group is SIX_PAIRS:
                 files.append(root / folder / "direct" / name)
     files = args.files or files
+    for spec in DIAGONAL:
+        known[Path(diagonal_name(spec, mmc_filename)).name.removesuffix(".gz")] = spec
     for spec in COMPRESSED:
         # Files exported without compression can also be checked by name.
         for formatter in (filename, mmc_filename, maple_filename):

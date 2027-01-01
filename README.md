@@ -6,17 +6,31 @@ A format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Each
 
 Both catalogue views show **integer** and **fractional** schemes side by side when available. The [main CSV](catalogue/results.csv) and [MMC index](matmulcatalog-index.json) select one scheme per format. The [additional files](catalogue/ring_variants.csv) keep the other coefficient class accessible. For [⟨7,11,21⟩](construction/window_cuts/README.md#two-choices-for-71121) both fractional options are shown.
 
-**1 January 2027.** [Intersecting cuts and unequal cyclic windows](construction/window_cuts/README.md) give two ways to shorten a cyclic construction over $\mathbb Q$.
+## Paired diagonal corrections
+
+Two off-diagonal entries can share one output if we change the boundary correction before evaluating a smaller matrix product. For $b\ge a+3$, the [family proof](construction/diagonal/PROOF.md) gives
+
+$$
+R(a,b,2b-1)\le(a+1)b^2-3b+2+R(a,2,b-1).
+$$
+
+* [⟨4,7,13⟩](schemes/diagonal/4x7x13_m265_ZT.json.gz) uses **265 products** and 3,081 direct additions with coefficients in $\{0,\pm1\}$. The same alphabet gives [⟨3,10,19⟩ in 417](schemes/diagonal/3x10x19_m417_ZT.json.gz) and [⟨5,14,27⟩ in 1,238](schemes/diagonal/5x14x27_m1238_ZT.json.gz).
+* A single pair gives [⟨5,13,25⟩ in 1,071](schemes/diagonal/5x13x25_m1071_Q.json.gz). Two pairs give [⟨5,17,31⟩ in 1,715](schemes/diagonal/5x17x31_m1715_Q.json.gz).
+* For ⟨7,11,21⟩ choose [1,044 products with denominator 210](schemes/diagonal/7x11x21_m1044_Q.json.gz) or [1,048 with denominator 6](schemes/balanced/7x11x21_m1048_Q.json.gz). The latter also works in characteristics 5 and 7.
+
+[All paired schemes and integer alternatives](construction/diagonal/README.md) · [Proof for any number of pairs](construction/diagonal/PROOF.md) · [Reconstruction and verification](construction/diagonal/README.md#reconstruction-and-verification) · [MMC release index](construction/diagonal/matmulcatalog-index.json)
+
+<details>
+<summary>Earlier releases and construction notes</summary>
+
+**1 January 2027, unequal windows.** [Intersecting cuts and unequal cyclic windows](construction/window_cuts/README.md) give two ways to shorten a cyclic construction over $\mathbb Q$.
 
 * **Intersecting cuts.** When two cuts meet, every product in the common group cancels. For $1\le a\le b$ this gives $R(a,b,2b)\le (a+1)b^2+2(a-1)(b-1)$. For example, [⟨5,10,20⟩ takes 672 products](schemes/window_cuts/5x10x20_m672_Q.json.gz).
 * **Unequal cycles.** Three unpaired positions leave a smaller matrix multiplication. For $1\le a\le b-3$ this gives $R(a,b,2b-1)\le(a+1)b^2-3b+2a+2+R(2,a,b-2)$. The [⟨5,13,25⟩ scheme](schemes/window_cuts/5x13x25_m1073_Q.json.gz) uses **1,073 products** with common denominator 2.
 
-For ⟨7,11,21⟩ choose [1,047 products with denominator 210](schemes/window_cuts/7x11x21_m1047_Q.json.gz) or [1,048 with denominator 6](schemes/balanced/7x11x21_m1048_Q.json.gz). The latter also works in characteristics 5 and 7.
+The [original ⟨7,11,21⟩ construction](schemes/window_cuts/7x11x21_m1047_Q.json.gz) uses 1,047 products with denominator 210.
 
 [General cut formula and block sums](construction/window_cuts/INTERSECTIONS.md) · [Proof for unequal cycles](construction/window_cuts/UNEQUAL.md) · [All coefficients](construction/window_cuts/README.md#coefficients) · [Reconstruction and verification](construction/window_cuts/README.md#reconstruction-and-verification) · [MMC release index](construction/window_cuts/matmulcatalog-index.json)
-
-<details>
-<summary>Earlier releases and construction notes</summary>
 
 **1 January 2027.** [Odd cyclic windows](construction/odd_windows/README.md) give the following bound over $\mathbb Q$ for all positive integers $a,b$ and $k>\max(a,b)$.
 
@@ -156,6 +170,7 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 
 | Construction family | Method |
 |---|---|
+| [Paired diagonal corrections](catalogue/by_method.md#paired-diagonal-corrections) | Route a pair of boundary terms to one output and include it in a smaller product · [Notes](construction/diagonal/README.md) |
 | [Intersecting cuts and unequal cyclic windows](catalogue/by_method.md#intersecting-cuts-and-unequal-cyclic-windows) | Cancel entire groups at intersections, or close a gap with a smaller matrix product · [Notes](construction/window_cuts/README.md) |
 | [Odd windows and coefficient refinements](catalogue/by_method.md#odd-windows-and-coefficient-refinements) | Project one column, share its correction or reduce denominators by changing coordinates · [Notes](construction/odd_windows/README.md) |
 | [Window projections and compositions](catalogue/by_method.md#window-projections-and-compositions) | Project a window, align block coordinates and remove dependent products · [Notes](construction/window_derivatives/README.md) |
@@ -221,6 +236,11 @@ Run the following from the repository root with Python 3.10 or later. The [indep
 ~~~sh
 # Check one file
 python3 verify.py schemes/4x4x4_m48_Q.json.gz
+
+# Check paired diagonal corrections and their integer alternatives
+python3 construction/diagonal/verify.py --all --encodings --pairs --jobs 3
+python3 construction/diagonal/rebuild.py --all
+python3 verify.py --diagonal --jobs 3
 
 # Check intersecting cuts and unequal cycles, then reconstruct their JSON
 python3 construction/window_cuts/verify.py --all --encodings --pairs --jobs 3
