@@ -1,0 +1,14 @@
+{
+  "base2x3x10": {
+    "source": "https://github.com/dronperminov/FastMatrixMultiplication/blob/b7f1a2319637d3b8dd982dabd2b7cbf500c71a7f/schemes/results/serendipitous_base/2x3x10_m50_1c35691894244181e2226845a95573b86a02dca9_ZT.json",
+    "git_blob": "04109a1839cb5e3c8960608b74610e886c8a0c00"
+  },
+  "base2x4x7": {
+    "source": "https://github.com/dronperminov/FastMatrixMultiplication/blob/b7f1a2319637d3b8dd982dabd2b7cbf500c71a7f/schemes/results/serendipitous_base/2x4x7_m46_e09c7dfeefbf3e287bf654d7e50748a9bc31fb2b_ZT.json",
+    "git_blob": "66cc9cbf031e825fa9cfb681686c7ada781e0c53"
+  },
+  "base2x3x3": {
+    "source": "https://github.com/solven-eu/matmulcatalog_schemes/blob/8cae3b29c3fb221f7543364699246ed578ed1f02/schemes/known/section3/2x3x3-r15-alphatensor_Z-497eea7.json",
+    "git_blob": "ac1e954cbee6841a69408585c701d700591c6eb6"
+  }
+}

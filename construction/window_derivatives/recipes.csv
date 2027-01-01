@@ -1,0 +1,512 @@
+format,products,method,rule,start,nonzero,pair,relations,inputs
+3x5x11,125,projected window,P 2,132,130,WU,5,3x5x12
+3x5x19,211,sum with window blocks,c 7,,,,0,3x5x12 3x5x7
+3x5x25,277,sum with window blocks,c 7,,,,0,3x5x18 3x5x7
+3x5x27,297,sum with window blocks,c 12,,,,0,3x5x12 3x5x15
+3x5x29,319,sum with window blocks,c 14,,,,0,3x5x14 3x5x15
+3x5x31,341,sum with window blocks,c 15,,,,0,3x5x15 3x5x16
+3x6x17,222,sum with window blocks,c 3,,,,0,3x3x6 3x6x14
+3x6x19,248,sum with window blocks,c 3,,,,0,3x3x6 3x6x16
+3x6x23,300,sum with window blocks,c 3,,,,0,3x3x6 3x6x20
+3x6x25,326,sum with window blocks,c 3,,,,0,3x3x6 3x6x22
+3x6x27,352,sum with window blocks,c 3,,,,0,3x3x6 3x6x24
+3x6x29,378,sum with window blocks,c 3,,,,0,3x3x6 3x6x26
+3x6x31,404,sum with window blocks,c 3,,,,0,3x3x6 3x6x28
+3x8x12,212,sum with window blocks,b 3,,,,0,3x3x12 3x5x12
+3x8x14,249,sum with window blocks,b 3,,,,0,2x3x3 3x3x12 3x5x14
+3x8x15,267,sum with window blocks,c 3,,,,0,3x3x12 3x3x8 3x5x12
+3x8x16,284,sum with window blocks,c 4,,,,0,3x3x12 3x4x8 3x5x12
+3x9x14,277,sum with window blocks,b 3,,,,0,2x3x3 3x3x12 3x6x14
+3x9x16,317,sum with window blocks,b 3,,,,0,3x3x12 3x3x4 3x6x16
+3x9x17,338,sum with window blocks,b 3,,,,0,3x3x12 3x3x5 3x3x6 3x6x14
+3x9x18,354,sum with window blocks,b 3,,,,0,3x3x12 3x3x6 3x6x18
+3x9x19,369,projected window,P 2,380,378,UV,9,3x9x20
+3x10x12,264,sum with window blocks,b 5,,,,0,3x5x12
+3x10x14,308,sum with window blocks,b 4,,,,0,3x4x14 3x6x14
+3x10x17,374,sum with window blocks,b 3,,,,0,3x3x12 3x3x5 3x7x17
+3x10x18,390,sum with window blocks,b 3,,,,0,3x3x12 3x3x6 3x7x18
+3x10x19,417,sum with window blocks,b 3,,,,0,1x3x3 3x3x12 3x3x6 3x7x19
+3x10x20,435,sum with window blocks,b 3,,,,0,2x3x3 3x3x12 3x3x6 3x7x20
+3x10x21,450,projected window,P 2,462,458,UV,8,3x10x22
+3x11x12,292,sum with window blocks,b 3,,,,0,3x3x12 3x5x12
+3x11x14,336,sum with window blocks,b 5,,,,0,3x5x14 3x6x14
+3x11x15,364,sum with window blocks,b 5,,,,0,3x5x15 3x6x15
+3x11x17,410,sum with window blocks,b 4,,,,0,3x4x17 3x7x17
+3x11x18,426,sum with window blocks,b 3,,,,0,3x3x12 3x3x6 3x8x18
+3x12x13,344,sum with window blocks,c 3,,,,0,3x3x12 3x5x12
+3x12x14,364,sum with window blocks,b 6,,,,0,3x6x14
+3x12x16,416,sum with window blocks,b 5,,,,0,3x5x16 3x7x16
+3x12x17,444,sum with window blocks,b 6,,,,0,3x3x6 3x6x14
+3x12x18,466,sum with window blocks,b 4,,,,0,3x4x9 3x8x18
+3x12x20,515,sum with window blocks,b 3,,,,0,2x3x3 3x3x12 3x3x6 3x9x20
+3x12x22,567,sum with window blocks,b 3,,,,0,3x3x12 3x3x4 3x3x6 3x9x22
+3x12x23,595,sum with window blocks,c 3,,,,0,2x3x3 3x3x12 3x3x6 3x9x20
+3x12x24,616,sum with window blocks,b 3,,,,0,3x3x12 3x3x6 3x9x24
+3x12x29,730,sum with window blocks,c 3,,,,0,3x12x26 3x3x12
+3x12x31,780,sum with window blocks,c 3,,,,0,3x12x28 3x3x12
+3x13x14,401,sum with window blocks,b 6,,,,0,3x6x14 3x7x14
+3x13x15,430,sum with window blocks,b 6,,,,0,3x6x15 3x7x15
+3x13x16,448,sum with window blocks,b 6,,,,0,3x6x16 3x7x16
+3x13x17,480,sum with window blocks,b 6,,,,0,3x3x6 3x6x14 3x7x17
+3x13x18,504,sum with window blocks,b 5,,,,0,3x5x18 3x8x18
+3x13x19,535,sum with window blocks,b 5,,,,0,3x5x12 3x5x7 3x8x19
+3x13x20,556,sum with window blocks,b 5,,,,0,3x5x20 3x8x20
+3x13x22,611,sum with window blocks,b 3,,,,0,3x10x22 3x3x12 3x3x4 3x3x6
+3x13x24,664,sum with window blocks,b 3,,,,0,3x10x24 3x3x12 3x3x6
+3x13x25,700,sum with window blocks,b 3,,,,0,1x3x3 3x10x25 3x3x12 3x3x6
+3x13x26,721,sum with window blocks,b 3,,,,0,2x3x3 3x10x26 3x3x12 3x3x6
+3x13x27,741,projected window,P 2,756,752,UV,11,3x13x28
+3x13x31,845,sum with window blocks,c 3,,,,0,1x3x3 3x13x28 3x3x12
+3x14x14,431,sum with window blocks,b 3,,,,0,2x3x3 3x3x12 3x5x14 3x6x14
+3x14x15,459,sum with window blocks,c 3,,,,0,2x3x3 3x3x12 3x6x14
+3x14x17,516,sum with window blocks,b 7,,,,0,3x7x17
+3x14x18,540,sum with window blocks,b 6,,,,0,3x6x18 3x8x18
+3x14x19,572,sum with window blocks,b 6,,,,0,3x3x6 3x6x16 3x8x19
+3x14x20,596,sum with window blocks,b 6,,,,0,3x6x20 3x8x20
+3x14x22,659,sum with window blocks,b 4,,,,0,3x10x22 3x4x22
+3x14x23,690,sum with window blocks,b 6,,,,0,3x3x6 3x6x20 3x8x23
+3x14x25,750,sum with window blocks,c 5,,,,0,3x5x14 3x6x20 3x8x20
+3x14x26,773,sum with window blocks,b 3,,,,0,2x3x3 3x11x26 3x3x12 3x3x6
+3x14x28,833,sum with window blocks,b 3,,,,0,3x11x28 3x3x12 3x3x4 3x3x6
+3x14x29,854,projected window,P 2,870,866,UV,12,3x14x30
+3x15x16,524,sum with window blocks,b 7,,,,0,3x3x12 3x4x8 3x5x12 3x7x16
+3x15x17,554,sum with window blocks,b 7,,,,0,3x7x17 3x8x17
+3x15x18,576,sum with window blocks,b 7,,,,0,3x7x18 3x8x18
+3x15x19,612,sum with window blocks,b 7,,,,0,3x7x19 3x8x19
+3x15x20,636,sum with window blocks,b 7,,,,0,3x7x20 3x8x20
+3x15x21,674,sum with window blocks,b 7,,,,0,3x7x21 3x8x21
+3x15x22,704,sum with window blocks,b 5,,,,0,3x10x22 3x5x22
+3x15x23,738,sum with window blocks,b 7,,,,0,3x7x23 3x8x23
+3x15x25,801,sum with window blocks,c 5,,,,0,3x5x15 3x7x20 3x8x20
+3x15x26,825,sum with window blocks,b 3,,,,0,2x3x3 3x12x26 3x3x12 3x3x6
+3x15x27,866,sum with window blocks,b 3,,,,0,3x12x27 3x3x6 3x3x9
+3x15x28,889,sum with window blocks,b 3,,,,0,3x12x28 3x3x12 3x3x4 3x3x6
+3x15x29,926,sum with window blocks,b 3,,,,0,3x12x26 3x3x12 3x3x5 3x3x6
+3x15x30,950,sum with window blocks,b 3,,,,0,3x12x30 3x3x12 3x3x6
+3x16x16,557,sum with window blocks,b 3,,,,0,3x3x12 3x3x4 3x6x16 3x7x16
+3x16x18,612,sum with window blocks,b 8,,,,0,3x8x18
+3x16x25,848,sum with window blocks,c 5,,,,0,3x16x20 3x5x16
+3x16x26,880,sum with window blocks,c 6,,,,0,3x16x20 3x6x16
+3x16x28,945,sum with window blocks,b 3,,,,0,3x13x28 3x3x12 3x3x4 3x3x6
+3x16x30,1010,sum with window blocks,b 3,,,,0,3x13x30 3x3x12 3x3x6
+3x16x31,1054,sum with window blocks,b 3,,,,0,1x3x3 3x13x28 3x3x12 3x3x6
+3x16x32,1079,sum with window blocks,b 3,,,,0,2x3x3 3x13x32 3x3x12 3x3x6
+3x17x17,632,sum with window blocks,b 3,,,,0,3x3x12 3x3x5 3x7x17
+3x17x18,660,sum with window blocks,b 3,,,,0,3x3x12 3x3x6 3x6x18 3x8x18
+3x17x19,693,sum with projected windows,b 8,,,,0,3x8x19 3x9x20
+3x17x20,716,sum with window blocks,b 8,,,,0,3x8x20 3x9x20
+3x17x21,760,sum with window blocks,b 8,,,,0,3x8x21 3x9x21
+3x17x22,792,sum with window blocks,b 7,,,,0,3x10x22 3x7x22
+3x17x23,832,sum with window blocks,b 8,,,,0,3x8x23 3x9x23
+3x17x24,864,sum with window blocks,b 6,,,,0,3x11x24 3x6x24
+3x17x25,906,sum with window blocks,b 8,,,,0,3x8x25 3x9x25
+3x17x26,936,sum with window blocks,b 5,,,,0,3x12x26 3x5x26
+3x17x27,974,sum with window blocks,c 7,,,,0,3x7x17 3x8x20 3x9x20
+3x17x28,1006,sum with window blocks,b 4,,,,0,3x13x28 3x4x19 3x4x9
+3x17x29,1049,sum with window blocks,b 5,,,,0,3x12x26 3x3x12 3x5x14 3x5x15
+3x17x30,1070,sum with window blocks,b 3,,,,0,3x14x30 3x3x12 3x3x6
+3x17x31,1118,sum with window blocks,b 3,,,,0,1x3x3 3x14x31 3x3x12 3x3x6
+3x17x32,1143,sum with window blocks,b 3,,,,0,2x3x3 3x14x32 3x3x12 3x3x6
+3x18x18,696,sum with window blocks,b 3,,,,0,3x3x12 3x3x6 3x7x18 3x8x18
+3x18x19,732,sum with window blocks,c 3,,,,0,3x3x12 3x3x6 3x8x18
+3x18x20,760,sum with window blocks,b 9,,,,0,3x9x20
+3x18x21,806,sum with projected windows,b 8,,,,0,3x10x22 3x8x21
+3x18x22,836,sum with window blocks,b 8,,,,0,3x10x22 3x8x22
+3x18x23,879,sum with window blocks,b 8,,,,0,3x10x23 3x8x23
+3x18x24,912,sum with window blocks,b 7,,,,0,3x11x24 3x7x24
+3x18x25,956,sum with window blocks,c 3,,,,0,3x10x22 3x3x12 3x3x6 3x8x22
+3x18x26,988,sum with window blocks,b 6,,,,0,3x12x26 3x6x26
+3x18x27,1030,sum with window blocks,c 7,,,,0,3x7x18 3x9x20
+3x18x28,1064,sum with window blocks,b 5,,,,0,3x13x28 3x5x28
+3x18x29,1106,sum with window blocks,c 7,,,,0,3x10x22 3x7x18 3x8x22
+3x18x30,1138,sum with window blocks,b 4,,,,0,3x14x30 3x4x6 3x4x9
+3x18x31,1182,sum with window blocks,c 7,,,,0,3x11x24 3x7x18 3x7x24
+3x19x21,854,sum with projected windows,b 9,,,,0,3x10x22 3x9x21
+3x19x22,880,sum with window blocks,b 9,,,,0,3x10x22 3x9x22
+3x19x25,1008,sum with window blocks,b 8,,,,0,3x11x25 3x8x25
+3x19x26,1040,sum with window blocks,b 7,,,,0,3x12x26 3x7x26
+3x19x28,1120,sum with window blocks,b 6,,,,0,3x13x28 3x6x28
+3x19x29,1168,sum with window blocks,b 7,,,,0,3x12x26 3x3x12 3x7x29
+3x19x30,1200,sum with window blocks,b 5,,,,0,3x14x30 3x5x12 3x5x18
+3x19x31,1248,sum with window blocks,b 7,,,,0,3x12x28 3x3x12 3x7x31
+3x20x20,851,sum with window blocks,b 3,,,,0,2x3x3 3x3x12 3x3x6 3x8x20 3x9x20
+3x20x21,892,sum with window blocks,c 5,,,,0,3x16x20 3x5x20
+3x20x22,924,sum with window blocks,b 10,,,,0,3x10x22
+3x20x23,972,sum with window blocks,c 7,,,,0,3x16x20 3x7x20
+3x20x25,1052,sum with window blocks,c 8,,,,0,3x8x20 3x9x20
+3x20x26,1092,sum with window blocks,b 8,,,,0,3x12x26 3x8x26
+3x20x27,1140,sum with window blocks,c 9,,,,0,3x9x20
+3x20x28,1176,sum with window blocks,b 7,,,,0,3x13x28 3x7x28
+3x20x29,1224,sum with window blocks,c 7,,,,0,3x10x22 3x7x20
+3x20x30,1260,sum with window blocks,b 6,,,,0,3x14x30 3x6x30
+3x20x31,1304,sum with window blocks,c 9,,,,0,3x10x22 3x9x20
+3x21x23,1028,sum with window blocks,b 10,,,,0,3x10x23 3x11x23
+3x21x24,1056,sum with window blocks,b 10,,,,0,3x10x24 3x11x24
+3x21x25,1113,sum with window blocks,b 10,,,,0,3x10x25 3x11x25
+3x21x26,1144,sum with window blocks,b 9,,,,0,3x12x26 3x9x26
+3x21x27,1199,sum with window blocks,c 3,,,,0,3x10x24 3x11x24 3x3x6 3x3x9
+3x21x28,1232,sum with window blocks,b 8,,,,0,3x13x28 3x8x28
+3x21x29,1286,sum with window blocks,b 9,,,,0,3x12x26 3x3x12 3x9x29
+3x21x30,1320,sum with window blocks,b 7,,,,0,3x14x30 3x7x30
+3x21x31,1374,sum with window blocks,b 9,,,,0,3x12x28 3x3x12 3x9x31
+3x21x32,1408,sum with window blocks,b 6,,,,0,3x15x32 3x6x32
+3x22x22,1029,sum with window blocks,b 3,,,,0,3x10x22 3x3x12 3x3x4 3x3x6 3x9x22
+3x22x23,1073,sum with window blocks,c 3,,,,0,3x10x22 3x3x12 3x3x4 3x3x6
+3x22x25,1164,sum with window blocks,b 11,,,,0,3x11x25
+3x22x26,1196,sum with window blocks,b 10,,,,0,3x10x26 3x12x26
+3x22x28,1288,sum with window blocks,b 9,,,,0,3x13x28 3x9x28
+3x22x29,1342,sum with window blocks,c 9,,,,0,3x10x22 3x9x22
+3x22x30,1380,sum with window blocks,b 8,,,,0,3x14x30 3x8x30
+3x22x31,1434,sum with window blocks,c 7,,,,0,3x22x24 3x7x22
+3x23x23,1128,sum with window blocks,b 3,,,,0,3x16x20 3x3x12 3x3x5 3x3x6 3x7x20
+3x23x25,1218,sum with window blocks,b 11,,,,0,3x11x25 3x12x25
+3x23x26,1248,sum with window blocks,b 11,,,,0,3x11x26 3x12x26
+3x23x27,1311,sum with window blocks,b 11,,,,0,3x11x24 3x12x27 3x3x11
+3x23x28,1344,sum with window blocks,b 10,,,,0,3x10x28 3x13x28
+3x23x29,1404,sum with window blocks,b 11,,,,0,3x11x29 3x12x26 3x3x12
+3x23x30,1440,sum with window blocks,b 9,,,,0,3x14x30 3x9x30
+3x23x31,1500,sum with window blocks,b 11,,,,0,3x11x31 3x12x28 3x3x12
+3x23x32,1536,sum with window blocks,b 8,,,,0,3x15x32 3x8x32
+3x24x24,1216,sum with window blocks,b 3,,,,0,3x10x24 3x11x24 3x3x12 3x3x6
+3x24x26,1300,sum with window blocks,b 12,,,,0,3x12x26
+3x24x27,1366,sum with window blocks,b 12,,,,0,3x12x27
+3x24x28,1400,sum with window blocks,b 11,,,,0,3x11x28 3x13x28
+3x24x29,1460,sum with window blocks,b 12,,,,0,3x12x26 3x3x12
+3x24x30,1500,sum with window blocks,b 10,,,,0,3x10x30 3x14x30
+3x24x32,1600,sum with window blocks,b 9,,,,0,3x15x32 3x9x32
+3x25x25,1328,sum with window blocks,b 9,,,,0,3x16x20 3x5x16 3x9x25
+3x25x26,1371,sum with window blocks,b 3,,,,0,2x3x3 3x10x26 3x12x26 3x3x12 3x3x6
+3x25x27,1424,sum with projected windows,b 12,,,,0,3x12x27 3x13x28
+3x25x28,1456,sum with window blocks,b 12,,,,0,3x12x28 3x13x28
+3x25x29,1522,sum with window blocks,b 12,,,,0,3x12x26 3x13x29 3x3x12
+3x25x30,1560,sum with window blocks,b 11,,,,0,3x11x30 3x14x30
+3x25x31,1625,sum with window blocks,b 12,,,,0,1x3x3 3x12x28 3x13x28 3x3x12
+3x25x32,1664,sum with window blocks,b 10,,,,0,3x10x32 3x15x32
+3x26x26,1423,sum with window blocks,b 3,,,,0,2x3x3 3x11x26 3x12x26 3x3x12 3x3x6
+3x26x27,1475,sum with window blocks,c 3,,,,0,2x3x3 3x12x26 3x3x12 3x3x6
+3x26x28,1512,sum with window blocks,b 13,,,,0,3x13x28
+3x26x29,1584,sum with window blocks,b 13,,,,0,3x13x29
+3x26x30,1620,sum with window blocks,b 12,,,,0,3x12x30 3x14x30
+3x26x31,1687,sum with window blocks,c 3,,,,0,2x3x3 3x13x28 3x3x12 3x3x6
+3x26x32,1728,sum with window blocks,b 11,,,,0,3x11x32 3x15x32
+3x27x28,1589,sum with window blocks,b 3,,,,0,3x11x28 3x13x28 3x3x12 3x3x4 3x3x6
+3x27x29,1646,sum with projected windows,b 13,,,,0,3x13x29 3x14x30
+3x27x30,1680,sum with window blocks,b 13,,,,0,3x13x30 3x14x30
+3x27x31,1754,sum with window blocks,b 13,,,,0,1x3x3 3x13x28 3x14x31 3x3x12
+3x27x32,1792,sum with window blocks,b 12,,,,0,3x12x32 3x15x32
+3x28x28,1645,sum with window blocks,b 3,,,,0,3x12x28 3x13x28 3x3x12 3x3x4 3x3x6
+3x28x29,1701,sum with window blocks,c 3,,,,0,3x13x28 3x3x12 3x3x4 3x3x6
+3x28x30,1740,sum with window blocks,b 14,,,,0,3x14x30
+3x28x31,1818,sum with window blocks,b 14,,,,0,3x14x31
+3x28x32,1856,sum with window blocks,b 13,,,,0,3x13x32 3x15x32
+3x29x30,1820,sum with window blocks,b 3,,,,0,3x12x30 3x14x30 3x3x12 3x3x6
+3x29x31,1884,sum with window blocks,b 14,,,,0,3x14x31 3x15x31
+3x29x32,1920,sum with window blocks,b 14,,,,0,3x14x32 3x15x32
+3x30x30,1880,sum with window blocks,b 3,,,,0,3x13x30 3x14x30 3x3x12 3x3x6
+3x30x31,1940,sum with window blocks,c 3,,,,0,3x14x30 3x3x12 3x3x6
+3x31x31,2024,sum with window blocks,b 11,,,,0,3x10x22 3x11x31 3x9x20
+3x31x32,2071,sum with window blocks,b 3,,,,0,2x3x3 3x13x32 3x15x32 3x3x12 3x3x6
+3x32x32,2135,sum with window blocks,b 3,,,,0,2x3x3 3x14x32 3x15x32 3x3x12 3x3x6
+4x4x21,242,sum with window blocks,c 9,,,,0,4x4x12 4x4x9
+4x4x23,265,sum with window blocks,c 9,,,,0,4x4x14 4x4x9
+4x4x28,320,sum with window blocks,c 12,,,,0,4x4x12 4x4x16
+4x4x30,343,sum with window blocks,c 14,,,,0,4x4x14 4x4x16
+4x6x13,222,projected window,P 2,231,227,UV,5,4x6x14
+4x6x17,285,sum with window blocks,c 3,,,,0,3x4x6 4x6x14
+4x6x19,318,sum with window blocks,c 3,,,,0,3x4x6 4x6x16
+4x6x21,351,sum with window blocks,c 3,,,,0,3x4x6 4x6x18
+4x6x23,384,sum with window blocks,c 3,,,,0,3x4x6 4x6x20
+4x6x25,417,sum with window blocks,c 3,,,,0,3x4x6 4x6x22
+4x6x27,450,sum with window blocks,c 3,,,,0,3x4x6 4x6x24
+4x6x29,483,sum with window blocks,c 3,,,,0,3x4x6 4x6x26
+4x6x31,516,sum with window blocks,c 3,,,,0,3x4x6 4x6x28
+4x7x15,294,projected window,P 2,304,300,UV,6,4x7x16
+4x8x17,376,projected window,P 2,387,383,UV,7,4x8x18
+4x11x23,682,projected window,P 2,696,692,UV,10,4x11x24
+4x13x27,936,projected window,P 2,952,950,UV,14,4x13x28
+4x14x21,777,sum with window blocks,c 5,,,,0,4x14x16 4x5x14
+4x14x22,812,sum with window blocks,c 6,,,,0,4x14x16 4x6x14
+4x14x26,964,sum with window blocks,c 6,,,,0,4x14x20 4x6x14
+5x7x15,357,projected window,P 2,368,364,UV,7,5x7x16
+5x8x17,456,projected window,P 2,468,466,UV,10,5x8x18
+5x9x19,567,projected window,P 2,580,576,WU,9,5x9x20
+5x10x14,476,sum with window blocks,b 4,,,,0,4x5x14 5x6x14
+5x10x16,544,sum with window blocks,b 3,,,,0,3x5x16 5x7x16
+5x10x20,677,sum with window blocks,b 2,,,,0,2x5x6 2x5x8 5x8x20
+5x10x21,690,projected window,P 2,704,700,UV,10,5x10x22
+5x11x14,518,sum with window blocks,b 5,,,,0,5x5x14 5x6x14
+5x11x16,592,sum with window blocks,b 4,,,,0,4x5x16 5x7x16
+5x11x20,737,sum with window blocks,b 2,,,,0,2x5x6 2x5x8 5x9x20
+5x12x14,560,sum with window blocks,b 6,,,,0,5x6x14
+5x12x16,640,sum with window blocks,b 5,,,,0,5x5x16 5x7x16
+5x13x15,664,sum with projected windows,b 6,,,,0,5x6x15 5x7x16
+5x13x16,688,sum with window blocks,b 6,,,,0,5x6x16 5x7x16
+5x13x17,745,sum with window blocks,b 6,,,,0,5x6x17 5x7x17
+5x13x18,774,sum with window blocks,b 5,,,,0,5x5x18 5x8x18
+5x13x20,860,sum with window blocks,b 4,,,,0,4x5x20 5x9x20
+5x13x22,946,sum with window blocks,b 3,,,,0,3x5x22 5x10x22
+5x13x27,1131,projected window,P 2,1148,1144,UV,13,5x13x28
+5x14x14,667,sum with window blocks,b 6,,,,0,5x6x14 5x8x14
+5x14x16,736,sum with window blocks,b 7,,,,0,5x7x16
+5x14x18,828,sum with window blocks,b 6,,,,0,5x6x18 5x8x18
+5x14x20,920,sum with window blocks,b 5,,,,0,5x5x20 5x9x20
+5x14x22,1012,sum with window blocks,b 4,,,,0,4x5x22 5x10x22
+5x14x23,1066,sum with window blocks,c 5,,,,0,5x5x14 5x6x18 5x8x18
+5x14x25,1158,sum with window blocks,c 5,,,,0,5x5x14 5x5x20 5x9x20
+5x14x26,1192,sum with window blocks,b 2,,,,0,2x4x5 2x5x11 5x12x26
+5x14x28,1283,sum with window blocks,b 2,,,,0,2x5x11 2x5x6 5x12x28
+5x14x29,1302,projected window,P 2,1320,1316,WU,14,5x14x30
+5x15x18,882,sum with window blocks,b 7,,,,0,5x7x18 5x8x18
+5x15x20,980,sum with window blocks,b 6,,,,0,5x6x20 5x9x20
+5x15x22,1078,sum with window blocks,b 5,,,,0,5x10x22 5x5x22
+5x15x26,1274,sum with window blocks,b 3,,,,0,3x5x26 5x12x26
+5x15x31,1485,projected window,P 2,1504,1502,UV,17,5x15x32
+5x16x17,912,sum with window blocks,c 3,,,,0,3x5x16 5x7x16
+5x16x18,936,sum with window blocks,b 8,,,,0,5x8x18
+5x16x19,1006,sum with window blocks,b 8,,,,0,5x8x19
+5x16x20,1040,sum with window blocks,b 7,,,,0,5x7x20 5x9x20
+5x16x22,1144,sum with window blocks,b 6,,,,0,5x10x22 5x6x22
+5x16x31,1607,sum with window blocks,c 7,,,,0,5x16x24 5x7x16
+5x17x18,1008,sum with window blocks,b 8,,,,0,5x8x18 5x9x18
+5x17x20,1100,sum with window blocks,b 8,,,,0,5x8x20 5x9x20
+5x17x21,1172,sum with window blocks,b 8,,,,0,5x8x21 5x9x21
+5x17x22,1210,sum with window blocks,b 7,,,,0,5x10x22 5x7x22
+5x17x23,1282,sum with window blocks,b 7,,,,0,5x10x23 5x7x23
+5x17x24,1320,sum with window blocks,b 6,,,,0,5x11x24 5x6x24
+5x17x25,1392,sum with window blocks,b 6,,,,0,5x11x25 5x6x25
+5x17x26,1430,sum with window blocks,b 5,,,,0,5x12x26 5x5x26
+5x17x27,1498,sum with window blocks,c 7,,,,0,5x7x17 5x8x20 5x9x20
+5x17x28,1540,sum with window blocks,b 4,,,,0,4x5x28 5x13x28
+5x17x31,1718,sum with window blocks,c 7,,,,0,5x11x24 5x6x24 5x7x17
+5x17x32,1755,sum with window blocks,b 2,,,,0,2x4x5 2x5x11 2x5x6 5x15x32
+5x18x20,1160,sum with window blocks,b 9,,,,0,5x9x20
+5x18x22,1276,sum with window blocks,b 8,,,,0,5x10x22 5x8x22
+5x18x25,1466,sum with window blocks,b 9,,,,0,5x9x25
+5x18x26,1508,sum with window blocks,b 6,,,,0,5x12x26 5x6x26
+5x18x27,1574,sum with window blocks,c 7,,,,0,5x7x18 5x9x20
+5x19x21,1307,sum with projected windows,b 9,,,,0,5x10x22 5x9x21
+5x19x22,1342,sum with window blocks,b 9,,,,0,5x10x22 5x9x22
+5x19x23,1421,sum with window blocks,b 9,,,,0,5x10x23 5x9x23
+5x19x24,1464,sum with window blocks,b 8,,,,0,5x11x24 5x8x24
+5x19x25,1543,sum with window blocks,b 9,,,,0,5x10x25 5x9x25
+5x19x26,1586,sum with window blocks,b 7,,,,0,5x12x26 5x7x26
+5x19x27,1665,sum with window blocks,b 9,,,,0,5x10x27 5x9x27
+5x19x28,1708,sum with window blocks,b 6,,,,0,5x13x28 5x6x28
+5x19x32,1952,sum with window blocks,b 4,,,,0,4x5x32 5x15x32
+5x20x20,1317,sum with window blocks,b 2,,,,0,2x5x6 2x5x8 5x9x20
+5x20x22,1408,sum with window blocks,b 10,,,,0,5x10x22
+5x20x23,1492,sum with window blocks,b 10,,,,0,5x10x23
+5x20x24,1536,sum with window blocks,b 9,,,,0,5x11x24 5x9x24
+5x20x26,1664,sum with window blocks,b 8,,,,0,5x12x26 5x8x26
+5x20x27,1740,sum with window blocks,c 9,,,,0,5x9x20
+5x20x28,1792,sum with window blocks,b 7,,,,0,5x13x28 5x7x28
+5x20x30,1920,sum with window blocks,b 6,,,,0,5x14x30 5x6x30
+5x20x31,1988,sum with window blocks,c 9,,,,0,5x10x22 5x9x20
+5x21x22,1497,sum with window blocks,b 9,,,,0,5x12x22 5x9x22
+5x21x24,1608,sum with window blocks,b 10,,,,0,5x10x24 5x11x24
+5x21x25,1695,sum with window blocks,b 10,,,,0,5x10x25 5x11x25
+5x21x26,1742,sum with window blocks,b 9,,,,0,5x12x26 5x9x26
+5x21x27,1829,sum with window blocks,b 9,,,,0,5x12x27 5x9x27
+5x21x28,1876,sum with window blocks,b 8,,,,0,5x13x28 5x8x28
+5x21x32,2144,sum with window blocks,b 6,,,,0,5x15x32 5x6x32
+5x22x22,1563,sum with window blocks,b 10,,,,0,5x10x22 5x12x22
+5x22x23,1641,sum with window blocks,b 10,,,,0,5x10x23 5x12x23
+5x22x25,1770,sum with window blocks,b 11,,,,0,5x11x25
+5x22x26,1820,sum with window blocks,b 10,,,,0,5x10x26 5x12x26
+5x22x27,1910,sum with window blocks,b 11,,,,0,5x11x27
+5x22x28,1960,sum with window blocks,b 9,,,,0,5x13x28 5x9x28
+5x22x29,2046,sum with window blocks,c 9,,,,0,5x10x22 5x9x22
+5x22x30,2100,sum with window blocks,b 8,,,,0,5x14x30 5x8x30
+5x22x31,2186,sum with window blocks,c 7,,,,0,5x11x24 5x7x22
+5x22x32,2240,sum with window blocks,b 7,,,,0,5x15x32 5x7x32
+5x23x26,1898,sum with window blocks,b 11,,,,0,5x11x26 5x12x26
+5x23x27,1993,sum with window blocks,b 11,,,,0,5x11x27 5x12x27
+5x23x28,2044,sum with window blocks,b 10,,,,0,5x10x28 5x13x28
+5x23x29,2139,sum with window blocks,b 11,,,,0,5x11x29 5x12x29
+5x23x30,2190,sum with window blocks,b 9,,,,0,5x14x30 5x9x30
+5x23x32,2336,sum with window blocks,b 8,,,,0,5x15x32 5x8x32
+5x24x26,1976,sum with window blocks,b 12,,,,0,5x12x26
+5x24x31,2366,sum with window blocks,c 7,,,,0,5x24x24 5x7x24
+5x24x32,2432,sum with window blocks,b 9,,,,0,5x15x32 5x9x32
+5x25x26,2095,sum with window blocks,b 9,,,,0,5x16x26 5x9x26
+5x25x27,2169,sum with projected windows,b 12,,,,0,5x12x27 5x13x28
+5x25x28,2212,sum with window blocks,b 12,,,,0,5x12x28 5x13x28
+5x25x29,2317,sum with window blocks,b 12,,,,0,5x12x29 5x13x29
+5x25x30,2370,sum with window blocks,b 11,,,,0,5x11x30 5x14x30
+5x25x31,2475,sum with window blocks,b 11,,,,0,5x11x31 5x14x31
+5x25x32,2528,sum with window blocks,b 10,,,,0,5x10x32 5x15x32
+5x26x26,2173,sum with window blocks,b 10,,,,0,5x10x26 5x16x26
+5x26x27,2251,sum with window blocks,c 11,,,,0,5x11x26 5x16x26
+5x26x28,2296,sum with window blocks,b 13,,,,0,5x13x28
+5x26x29,2406,sum with window blocks,b 13,,,,0,5x13x29
+5x26x30,2460,sum with window blocks,b 12,,,,0,5x12x30 5x14x30
+5x26x31,2570,sum with window blocks,b 12,,,,0,5x12x31 5x14x31
+5x26x32,2624,sum with window blocks,b 11,,,,0,5x11x32 5x15x32
+5x27x28,2414,sum with window blocks,b 12,,,,0,5x12x28 5x15x28
+5x27x29,2505,sum with projected windows,b 13,,,,0,5x13x29 5x14x30
+5x27x30,2550,sum with window blocks,b 13,,,,0,5x13x30 5x14x30
+5x27x31,2665,sum with window blocks,b 13,,,,0,5x13x31 5x14x31
+5x27x32,2720,sum with window blocks,b 12,,,,0,5x12x32 5x15x32
+5x28x28,2498,sum with window blocks,b 13,,,,0,5x13x28 5x15x28
+5x28x30,2640,sum with window blocks,b 14,,,,0,5x14x30
+5x28x31,2760,sum with window blocks,b 14,,,,0,5x14x31
+5x28x32,2816,sum with window blocks,b 13,,,,0,5x13x32 5x15x32
+5x29x32,2912,sum with window blocks,b 14,,,,0,5x14x32 5x15x32
+5x30x31,2936,sum with window blocks,c 13,,,,0,5x13x30 5x18x30
+5x30x32,3008,sum with window blocks,b 15,,,,0,5x15x32
+5x31x32,3145,sum with window blocks,b 15,,,,0,5x15x32 5x16x32
+6x17x18,1149,sum with window blocks,b 8,,,,0,2x3x3 3x3x6 6x8x18
+6x17x20,1280,sum with window blocks,b 8,,,,0,6x8x20 6x9x20
+6x17x21,1347,sum with window blocks,b 5,,,,0,5x6x21 6x12x21
+6x17x22,1389,sum with window blocks,b 5,,,,0,5x6x22 6x12x22
+6x18x22,1466,sum with window blocks,b 6,,,,0,6x12x22 6x6x22
+6x19x22,1543,sum with window blocks,b 7,,,,0,6x12x22 6x7x22
+6x22x22,1774,sum with window blocks,b 10,,,,0,6x10x22 6x12x22
+7x9x19,765,projected window,P 2,780,778,UV,13,7x9x20
+7x10x20,912,sum with window blocks,b 2,,,,0,2x7x20 7x8x20
+7x10x21,930,projected window,P 2,946,942,WU,12,7x10x22
+7x11x16,800,sum with window blocks,b 4,,,,0,4x7x16 7x7x16
+7x11x20,992,sum with window blocks,b 2,,,,0,2x7x20 7x9x20
+7x11x22,1091,sum with window blocks,b 2,,,,0,2x6x7 2x7x16 7x9x22
+7x11x23,1111,projected window,P 2,1128,1124,WU,13,7x11x24
+7x12x16,864,sum with window blocks,b 5,,,,0,5x7x16 7x7x16
+7x12x25,1308,projected window,P 2,1326,1323,WU,15,7x12x26
+7x13x16,928,sum with window blocks,b 6,,,,0,6x7x16 7x7x16
+7x13x17,1006,sum with window blocks,b 6,,,,0,6x7x17 7x7x17
+7x13x18,1044,sum with window blocks,b 5,,,,0,5x7x18 7x8x18
+7x13x19,1122,sum with window blocks,b 5,,,,0,5x7x19 7x8x19
+7x13x20,1160,sum with window blocks,b 4,,,,0,4x7x20 7x9x20
+7x13x22,1276,sum with window blocks,b 3,,,,0,3x7x22 7x10x22
+7x13x26,1497,sum with window blocks,b 2,,,,0,2x7x10 2x7x16 7x11x26
+7x13x27,1521,projected window,P 2,1540,1536,WU,15,7x13x28
+7x14x26,1601,sum with window blocks,b 2,,,,0,2x7x10 2x7x16 7x12x26
+7x14x28,1724,sum with window blocks,b 2,,,,0,2x7x12 2x7x16 7x12x28
+7x14x29,1750,projected window,P 2,1770,1766,WU,16,7x14x30
+7x15x18,1188,sum with window blocks,b 7,,,,0,7x7x18 7x8x18
+7x15x20,1320,sum with window blocks,b 6,,,,0,6x7x20 7x9x20
+7x15x22,1452,sum with window blocks,b 5,,,,0,5x7x22 7x10x22
+7x15x28,1836,sum with window blocks,b 2,,,,0,2x7x12 2x7x16 7x13x28
+7x16x18,1260,sum with window blocks,b 8,,,,0,7x8x18
+7x16x19,1356,sum with window blocks,b 8,,,,0,7x8x19
+7x16x20,1400,sum with window blocks,b 7,,,,0,7x7x20 7x9x20
+7x16x22,1540,sum with window blocks,b 6,,,,0,6x7x22 7x10x22
+7x16x26,1820,sum with window blocks,b 4,,,,0,4x7x26 7x12x26
+7x17x20,1480,sum with window blocks,b 8,,,,0,7x8x20 7x9x20
+7x17x21,1580,sum with window blocks,b 8,,,,0,7x8x21 7x9x21
+7x17x22,1628,sum with window blocks,b 7,,,,0,7x10x22 7x7x22
+7x17x26,1924,sum with window blocks,b 5,,,,0,5x7x26 7x12x26
+7x17x28,2072,sum with window blocks,b 4,,,,0,4x7x28 7x13x28
+7x18x20,1560,sum with window blocks,b 9,,,,0,7x9x20
+7x18x22,1716,sum with window blocks,b 8,,,,0,7x10x22 7x8x22
+7x18x28,2172,sum with window blocks,c 4,,,,0,4x7x18 7x18x24
+7x19x22,1804,sum with window blocks,b 9,,,,0,7x10x22 7x9x22
+7x19x26,2132,sum with window blocks,b 7,,,,0,7x12x26 7x7x26
+7x19x28,2296,sum with window blocks,b 6,,,,0,6x7x28 7x13x28
+7x20x22,1892,sum with window blocks,b 10,,,,0,7x10x22
+7x20x26,2236,sum with window blocks,b 8,,,,0,7x12x26 7x8x26
+7x20x28,2408,sum with window blocks,b 7,,,,0,7x13x28 7x7x28
+7x21x22,2012,sum with window blocks,b 9,,,,0,7x12x22 7x9x22
+7x21x28,2520,sum with window blocks,b 8,,,,0,7x13x28 7x8x28
+7x22x22,2100,sum with window blocks,b 10,,,,0,7x10x22 7x12x22
+7x22x26,2444,sum with window blocks,b 10,,,,0,7x10x26 7x12x26
+7x22x28,2632,sum with window blocks,b 9,,,,0,7x13x28 7x9x28
+7x23x26,2548,sum with window blocks,b 11,,,,0,7x11x26 7x12x26
+7x23x27,2679,sum with window blocks,b 11,,,,0,7x11x27 7x12x27
+7x23x28,2744,sum with window blocks,b 10,,,,0,7x10x28 7x13x28
+7x23x32,3136,sum with window blocks,b 8,,,,0,7x15x32 7x8x32
+7x24x26,2652,sum with window blocks,b 12,,,,0,7x12x26
+7x24x27,2766,sum with window blocks,c 9,,,,0,7x18x24 7x9x24
+7x24x28,2856,sum with window blocks,b 11,,,,0,7x11x28 7x13x28
+7x25x27,2908,sum with window blocks,c 9,,,,0,7x18x25 7x9x25
+7x25x28,2968,sum with window blocks,b 12,,,,0,7x12x28 7x13x28
+7x25x29,3109,sum with window blocks,b 12,,,,0,7x12x29 7x13x29
+7x25x30,3180,sum with window blocks,b 11,,,,0,7x11x30 7x14x30
+7x25x32,3392,sum with window blocks,b 10,,,,0,7x10x32 7x15x32
+7x26x26,2912,sum with window blocks,b 8,,,,0,7x18x26 7x8x26
+7x26x27,3016,sum with window blocks,c 9,,,,0,7x18x26 7x9x26
+7x26x28,3080,sum with window blocks,b 13,,,,0,7x13x28
+7x26x29,3224,sum with window blocks,b 13,,,,0,7x13x29
+7x26x30,3300,sum with window blocks,b 12,,,,0,7x12x30 7x14x30
+7x26x31,3444,sum with window blocks,b 13,,,,0,7x13x31
+7x26x32,3520,sum with window blocks,b 11,,,,0,7x11x32 7x15x32
+7x27x32,3648,sum with window blocks,b 12,,,,0,7x12x32 7x15x32
+7x28x30,3540,sum with window blocks,b 14,,,,0,7x14x30
+7x28x31,3683,unequal window blocks,S 0 4 14 16,,,,0,2x3x3 3x14x16 3x3x12 3x6x14 4x14x15 4x14x16
+7x29x29,3594,sum with window blocks,b 11,,,,0,7x11x29 7x18x29
+7x29x30,3668,sum with window blocks,b 11,,,,0,7x11x30 7x18x30
+7x29x32,3904,sum with window blocks,b 14,,,,0,7x14x32 7x15x32
+7x30x30,3788,sum with window blocks,b 12,,,,0,7x12x30 7x18x30
+7x30x31,3908,sum with window blocks,c 13,,,,0,7x13x30 7x18x30
+7x31x31,4070,sum with window blocks,b 13,,,,0,7x13x31 7x18x31
+8x10x21,1050,projected window,P 2,1067,1065,UV,15,8x10x22
+8x11x23,1254,projected window,P 2,1272,1268,UV,14,8x11x24
+8x14x29,1974,projected window,P 2,1995,1993,UV,19,8x14x30
+8x18x22,1897,sum with window blocks,c 4,,,,0,4x8x18 8x18x18
+8x18x23,1978,sum with window blocks,c 5,,,,0,5x8x18 8x18x18
+8x19x26,2388,sum with window blocks,c 8,,,,0,8x18x19 8x8x19
+8x22x29,3060,sum with window blocks,c 5,,,,0,5x8x22 8x22x24
+9x25x32,4131,sum with window blocks,c 5,,,,0,5x9x25 9x25x27
+9x26x32,4282,sum with window blocks,c 8,,,,0,8x9x26 9x24x26
+9x27x27,3718,sum with window blocks,b 3,,,,0,3x9x27 9x24x27
+9x27x29,3991,sum with window blocks,c 5,,,,0,5x9x27 9x24x27
+10x12x27,1930,unequal window blocks,S 0 5 6 14,,,,0,5x6x13 5x6x14
+10x12x28,1960,tensor product with window blocks,K 2 2 2,,,,0,2x2x2 5x6x14
+10x12x29,2068,unequal window blocks,S 0 5 6 15,,,,0,5x6x14 5x6x15
+10x12x31,2201,unequal window blocks,S 0 5 6 16,,,,0,5x6x15 5x6x16
+10x12x32,2240,tensor product with window blocks,K 2 2 2,,,,0,2x2x2 5x6x16
+10x13x27,2106,projected window,P 2,2128,2124,WU,18,10x13x28
+10x14x22,1892,sum with window blocks,b 4,,,,0,10x10x22 4x10x22
+10x14x29,2422,projected window,P 2,2445,2441,UV,19,10x14x30
+10x14x31,2543,unequal blocks with projected windows,S 0 5 7 16,,,,0,5x7x16
+10x14x32,2576,tensor product with window blocks,K 2 2 2,,,,0,2x2x2 5x7x16
+10x17x22,2255,sum with window blocks,b 7,,,,0,10x10x22 7x10x22
+10x19x22,2497,sum with window blocks,b 9,,,,0,10x10x22 9x10x22
+10x28x32,5152,sum with window blocks,b 14,,,,0,2x2x2 5x7x16
+11x13x27,2301,projected window,P 2,2324,2322,UV,21,11x13x28
+11x14x26,2418,sum with window blocks,b 2,,,,0,11x12x26 2x10x11 2x11x16
+11x14x28,2568,unequal window blocks,S 0 6 7 16,,,,0,5x7x12 5x7x16 6x7x12 6x7x16
+11x14x29,2646,projected window,P 2,2670,2666,UV,20,11x14x30
+11x14x32,2832,unequal window blocks,S 0 6 7 16,,,,0,5x7x16 6x7x16
+11x17x32,3503,aligned window blocks,S 6 6 9 18,3505,3505,VW,2,2x3x3 3x3x6 3x5x14 5x6x14 5x8x18 6x8x14 6x9x14
+11x19x26,3224,sum with window blocks,b 7,,,,0,11x12x26 7x11x26
+11x20x26,3380,sum with window blocks,b 8,,,,0,11x12x26 8x11x26
+11x22x26,3692,sum with window blocks,b 10,,,,0,10x11x26 11x12x26
+11x22x28,3962,unequal window blocks,S 0 6 11 14,,,,0,5x5x14 5x6x14 6x11x14
+11x22x32,4472,unequal window blocks,S 0 6 11 16,,,,0,4x5x16 5x7x16 6x11x16
+11x26x32,5256,unequal window blocks,S 0 6 13 16,,,,0,5x6x16 5x7x16 6x13x16
+11x27x28,4763,sum with window blocks,c 4,,,,0,11x24x27 4x11x27
+11x27x32,5420,sum with window blocks,c 8,,,,0,11x24x27 8x11x27
+11x28x28,4969,sum with window blocks,b 4,,,,0,11x24x28 4x11x28
+11x28x29,5137,sum with window blocks,c 5,,,,0,11x24x28 5x11x28
+11x28x31,5473,sum with window blocks,c 7,,,,0,11x24x28 7x11x28
+11x29x29,5319,sum with window blocks,b 5,,,,0,11x24x29 5x11x29
+11x29x32,5849,sum with window blocks,c 8,,,,0,11x24x29 8x11x29
+12x12x32,2632,tensor product with window blocks,K 2 2 2,,,,0,2x2x2 6x6x16
+12x13x31,2810,aligned window blocks,S 3 6 7 16,2812,2812,WU,2,3x6x6 6x6x12 6x6x16 6x7x15 6x7x16
+12x13x32,2856,unequal window blocks,S 0 6 7 16,,,,0,6x6x16 6x7x16
+12x14x28,2736,unequal window blocks,S 0 6 7 16,,,,0,6x7x12 6x7x16
+12x14x29,2835,unequal window blocks,S 0 6 7 16,,,,0,6x7x13 6x7x16
+12x14x31,2988,unequal window blocks,S 0 6 7 16,,,,0,6x7x15 6x7x16
+12x14x32,3024,tensor product with window blocks,K 2 2 2,,,,0,2x2x2 6x7x16
+12x28x28,5240,sum with window blocks,b 4,,,,0,12x24x28 4x12x28
+12x28x29,5422,sum with window blocks,c 5,,,,0,12x24x28 5x12x28
+12x28x32,5968,sum with window blocks,c 8,,,,0,12x24x28 8x12x28
+12x29x29,5615,sum with window blocks,b 5,,,,0,12x24x29 5x12x29
+13x13x32,3096,unequal window blocks,S 0 7 7 16,,,,0,6x6x16 6x7x16 7x7x16
+13x14x26,2829,aligned window blocks,S 7 7 7 16,2848,2846,UV,16,6x7x10 6x7x16 7x7x10 7x7x16
+13x14x27,2915,aligned window blocks,S 7 7 7 16,2929,2927,UV,11,3x3x5 3x3x6 3x4x5 3x4x6 6x7x16 7x7x11 7x7x16
+13x14x28,2979,aligned window blocks,S 7 7 7 16,2990,2990,UV,11,6x7x12 6x7x16 7x7x12 7x7x16
+13x14x31,3241,aligned window blocks,S 7 7 7 16,3243,3242,UV,1,6x7x15 6x7x16 7x7x15 7x7x16
+13x14x32,3280,unequal window blocks,S 0 7 7 16,,,,0,6x7x16 7x7x16
+14x16x31,4002,unequal window blocks,S 0 7 8 18,,,,0,7x8x13 7x8x18
+14x16x32,4101,unequal window blocks,S 0 7 8 18,,,,0,7x8x14 7x8x18
+15x18x28,4200,tensor product with window blocks,K 3 3 2,,,,0,2x3x3 5x6x14
+18x21x32,6480,tensor product with window blocks,K 3 3 2,,,,0,2x3x3 6x7x16
+20x22x29,6844,sum with window blocks,c 7,,,,0,20x22x22 7x10x22
+20x28x30,8960,tensor product with window blocks,K 4 2 5,,,,0,2x4x5 5x6x14
+20x28x32,9568,tensor product with window blocks,K 4 4 2,,,,0,2x4x4 5x7x16
+22x22x28,6904,sum with window blocks,c 6,,,,0,22x22x22 6x10x22 6x12x22
+22x22x29,7189,window sum with trilinear aggregation,c 6,,,,0,22x22x23 6x10x22 6x12x22
+22x28x29,9481,window sum with trilinear aggregation,b 6,,,,0,22x22x23 6x10x22 6x12x22 6x22x29
+22x28x31,10096,sum with window blocks,c 9,,,,0,22x22x22 6x10x22 6x12x22 9x22x28
+22x29x31,10488,window sum with trilinear aggregation,c 9,,,,0,22x22x23 6x10x22 6x12x22 9x22x29

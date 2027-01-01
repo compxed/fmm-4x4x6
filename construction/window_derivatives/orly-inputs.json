@@ -1,0 +1,281 @@
+{
+  "2x5x11": {
+    "format": "2x5x11",
+    "count": "86",
+    "coefficients": "integer",
+    "kind": "coordinates",
+    "construction": "Independent colored triangle construction. Four 3 by 3 grids of rank-one directions on four coordinate hyperplanes. Quotient the 16-dimensional right side by five sums at like-colored corners. Solve the resulting diagonal and triangle basis over Q. No scheme inputs.",
+    "inputs": "none",
+    "structural_references": "Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/2x4x11_m70_ZT.json; Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/2x4x8_m51_ZT.json"
+  },
+  "2x7x12": {
+    "format": "2x7x12",
+    "count": "128",
+    "coefficients": "integer",
+    "kind": "coordinates",
+    "construction": "Complete bipartite graph on parts 3 and 3. Grid with one row-sum point omitted from the first edge together with its two triangles. Search for an integral projection from 12 left coordinates to 7 by binary independence and rational elimination.",
+    "inputs": "none",
+    "structural_references": "Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/2x4x11_m70_ZT.json; Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/2x4x8_m51_ZT.json"
+  },
+  "2x7x16": {
+    "format": "2x7x16",
+    "count": "168",
+    "coefficients": "integer",
+    "kind": "coordinates",
+    "construction": "Seed independent signed ternary grids with extra independent points. Require independence modulo both 2 and 65521 and solve over Q. No scheme inputs.",
+    "inputs": "none",
+    "structural_references": "none"
+  },
+  "2x7x20": {
+    "format": "2x7x20",
+    "count": "212",
+    "coefficients": "rational",
+    "kind": "coordinates",
+    "construction": "Signed ternary face joins with independence modulo 3. Coordinate completion and exact three-colour basis solve.",
+    "inputs": "none",
+    "structural_references": "none"
+  },
+  "2x10x11": {
+    "format": "2x10x11",
+    "count": "162",
+    "coefficients": "rational",
+    "kind": "coordinates",
+    "construction": "Signed joins on point pairs, columns, 3 by 3 faces and cubes. Both sides of a face may carry different signs. Reuse all coordinate subfaces. Sieve the span modulo 65521 then solve over Q and complete on selected coordinate directions. No scheme inputs.",
+    "inputs": "none",
+    "structural_references": "none"
+  },
+  "2x11x16": {
+    "format": "2x11x16",
+    "count": "254",
+    "coefficients": "rational",
+    "kind": "coordinates",
+    "construction": "Prune points and all incident lines from a signed ternary box. Project the binary corners independently on both sides. Reuse intact lines, join extra faces, select a basis modulo 65521, then reconstruct exactly. No scheme inputs.",
+    "inputs": "none",
+    "structural_references": "none"
+  },
+  "4x14x20": {
+    "format": "4x14x20",
+    "count": "733",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Projected ternary box with vector lists per point. Split rows asymmetrically when odd. Restrict each F, S or T to its active inner coordinates and solve in the projected basis. Uses the seven-product identity for 2x2 blocks (Strassen 1969), written in code from the lane's own two-row identity, not taken from a file, once per pair of columns in its 2x2xn inner products. Its 2x3xn inner products are the lane's own cycle construction, also in code.",
+    "inputs": "matmulcatalog (commit 703a136), schemes/known/section5/2x4x5-r32-alphaevolve-6216e15.json",
+    "structural_references": "none"
+  },
+  "5x12x22": {
+    "format": "5x12x22",
+    "count": "859",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Projected ternary box with vector lists per point. Split rows asymmetrically when odd. Restrict each F, S or T to its active inner coordinates and solve in the projected basis. Its 2x3xn inner products are the lane's own cycle construction, written in code, not taken from a file.",
+    "inputs": "Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/known/alpha_tensor/3x3x4_m29_Z.json; matmulcatalog (commit 703a136), schemes/known/section6/3x3x6-r40-smirnov13-d246191.json",
+    "structural_references": "none"
+  },
+  "5x12x23": {
+    "format": "5x12x23",
+    "count": "895",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Projected ternary box with vector lists per point. Split rows asymmetrically when odd. Restrict each F, S or T to its active inner coordinates and solve in the projected basis. Its 2x3xn inner products are the lane's own cycle construction, written in code, not taken from a file.",
+    "inputs": "matmulcatalog (commit 703a136), schemes/known/section6/3x3x6-r40-smirnov13-d246191.json",
+    "structural_references": "none"
+  },
+  "5x15x28": {
+    "format": "5x15x28",
+    "count": "1350",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Projected ternary box with vector lists. Split the rows and restrict inner F, S and T to their active coordinates. Solve the projected basis exactly.",
+    "inputs": "Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/known/alpha_evolve/2x4x7_m45_mod0.json; matmulcatalog (commit 703a136), schemes/known/section7/3x4x7-r63-dumas_pernet_sedoglavic_2025-ac0e1ad.json",
+    "structural_references": "none"
+  },
+  "5x16x26": {
+    "format": "5x16x26",
+    "count": "1341",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Projected ternary box with vector lists per point. Split rows asymmetrically when odd. Restrict each F, S or T to its active inner coordinates and solve in the projected basis.",
+    "inputs": "Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/known/alpha_evolve/2x4x7_m45_mod0.json; Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/3x4x6_m54_ZT.json; matmulcatalog (commit 703a136), schemes/known/section7/3x4x7-r63-dumas_pernet_sedoglavic_2025-ac0e1ad.json",
+    "structural_references": "none"
+  },
+  "6x7x13": {
+    "format": "<6,7,13>",
+    "count": "369",
+    "coefficients": "rational",
+    "kind": "with a saving step of ours",
+    "construction": "block recombination over an outer scheme (the rule this catalogue implements)",
+    "outer_scheme_file": "Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/known/alpha_tensor/2x2x4_m14_ZT.json",
+    "input_files": "Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/known/alpha_tensor/2x2x4_m14_ZT.json; Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/Z/3x3x7_m49_Z.json; Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/3x4x6_m54_ZT.json; matmulcatalog (commit 703a136), schemes/derived/section6/3x3x6-r40-derived-d246191.json; matmulcatalog (commit 703a136), schemes/derived/section7/3x3x7-r49-derived-00460b6.json; matmulcatalog (commit 703a136), schemes/derived/section7/3x7x4-r63-derived-3ccde91.json; matmulcatalog (commit 703a136), schemes/known/section6/3x3x6-r40-smirnov13-d246191.json; matmulcatalog (commit 703a136), schemes/known/section7/3x4x7-r63-dumas_pernet_sedoglavic_2025-ac0e1ad.json"
+  },
+  "6x11x14": {
+    "format": "6x11x14",
+    "count": "602",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Apply exact transvections to pairs of outer products sharing one form. Solve each excess axis with the opposite forms fixed. Solve simultaneous excess identities over Q. Group proportional full maps along any axis, choose disjoint profitable unions, and align inner products into empty corners.",
+    "inputs": "matmulcatalog (commit 703a136), schemes/bud-bases/section4/2x3x4-r20-perminov_serbase_Z-438ef97.json; matmulcatalog (commit 703a136), schemes/bud-bases/section5/2x3x5-r25-perminov_serbase_ZT-13e3092.json; matmulcatalog (commit 703a136), schemes/bud-bases/section6/3x5x6-r68-perminov_serbase_ZT-653a60a.json; matmulcatalog (commit 703a136), schemes/constructed/section3/2x3x3-r15-hk71-d169dc7.json; matmulcatalog (commit 703a136), schemes/known/section6/3x4x6-r54-stapleton_2026-8da1a0f.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json",
+    "structural_references": "none"
+  },
+  "6x12x22": {
+    "format": "6x12x22",
+    "count": "949",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Projected ternary box with vector lists per point. Split rows asymmetrically when odd. Restrict each F, S or T to its active inner coordinates and solve in the projected basis.",
+    "inputs": "Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/known/alpha_tensor/3x3x4_m29_Z.json; matmulcatalog (commit 703a136), schemes/known/section6/3x3x6-r40-smirnov13-d246191.json",
+    "structural_references": "none"
+  },
+  "6x22x29": {
+    "format": "6x22x29",
+    "count": "2292",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Rational outer basis from paired subspaces. Reprice unequal blocks, eliminate paired dependencies on boundary layers and align cells with missing corners.",
+    "inputs": "matmulcatalog (commit 703a136), schemes/bud-bases/section5/3x3x5-r36-perminov_serbase_ZT-4e7c37e.json; matmulcatalog (commit 703a136), schemes/bud-bases/section5/3x4x5-r47-perminov_serbase_Z-c592c9c.json; matmulcatalog (commit 703a136), schemes/bud-bases/section6/2x5x6-r47-perminov_serbase_Z-5962adf.json; matmulcatalog (commit 703a136), schemes/known/section6/3x3x6-r40-smirnov13-d246191.json; matmulcatalog (commit 703a136), schemes/known/section6/3x4x6-r54-perminov_ZT-7a45d75.json",
+    "structural_references": "none"
+  },
+  "7x12x22": {
+    "format": "7x12x22",
+    "count": "1154",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Projected ternary box with vector lists per point. Split rows asymmetrically when odd. Restrict each F, S or T to its active inner coordinates and solve in the projected basis.",
+    "inputs": "Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/known/alpha_tensor/3x4x4_m38_Z.json; Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/3x4x6_m54_ZT.json; matmulcatalog (commit 703a136), schemes/known/section6/3x3x6-r40-smirnov13-d246191.json",
+    "structural_references": "none"
+  },
+  "7x18x24": {
+    "format": "7x18x24",
+    "count": "1830",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Rational outer basis from paired subspaces, 3x3x6-r40-rebased_vector_margin-88bd7e6.json form 0 allocation [[2, 2, 3], [6, 6, 6], [4, 4, 4, 4, 4, 4]]. Eliminate dependencies of paired factors on boundary layers, preserving all opposite layers (1920 to 1830). Use equal-rank integer leaf replacements for 2x4x6, 3x4x6.",
+    "inputs": "matmulcatalog (commit 703a136), schemes/constructed/section6/2x4x6-r39-hk71-bddc04d.json; matmulcatalog (commit 703a136), schemes/known/section6/3x4x6-r54-perminov_ZT-7a45d75.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json",
+    "structural_references": "none"
+  },
+  "7x18x25": {
+    "format": "7x18x25",
+    "count": "1920",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Rational outer basis from paired subspaces. Reprice unequal blocks, eliminate paired dependencies on boundary layers and align cells with missing corners.",
+    "inputs": "matmulcatalog (commit 703a136), schemes/bud-bases/section6/2x5x6-r47-perminov_serbase_Z-5962adf.json; matmulcatalog (commit 703a136), schemes/bud-bases/section6/3x5x6-r68-perminov_serbase_ZT-653a60a.json; matmulcatalog (commit 703a136), schemes/constructed/section6/2x4x6-r39-hk71-bddc04d.json; matmulcatalog (commit 703a136), schemes/known/section6/3x4x6-r54-perminov_ZT-7a45d75.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json",
+    "structural_references": "none"
+  },
+  "7x18x26": {
+    "format": "7x18x26",
+    "count": "2002",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Rational outer basis from paired subspaces. Reprice unequal blocks, eliminate paired dependencies on boundary layers and align cells with missing corners.",
+    "inputs": "matmulcatalog (commit 703a136), schemes/bud-bases/section6/2x5x6-r47-perminov_serbase_Z-5962adf.json; matmulcatalog (commit 703a136), schemes/bud-bases/section6/3x5x6-r68-perminov_serbase_ZT-653a60a.json; matmulcatalog (commit 703a136), schemes/constructed/section6/2x4x6-r39-hk71-bddc04d.json; matmulcatalog (commit 703a136), schemes/known/section6/3x4x6-r54-perminov_ZT-7a45d75.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json",
+    "structural_references": "none"
+  },
+  "7x18x29": {
+    "format": "7x18x29",
+    "count": "2216",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Rational outer basis from paired subspaces. Reprice unequal blocks, eliminate paired dependencies on boundary layers and align cells with missing corners.",
+    "inputs": "matmulcatalog (commit 703a136), schemes/bud-bases/section6/2x5x6-r47-perminov_serbase_Z-5962adf.json; matmulcatalog (commit 703a136), schemes/bud-bases/section6/3x5x6-r68-perminov_serbase_ZT-653a60a.json; matmulcatalog (commit 703a136), schemes/known/section6/3x4x6-r54-perminov_ZT-7a45d75.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json",
+    "structural_references": "none"
+  },
+  "7x18x30": {
+    "format": "7x18x30",
+    "count": "2258",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Rational outer basis from paired subspaces, 3x3x6-r40-rebased_vector_margin-88bd7e6.json form 0 allocation [[2, 2, 3], [6, 6, 6], [5, 5, 5, 5, 5, 5]]. Eliminate dependencies of paired factors on boundary layers, preserving all opposite layers (2384 to 2258). Use equal-rank integer leaf replacements for 2x5x6.",
+    "inputs": "matmulcatalog (commit 703a136), schemes/bud-bases/section6/2x5x6-r47-perminov_serbase_Z-5962adf.json; matmulcatalog (commit 703a136), schemes/bud-bases/section6/3x5x6-r68-perminov_serbase_ZT-653a60a.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json",
+    "structural_references": "none"
+  },
+  "7x18x31": {
+    "format": "7x18x31",
+    "count": "2348",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Rational outer basis from paired subspaces, 3x3x6-r40-rebased_vector_margin-88bd7e6.json form 0 allocation [[2, 2, 3], [6, 6, 6], [5, 5, 5, 5, 5, 6]]. Eliminate dependencies of paired factors on boundary layers, preserving all opposite layers (2474 to 2348). Use equal-rank integer leaf replacements for 2x5x6.",
+    "inputs": "matmulcatalog (commit 703a136), schemes/bud-bases/section6/2x5x6-r47-perminov_serbase_Z-5962adf.json; matmulcatalog (commit 703a136), schemes/bud-bases/section6/2x6x6-r56-perminov_serbase_ZT-7fdebe7.json; matmulcatalog (commit 703a136), schemes/bud-bases/section6/3x5x6-r68-perminov_serbase_ZT-653a60a.json; matmulcatalog (commit 703a136), schemes/derived/section6/3x6x6-r80-derived-7d5d79d.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json",
+    "structural_references": "none"
+  },
+  "8x18x18": {
+    "format": "8x18x18",
+    "count": "1510",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Rational outer basis from paired subspaces. Reprice unequal blocks, eliminate paired dependencies on boundary layers and align cells with missing corners.",
+    "inputs": "matmulcatalog (commit 703a136), schemes/constructed/section6/2x3x6-r30-hk71-1456e77.json; matmulcatalog (commit 703a136), schemes/known/section6/3x3x6-r40-smirnov13-d246191.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json",
+    "structural_references": "none"
+  },
+  "8x18x19": {
+    "format": "8x18x19",
+    "count": "1621",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Rational outer basis from paired subspaces. Reprice unequal blocks, eliminate paired dependencies on boundary layers and align cells with missing corners.",
+    "inputs": "matmulcatalog (commit 703a136), schemes/constructed/section6/2x3x6-r30-hk71-1456e77.json; matmulcatalog (commit 703a136), schemes/constructed/section6/2x4x6-r39-hk71-bddc04d.json; matmulcatalog (commit 703a136), schemes/known/section6/3x3x6-r40-smirnov13-d246191.json; matmulcatalog (commit 703a136), schemes/known/section6/3x4x6-r54-perminov_ZT-7a45d75.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json",
+    "structural_references": "none"
+  },
+  "8x22x24": {
+    "format": "8x22x24",
+    "count": "2488",
+    "coefficients": "integer",
+    "kind": "saving",
+    "construction": "Projected ternary box with vector lists per point. Split rows asymmetrically when odd. Restrict each F, S or T to its active inner coordinates and solve in the projected basis.",
+    "inputs": "Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/4x4x6_m73_ZT.json; Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/4x6x6_m105_ZT.json",
+    "structural_references": "none"
+  },
+  "9x22x28": {
+    "format": "<9,22,28>",
+    "count": "3192",
+    "coefficients": "rational",
+    "kind": "plain recombination of public schemes",
+    "construction": "block recombination over an outer scheme (the rule this catalogue implements)",
+    "outer_scheme_file": "matmulcatalog (commit 703a136), schemes/derived/section6/3x6x4-r54-derived-3bb675f.json",
+    "input_files": "Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/Z/3x3x7_m49_Z.json; matmulcatalog (commit 703a136), schemes/derived/section6/3x6x4-r54-derived-3bb675f.json; matmulcatalog (commit 703a136), schemes/derived/section7/3x7x4-r63-derived-3ccde91.json; matmulcatalog (commit 703a136), schemes/known/section6/3x4x6-r54-alphaevolve-c197868.json; matmulcatalog (commit 703a136), schemes/known/section7/3x4x7-r63-dumas_pernet_sedoglavic_2025-ac0e1ad.json"
+  },
+  "11x24x27": {
+    "format": "11x24x27",
+    "count": "3971",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Rational outer basis from paired subspaces, 3x3x6-r40-rebased_vector_margin-88bd7e6.json form 0 allocation [[3, 4, 4], [9, 9, 9], [4, 4, 4, 4, 4, 4]]. Eliminate dependencies of paired factors on boundary layers, preserving all opposite layers (4076 to 3971). ",
+    "inputs": "Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/3x4x9_m83_ZT.json; matmulcatalog (commit 703a136), schemes/known/section9/4x4x9-r104-smirnov22-9759674.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json",
+    "structural_references": "none"
+  },
+  "11x24x28": {
+    "format": "11x24x28",
+    "count": "4157",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Rational outer basis from paired subspaces. Reprice unequal blocks, eliminate paired dependencies on boundary layers and align cells with missing corners.",
+    "inputs": "Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/3x4x10_m92_ZT.json; Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/3x4x9_m83_ZT.json; Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/4x4x10_m115_ZT.json; matmulcatalog (commit 703a136), schemes/known/section9/4x4x9-r104-smirnov22-9759674.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json",
+    "structural_references": "none"
+  },
+  "11x24x29": {
+    "format": "11x24x29",
+    "count": "4294",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Rational outer basis from paired subspaces, 3x3x6-r40-rebased_vector_margin-88bd7e6.json form 0 allocation [[3, 4, 4], [9, 10, 10], [4, 4, 4, 4, 4, 4]]. Eliminate dependencies of paired factors on boundary layers, preserving all opposite layers (4464 to 4294). ",
+    "inputs": "Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/3x4x10_m92_ZT.json; Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/4x4x10_m115_ZT.json; matmulcatalog (commit 703a136), schemes/known/section9/4x4x9-r104-smirnov22-9759674.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json",
+    "structural_references": "none"
+  },
+  "12x24x28": {
+    "format": "12x24x28",
+    "count": "4358",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Rational outer basis from paired subspaces. Reprice unequal blocks, eliminate paired dependencies on boundary layers and align cells with missing corners.",
+    "inputs": "Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/4x4x10_m115_ZT.json; matmulcatalog (commit 703a136), schemes/known/section9/4x4x9-r104-smirnov22-9759674.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json",
+    "structural_references": "none"
+  },
+  "12x24x29": {
+    "format": "12x24x29",
+    "count": "4501",
+    "coefficients": "rational",
+    "kind": "saving",
+    "construction": "Rational outer basis from paired subspaces, 3x3x6-r40-rebased_vector_margin-88bd7e6.json form 0 allocation [[4, 4, 4], [9, 10, 10], [4, 4, 4, 4, 4, 4]]. Eliminate dependencies of paired factors on boundary layers, preserving all opposite layers (4556 to 4501). ",
+    "inputs": "Perminov FastMatrixMultiplication (commit 17eeaf7), schemes/results/ZT/4x4x10_m115_ZT.json; matmulcatalog (commit 703a136), schemes/known/section9/4x4x9-r104-smirnov22-9759674.json; matmulcatalog (commit 703a136), schemes/margin-bases/section6/3x3x6-r40-rebased_vector_margin-88bd7e6.json",
+    "structural_references": "none"
+  }
+}
