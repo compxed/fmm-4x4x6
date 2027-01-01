@@ -4,12 +4,22 @@ Bartosz Paprzycki · **[Browse by dimension](catalogue/README.md)** · **[Browse
 
 A format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Each scheme gives an explicit upper bound on the number of ordered bilinear products. Every format has a full set of coefficients in JSON, TXT and Maple.
 
-**31 December 2026.** [Cyclic windows for ⟨7,7,n⟩](construction/cyclic_windows/README.md#proof-for-all-widths) give $R_{\mathbb Q}(7,7,n)\le 31n+11(n\bmod 2)$ for every $n\ge16$. For [⟨7,7,19⟩ in **600 products**](schemes/cyclic_windows/7x7x19_m600_Q.json.gz), nine stages of 62 products share a 42-product correction. The largest coefficient magnitude is 8 and the common denominator is 420.
+**1 January 2027.** [Rectangular cyclic windows](construction/rectangular_windows/README.md) give bounds for every width $n=2k+e$ with $e\in\{0,1\}$ in three families over $\mathbb Q$.
 
-[Construction and files](construction/cyclic_windows/README.md) · [Generate any width](construction/cyclic_windows/README.md#generate-any-width) · [Coefficient measures](construction/cyclic_windows/coefficients.csv) · [MMC index for this release](construction/cyclic_windows/matmulcatalog-index.json)
+* **⟨5,5,n⟩** uses at most $34k+23e$ products for $n\ge12$.
+* **⟨6,6,n⟩** uses at most $47k+33e$ products for $n\ge14$. A [width-12 block](construction/rectangular_windows/README.md#bounds-for-all-widths) saves two products per copy.
+* **⟨8,8,n⟩** uses at most $79k+56e$ products for $n\ge18$.
+
+For [⟨8,8,19⟩ in **767 products**](schemes/rectangular_windows/8x8x19_m767_Q.json.gz), simplifying the coefficients reduces the number of nonzero entries from 27,201 to 15,465. The common denominator and largest absolute coefficient are both 2.
+
+[All schemes in this release](catalogue/by_method.md#rectangular-cyclic-windows) · [Generate any width](construction/rectangular_windows/README.md#generate-any-width) · [Coefficient measures](construction/rectangular_windows/coefficients.csv) · [MMC index for this release](construction/rectangular_windows/matmulcatalog-index.json)
 
 <details>
 <summary>Earlier releases and construction notes</summary>
+
+**31 December 2026.** [Cyclic windows for ⟨7,7,n⟩](construction/cyclic_windows/README.md#proof-for-all-widths) give $R_{\mathbb Q}(7,7,n)\le 31n+11(n\bmod 2)$ for every $n\ge16$. For [⟨7,7,19⟩ in **600 products**](schemes/cyclic_windows/7x7x19_m600_Q.json.gz), nine stages of 62 products share a 42-product correction. The largest coefficient magnitude is 8 and the common denominator is 420.
+
+[Construction and files](construction/cyclic_windows/README.md) · [Generate any width](construction/cyclic_windows/README.md#generate-any-width) · [Coefficient measures](construction/cyclic_windows/coefficients.csv) · [MMC index for this release](construction/cyclic_windows/matmulcatalog-index.json)
 
 **31 December 2026.** [Matching output directions](construction/frames/README.md#matching-output-directions) gives [⟨19,25,28⟩ in **7,375 products**](schemes/frames/19x25x28_m7375_Q.json.gz). A [restriction of trilinear aggregation](construction/frames/README.md#even-aggregation-and-restrictions) gives [⟨20,22,22⟩ in **4,952 products**](schemes/frames/20x22x22_m4952_Q.json.gz). The [⟨13,14,17⟩ scheme in **1,906 products**](schemes/frames/13x14x17_m1906_Z.json.gz) has integer coefficients of magnitude at most 2.
 
@@ -109,6 +119,7 @@ The search is for triples of factors that make this identity hold for every A an
 19. **Cut a square scheme along a hyperplane.** The restriction makes certain changes to the third factor invisible in the trace. Use that freedom to cancel terms, then search for [linear relations among the remaining pairs](construction/block_reductions/README.md#restrictions-and-sums).
 20. **Balance the coefficients at fixed rank.** For [⟨6,21,29⟩](construction/balanced/README.md#operations), a sequence of changes of basis removes 25,759 nonzero coefficients and two scalar multiplications. The 2,155 ordered products remain unchanged.
 21. **Share the odd column across two outputs.** The difference of two nested projections singles out one coordinate. Pairing the other six reduces the [correction](construction/cyclic_windows/README.md#odd-widths) to a 7 × 3 by 3 × 2 product and seven individual products.
+22. **Use different window sizes.** Keep both signs up to the longer of two [cyclic windows](construction/rectangular_windows/GEOMETRY.md). For ⟨7,8,19⟩ the orientation (8,7) shares three pairs across two outputs and uses 678 products.
 
 ## Catalogue by construction
 
@@ -116,6 +127,7 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 
 | Construction family | Method |
 |---|---|
+| [Rectangular cyclic windows](catalogue/by_method.md#rectangular-cyclic-windows) | Use two window lengths, share the odd-column correction and join column blocks · [Notes](construction/rectangular_windows/README.md) |
 | [Cyclic windows](catalogue/by_method.md#cyclic-windows) | Overlap seven-vector windows, correct two columns together at odd widths and join blocks · [Notes](construction/cyclic_windows/README.md) |
 | [Output directions and aggregation](catalogue/by_method.md#output-directions-and-aggregation) | Match output lines across rectangular blocks or restrict a trilinear aggregation · [Notes](construction/frames/README.md) |
 | [Paired blocks](catalogue/by_method.md#paired-blocks) | Group shared factors, eliminate dependent products and reuse the simplified blocks · [Notes](construction/paired_blocks/README.md) |
@@ -162,11 +174,11 @@ The [4×4×6 scheme](schemes/variants/4x4x6_m72_Q.json.gz) uses 72 products and 
 
 The [balanced 3×4×9 scheme](schemes/balanced/3x4x9_m80_Q.json.gz) has 80 products, 1,225 nonzeros and common denominator 6. The [balanced 7×11×12 scheme](schemes/balanced/7x11x12_m615_Q.json.gz) uses the shared construction. Its original [addition plans](construction/six_pairs/README.md) remain with the files they implement.
 
-The [archive](archive/README.md) lists retired formats separately. Earlier releases keep their file paths so that their constructions and citations remain reproducible.
+The [archive](archive/README.md) keeps retired schemes at their original ranks. A format can return to the active catalogue with fewer products. Earlier releases keep their file paths so that their constructions and citations remain reproducible.
 
 The [equal-count variants](construction/coordinates/SCHEMES.md#same-count) use fewer nonzero coefficients or a smaller common denominator. For ⟨3,17,23⟩, the [842-product scheme](schemes/balanced/3x17x23_m842_Q.json.gz) has common denominator 60. The [843-product scheme](schemes/3x17x23_m843_ZT.json.gz) uses integer coefficients.
 
-For ⟨13,16,29⟩ the 3,549-product scheme requires 3 to be invertible in addition to 2. For ⟨17,23,32⟩ the 6,835-product scheme requires 5 in addition to 2 and 3. The [3,552-product](schemes/13x16x29_m3552_Q.json.gz) and [6,842-product](schemes/17x23x32_m6842_Q.json.gz) schemes remain available. See also the [two scalings for ⟨7,8,30⟩ and ⟨7,8,31⟩](construction/interpolation_pairs/README.md#two-scalings).
+For ⟨13,16,29⟩ the 3,549-product scheme requires 3 to be invertible in addition to 2. For ⟨17,23,32⟩ the 6,835-product scheme requires 5 in addition to 2 and 3. The [3,552-product](schemes/13x16x29_m3552_Q.json.gz) and [6,842-product](schemes/17x23x32_m6842_Q.json.gz) schemes remain available. See also the [two scalings of the earlier ⟨7,8,30⟩ and ⟨7,8,31⟩ schemes](construction/interpolation_pairs/README.md#two-scalings).
 
 The [15 revised formats](construction/derived/README.md#earlier-coefficients) retain their earlier files. Seven used a new prime in the denominators of that release.
 
@@ -178,11 +190,15 @@ Run the following from the repository root with Python 3.10 or later. The [indep
 # Check one file
 python3 verify.py schemes/4x4x4_m48_Q.json.gz
 
+# Check the finite base cases for 5x5xn, 6x6xn and 8x8xn with C++17 and GMP
+python3 construction/rectangular_windows/verify.py --families
+
 # Check the base cases of the 7x7xn bound with C++17 and GMP
 python3 construction/cyclic_windows/verify.py --family
 
 # Check cyclic windows and their block sums in all three encodings
 g++ -std=c++17 -O3 verify_kernel.cpp -o /tmp/fmm-check
+python3 verify.py --rectangular-windows --kernel /tmp/fmm-check --jobs 3
 python3 verify.py --cyclic-windows --kernel /tmp/fmm-check --jobs 3
 
 # Check output groups and aggregation with a standalone C++17 and GMP verifier

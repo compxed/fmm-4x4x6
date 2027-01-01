@@ -9,6 +9,11 @@ ROOT = HERE.parent
 # Each row belongs to one family, including descendants filed with their parent.
 # The last two fields describe the method and link to its construction notes.
 FAMILIES = [
+    ("Rectangular cyclic windows",
+     {"rectangular windows", "rectangular windows with a column correction",
+      "column sum with rectangular windows"},
+     "Use two window lengths, share the odd-column correction and join column blocks",
+     "construction/rectangular_windows/README.md"),
     ("Cyclic windows",
      {"cyclic windows", "cyclic windows with a column correction", "sum with cyclic windows"},
      "Overlap seven-vector windows, correct two columns together at odd widths and join blocks",
@@ -129,8 +134,6 @@ def table(entries):
                  f"[Maple]({row['maple'].removeprefix('catalogue/')})")
         if row["method"] == "interpolation and VW merging":
             links += " · [Original addition plans](../construction/six_pairs/README.md)"
-        if row["format"] in {"7x8x30", "7x8x31"}:
-            links += " · [D = 24](../construction/interpolation_pairs/README.md#two-scalings)"
         lines.append(f"| {fmt} | **{row['products']}** | "
                      f"{row['coefficient_class']} | {row['method']} | {links} |")
     return "\n".join(lines)

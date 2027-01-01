@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Rectangular cyclic windows
+
+Bartosz Paprzycki's [rectangular construction](construction/rectangular_windows/GEOMETRY.md) extends the cyclic stage to two frame dimensions. The [input list](construction/rectangular_windows/inputs.csv) records the source of each small block, including the two integer tensors from the 7 × 7 construction. The [family certificates](construction/rectangular_windows/bases.csv) also use the existing width-14 and width-18 integer schemes, and the 280-product width-12 block from pair reductions. The [saved plans](construction/rectangular_windows/plans.json.gz) record frames, changes of basis and cancellations for reproducible coefficients.
+
 ## Cyclic windows and the odd-column correction
 
 Bartosz Paprzycki's [cyclic rectangle](CYCLIC.md) and 600-product scheme for ⟨7,7,19⟩ supply the local stage and correction. The [construction notes](construction/cyclic_windows/README.md#sources) describe the small integer tensors, selected frames, coefficient simplifications and inputs to the sums. The [family proof](construction/cyclic_windows/README.md#proof-for-all-widths) uses the existing width-16 integer scheme and explicit tensors for widths 17 through 31.

@@ -1,6 +1,6 @@
 # Rectangular cyclic windows
 
-[Selected schemes](results.csv) · [Coefficients and operation counts](coefficients.csv) · [Window sizes and corrections](windows.csv) · [Geometric derivation](GEOMETRY.md) · [Inputs](inputs.csv)
+[Selected schemes](results.csv) · [MMC release index](matmulcatalog-index.json) · [Coefficients and operation counts](coefficients.csv) · [Window sizes and corrections](windows.csv) · [Geometric derivation](GEOMETRY.md) · [Inputs](inputs.csv)
 
 Each product multiplies a linear form in the left matrix by a linear form in the right matrix, in that order. The bounds hold over $\mathbb Q$. A particular coefficient file also works over any ring in which its common denominator is a unit. The bounds make no claim of optimality.
 
