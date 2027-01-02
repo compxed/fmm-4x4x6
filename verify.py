@@ -5565,6 +5565,207 @@ COMPRESSED.update(LINEAR_GRAPHS)
 BOUNDS = tuple(sorted(_CURRENT.values()))
 
 
+# Unequal blocks, odd column corrections and their sums. Keep this table
+# independent of the exported manifests and the MMC index.
+DUAL_BLOCKS = {
+    (3, 9, 21, 403): 2,
+    (3, 9, 23, 441): 420,
+    (3, 9, 25, 479): 60,
+    (3, 9, 27, 517): 420,
+    (3, 9, 29, 555): 60,
+    (3, 9, 31, 593): 420,
+    (3, 10, 23, 488): 2,
+    (3, 10, 25, 530): 420,
+    (3, 10, 27, 572): 60,
+    (3, 10, 29, 614): 60,
+    (3, 10, 31, 656): 420,
+    (3, 11, 25, 580): 2,
+    (3, 11, 27, 626): 4620,
+    (3, 11, 29, 672): 420,
+    (3, 11, 31, 718): 420,
+    (3, 12, 27, 681): 2,
+    (3, 13, 29, 789): 2,
+    (3, 13, 31, 843): 60060,
+    (3, 14, 31, 906): 2,
+    (3, 17, 21, 759): 4,
+    (3, 17, 23, 831): 420,
+    (3, 17, 25, 905): 60,
+    (3, 18, 23, 878): 2,
+    (3, 19, 25, 1006): 2,
+    (3, 19, 27, 1088): 4620,
+    (3, 19, 29, 1167): 24,
+    (3, 21, 23, 1027): 420,
+    (3, 21, 25, 1110): 420,
+    (3, 21, 27, 1198): 420,
+    (3, 21, 29, 1285): 6,
+    (3, 21, 31, 1373): 9240,
+    (3, 22, 25, 1160): 2,
+    (3, 22, 27, 1252): 4620,
+    (3, 23, 25, 1216): 2,
+    (3, 23, 27, 1307): 4620,
+    (3, 23, 29, 1402): 840,
+    (3, 23, 31, 1498): 9240,
+    (3, 24, 27, 1362): 2,
+    (3, 25, 25, 1324): 60,
+    (3, 25, 27, 1422): 2,
+    (3, 25, 29, 1519): 8,
+    (3, 25, 31, 1623): 120120,
+    (3, 26, 29, 1578): 2,
+    (3, 26, 31, 1686): 9240,
+    (3, 27, 29, 1643): 2,
+    (3, 27, 31, 1749): 60060,
+    (3, 28, 31, 1812): 2,
+    (3, 29, 29, 1767): 6,
+    (3, 29, 31, 1881): 2,
+    (4, 11, 25, 732): 2,
+    (4, 11, 27, 790): 4620,
+    (4, 11, 29, 848): 420,
+    (4, 11, 31, 906): 420,
+    (4, 12, 12, 388): 2,
+    (4, 12, 27, 859): 6,
+    (4, 12, 29, 922): 9240,
+    (4, 13, 29, 995): 2,
+    (4, 13, 31, 1063): 60060,
+    (4, 16, 17, 714): 6,
+    (4, 16, 21, 873): 2,
+    (4, 16, 28, 1152): 6,
+    (4, 17, 28, 1235): 2,
+    (5, 13, 29, 1200): 6,
+    (5, 13, 31, 1282): 180180,
+    (5, 14, 31, 1377): 6,
+    (5, 16, 25, 1299): 6,
+    (5, 16, 28, 1443): 6,
+    (5, 21, 31, 2072): 8,
+    (5, 23, 29, 2138): 60,
+    (5, 24, 25, 1906): 8,
+    (5, 25, 25, 2012): 8,
+    (5, 25, 29, 2314): 4620,
+    (5, 25, 31, 2472): 1260,
+    (5, 26, 29, 2400): 6,
+    (5, 26, 31, 2564): 180180,
+    (5, 27, 29, 2502): 6,
+    (5, 27, 31, 2659): 180180,
+    (5, 28, 28, 2497): 8,
+    (5, 28, 29, 2591): 6,
+    (5, 28, 31, 2753): 8,
+    (5, 29, 31, 2862): 12,
+    (6, 13, 14, 713): 8,
+    (6, 17, 24, 1490): 8,
+    (6, 22, 30, 2340): 8,
+    (6, 25, 25, 2274): 8,
+    (6, 25, 32, 2862): 2,
+    (7, 16, 17, 1221): 6,
+    (8, 13, 29, 1818): 6,
+    (8, 13, 31, 1942): 360360,
+    (8, 14, 31, 2085): 60,
+    (8, 16, 17, 1332): 6,
+    (8, 16, 28, 2124): 6,
+    (8, 17, 27, 2222): 12960,
+    (8, 17, 28, 2288): 6,
+    (8, 19, 32, 2900): 60,
+    (8, 20, 29, 2759): 12960,
+    (8, 21, 32, 3148): 2,
+    (9, 12, 17, 1119): 8,
+    (9, 13, 17, 1236): 8,
+    (9, 13, 29, 2024): 60,
+    (9, 17, 30, 2630): 8,
+    (9, 22, 29, 3293): 8,
+    (9, 25, 32, 4104): 36,
+    (9, 26, 28, 3738): 2,
+    (9, 26, 32, 4266): 36,
+    (9, 27, 27, 3717): 840,
+    (9, 28, 29, 4157): 6,
+    (9, 31, 32, 5076): 8,
+    (10, 11, 25, 1649): 420,
+    (10, 11, 27, 1779): 27720,
+    (10, 11, 29, 1909): 1260,
+    (10, 11, 31, 2039): 2520,
+    (10, 13, 20, 1622): 6,
+    (10, 13, 29, 2230): 60,
+    (10, 13, 31, 2382): 120120,
+    (10, 16, 28, 2652): 60,
+    (10, 16, 31, 2955): 60,
+    (10, 17, 28, 2805): 30,
+    (10, 17, 29, 2926): 60,
+    (10, 17, 32, 3190): 60,
+    (10, 18, 24, 2496): 8,
+    (10, 18, 28, 2920): 30,
+    (10, 18, 29, 3047): 60,
+    (10, 18, 32, 3320): 60,
+    (10, 19, 28, 3142): 30,
+    (11, 11, 25, 1801): 2,
+    (11, 11, 27, 1943): 27720,
+    (11, 11, 29, 2085): 1260,
+    (11, 11, 31, 2227): 1260,
+    (11, 13, 16, 1413): 8,
+    (11, 13, 29, 2438): 420,
+    (11, 13, 31, 2604): 180180,
+    (11, 20, 32, 4062): 6,
+    (11, 27, 28, 4761): 85155840,
+    (11, 32, 32, 6432): 72,
+    (12, 12, 12, 1038): 8,
+    (12, 20, 25, 3427): 12960,
+    (12, 20, 28, 3780): 6,
+    (12, 20, 32, 4290): 6,
+    (13, 17, 28, 3605): 60,
+    (13, 20, 32, 4688): 6,
+    (14, 15, 28, 3402): 60,
+    (14, 17, 28, 3843): 60,
+    (14, 18, 28, 4004): 30,
+    (14, 20, 32, 4998): 6,
+    (15, 16, 22, 3084): 1,
+    (15, 16, 27, 3726): 1,
+    (15, 16, 32, 4290): 6,
+    (15, 17, 18, 2630): 8,
+    (15, 17, 22, 3275): 8,
+    (15, 17, 28, 4032): 60,
+    (15, 19, 32, 5064): 1,
+    (16, 17, 20, 3099): 50400,
+    (16, 17, 28, 4312): 60,
+    (16, 18, 28, 4494): 30,
+    (16, 19, 22, 3886): 180,
+    (16, 20, 22, 4022): 12960,
+    (16, 21, 32, 5904): 30,
+    (17, 17, 28, 4550): 60,
+    (17, 19, 32, 5736): 60,
+    (17, 20, 32, 6008): 60,
+    (17, 21, 32, 6224): 30,
+    (18, 19, 32, 5976): 60,
+    (18, 20, 32, 6256): 60,
+    (19, 19, 32, 6328): 60,
+    (19, 21, 29, 6223): 727552,
+    (19, 23, 28, 6748): 60,
+    (19, 23, 31, 7434): 50688,
+    (19, 24, 28, 6957): 360,
+    (19, 25, 30, 7824): 6,
+    (19, 26, 32, 8588): 960,
+    (19, 28, 30, 8724): 1,
+    (19, 28, 31, 9021): 120,
+    (19, 28, 32, 9137): 6,
+    (19, 29, 32, 9592): 24,
+    (20, 25, 32, 8592): 60,
+    (20, 26, 32, 8928): 60,
+    (20, 28, 31, 9346): 60,
+    (20, 28, 32, 9456): 6,
+    (20, 29, 32, 9957): 30,
+    (22, 28, 30, 9812): 11880,
+    (22, 29, 31, 10482): 95040,
+    (22, 29, 32, 10839): 3487176,
+    (22, 30, 30, 10520): 96344676429990907510300262400,
+}
+BEFORE_DUAL_BLOCKS = BOUNDS
+for _spec, _den in DUAL_BLOCKS.items():
+    _old = _CURRENT.get(_spec[:3])
+    if _old and _old[3] <= _spec[3]:
+        raise ValueError(f"non-improving replacement {_spec} for {_old}")
+    _CURRENT[_spec[:3]] = _spec
+    DENOMINATORS[_spec] = _den
+HISTORY += tuple(s for s in BEFORE_DUAL_BLOCKS if _CURRENT[s[:3]] != s)
+BOUNDS = tuple(sorted(_CURRENT.values()))
+COMPRESSED.update(DUAL_BLOCKS)
+TERNARY |= frozenset(((15, 16, 22, 3084), (19, 28, 30, 8724)))
+
+
 def ring_variants():
     """Lowest published count in the other coefficient class for each active format."""
     integral = {s[:3]: DENOMINATORS[s] == 1 for s in BOUNDS}
@@ -5999,6 +6200,8 @@ def ring_coefficients(spec):
 
 def selected_name(spec, formatter):
     """Path within schemes/ or catalogue/maple/ for the selected coefficients."""
+    if spec in DUAL_BLOCKS:
+        return "dual_blocks/" + formatter(*spec)
     if spec in LINEAR_GRAPHS:
         return "linear_graphs/" + formatter(*spec)
     if spec in INTEGER_LAYER_PRIMARY:
@@ -6103,6 +6306,9 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--ring-variants", dest="group", action="store_const", const=RING_VARIANTS,
                        help="verify the alternative integer or fractional files in the catalogue tables")
+    group.add_argument("--dual-blocks", dest="group", action="store_const", const=DUAL_BLOCKS,
+                       help="unequal blocks, shared column corrections, layers and sums")
+    group.add_argument("--dual-blocks-mmc", action="store_true", help="dual blocks in MMC JSON")
     group.add_argument("--integer-layers", dest="group", action="store_const", const=INTEGER_LAYERS,
                        help="integer layer products, sums, seven-block products and restrictions")
     group.add_argument("--integer-layers-mmc", action="store_true", help="integer layers in MMC JSON")
@@ -6242,6 +6448,8 @@ def main():
             return 1
         print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
         return 0
+    if args.dual_blocks_mmc:
+        args.group, args.mmc = DUAL_BLOCKS, True
     if args.integer_layers_mmc:
         args.group, args.mmc = INTEGER_LAYERS, True
     if args.cyclic_cuts_mmc:
@@ -6348,8 +6556,10 @@ def main():
                 name = diagonal_name(spec, formatter)
             elif args.group is RING_VARIANTS:
                 name = ring_name(spec, formatter)
-            elif (args.group is None or args.group is WINDOW_CUTS or args.group is ODD_WINDOWS
-                  or (args.group is HISTORY and spec in WINDOW_CUTS)):
+            elif (args.group is None or args.group is DUAL_BLOCKS
+                  or args.group is WINDOW_CUTS or args.group is ODD_WINDOWS
+                  or (args.group is HISTORY and (spec in WINDOW_CUTS
+                                                or spec in CYCLIC_CUT_PRIMARY or spec in INTEGER_LAYER_PRIMARY))):
                 name = selected_name(spec, formatter)
             elif previous_release or (args.group is HISTORY and (
                     spec in FRAMES or spec in PAIRED_BLOCKS or spec in CYCLIC_WINDOWS

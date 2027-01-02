@@ -1,0 +1,19 @@
+a,b,k_min,h,block,block_products,stage,correction,widths,witnesses
+3,9,10,4,2x3x4,20,38,23,21 23 25 27 29 31,construction/seeds/2x3x4_20.txt
+3,10,11,4,2x3x4,20,42,26,23 25 27 29 31,construction/seeds/2x3x4_20.txt
+3,11,12,5,2x3x5,25,46,28,25 27 29 31,construction/seeds/2x3x5_25.txt
+3,12,13,5,2x3x5,25,50,31,27,construction/seeds/2x3x5_25.txt
+3,13,14,6,2x3x6,30,54,33,29 31,construction/pair_reductions/inner/2x3x6_m30_ZT.json.gz
+3,14,15,6,2x3x6,30,58,36,31,construction/pair_reductions/inner/2x3x6_m30_ZT.json.gz
+4,11,12,5,2x4x5,32,58,36,25 27 29 31,construction/seeds/2x4x5_32.txt
+4,12,13,5,2x4x5,32,63,40,27 29,construction/seeds/2x4x5_32.txt
+4,13,14,6,2x4x6,39,68,43,29 31,construction/seeds/2x4x6_39.txt
+5,13,14,6,2x5x6,47,82,52,29 31,construction/seeds/2x5x6_47.txt
+5,14,15,6,2x5x6,47,88,57,31,construction/seeds/2x5x6_47.txt
+8,13,14,6,2x6x8,74,124,82,29 31,construction/seeds/2x6x8_74.txt
+8,14,15,6,2x6x8,74,133,90,31,construction/seeds/2x6x8_74.txt
+9,13,14,6,2x6x9,83,138,92,29,construction/seeds/2x6x9_83.txt
+10,11,12,5,2x5x10,79,130,89,25 27 29 31,construction/cyclic_cuts/seeds/2x5x10_79Q.json.gz
+10,13,14,6,2x6x10,92,152,102,29 31,construction/pair_reductions/inner/2x6x10_m92_Q.json.gz
+11,11,12,5,2x5x11,86,142,97,25 27 29 31,construction/cyclic_cuts/seeds/2x5x11_86Q.json.gz
+11,13,14,6,2x6x11,103,166,114,29 31,construction/seeds/2x5x6_47.txt construction/seeds/2x6x6_56.txt

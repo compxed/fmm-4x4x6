@@ -1,0 +1,79 @@
+format,products,scope,kind,method,id,coefficient_class,path,sha256
+2x2x3,11,generator,construction,Block sum,2x2x3-aa7ae7a0261b,ZT,repo/schemes/2/2x2x3_m11_ZT.json.gz,c96c145f89bf5dff0eb464d60d2a8478d6b077c74c9defd6426a938d10ff9663
+2x2x4,14,generator,construction,Block sum,2x2x4-9025bc5dbd01,ZT,repo/schemes/2/2x2x4_m14_ZT.json.gz,e27e551e9196ab9e1ee1db6a8e2ad88e08e135a411cf52d9f3da3c8286d78c4a
+2x2x7,25,generator,construction,Block sum,2x2x7-5344cc7387b1,ZT,repo/schemes/2/2x2x7_m25_ZT.json.gz,9977f209dbd6fd31aa7f0e78f32f9fece8e44e74762a8b4f87fbecb7125a7a07
+2x3x3,15,generator,construction,Interpolation,2x3x3-4ca022a4fafe,Q,repo/schemes/2/2x3x3_m15_Q.json.gz,1240968d1d19a40b8ff3fc0599ea88903b180e8b21d33226e061b54afbe590d5
+2x3x4,20,repository,encoding,2x3x4 seed in dense JSON,2x3x4-4cc1bdecf9a2,ZT,repo/schemes/2/2x3x4_m20_ZT.json.gz,8029a8439e321c3c20ba64a09cf72f51a558f9e0135bb3c4314772972e7baa33
+2x3x5,25,repository,encoding,Existing block in MMC encoding,2x3x5-7bb7626eef8b,ZT,repo/schemes/2/2x3x5_m25_ZT.json.gz,a2f3557bc8b10b292bd995e0411ae225e192bdf029b2074ab458efaab00442c3
+2x3x6,30,generator,construction,Block sum,2x3x6-83fa12b095e0,Q,repo/schemes/2/2x3x6_m30_Q.json.gz,d26993e9c5aff72fe691729ce6c80cd88d2fd13f5f5f96e879c5dd7a0375a196
+2x3x7,35,repository,construction,Block sum,2x3x7-01ee3758cafb,Q,repo/schemes/2/2x3x7_m35_Q.json.gz,7a25b2be8f8a21d1e51c0580c2833f4329227adef6034ba40fc5b17ec2cb2c2a
+2x4x4,26,generator,construction,Interpolation,2x4x4-3271cc4c9082,Q,repo/schemes/2/2x4x4_m26_Q.json.gz,0357d53bedb423ea1b39b6bdc319f4318abdf838655665cec11e6a235b899d09
+2x4x5,32,repository,encoding,Existing block in MMC encoding,2x4x5-a9fff56a604a,Q,repo/schemes/2/2x4x5_m32_Q.json.gz,378940b14cfef1de46ea41bec213ec235086c6bee33240fcf0200af0da43ea80
+2x4x6,39,repository,encoding,Existing block in MMC encoding,2x4x6-2f90467a10dc,ZT,repo/schemes/2/2x4x6_m39_ZT.json.gz,66bef90a607055fbad2ff1991f013659847aa60fdc00e73634f996b724799d4e
+2x4x7,45,repository,encoding,Existing block in MMC encoding,2x4x7-288902bbb350,ZT,repo/schemes/2/2x4x7_m45_ZT.json.gz,1265f8e08cacbc0ef6e4c05be6630d0ca26b3974186d97f221a52f37700e0a32
+2x5x6,47,repository,encoding,Existing block in MMC encoding,2x5x6-9dccc02fc780,ZT,repo/schemes/2/2x5x6_m47_ZT.json.gz,0459c377316dce5e37c0b1cf6dce157855e8b317acf5f9a15b77307aa9cd2ce7
+2x5x7,55,repository,encoding,Existing block in MMC encoding,2x5x7-33b725a1ea72,ZT,repo/schemes/2/2x5x7_m55_ZT.json.gz,246f028344b12c27e98c3b27a9815b2392c8b2db1a52ce8cbeffd442bbc99987
+2x5x10,79,repository,construction,Block sum,2x5x10-3d59a664b8db,Q,repo/schemes/2/2x5x10_m79_Q.json.gz,576aecf33566388fd6bec371176e290c7ff7e164dd05ff268560bf697daec0d6
+2x6x6,56,repository,encoding,Existing block in MMC encoding,2x6x6-cd27cc1a39a0,ZT,repo/schemes/2/2x6x6_m56_ZT.json.gz,4a782aac9dd2ac3e17408f5726d4f582b4d9a2bbc7021a110072ba203faf013d
+2x6x7,65,repository,encoding,Existing block in MMC encoding,2x6x7-e39ffbcacb57,ZT,repo/schemes/2/2x6x7_m65_ZT.json.gz,77134fb8b765dba5d073daf16bf7ad999bd9047e67fef45217924e884d480039
+2x6x8,74,repository,encoding,Existing block in MMC encoding,2x6x8-b54d93925e25,Z,repo/schemes/2/2x6x8_m74_Z.json.gz,f7712d84c43076c9b862640adc127614b9e905ff68f923dce9d6adea331ae7c5
+2x6x9,83,repository,encoding,Existing block in MMC encoding,2x6x9-c485dc48e480,Q,repo/schemes/2/2x6x9_m83_Q.json.gz,35c13dfd7d4c85ae5725b1326bb567e1f0b58aef649d0010ad1eb4265b3cfd98
+2x6x10,92,repository,encoding,Existing block in MMC encoding,2x6x10-d6487243eabe,Q,repo/schemes/2/2x6x10_m92_Q.json.gz,204003dc203bbd0c79e68dcacaba5e685567af61efd2e883f3fc21fbb3cb8537
+2x7x7,75,repository,encoding,Existing block in MMC encoding,2x7x7-99c5bd60c058,Z,repo/schemes/2/2x7x7_m75_Z.json.gz,085b687de9d04718385f997186a52d838e5cda6b280fcb499efbc4d94286869c
+2x7x8,85,repository,encoding,Existing block in MMC encoding,2x7x8-1793761f5e8a,Z,repo/schemes/2/2x7x8_m85_Z.json.gz,13394df9af8abd6ac546ced51de6329c0ba15200eecd29f86f8a7b6aca42f604
+2x8x9,108,repository,encoding,Existing block in MMC encoding,2x8x9-e3c5d329d3c3,Q,repo/schemes/2/2x8x9_m108_Q.json.gz,bd22f214206bd6e6d70d75dc71ed6987c2712f11971df14d3c1d57363eae9737
+3x3x4,29,repository,encoding,Existing block in MMC encoding,3x3x4-30347d1452b0,Z,repo/schemes/3/3x3x4_m29_Z.json.gz,77ff80dde0549c08b5566870ae1c7a12021274e25af6c4bf82e6f3f5ce93256e
+3x3x5,36,repository,encoding,Existing block in MMC encoding,3x3x5-ce37f1afb008,Z,repo/schemes/3/3x3x5_m36_Z.json.gz,4035c2ba7fbed0e68ed105386ae665792921fef4b5f1250965e91b1f4279ef0c
+3x3x6,40,repository,encoding,Existing block in MMC encoding,3x3x6-97fc01e6bf7e,Q,repo/schemes/3/3x3x6_m40_Q.json.gz,b1b75be3d6e05ddad86e7dc953596a138595fa65677933694273fc1eebdeee13
+3x3x7,49,repository,construction,Block sum,3x3x7-72afb2ce06e1,Q,repo/schemes/3/3x3x7_m49_Q.json.gz,1ae1c6ff6d8047aafbb304e419aa91bc35cda2ed3bd5d10056e142329a3d43a1
+3x4x4,38,repository,encoding,Existing block in MMC encoding,3x4x4-d3170e704e62,Z,repo/schemes/3/3x4x4_m38_Z.json.gz,5f7821aea684671a58a4a4a1e06642bbdf1ff90c032da6fe530ded472bec729e
+3x4x5,47,repository,encoding,Existing block in MMC encoding,3x4x5-89586f43b7f1,ZT,repo/schemes/3/3x4x5_m47_ZT.json.gz,daab3019532e3d084a41192319d19eeb5010e906d5118c874e5d065a8a2bcabb
+3x4x6,54,repository,encoding,Existing block in MMC encoding,3x4x6-d724ef9cc066,ZT,repo/schemes/3/3x4x6_m54_ZT.json.gz,1e1b8113937b331cdc2a6537de44802196baf1d03ceab25ce7ee666149ba59f1
+3x4x7,63,repository,encoding,Existing block in MMC encoding,3x4x7-c25e2d81a79d,Q,repo/schemes/3/3x4x7_m63_Q.json.gz,2926817cdd3f9e8a48c8dac20c803beec6f440613cd7c4e3c072740fb2dc14eb
+3x4x8,72,repository,encoding,Existing block in MMC encoding,3x4x8-fb27aa557349,Q,repo/schemes/3/3x4x8_m72_Q.json.gz,91426738eb483229841d14e2682771e6f2149f5fd84a4e255c607cf61f9ebff0
+3x5x6,68,repository,encoding,Existing block in MMC encoding,3x5x6-37b2810d27fa,Z,repo/schemes/3/3x5x6_m68_Z.json.gz,071c16c22138aabbd947f81bbecdfc9e2016b6a4c711aa3235231f15ec2b29b1
+3x5x7,79,repository,encoding,Existing block in MMC encoding,3x5x7-a63134e8d1ef,ZT,repo/schemes/3/3x5x7_m79_ZT.json.gz,d2b4dc111c612d0f8025e34178fe2f912ebd1970ce1b419a9cee4ba1fd2c20b8
+3x5x8,90,repository,encoding,Existing block in MMC encoding,3x5x8-fda6f16e88c5,ZT,repo/schemes/3/3x5x8_m90_ZT.json.gz,4e6ed5506928546a9a15741b46a2fa91c804aa23f57d58e2f2cb967419375546
+3x6x6,80,repository,construction,Block sum,3x6x6-72cfd8ee718e,Q,repo/schemes/3/3x6x6_m80_Q.json.gz,6f63a7c62797cb634c4e987a8b5f34d768c5d474fc909c356be76ed514ffcaa2
+3x6x7,94,repository,construction,Block sum,3x6x7-d26261345853,Q,repo/schemes/3/3x6x7_m94_Q.json.gz,3980572a3bb4fb5607e8c7965ed9fbcbacedfa0e38489eb33658de91ea48f082
+3x6x8,108,repository,construction,Block sum,3x6x8-55a810996bc0,Q,repo/schemes/3/3x6x8_m108_Q.json.gz,73e782909861a3b1cbfac6a37597df7458a93ec4f51ae7a775be7353d550b226
+3x7x7,111,repository,encoding,Existing block in MMC encoding,3x7x7-88413c4f6b40,ZT,repo/schemes/3/3x7x7_m111_ZT.json.gz,99b428a2c642eb3dd5d4c5baa72e4c3fccc927cd805e517d702dd4f619f32e38
+3x7x8,126,repository,construction,Block sum,3x7x8-f95fca7bfede,Q,repo/schemes/3/3x7x8_m126_Q.json.gz,9173826ae61cbcd3388a5faa0b18f09b8384183909561cd856283c167efe8a29
+3x8x8,144,repository,construction,Block sum,3x8x8-64f7b010f5d5,Q,repo/schemes/3/3x8x8_m144_Q.json.gz,060e35815e7eeed4a663cdd16cf71bc0c86823b783176756feb658d8764c10e4
+4x4x5,61,repository,encoding,Existing block in MMC encoding,4x4x5-9068997a7967,ZT,repo/schemes/4/4x4x5_m61_ZT.json.gz,67b3696d1d3756b2de94fbc095d90c5e74fa26acb466f26f4a9b2a9a81a8313c
+4x4x7,85,repository,encoding,Existing block in MMC encoding,4x4x7-76ead0732624,ZT,repo/schemes/4/4x4x7_m85_ZT.json.gz,30d71b02ad24ef7d451baa865e63488cbbc5422b1d0ff280001c960e0054f048
+4x4x8,95,repository,encoding,Existing block in MMC encoding,4x4x8-2f9c33dbe255,Q,repo/schemes/4/4x4x8_m95_Q.json.gz,3048cfa939eb25e6cf26706c54c24a04a3680b836fd87447c3cee414d5b1e726
+4x4x9,104,repository,encoding,Existing block in MMC encoding,4x4x9-cb4b6add082f,Q,repo/schemes/4/4x4x9_m104_Q.json.gz,a49421c328f2d01afbc644329040a0283491bf71c57f2945c663dd0909b7c424
+4x4x10,115,generator,construction,Paired cyclic periods,4x4x10-f58b7b01d71b,ZT,repo/schemes/4/4x4x10_m115_ZT.json.gz,1054695bf8589782e07ef80d8da2ff3c1b53a05b994ae37ec6aac6290ce38465
+4x5x6,90,repository,encoding,Existing block in MMC encoding,4x5x6-b1e2c59dc2f2,ZT,repo/schemes/4/4x5x6_m90_ZT.json.gz,33c820c0cb76ea1e537573a4ad73e0faee4d9c9c7ea3a2c576c790b6a7d9c6d1
+4x5x7,104,repository,encoding,Existing block in MMC encoding,4x5x7-421ab24aab17,ZT,repo/schemes/4/4x5x7_m104_ZT.json.gz,d06853a321b78265e427b2f4a97d61504b7aefae81911773e5898484082070fb
+4x5x8,118,repository,encoding,Existing block in MMC encoding,4x5x8-901e0931a6c9,ZT,repo/schemes/4/4x5x8_m118_ZT.json.gz,ac311326b59f33a9c235cfaa642dbf88322d1e596107ed9243cf440611ba1f76
+4x6x6,105,generator,construction,Tensor product,4x6x6-9bc2ec2ad842,Q,repo/schemes/4/4x6x6_m105_Q.json.gz,9302ea1b07fbb475c7ae24e138f02d0a095033b7437cf20e2981fc8bc3af1dbb
+4x6x7,123,repository,encoding,Existing block in MMC encoding,4x6x7-e69ca76416b4,ZT,repo/schemes/4/4x6x7_m123_ZT.json.gz,4ed2fe99b699673e678e26149e32b9cd8d7982c4c289bfab5bf8a893f32fdc95
+4x6x8,140,repository,construction,Shortened 2x3x4,4x6x8-f031d009bd92,ZT,repo/schemes/4/4x6x8_m140_ZT.json.gz,5ece440c60ac72b64a33100139a9ef66b71c3a9101db0d756c49f451f08657fe
+4x7x8,161,repository,encoding,Existing block in MMC encoding,4x7x8-523b9f36b812,ZT,repo/schemes/4/4x7x8_m161_ZT.json.gz,b04406b50d29e24745722610c34787a16a5c95c59439864d08f5e487ef9a9316
+4x8x8,180,repository,encoding,Existing block in MMC encoding,4x8x8-a5a04eac437f,ZT,repo/schemes/4/4x8x8_m180_ZT.json.gz,a31be782156416832589c06f382a43202cafeeacbb99333e7b034c91d7c62e0e
+4x8x9,206,repository,encoding,Existing block in MMC encoding,4x8x9-d5992bbabc5f,Q,repo/schemes/4/4x8x9_m206_Q.json.gz,c5affbc367888faae94b3bc9a5f52ef57120ec5fc8aa285589711f762db65443
+4x8x12,272,repository,construction,Grouped 2x3x4,4x8x12-19ddbf25ec0c,Q,repo/schemes/4/4x8x12_m272_Q.json.gz,929e27a4dd7eac75282b9be0232cf2a9bc1a2c523e65656818667b236aa66185
+4x9x9,225,generator,construction,Tensor product,4x9x9-743a6637d09e,Q,repo/schemes/4/4x9x9_m225_Q.json.gz,2e32322799357ffd3666e783adc38bd3561c56a28f3ad383642acd91b49b2fe0
+5x5x6,110,repository,encoding,Existing block in MMC encoding,5x5x6-66e48a24de28,Z,repo/schemes/5/5x5x6_m110_Z.json.gz,7eeb37096fe75b047c8311a8de8f1847c330a3c97c108a8f1cb232c0d22e072c
+5x5x7,127,repository,encoding,Existing block in MMC encoding,5x5x7-276273dfd35a,ZT,repo/schemes/5/5x5x7_m127_ZT.json.gz,10430d953ba93d2074a0f9e775d8a9078cf65f9e900535f98ae2f8c6b205a95f
+5x5x8,144,repository,encoding,Existing block in MMC encoding,5x5x8-eac8c0e0d89e,ZT,repo/schemes/5/5x5x8_m144_ZT.json.gz,4d3588d4ae83cbc9c6f5a856fd975fcb588ddf817919c54a611363762ee30d64
+5x5x12,204,generator,construction,Paired cyclic periods,5x5x12-ed7c740fbe42,ZT,repo/schemes/5/5x5x12_m204_ZT.json.gz,e13066fa6c9ebcdbcd9b0f2d68035760996a6d833e65cd43f8d34239801e3de0
+5x6x7,150,repository,encoding,Existing block in MMC encoding,5x6x7-bfc51eeb4a24,ZT,repo/schemes/5/5x6x7_m150_ZT.json.gz,2b5b54e623f33f2fea00af4d391a159c1a5ad932d52f70e83dd667a1bdb906a1
+5x6x8,170,repository,encoding,Existing block in MMC encoding,5x6x8-38e75effa608,ZT,repo/schemes/5/5x6x8_m170_ZT.json.gz,f019a145cb0fdcfe78635f342b90f7056419704553c8f1b1f4d36c7a0b581692
+5x7x7,176,repository,encoding,Existing block in MMC encoding,5x7x7-dea7f369ce85,ZT,repo/schemes/5/5x7x7_m176_ZT.json.gz,0156c072e9a1d2887c7ff63d78965e480ecec431c2a178aa46c7424b9dd6d916
+6x7x8,238,repository,encoding,Existing block in MMC encoding,6x7x8-2e9e9031c161,ZT,repo/schemes/6/6x7x8_m238_ZT.json.gz,da0575b88cc13f573392d061b38d86c71ad8edbceb7fd3c618f49919bca40019
+6x7x12,336,repository,encoding,Existing block in MMC encoding,6x7x12-bb378fe33963,Q,repo/schemes/6/6x7x12_m336_Q.json.gz,05398444a7a27ae02adcb1fbefd0258eaaf27d32986b1f5beea5478073f17424
+6x8x8,266,repository,construction,Tensor product,6x8x8-48616db8e3c1,Z,repo/schemes/6/6x8x8_m266_Z.json.gz,0734928086af93541245cad483a8b18268b208d83929931fee8a4158f1e531c4
+6x8x12,378,repository,construction,Tensor product,6x8x12-2e96e3363c8d,ZT,repo/schemes/6/6x8x12_m378_ZT.json.gz,324b3b5f61413ec53ed12500296a115cedbe608e592a9a2a3e893200a65c853f
+6x9x14,494,repository,construction,Grouped 2x3x4 with 1 flips,6x9x14-0a5dd4618eb3,Q,repo/schemes/6/6x9x14_m494_Q.json.gz,dfbd33275899845719565dc207eb24bc1fad4d468c7d55c3c6b891fa04284ce0
+6x12x16,734,repository,encoding,Existing block in MMC encoding,6x12x16-6ffdc81fc130,Q,repo/schemes/6/6x12x16_m734_Q.json.gz,d643f5d74384c09ef50bb4e63a9943fe0e6add2616345d5bdfc546b08da30ad6
+7x7x8,274,repository,construction,Aligned products with shared V and W,7x7x8-3e34d9693e74,Q,repo/schemes/7/7x7x8_m274_Q.json.gz,67782eb5bf242b53586ced72771c6b7cc0fe3b96a382d440037d281df90cb337
+7x8x8,306,repository,encoding,Existing block in MMC encoding,7x8x8-9444b3004b1f,Q,repo/schemes/7/7x8x8_m306_Q.json.gz,cd91a66f91906d6d19fcec8371271a6b0d073b6eb2d90174021fb1aafcb2470b
+7x14x15,952,repository,construction,Grouped 2x3x7,7x14x15-02caadcd67ca,Z,repo/schemes/7/7x14x15_m952_Z.json.gz,eafd021ed3995e2a3afa2d62aab48ad6fb9ce65f0d992c8b1cb1ad7ebb1492a9
+7x14x16,992,published,construction,Block sum,7x14x16-d71f9a724acd,ZT,repo/schemes/7/7x14x16_m992_ZT.json.gz,43439423ed383e85d8b7575a4c2d295f466627e1380c01ab90c26799f4d06324
+9x18x19,1726,repository,encoding,Existing block in MMC encoding,9x18x19-6e1278cf9b57,Q,repo/schemes/9/9x18x19_m1726_Q.json.gz,edb7b1f70b26eb2ddff2a60381af0d124e6dc740a5caa95d415e2b74ce379d7f
+16x16x17,2385,repository,encoding,Existing block in MMC encoding,16x16x17-27c9b21bd877,Q,repo/schemes/16/16x16x17_m2385_Q.json.gz,131e825275739cbecc7292a6c4dd4bce3bf070d2a6d5b2579abdb3b05698fa62
+19x20x21,4128,repository,encoding,Existing block in MMC encoding,19x20x21-43a31ca1b474,Q,repo/schemes/19/19x20x21_m4128_Q.json.gz,c1d9a9427ebed2d926f94aa4e74a38635f54e8266d2d5ee54e510569222d6231
+19x22x23,5141,repository,encoding,Existing block in MMC encoding,19x22x23-364aeeb2119c,Q,repo/schemes/19/19x22x23_m5141_Q.json.gz,33b8b9184c0670f5bad5b9a5b5f3ed51241b029f08f1137fa40ee5eeaf7ea99b
