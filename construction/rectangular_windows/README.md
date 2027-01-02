@@ -52,7 +52,19 @@ For ⟨5,7,17⟩ the cost is $8\cdot46+25+5=398$. For ⟨7,8,19⟩ the orientati
 
 [plans.json.gz](plans.json.gz) maps each format to its ordered dimensions, frames `L` and `R`, pair count `h`, simplification moves and the SHA-256 digest of the uncompressed JSON. Sums specify the component widths in `parts`. The [builder](build.py) derives the factors from the frames, [balances](../cyclic_windows/scale.py) the scalar weight across the three factors and [replays](replay.py) the moves. A `B` move applies a shear and its inverse transpose on adjacent factors. An `F` move changes two terms with proportional factors so that the two cross terms cancel.
 
-[Coefficient measures](coefficients.csv) record the number of nonzero entries and the largest absolute value before and after the moves. For sums, the initial counts use the same partition and the unchanged width-12 block. The moves reduce total nonzeros from 29,690,634 to 19,951,160 at unchanged denominator LCMs. For ⟨8,8,19⟩ the count falls from 27,201 to 15,465. The direct addition count is `nnz - 2*products - a*n` in the published orientation, with no reuse of partial sums.
+[Coefficient measures](coefficients.csv) record the number of nonzero entries and the largest absolute value before and after the moves. For sums, the initial counts use the same partition and the unchanged width-12 block. For ⟨8,8,19⟩ the count falls from 27,201 to 15,465. The direct addition count is `nnz - 2*products - a*n` in the published orientation, with no reuse of partial sums.
+
+### Fewer additions at fixed product counts
+
+For an even width $2k$, each of the $k$ stages uses $(a+1)(b+1)-2$ products. The choice of frames and the `B` and `F` moves above affect the number of additions. The two addition columns count direct evaluation of the same frames before and after the moves. They exclude scalar multiplications and reuse of partial sums.
+
+| Format | Stages × products | Products | Initial additions | Final additions | D | Coefficients |
+|---|---:|---:|---:|---:|---:|---|
+| ⟨9,12,26⟩ | 13 × 128 | 1,664 | 86,910 | 50,719 | 30 | [JSON](../../schemes/rectangular_windows/9x12x26_m1664_Q.json.gz) · [TXT](../../schemes/rectangular_windows/9x12x26_1664.txt.gz) · [Maple](../../catalogue/maple/rectangular_windows/9x12x26_rank1664_tensor.mpl.gz) |
+| ⟨9,14,30⟩ | 15 × 148 | 2,220 | 141,847 | 82,860 | 30 | [JSON](../../schemes/rectangular_windows/9x14x30_m2220_Q.json.gz) · [TXT](../../schemes/rectangular_windows/9x14x30_2220.txt.gz) · [Maple](../../catalogue/maple/rectangular_windows/9x14x30_rank2220_tensor.mpl.gz) |
+| ⟨11,12,30⟩ | 15 × 154 | 2,310 | 169,510 | 127,717 | 60 | [JSON](../../schemes/rectangular_windows/11x12x30_m2310_Q.json.gz) · [TXT](../../schemes/rectangular_windows/11x12x30_2310.txt.gz) · [Maple](../../catalogue/maple/rectangular_windows/11x12x30_rank2310_tensor.mpl.gz) |
+
+For example, the 82 basis changes and 30 two-term moves for ⟨9,12,26⟩ leave 54,281 nonzero coefficients. Direct evaluation takes $54{,}281 - 2 \cdot 1{,}664 - 9 \cdot 26 = 50{,}719$ additions. The common denominator $D$ stays fixed in each row. All three schemes require 2, 3 and 5 to be invertible.
 
 ## Verification and reconstruction
 
