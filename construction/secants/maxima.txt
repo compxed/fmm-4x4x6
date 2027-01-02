@@ -1,0 +1,48 @@
+2x4x7_45:012 5 dist 4=19432 5=97 6=2 max 2 secants [2, 2]
+   [0, 0, 1, 1, 0, -1, 1] e 6 first-round secants 2
+   [0, 1, -1, 0, 0, 1, 0] e 6 first-round secants 2
+add144_2x4x7_45:201 5 dist 4=19432 5=97 6=2 max 2 secants [2, 2]
+   [0, 0, 1, 1, 0, -1, 1] e 6 first-round secants 2
+   [0, 1, -1, 0, 0, 1, 0] e 6 first-round secants 2
+add162_3x3x8_55:201 5 dist 6=21 7=6 9=4 max 4 secants [0, 2, 2, 2]
+   [1, -1, -1] e 9 first-round secants 2
+   [1, -1, 1] e 9 first-round secants 2
+   [1, 1, -1] e 9 first-round secants 0
+   [1, 1, 1] e 9 first-round secants 2
+add162_3x3x8_55:210 5 dist 6=21 7=6 9=4 max 4 secants [0, 2, 2, 2]
+   [1, -1, -1] e 9 first-round secants 2
+   [1, -1, 1] e 9 first-round secants 2
+   [1, 1, -1] e 9 first-round secants 2
+   [1, 1, 1] e 9 first-round secants 0
+add201_4x7x10_203:021 3 dist 10=1001 15=55 16=10 17=24 19=2 20=1 max 1 secants [6]
+   [0, 0, 0, 1, 0, 0, 0] e 20 first-round secants 6
+add203_4x8x9_206:012 3 dist 8=9560 12=240 13=14 14=26 16=1 max 1 secants [4]
+   [0, 0, 0, 0, 1, 0, 0, 0, 0] e 16 first-round secants 4
+i2x3x4_20:012 5 dist 3=141 4=14 5=1 max 1 secants [2]
+   [1, -1, -1, 1] e 5 first-round secants 2
+i2x3x7_35:012 5 dist 3=19474 4=56 5=1 max 1 secants [2]
+   [0, 0, 0, 1, -1, -1, 1] e 5 first-round secants 2
+i2x5x8_63:012 5 dist 5=97590 6=65 7=1 max 1 secants [2]
+   [0, 1, 0, 1, 0, 0, 0, -1] e 7 first-round secants 2
+j4x4x4_m48_Q:012 5 dist 4=146 7=8 8=2 max 2 secants [4, 4]
+   [0, 0, 0, 1] e 8 first-round secants 4
+   [0, 1, 0, 0] e 8 first-round secants 4
+j4x4x4_m48_Q:102 5 dist 4=146 7=8 8=2 max 2 secants [4, 4]
+   [0, 0, 1, 0] e 8 first-round secants 4
+   [1, 0, 0, 0] e 8 first-round secants 4
+j4x4x6_m72_Q:012 5 dist 4=3891 7=12 8=3 max 3 secants [4, 4, 4]
+   [0, 0, 1, 0, 0, -1] e 8 first-round secants 4
+   [0, 1, 0, 1, 0, 0] e 8 first-round secants 4
+   [1, 0, 0, 0, -1, 0] e 8 first-round secants 4
+j4x4x6_m72_Q:102 5 dist 4=3891 7=12 8=3 max 3 secants [4, 4, 4]
+   [0, 0, 1, 0, 0, 1] e 8 first-round secants 4
+   [0, 1, 0, -1, 0, 0] e 8 first-round secants 4
+   [1, 0, 0, 0, 1, 0] e 8 first-round secants 4
+vj4x4x6_m72_Q:012 5 dist 4=3891 7=12 8=3 max 3 secants [4, 4, 4]
+   [0, 0, 0, 0, 0, 1] e 8 first-round secants 4
+   [0, 0, 0, 1, 0, 0] e 8 first-round secants 4
+   [1, 0, 0, 0, 0, 0] e 8 first-round secants 4
+vj4x4x6_m72_Q:102 5 dist 4=3891 7=12 8=3 max 3 secants [4, 4, 4]
+   [0, 0, 0, 0, 1, 0] e 8 first-round secants 4
+   [0, 0, 1, 0, 0, 0] e 8 first-round secants 4
+   [0, 1, 0, 0, 0, 0] e 8 first-round secants 4
