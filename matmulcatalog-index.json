@@ -10193,7 +10193,7 @@
         "https://github.com/compxed/fmm-4x4x6/blob/46048852ae2506e7fffd8d10bed0cb417bcb9593/construction/block_reductions/half.json"
       ],
       "claim": "unknown",
-      "note": "Input order preserved. Least common denominator 2. Shared sums use 225 additions instead of 671. See construction/additions/4x4x4_m48_Q_cr225_cn671_reduced.json.gz.",
+      "note": "Input order preserved. Least common denominator 2. Shared sums use 220 additions with these coefficients. See construction/additions/4x4x4_m48_Q_cr220_cn671_reduced.json.gz.",
       "contribution": {
         "published": "2026-12-31",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/46048852ae2506e7fffd8d10bed0cb417bcb9593/schemes/4x4x4_m48_Q.json.gz"
@@ -10216,7 +10216,7 @@
         "https://github.com/compxed/fmm-4x4x6/blob/e0b513cfccd81a0632e0c9ec62a26acca366a653/construction/coordinates/cuts/transforms.json"
       ],
       "claim": "unknown",
-      "note": "Ordered bilinear products. Least common denominator 2.",
+      "note": "Ordered bilinear products. Least common denominator 2. Shared sums use 297 additions with these coefficients. See construction/additions/4x4x6_m72_Q_cr297_cn786_reduced.json.gz.",
       "contribution": {
         "published": "2026-12-30",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/e0b513cfccd81a0632e0c9ec62a26acca366a653/schemes/variants/4x4x6_m72_Q.json.gz"
@@ -50826,7 +50826,7 @@
         "https://github.com/compxed/fmm-4x4x6/blob/09d74ce2237a3a5b9977f3b072ce6aa30e32e392/construction/dual_blocks/replay.py"
       ],
       "claim": "unknown",
-      "note": "Ordered products. Least common denominator 8. 67712 nonzero coefficients. 65492 direct additions before sharing partial sums. Shared sums use 7,617 additions. See construction/additions/12x12x12_m1038_Q_cr7617_cn65492_reduced.json.gz.",
+      "note": "Ordered products. Least common denominator 8. 67712 nonzero coefficients. 65492 direct additions before sharing partial sums. Shared sums use 6,391 additions with these coefficients. See construction/additions/12x12x12_m1038_Q_cr6391_cn65492_reduced.json.gz.",
       "contribution": {
         "published": "2027-01-02",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/09d74ce2237a3a5b9977f3b072ce6aa30e32e392/schemes/dual_blocks/12x12x12_m1038_Q.json.gz"

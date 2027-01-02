@@ -6,6 +6,12 @@ Each entry describes the schemes as published on that date. For the current choi
 
 ## 2 January 2027
 
+### Shorter addition schedules
+
+The [alternative square factorizations](construction/addition_variants/README.md) give 199 and 4,877 additions for ⟨4,4,4⟩ and ⟨12,12,12⟩. The [FP32 sample](construction/addition_variants/sample_fp32.csv) compares different orders of evaluation. The [catalogue factors](construction/additions/README.md) now have programs with 220, 297 and 6,391 additions for ⟨4,4,4⟩, ⟨4,4,6⟩ and ⟨12,12,12⟩. All product counts and earlier files are unchanged.
+
+The [verifier](construction/additions/check.py) covers both MMC indexes and the [Flex output decoder](construction/additions/flex/README.md), which uses 96 additions in place of 120.
+
 ### Shared sums for square products
 
 Added [addition schedules](construction/additions/README.md) for ⟨4,4,4⟩ and ⟨12,12,12⟩. They use 225 and 7,617 additions with the original 48 and 1,038 products. Both catalogue views link to the schedules. The [separate MMC index](construction/additions/matmulcatalog-index.json) and [independent verifier](construction/additions/check.py) accompany the programs.

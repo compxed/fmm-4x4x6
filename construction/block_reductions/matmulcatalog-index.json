@@ -427,7 +427,7 @@
         "https://github.com/compxed/fmm-4x4x6/blob/46048852ae2506e7fffd8d10bed0cb417bcb9593/construction/block_reductions/half.json"
       ],
       "claim": "unknown",
-      "note": "Input order preserved. Least common denominator 2. Shared sums use 225 additions instead of 671. See construction/additions/4x4x4_m48_Q_cr225_cn671_reduced.json.gz.",
+      "note": "Input order preserved. Least common denominator 2. Shared sums use 220 additions with these coefficients. See construction/additions/4x4x4_m48_Q_cr220_cn671_reduced.json.gz.",
       "contribution": {
         "published": "2026-12-31",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/46048852ae2506e7fffd8d10bed0cb417bcb9593/schemes/4x4x4_m48_Q.json.gz"

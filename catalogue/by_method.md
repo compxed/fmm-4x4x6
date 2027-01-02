@@ -558,7 +558,7 @@
 | ⟨11,13,31⟩ | 2726 Z [JSON](../schemes/integer_layers/11x13x31_m2726_Z.json.gz) [TXT](../schemes/integer_layers/11x13x31_2726.txt.gz) [Maple](maple/integer_layers/11x13x31_rank2726_tensor.mpl.gz) | **2604** [JSON](../schemes/dual_blocks/11x13x31_m2604_Q.json.gz) [TXT](../schemes/dual_blocks/11x13x31_2604.txt.gz) [Maple](maple/dual_blocks/11x13x31_rank2604_tensor.mpl.gz) | shared column correction |
 | ⟨11,20,32⟩ | | **4062** [JSON](../schemes/dual_blocks/11x20x32_m4062_Q.json.gz) [TXT](../schemes/dual_blocks/11x20x32_4062.txt.gz) [Maple](maple/dual_blocks/11x20x32_rank4062_tensor.mpl.gz) | unequal block grouping |
 | ⟨11,32,32⟩ | | **6432** [JSON](../schemes/dual_blocks/11x32x32_m6432_Q.json.gz) [TXT](../schemes/dual_blocks/11x32x32_6432.txt.gz) [Maple](maple/dual_blocks/11x32x32_rank6432_tensor.mpl.gz) | unequal block grouping |
-| ⟨12,12,12⟩ | | **1038** [JSON](../schemes/dual_blocks/12x12x12_m1038_Q.json.gz) [TXT](../schemes/dual_blocks/12x12x12_1038.txt.gz) [Maple](maple/dual_blocks/12x12x12_rank1038_tensor.mpl.gz) | unequal block grouping · [Addition schedule](../construction/additions/README.md) |
+| ⟨12,12,12⟩ | | **1038** [JSON](../schemes/dual_blocks/12x12x12_m1038_Q.json.gz) [TXT](../schemes/dual_blocks/12x12x12_1038.txt.gz) [Maple](maple/dual_blocks/12x12x12_rank1038_tensor.mpl.gz) | unequal block grouping · [Addition schedules](../construction/additions/README.md) |
 | ⟨12,20,25⟩ | | **3427** [JSON](../schemes/dual_blocks/12x20x25_m3427_Q.json.gz) [TXT](../schemes/dual_blocks/12x20x25_3427.txt.gz) [Maple](maple/dual_blocks/12x20x25_rank3427_tensor.mpl.gz) (D=12960)<br>3440 [JSON](../schemes/balanced/12x20x25_m3440_Q.json.gz) [TXT](../schemes/balanced/12x20x25_3440.txt.gz) [Maple](maple/balanced/12x20x25_rank3440_tensor.mpl.gz) (D=8) | unequal block grouping |
 | ⟨12,20,28⟩ | | **3780** [JSON](../schemes/dual_blocks/12x20x28_m3780_Q.json.gz) [TXT](../schemes/dual_blocks/12x20x28_3780.txt.gz) [Maple](maple/dual_blocks/12x20x28_rank3780_tensor.mpl.gz) | unequal block grouping |
 | ⟨12,20,32⟩ | | **4290** [JSON](../schemes/dual_blocks/12x20x32_m4290_Q.json.gz) [TXT](../schemes/dual_blocks/12x20x32_4290.txt.gz) [Maple](maple/dual_blocks/12x20x32_rank4290_tensor.mpl.gz) | 3x4x8 grouping |
@@ -2041,7 +2041,7 @@
 
 | Format | Integer | Fractional | Method |
 |---|---|---|---|
-| ⟨4,4,4⟩ | | **48** [JSON](../schemes/4x4x4_m48_Q.json.gz) [TXT](../schemes/4x4x4_48.txt.gz) [Maple](maple/4x4x4_rank48_tensor.mpl.gz) | four-edge cycle · [Addition schedule](../construction/additions/README.md) |
+| ⟨4,4,4⟩ | | **48** [JSON](../schemes/4x4x4_m48_Q.json.gz) [TXT](../schemes/4x4x4_48.txt.gz) [Maple](maple/4x4x4_rank48_tensor.mpl.gz) | four-edge cycle · [Addition schedules](../construction/additions/README.md) |
 
 ## Shared directions
 
@@ -2144,7 +2144,7 @@
 
 | Format | Integer | Fractional | Method |
 |---|---|---|---|
-| ⟨4,4,6⟩ | | **72** [JSON](../schemes/variants/4x4x6_m72_Q.json.gz) [TXT](../schemes/variants/4x4x6_72.txt.gz) [Maple](maple/variants/4x4x6_rank72_tensor.mpl.gz) | triangle |
+| ⟨4,4,6⟩ | | **72** [JSON](../schemes/variants/4x4x6_m72_Q.json.gz) [TXT](../schemes/variants/4x4x6_72.txt.gz) [Maple](maple/variants/4x4x6_rank72_tensor.mpl.gz) | triangle · [Addition schedules](../construction/additions/README.md) |
 
 ## Interpolation
 

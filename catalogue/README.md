@@ -396,8 +396,8 @@ Each format has one row. The two columns give product counts and complete files 
 
 | Format | Integer | Fractional | Method |
 |---|---|---|---|
-| ⟨4,4,4⟩ | | **48** [JSON](../schemes/4x4x4_m48_Q.json.gz) [TXT](../schemes/4x4x4_48.txt.gz) [Maple](maple/4x4x4_rank48_tensor.mpl.gz) | four-edge cycle · [Addition schedule](../construction/additions/README.md) |
-| ⟨4,4,6⟩ | | **72** [JSON](../schemes/variants/4x4x6_m72_Q.json.gz) [TXT](../schemes/variants/4x4x6_72.txt.gz) [Maple](maple/variants/4x4x6_rank72_tensor.mpl.gz) | triangle |
+| ⟨4,4,4⟩ | | **48** [JSON](../schemes/4x4x4_m48_Q.json.gz) [TXT](../schemes/4x4x4_48.txt.gz) [Maple](maple/4x4x4_rank48_tensor.mpl.gz) | four-edge cycle · [Addition schedules](../construction/additions/README.md) |
+| ⟨4,4,6⟩ | | **72** [JSON](../schemes/variants/4x4x6_m72_Q.json.gz) [TXT](../schemes/variants/4x4x6_72.txt.gz) [Maple](maple/variants/4x4x6_rank72_tensor.mpl.gz) | triangle · [Addition schedules](../construction/additions/README.md) |
 | ⟨4,4,12⟩ | | **138** [JSON](../schemes/rectangular_windows/4x4x12_m138_Q.json.gz) [TXT](../schemes/rectangular_windows/4x4x12_138.txt.gz) [Maple](maple/rectangular_windows/4x4x12_rank138_tensor.mpl.gz) | rectangular windows |
 | ⟨4,4,14⟩ | | **161** [JSON](../schemes/rectangular_windows/4x4x14_m161_Q.json.gz) [TXT](../schemes/rectangular_windows/4x4x14_161.txt.gz) [Maple](maple/rectangular_windows/4x4x14_rank161_tensor.mpl.gz) | rectangular windows |
 | ⟨4,4,15⟩ | | **175** [JSON](../schemes/balanced/4x4x15_m175_Q.json.gz) [TXT](../schemes/balanced/4x4x15_175.txt.gz) [Maple](maple/balanced/4x4x15_rank175_tensor.mpl.gz) | projected grid |
@@ -1909,7 +1909,7 @@ Each format has one row. The two columns give product counts and complete files 
 
 | Format | Integer | Fractional | Method |
 |---|---|---|---|
-| ⟨12,12,12⟩ | | **1038** [JSON](../schemes/dual_blocks/12x12x12_m1038_Q.json.gz) [TXT](../schemes/dual_blocks/12x12x12_1038.txt.gz) [Maple](maple/dual_blocks/12x12x12_rank1038_tensor.mpl.gz) | unequal block grouping · [Addition schedule](../construction/additions/README.md) |
+| ⟨12,12,12⟩ | | **1038** [JSON](../schemes/dual_blocks/12x12x12_m1038_Q.json.gz) [TXT](../schemes/dual_blocks/12x12x12_1038.txt.gz) [Maple](maple/dual_blocks/12x12x12_rank1038_tensor.mpl.gz) | unequal block grouping · [Addition schedules](../construction/additions/README.md) |
 | ⟨12,12,13⟩ | | **1134** [JSON](../schemes/boundary_geometry/12x12x13_m1134_Q.json.gz) [TXT](../schemes/boundary_geometry/12x12x13_1134.txt.gz) [Maple](maple/boundary_geometry/12x12x13_rank1134_tensor.mpl.gz) | boundary geometry |
 | ⟨12,12,22⟩ | | **1830** [JSON](../schemes/subspaces/12x12x22_m1830_Q.json.gz) [TXT](../schemes/subspaces/12x12x22_1830.txt.gz) [Maple](maple/subspaces/12x12x22_rank1830_tensor.mpl.gz) | shared left forms |
 | ⟨12,12,23⟩ | | **1880** [JSON](../schemes/subspaces/12x12x23_m1880_Q.json.gz) [TXT](../schemes/subspaces/12x12x23_1880.txt.gz) [Maple](maple/subspaces/12x12x23_rank1880_tensor.mpl.gz) | shared left forms |

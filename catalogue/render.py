@@ -225,8 +225,12 @@ def table(entries, variants, alternatives):
     for row in entries:
         fmt = "⟨" + row["format"].replace("x", ",") + "⟩"
         method = row["method"]
-        if row["json"] in ("schemes/4x4x4_m48_Q.json.gz", "schemes/dual_blocks/12x12x12_m1038_Q.json.gz"):
-            method += " · [Addition schedule](../construction/additions/README.md)"
+        if row["json"] in (
+            "schemes/4x4x4_m48_Q.json.gz",
+            "schemes/variants/4x4x6_m72_Q.json.gz",
+            "schemes/dual_blocks/12x12x12_m1038_Q.json.gz",
+        ):
+            method += " · [Addition schedules](../construction/additions/README.md)"
         if method == "linear graph":
             method += " · [Graphs and variants](../construction/linear_graphs/README.md)"
         if method == "interpolation and VW merging":

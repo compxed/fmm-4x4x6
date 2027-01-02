@@ -1,14 +1,70 @@
 {
   "spec": "matmulcatalog-index/1",
-  "name": "Shared sums for square matrix products",
+  "name": "Shared sums with catalogue coefficients",
   "authors": [
     "Bartosz Paprzycki"
   ],
   "licence": "CC-BY-4.0",
-  "citation": "Bartosz Paprzycki, Shared sums for square matrix products, 2027, https://github.com/compxed/fmm-4x4x6/tree/main/construction/additions",
+  "citation": "Bartosz Paprzycki, Shared sums with catalogue coefficients, 2027, https://github.com/compxed/fmm-4x4x6/tree/main/construction/additions",
   "c_order": "column-major",
   "layout": "sparse-rows",
   "schemes": [
+    {
+      "path": "construction/additions/4x4x4_m48_Q_cr220_cn671_reduced.json.gz",
+      "format": [
+        4,
+        4,
+        4
+      ],
+      "rank": 48,
+      "sha256": "be93633ea915cc33a91d49c5a5ce7f57c003948c579b0b22677a99b9663e3d1f",
+      "json_sha256": "aa8a88e48b14067ea465fafecbadec3c4cfb8aa726f7b675b35fe192a2df3181",
+      "layout": "sparse-rows",
+      "c_order": "column-major",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/cb75056737240ce076a8dc7e2056ccdb27d36f14/schemes/4x4x4_m48_Q.json.gz"
+      ],
+      "construction": "Retain all catalogue factors. Reuse dyadically proportional sums and choose helper signs.",
+      "claim": "unknown",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/additions/4x4x4_m48_Q_cr220_cn671_reduced.json.gz"
+      },
+      "class": "Q",
+      "dense_file": "schemes/4x4x4_m48_Q.json.gz",
+      "dense_sha256": "9dd4e69b31445d3925b7ca86db7d1a58f37228292f9e48dccaa7ebbe1b022403",
+      "adds": 220,
+      "scalar_ops": 62,
+      "note": "220 shared additions and 62 scalar operations. Separate evaluation takes 671 additions. Factors in schemes/4x4x4_m48_Q.json.gz."
+    },
+    {
+      "path": "construction/additions/4x4x4_m48_Q_cr221_cn671_reduced.json.gz",
+      "format": [
+        4,
+        4,
+        4
+      ],
+      "rank": 48,
+      "sha256": "8d2409af4d92fcebbe3182813598fd1666b325cd302c258a00d3de5cd9362542",
+      "json_sha256": "502d43e2b719f179f80ab6accd7ff793d125b8bff4b36f345d900be028d82404",
+      "layout": "sparse-rows",
+      "c_order": "column-major",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/cb75056737240ce076a8dc7e2056ccdb27d36f14/schemes/4x4x4_m48_Q.json.gz"
+      ],
+      "construction": "Retain all catalogue factors. Reuse dyadically proportional sums and choose helper signs.",
+      "claim": "unknown",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/additions/4x4x4_m48_Q_cr221_cn671_reduced.json.gz"
+      },
+      "class": "Q",
+      "dense_file": "schemes/4x4x4_m48_Q.json.gz",
+      "dense_sha256": "9dd4e69b31445d3925b7ca86db7d1a58f37228292f9e48dccaa7ebbe1b022403",
+      "adds": 221,
+      "scalar_ops": 66,
+      "note": "221 shared additions and 66 scalar operations. Separate evaluation takes 671 additions. Factors in schemes/4x4x4_m48_Q.json.gz."
+    },
     {
       "path": "construction/additions/4x4x4_m48_Q_cr225_cn671_reduced.json.gz",
       "format": [
@@ -26,12 +82,100 @@
         "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/schemes/4x4x4_m48_Q.json.gz"
       ],
       "construction": "Addition schedule for the unmodified coefficient matrices of schemes/4x4x4_m48_Q.json.gz. Dyadic linear relations and helper elimination.",
-      "note": "Shared sums use 225 additions. Evaluating each form separately uses 671. Ordered products and dense coefficients are unchanged.",
+      "note": "225 shared additions and 100 scalar operations. Separate evaluation takes 671 additions. Factors in schemes/4x4x4_m48_Q.json.gz.",
       "claim": "unknown",
       "contribution": {
         "published": "2027-01-02",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/1a6b2eb6cd72007bcf8b96fa84ba86194fd8a4ef/construction/additions/4x4x4_m48_Q_cr225_cn671_reduced.json.gz"
-      }
+      },
+      "dense_file": "schemes/4x4x4_m48_Q.json.gz",
+      "dense_sha256": "9dd4e69b31445d3925b7ca86db7d1a58f37228292f9e48dccaa7ebbe1b022403",
+      "adds": 225,
+      "scalar_ops": 100
+    },
+    {
+      "path": "construction/additions/4x4x6_m72_Q_cr297_cn786_reduced.json.gz",
+      "format": [
+        4,
+        4,
+        6
+      ],
+      "rank": 72,
+      "sha256": "cee9bfc25f023b40e0ce7e8649a9956da0c862a834524cab08de3fee07a412df",
+      "json_sha256": "6b6aced851059beccd566d7089bd5012db0e83224679185d2633d643ff2541a5",
+      "layout": "sparse-rows",
+      "c_order": "column-major",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/cb75056737240ce076a8dc7e2056ccdb27d36f14/schemes/variants/4x4x6_m72_Q.json.gz"
+      ],
+      "construction": "Retain all catalogue factors. Reuse dyadically proportional sums and choose helper signs.",
+      "claim": "unknown",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/additions/4x4x6_m72_Q_cr297_cn786_reduced.json.gz"
+      },
+      "class": "Q",
+      "dense_file": "schemes/variants/4x4x6_m72_Q.json.gz",
+      "dense_sha256": "0360092114817da17a6ca232ff19e3e01c11420dedd0772a1a3c5c34284a8f05",
+      "adds": 297,
+      "scalar_ops": 35,
+      "note": "297 shared additions and 35 scalar operations. Separate evaluation takes 786 additions. Factors in schemes/variants/4x4x6_m72_Q.json.gz."
+    },
+    {
+      "path": "construction/additions/12x12x12_m1038_Q_cr6391_cn65492_reduced.json.gz",
+      "format": [
+        12,
+        12,
+        12
+      ],
+      "rank": 1038,
+      "sha256": "9f9cea8b81ebba2d4a7dd53d88e454ce6f454d56410b7ac83cd423ecd66ac764",
+      "json_sha256": "fc25e51b4ce927d47b5c5d6dff1ac670a02c7a500482d4cdc8efdcec37bfa0fa",
+      "layout": "sparse-rows",
+      "c_order": "column-major",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/cb75056737240ce076a8dc7e2056ccdb27d36f14/schemes/dual_blocks/12x12x12_m1038_Q.json.gz"
+      ],
+      "construction": "Retain all catalogue factors. Reuse dyadically proportional sums and choose helper signs.",
+      "claim": "unknown",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/additions/12x12x12_m1038_Q_cr6391_cn65492_reduced.json.gz"
+      },
+      "class": "Q",
+      "dense_file": "schemes/dual_blocks/12x12x12_m1038_Q.json.gz",
+      "dense_sha256": "4b07d6f7fdb4c8fcc5807d8c8a5a4b0639f1e419d01e266789dc387879ab2f5f",
+      "adds": 6391,
+      "scalar_ops": 1578,
+      "note": "6,391 shared additions and 1,578 scalar operations. Separate evaluation takes 65,492 additions. Factors in schemes/dual_blocks/12x12x12_m1038_Q.json.gz."
+    },
+    {
+      "path": "construction/additions/12x12x12_m1038_Q_cr6482_cn65492_reduced.json.gz",
+      "format": [
+        12,
+        12,
+        12
+      ],
+      "rank": 1038,
+      "sha256": "f3b760b4e798f5ab4e38ff8bc8ecb5d1c7fa3db1b995ae301a00837f6b02f41b",
+      "json_sha256": "963536bfbced67e072b5790bef2812b625d91cfc607cc3978855148ce7b26315",
+      "layout": "sparse-rows",
+      "c_order": "column-major",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/cb75056737240ce076a8dc7e2056ccdb27d36f14/schemes/dual_blocks/12x12x12_m1038_Q.json.gz"
+      ],
+      "construction": "Retain all catalogue factors. Reuse dyadically proportional sums and choose helper signs.",
+      "claim": "unknown",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/additions/12x12x12_m1038_Q_cr6482_cn65492_reduced.json.gz"
+      },
+      "class": "Q",
+      "dense_file": "schemes/dual_blocks/12x12x12_m1038_Q.json.gz",
+      "dense_sha256": "4b07d6f7fdb4c8fcc5807d8c8a5a4b0639f1e419d01e266789dc387879ab2f5f",
+      "adds": 6482,
+      "scalar_ops": 1657,
+      "note": "6,482 shared additions and 1,657 scalar operations. Separate evaluation takes 65,492 additions. Factors in schemes/dual_blocks/12x12x12_m1038_Q.json.gz."
     },
     {
       "path": "construction/additions/12x12x12_m1038_Q_cr7617_cn65492_reduced.json.gz",
@@ -50,12 +194,16 @@
         "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/schemes/dual_blocks/12x12x12_m1038_Q.json.gz"
       ],
       "construction": "Addition schedule for the unmodified coefficient matrices of schemes/dual_blocks/12x12x12_m1038_Q.json.gz. Bidirectional sharing, reversible basis change, and elimination of redundant intermediate linear forms. Output sums are parenthesized using covariance, then zero and proportional expressions are eliminated exactly.",
-      "note": "Shared sums use 7,617 additions. Evaluating each form separately uses 65,492. Ordered products and dense coefficients are unchanged.",
+      "note": "7,617 shared additions and 3,700 scalar operations. Separate evaluation takes 65,492 additions. Factors in schemes/dual_blocks/12x12x12_m1038_Q.json.gz.",
       "claim": "unknown",
       "contribution": {
         "published": "2027-01-02",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/1a6b2eb6cd72007bcf8b96fa84ba86194fd8a4ef/construction/additions/12x12x12_m1038_Q_cr7617_cn65492_reduced.json.gz"
-      }
+      },
+      "dense_file": "schemes/dual_blocks/12x12x12_m1038_Q.json.gz",
+      "dense_sha256": "4b07d6f7fdb4c8fcc5807d8c8a5a4b0639f1e419d01e266789dc387879ab2f5f",
+      "adds": 7617,
+      "scalar_ops": 3700
     }
   ]
 }

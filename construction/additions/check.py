@@ -11,16 +11,30 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+VARIANTS = HERE.with_name("addition_variants")
+
 # Bind each program to the exact dense factors it implements. Future catalogue
 # selections may use other factors for the same dimensions and product count.
 SOURCES = {
-    (4, 4, 4): (
+    (HERE, (4, 4, 4)): (
         "schemes/4x4x4_m48_Q.json.gz",
         "9dd4e69b31445d3925b7ca86db7d1a58f37228292f9e48dccaa7ebbe1b022403",
     ),
-    (12, 12, 12): (
+    (HERE, (12, 12, 12)): (
         "schemes/dual_blocks/12x12x12_m1038_Q.json.gz",
         "4b07d6f7fdb4c8fcc5807d8c8a5a4b0639f1e419d01e266789dc387879ab2f5f",
+    ),
+    (HERE, (4, 4, 6)): (
+        "schemes/variants/4x4x6_m72_Q.json.gz",
+        "0360092114817da17a6ca232ff19e3e01c11420dedd0772a1a3c5c34284a8f05",
+    ),
+    (VARIANTS, (4, 4, 4)): (
+        "construction/addition_variants/4x4x4_m48_Q_factors.json.gz",
+        "d4fb427809b28c1c3c32dbddadf18db278685f60097e32168bc833002d03e4b8",
+    ),
+    (VARIANTS, (12, 12, 12)): (
+        "construction/addition_variants/12x12x12_m1038_Q_factors.json.gz",
+        "042d7ab9c4ff4b8afdd5bb7d8539fcccc95c2da94237e5c6d1187c96e6a44d98",
     ),
 }
 
@@ -106,10 +120,12 @@ def check_product(dims, factors):
                 raise ValueError(f"Incorrect coefficient vector for A[{i},{h}] B[{g},{j}]")
 
 
-def check(entry):
+def check(entry, directory):
     dims = tuple(entry["format"])
     m, k, n = dims
-    source, digest = SOURCES[dims]
+    source, digest = SOURCES[directory, dims]
+    require(entry["dense_file"] == source and entry["dense_sha256"] == digest,
+            "Incorrect factor file or digest")
     require(any(url.endswith("/" + source) for url in entry["built_from"]), "Wrong source")
     dense = read(ROOT / source, digest)
     rank = dense["m"]
@@ -117,7 +133,7 @@ def check(entry):
     require(entry["layout"] == "sparse-rows" and entry["c_order"] == "column-major",
             "Invalid schedule layout")
     path = ROOT / entry["path"]
-    require(path.parent == HERE, "Invalid schedule directory")
+    require(path.parent == directory, "Invalid schedule directory")
     program = read(path, entry["sha256"], entry["json_sha256"])
     require(program["n"] == dense["n"] == list(dims) and program["m"] == rank,
             "Dimensions or product count disagree")
@@ -141,22 +157,62 @@ def check(entry):
     direct = sum(len(row) - 1 for side in (u, v, outputs) for row in side)
     reduced = a + b + c
     require(program["complexity"] == {"naive": direct, "reduced": reduced}, "Wrong costs")
+    # MMC counts non-unit weights and a negation for a row of just -1s.
+    scalar_ops = sum(
+        sum(abs(t["value"]) != 1 for t in row) + int(all(t["value"] == -1 for t in row))
+        for side in "uvw" for row in program[side + "_fresh"] + program[side]
+    )
+    require(entry["adds"] == reduced and entry["scalar_ops"] == scalar_ops,
+            f"Wrong indexed costs for {path.name}")
     fmt = "x".join(map(str, dims))
     require(path.name == f"{fmt}_m{rank}_Q_cr{reduced}_cn{direct}_reduced.json.gz",
             "Schedule filename disagrees with computed counts")
     check_product(dims, factors)
     print(f"{fmt} OK | {rank} products | {direct} direct additions | "
-          f"{a} + {b} + {c} = {reduced} shared | {prod(dims) ** 2} equations")
+          f"{a} + {b} + {c} = {reduced} shared | "
+          f"{scalar_ops} scalar ops | {prod(dims) ** 2} equations")
+
+
+def check_flex():
+    """Compare both integer decoders before the final division by eight."""
+    folder = HERE / "flex"
+    dense = json.loads((folder / "factors.json").read_bytes())
+    require(dense["n"] == [4, 4, 4] and dense["m"] == 48, "Unexpected Flex shape")
+    factors = []
+    for side in "uvw":
+        require(len(dense[side]) == 48 and all(len(r) == 16 for r in dense[side]),
+                "Unexpected Flex matrix size")
+        factors.append([{i: Fraction(x) for i, x in enumerate(r) if x} for r in dense[side]])
+    check_product((4, 4, 4), factors)
+    for count, shifts in ((120, 52), (96, 35)):
+        program = json.loads((folder / f"decoder{count}.json").read_bytes())
+        weights = [t["value"] for row in program["w_fresh"] + program["w"] for t in row]
+        require(all(type(x) is int for x in weights), "Non-integral decoder")
+        require(sum(abs(x) > 1 for x in weights) == shifts, "Incorrect weight count")
+        outputs, additions = expand(program, "w", 48, 16)
+        require(additions == count, "Incorrect decoder addition count")
+        # Decoder outputs are row-major. Dense W uses column-major coordinates.
+        for j, out in enumerate(outputs):
+            i, k = divmod(j, 4)
+            expected = {t: 8 * r[k * 4 + i] for t, r in enumerate(factors[2]) if k * 4 + i in r}
+            require(out == expected, f"Incorrect Flex decoder at output {j}")
+    print("Flex OK | 48 products | 120 and 96 additions | identical integer output maps")
 
 
 def main():
-    index = json.loads((HERE / "matmulcatalog-index.json").read_bytes())
-    require(index["spec"] == "matmulcatalog-index/1", "Unexpected index version")
-    entries = index["schemes"]
-    require(sorted(tuple(e["format"]) for e in entries) == sorted(SOURCES),
-            "Missing, duplicate or unexpected schedule")
-    for entry in entries:
-        check(entry)
+    for directory in (HERE, VARIANTS):
+        index = json.loads((directory / "matmulcatalog-index.json").read_bytes())
+        require(index["spec"] == "matmulcatalog-index/1", "Unexpected index version")
+        entries = index["schemes"]
+        paths = sorted(ROOT / e["path"] for e in entries)
+        require(paths == sorted(directory.glob("*_reduced.json.gz")),
+                "Missing, duplicate or unindexed schedule")
+        expected = {d for base, d in SOURCES if base == directory}
+        require({tuple(e["format"]) for e in entries} == expected,
+                "Missing or unexpected format")
+        for entry in entries:
+            check(entry, directory)
+    check_flex()
 
 
 if __name__ == "__main__":

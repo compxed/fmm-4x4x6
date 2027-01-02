@@ -1,0 +1,228 @@
+{
+  "spec": "matmulcatalog-index/1",
+  "name": "Shared sums with alternative square factorizations",
+  "authors": [
+    "Bartosz Paprzycki"
+  ],
+  "licence": "CC-BY-4.0",
+  "citation": "Bartosz Paprzycki, Shared sums with alternative square factorizations, 2027, https://github.com/compxed/fmm-4x4x6/tree/main/construction/addition_variants",
+  "c_order": "column-major",
+  "layout": "sparse-rows",
+  "schemes": [
+    {
+      "path": "construction/addition_variants/4x4x4_m48_Q_cr199_cn596_reduced.json.gz",
+      "format": [
+        4,
+        4,
+        4
+      ],
+      "rank": 48,
+      "sha256": "2608cb3657fe976067cd23203e9896537b510887bba1da6443fd01ca8f2ff334",
+      "json_sha256": "e6bd69bec37fe041bd84683cfbf09f5fdf47dea1601ec2fd6e9e0fc1e4cfe186",
+      "layout": "sparse-rows",
+      "c_order": "column-major",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/addition_variants/4x4x4_m48_Q_factors.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/construction/block_reductions/cycle.py"
+      ],
+      "construction": "Four cyclic edges at t = 1. Dual frames, cyclic permutation and dyadic balancing. An adaptive search shares intermediate forms. Rescale and orient intermediate forms to reduce scalar operations at fixed addition count.",
+      "claim": "unknown",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/addition_variants/4x4x4_m48_Q_cr199_cn596_reduced.json.gz"
+      },
+      "class": "Q",
+      "dense_file": "construction/addition_variants/4x4x4_m48_Q_factors.json.gz",
+      "dense_sha256": "d4fb427809b28c1c3c32dbddadf18db278685f60097e32168bc833002d03e4b8",
+      "adds": 199,
+      "scalar_ops": 25,
+      "note": "199 shared additions and 25 scalar operations. Separate evaluation takes 596 additions. Factors in construction/addition_variants/4x4x4_m48_Q_factors.json.gz."
+    },
+    {
+      "path": "construction/addition_variants/12x12x12_m1038_Q_cr4877_cn42424_reduced.json.gz",
+      "format": [
+        12,
+        12,
+        12
+      ],
+      "rank": 1038,
+      "sha256": "7fd83b0382bb94c970f96b1c7d6d79fd0f54e5ead3a146abe52cc34c463bb02f",
+      "json_sha256": "f81214c8539eab0bf6c3495db32db2f9a69662b9d8048d37a55ac06aae64a879",
+      "layout": "sparse-rows",
+      "c_order": "column-major",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/addition_variants/12x12x12_m1038_Q_factors.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/schemes/dual_blocks/12x12x12_m1038_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/construction/dual_blocks/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/construction/dual_blocks/plans.json.gz"
+      ],
+      "construction": "Rebuild the 24 grouped products of size 6 by 3 by 3 with a common change of basis and transpose. Commute the two output maps to use eight inner transforms. Share intermediate directions and compute the output map by transposing a linear circuit.",
+      "claim": "unknown",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/addition_variants/12x12x12_m1038_Q_cr4877_cn42424_reduced.json.gz"
+      },
+      "class": "Q",
+      "dense_file": "construction/addition_variants/12x12x12_m1038_Q_factors.json.gz",
+      "dense_sha256": "042d7ab9c4ff4b8afdd5bb7d8539fcccc95c2da94237e5c6d1187c96e6a44d98",
+      "adds": 4877,
+      "scalar_ops": 792,
+      "note": "4,877 shared additions and 792 scalar operations. Separate evaluation takes 42,424 additions. Factors in construction/addition_variants/12x12x12_m1038_Q_factors.json.gz."
+    },
+    {
+      "path": "construction/addition_variants/12x12x12_m1038_Q_cr4894_cn42424_reduced.json.gz",
+      "format": [
+        12,
+        12,
+        12
+      ],
+      "rank": 1038,
+      "sha256": "420a78178cccd6838c5a351fa6f0e264a47844da53f29439c22f4ba2145b0992",
+      "json_sha256": "f48bd4f6806327d3e917735c5cda3a946c1172147f275f5631f7caec3fe23162",
+      "layout": "sparse-rows",
+      "c_order": "column-major",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/addition_variants/12x12x12_m1038_Q_factors.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/schemes/dual_blocks/12x12x12_m1038_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/construction/dual_blocks/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/construction/dual_blocks/plans.json.gz"
+      ],
+      "construction": "Rebuild the 24 grouped products of size 6 by 3 by 3 with a common change of basis and transpose. Commute the two output maps to use eight inner transforms. Use the two input circuits of the 4,877-addition program with a shallower output map.",
+      "claim": "unknown",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/addition_variants/12x12x12_m1038_Q_cr4894_cn42424_reduced.json.gz"
+      },
+      "class": "Q",
+      "dense_file": "construction/addition_variants/12x12x12_m1038_Q_factors.json.gz",
+      "dense_sha256": "042d7ab9c4ff4b8afdd5bb7d8539fcccc95c2da94237e5c6d1187c96e6a44d98",
+      "adds": 4894,
+      "scalar_ops": 727,
+      "note": "4,894 shared additions and 727 scalar operations. Separate evaluation takes 42,424 additions. Factors in construction/addition_variants/12x12x12_m1038_Q_factors.json.gz."
+    },
+    {
+      "path": "construction/addition_variants/12x12x12_m1038_Q_cr4902_cn42424_reduced.json.gz",
+      "format": [
+        12,
+        12,
+        12
+      ],
+      "rank": 1038,
+      "sha256": "3afa54244b58ee70b1553122a2949fd0794aeef298fba4f277f801f4644819af",
+      "json_sha256": "cd076a673baf2a4424736518f0ee5c9972af7f8c1bca5ac0da8ec2ded15ca522",
+      "layout": "sparse-rows",
+      "c_order": "column-major",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/addition_variants/12x12x12_m1038_Q_factors.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/schemes/dual_blocks/12x12x12_m1038_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/construction/dual_blocks/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/construction/dual_blocks/plans.json.gz"
+      ],
+      "construction": "Rebuild the 24 grouped products of size 6 by 3 by 3 with a common change of basis and transpose. Commute the two output maps to use eight inner transforms. Bound the depth of the intermediate sums on each side.",
+      "claim": "unknown",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/addition_variants/12x12x12_m1038_Q_cr4902_cn42424_reduced.json.gz"
+      },
+      "class": "Q",
+      "dense_file": "construction/addition_variants/12x12x12_m1038_Q_factors.json.gz",
+      "dense_sha256": "042d7ab9c4ff4b8afdd5bb7d8539fcccc95c2da94237e5c6d1187c96e6a44d98",
+      "adds": 4902,
+      "scalar_ops": 801,
+      "note": "4,902 shared additions and 801 scalar operations. Separate evaluation takes 42,424 additions. Factors in construction/addition_variants/12x12x12_m1038_Q_factors.json.gz."
+    },
+    {
+      "path": "construction/addition_variants/12x12x12_m1038_Q_cr4914_cn42424_reduced.json.gz",
+      "format": [
+        12,
+        12,
+        12
+      ],
+      "rank": 1038,
+      "sha256": "81148af347f124d8d27bfb3f5281c4b610edcecaf00762c45ac624d5a4115f06",
+      "json_sha256": "a8cfef645b895e90cd09da3a4dac70c46f0725385e2043e980ab1e2c1084d524",
+      "layout": "sparse-rows",
+      "c_order": "column-major",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/addition_variants/12x12x12_m1038_Q_factors.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/schemes/dual_blocks/12x12x12_m1038_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/construction/dual_blocks/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/construction/dual_blocks/plans.json.gz"
+      ],
+      "construction": "Rebuild the 24 grouped products of size 6 by 3 by 3 with a common change of basis and transpose. Commute the two output maps to use eight inner transforms. Combine the 4,902-addition input maps with the output circuit of the 4,894-addition program.",
+      "claim": "unknown",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/addition_variants/12x12x12_m1038_Q_cr4914_cn42424_reduced.json.gz"
+      },
+      "class": "Q",
+      "dense_file": "construction/addition_variants/12x12x12_m1038_Q_factors.json.gz",
+      "dense_sha256": "042d7ab9c4ff4b8afdd5bb7d8539fcccc95c2da94237e5c6d1187c96e6a44d98",
+      "adds": 4914,
+      "scalar_ops": 717,
+      "note": "4,914 shared additions and 717 scalar operations. Separate evaluation takes 42,424 additions. Factors in construction/addition_variants/12x12x12_m1038_Q_factors.json.gz."
+    },
+    {
+      "path": "construction/addition_variants/12x12x12_m1038_Q_cr4952_cn42424_reduced.json.gz",
+      "format": [
+        12,
+        12,
+        12
+      ],
+      "rank": 1038,
+      "sha256": "7b7722b3240cdb3397836af3802ecab41b745654d43e0f097f0dee02b022699e",
+      "json_sha256": "5ac6b0e9694a9f08ed6ab5994aee94a0b805d64da77dbfb8be41993dc3e9218e",
+      "layout": "sparse-rows",
+      "c_order": "column-major",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/addition_variants/12x12x12_m1038_Q_factors.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/schemes/dual_blocks/12x12x12_m1038_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/construction/dual_blocks/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/construction/dual_blocks/plans.json.gz"
+      ],
+      "construction": "Rebuild the 24 grouped products of size 6 by 3 by 3 with a common change of basis and transpose. Commute the two output maps to use eight inner transforms. Use input circuits of depth 13 and the output circuit of the 4,914-addition program.",
+      "claim": "unknown",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/addition_variants/12x12x12_m1038_Q_cr4952_cn42424_reduced.json.gz"
+      },
+      "class": "Q",
+      "dense_file": "construction/addition_variants/12x12x12_m1038_Q_factors.json.gz",
+      "dense_sha256": "042d7ab9c4ff4b8afdd5bb7d8539fcccc95c2da94237e5c6d1187c96e6a44d98",
+      "adds": 4952,
+      "scalar_ops": 764,
+      "note": "4,952 shared additions and 764 scalar operations. Separate evaluation takes 42,424 additions. Factors in construction/addition_variants/12x12x12_m1038_Q_factors.json.gz."
+    },
+    {
+      "path": "construction/addition_variants/12x12x12_m1038_Q_cr5584_cn42424_reduced.json.gz",
+      "format": [
+        12,
+        12,
+        12
+      ],
+      "rank": 1038,
+      "sha256": "8e9e402900301b487e73ebb1d2224bc719c29cda45865142c9bcf0ab800ddf0d",
+      "json_sha256": "5f236a872d7a722b0592d85d81a3ea26fc767216bfa5845ef80041e95e89bc12",
+      "layout": "sparse-rows",
+      "c_order": "column-major",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/addition_variants/12x12x12_m1038_Q_factors.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/schemes/dual_blocks/12x12x12_m1038_Q.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/construction/dual_blocks/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/construction/dual_blocks/plans.json.gz"
+      ],
+      "construction": "Rebuild the 24 grouped products of size 6 by 3 by 3 with a common change of basis and transpose. Commute the two output maps to use eight inner transforms. Use the common inner output map across the repeated blocks.",
+      "claim": "unknown",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/9c41dcf8e84c07a262c956762400f44121c0c0a8/construction/addition_variants/12x12x12_m1038_Q_cr5584_cn42424_reduced.json.gz"
+      },
+      "class": "Q",
+      "dense_file": "construction/addition_variants/12x12x12_m1038_Q_factors.json.gz",
+      "dense_sha256": "042d7ab9c4ff4b8afdd5bb7d8539fcccc95c2da94237e5c6d1187c96e6a44d98",
+      "adds": 5584,
+      "scalar_ops": 1572,
+      "note": "5,584 shared additions and 1,572 scalar operations. Separate evaluation takes 42,424 additions. Factors in construction/addition_variants/12x12x12_m1038_Q_factors.json.gz."
+    }
+  ]
+}
