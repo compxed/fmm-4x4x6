@@ -95,7 +95,10 @@ class MMCTests(unittest.TestCase):
                                       and s not in verify.INTEGER_LAYER_PRIMARY and s not in verify.LINEAR_GRAPHS
                                       and s not in verify.DUAL_BLOCKS and s not in verify.BOUNDARY_GEOMETRY
                                       and s not in verify.SECANTS and s not in verify.SUBSPACES
+                                      and s not in verify.INTERSECTIONS
                                       and (s not in verify.ODD_WINDOWS or s in verify.WINDOW_REFINEMENTS)})
+            intersections = {p.name for p in (verify.ROOT / folder / "intersections").glob(ext+".gz")}
+            self.assertEqual(intersections, {name(*s) for s in verify.INTERSECTIONS})
             subspaces = {p.name for p in (verify.ROOT / folder / "subspaces").glob(ext+".gz")}
             self.assertEqual(subspaces, {name(*s) for s in verify.SUBSPACES})
             secants = {p.name for p in (verify.ROOT / folder / "secants").glob(ext+".gz")}
@@ -304,8 +307,12 @@ class EncodingTests(unittest.TestCase):
         self.assertEqual(derivatives - collect("--history"), {verify.ROOT / r[k] for r in rows if "/window_derivatives/" in r["json"]
                                        for k in ("txt", "json", "maple")})
         self.assertEqual(collect("--window-derivatives-mmc"), {p for p in derivatives if ".json" in p.suffixes})
+        intersections = collect("--intersections")
+        self.assertEqual(intersections, {verify.ROOT / r[k] for r in rows if "/intersections/" in r["json"]
+                                        for k in ("txt", "json", "maple")})
+        self.assertEqual(collect("--intersections-mmc"), {p for p in intersections if ".json" in p.suffixes})
         subspaces = collect("--subspaces")
-        self.assertEqual(subspaces, {verify.ROOT / r[k] for r in rows if "/subspaces/" in r["json"]
+        self.assertEqual(subspaces - collect("--history"), {verify.ROOT / r[k] for r in rows if "/subspaces/" in r["json"]
                                      for k in ("txt", "json", "maple")})
         self.assertEqual(collect("--subspaces-mmc"), {p for p in subspaces if ".json" in p.suffixes})
         secants = collect("--secants")
@@ -431,6 +438,19 @@ class EncodingTests(unittest.TestCase):
             self.assertEqual((before["path"], before["sha256"]), (row["source"], row["source_sha256"]))
             self.assertEqual((after["sha256"], after["json_sha256"]), (row["sha256"], row["json_sha256"]))
 
+    def test_intersections(self):
+        self.check_release("intersections", verify.INTERSECTIONS)
+        before = {s[:3]: s for s in verify.BEFORE_INTERSECTIONS}
+        with (verify.ROOT / "construction/intersections/earlier.csv").open() as stream:
+            earlier = {(*map(int, r["format"].split("x")), int(r["products"])) for r in csv.DictReader(stream)}
+        self.assertEqual(earlier, {before[s[:3]] for s in verify.INTERSECTIONS if s[:3] in before})
+        for spec in verify.INTERSECTIONS:
+            if old := before.get(spec[:3]):
+                self.assertLess(spec[3], old[3])
+                self.assertIn(old, verify.HISTORY)
+                if (verify.DENOMINATORS[old] == 1) != (verify.DENOMINATORS[spec] == 1):
+                    self.assertIn(old, verify.RING_VARIANTS)
+
     def test_subspaces(self):
         self.check_release("subspaces", verify.SUBSPACES)
         before = {s[:3]: s for s in verify.BEFORE_SUBSPACES}
@@ -461,6 +481,7 @@ class EncodingTests(unittest.TestCase):
     def test_boundary_geometry(self):
         self.check_release("boundary_geometry", verify.BOUNDARY_GEOMETRY)
         earlier = {s[:3]: s for s in verify.BEFORE_BOUNDARY_GEOMETRY}
+        current = {s[:3]: s for s in verify.BOUNDS}
         with (verify.ROOT / "construction/boundary_geometry/reductions.csv").open() as f:
             costs = {tuple(map(int, r["format"].split("x"))): r for r in csv.DictReader(f)}
         for spec in verify.BOUNDARY_GEOMETRY:
@@ -470,7 +491,13 @@ class EncodingTests(unittest.TestCase):
                 self.assertLess(spec[3], old[3])
                 self.assertIn(old, verify.HISTORY)
                 if verify.DENOMINATORS[old] == 1 and verify.DENOMINATORS[spec] > 1:
-                    self.assertIn(old, verify.RING_VARIANTS)
+                    active = current[spec[:3]]
+                    if verify.DENOMINATORS[active] == 1:
+                        self.assertLess(active[3], spec[3])
+                        self.assertIn(spec, verify.HISTORY)
+                        self.assertIn(spec, verify.RING_VARIANTS)
+                    else:
+                        self.assertIn(old, verify.RING_VARIANTS)
 
     def test_dual_blocks(self):
         self.check_release("dual_blocks", verify.DUAL_BLOCKS)
@@ -503,7 +530,7 @@ class EncodingTests(unittest.TestCase):
         for spec in verify.INTEGER_LAYER_PRIMARY:
             current = selected[spec[:3]]
             if (current in verify.DUAL_BLOCKS or current in verify.BOUNDARY_GEOMETRY
-                    or current in verify.SECANTS or current in verify.SUBSPACES):
+                    or current in verify.SECANTS or current in verify.SUBSPACES or current in verify.INTERSECTIONS):
                 self.assertIn(spec, verify.HISTORY)
                 self.assertLess(current[3], spec[3])
             else:
@@ -536,7 +563,7 @@ class EncodingTests(unittest.TestCase):
         for spec in verify.CYCLIC_CUT_PRIMARY:
             current = selected[spec[:3]]
             if (current in verify.DUAL_BLOCKS or current in verify.BOUNDARY_GEOMETRY
-                    or current in verify.SECANTS or current in verify.SUBSPACES):
+                    or current in verify.SECANTS or current in verify.SUBSPACES or current in verify.INTERSECTIONS):
                 self.assertIn(spec, verify.HISTORY)
                 self.assertLess(current[3], spec[3])
             else:

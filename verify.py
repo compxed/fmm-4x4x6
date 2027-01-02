@@ -6121,6 +6121,187 @@ COMPRESSED.update(SUBSPACES)
 TERNARY |= frozenset(s for s, d in SUBSPACES.items() if d == 1)
 
 
+# Layer intersections. Each entry fixes the ordered product count and
+# denominator independently of both the construction data and the catalogue.
+INTERSECTIONS = {
+    (4, 12, 22, 705): 2,
+    (4, 16, 27, 1116): 1,
+    (4, 19, 25, 1220): 2,
+    (4, 19, 32, 1548): 1,
+    (4, 20, 27, 1363): 1,
+    (6, 12, 19, 848): 8,
+    (6, 14, 30, 1518): 8,
+    (6, 16, 19, 1144): 1,
+    (6, 16, 27, 1563): 2,
+    (6, 19, 24, 1646): 8,
+    (6, 20, 27, 1960): 1,
+    (6, 20, 30, 2112): 8,
+    (6, 20, 32, 2296): 8,
+    (6, 23, 24, 1978): 8,
+    (6, 23, 30, 2436): 8,
+    (6, 26, 30, 2764): 8,
+    (6, 29, 30, 3086): 8,
+    (7, 20, 21, 1842): 6,
+    (8, 12, 31, 1795): 36,
+    (8, 16, 17, 1330): 2,
+    (8, 16, 23, 1784): 2,
+    (8, 16, 25, 1920): 12960,
+    (8, 16, 26, 1987): 12,
+    (8, 16, 27, 2064): 6,
+    (8, 16, 31, 2350): 12960,
+    (8, 16, 32, 2423): 12960,
+    (8, 17, 27, 2204): 12960,
+    (8, 19, 20, 1841): 60,
+    (8, 19, 32, 2893): 60,
+    (8, 20, 26, 2470): 60,
+    (8, 20, 27, 2557): 60,
+    (8, 20, 29, 2743): 12960,
+    (8, 20, 31, 2931): 60,
+    (8, 23, 30, 3253): 2,
+    (8, 24, 25, 2824): 1,
+    (8, 25, 27, 3196): 12960,
+    (8, 31, 32, 4498): 36,
+    (9, 9, 25, 1220): 8,
+    (9, 9, 26, 1255): 8,
+    (9, 9, 29, 1396): 64,
+    (9, 9, 31, 1473): 64,
+    (9, 11, 18, 1098): 8,
+    (9, 12, 20, 1306): 48,
+    (9, 14, 24, 1794): 8,
+    (9, 14, 28, 2100): 6,
+    (9, 16, 23, 1953): 432,
+    (9, 17, 30, 2622): 8,
+    (9, 20, 27, 2775): 576,
+    (9, 21, 28, 2993): 8,
+    (9, 22, 27, 3013): 288,
+    (9, 24, 25, 3020): 576,
+    (9, 24, 26, 3118): 576,
+    (9, 25, 30, 3806): 8,
+    (9, 26, 26, 3470): 576,
+    (9, 26, 30, 3954): 8,
+    (10, 12, 12, 896): 8,
+    (10, 12, 18, 1302): 24,
+    (10, 15, 19, 1741): 1,
+    (10, 15, 22, 1996): 1,
+    (10, 15, 23, 2068): 1,
+    (10, 15, 29, 2577): 1,
+    (10, 16, 27, 2558): 12960,
+    (10, 16, 31, 2945): 1,
+    (10, 19, 28, 3121): 1,
+    (10, 19, 32, 3541): 1,
+    (10, 20, 23, 2726): 1,
+    (10, 20, 26, 3052): 1,
+    (10, 20, 27, 3154): 1,
+    (10, 20, 28, 3256): 1,
+    (10, 20, 31, 3596): 1,
+    (10, 22, 32, 4061): 1,
+    (10, 23, 28, 3719): 1,
+    (10, 23, 32, 4217): 1,
+    (10, 24, 31, 4244): 1,
+    (10, 25, 29, 4202): 1,
+    (10, 26, 28, 4201): 1,
+    (10, 27, 28, 4357): 1,
+    (10, 30, 31, 5304): 2,
+    (11, 12, 12, 964): 8,
+    (11, 12, 30, 2308): 8,
+    (11, 14, 16, 1516): 2,
+    (11, 15, 24, 2308): 8,
+    (11, 18, 27, 3030): 192,
+    (11, 18, 29, 3324): 192,
+    (11, 20, 27, 3471): 192,
+    (11, 22, 27, 3820): 73920,
+    (11, 28, 32, 5617): 360,
+    (12, 14, 15, 1518): 8,
+    (12, 14, 16, 1612): 6,
+    (12, 14, 21, 2100): 6,
+    (12, 15, 16, 1721): 24,
+    (12, 15, 20, 2112): 8,
+    (12, 17, 30, 3462): 8,
+    (12, 18, 25, 3020): 144,
+    (12, 18, 26, 3118): 144,
+    (12, 20, 30, 4022): 8,
+    (12, 29, 32, 6172): 8,
+    (12, 30, 31, 6084): 48,
+    (12, 32, 32, 6777): 72,
+    (13, 16, 30, 3603): 12,
+    (13, 18, 27, 3578): 48,
+    (13, 18, 28, 3745): 30,
+    (13, 21, 32, 4920): 6,
+    (14, 15, 20, 2495): 1,
+    (14, 15, 30, 3566): 8,
+    (14, 16, 18, 2382): 2,
+    (14, 16, 21, 2779): 2,
+    (14, 16, 23, 3046): 2,
+    (14, 16, 27, 3488): 12960,
+    (14, 18, 27, 3830): 48,
+    (14, 19, 20, 3121): 1,
+    (14, 20, 21, 3407): 1,
+    (14, 20, 23, 3719): 1,
+    (14, 20, 26, 4201): 1,
+    (15, 16, 28, 3806): 60,
+    (15, 17, 18, 2622): 8,
+    (15, 17, 24, 3462): 8,
+    (15, 17, 30, 4240): 8,
+    (15, 19, 28, 4504): 60,
+    (15, 20, 24, 4022): 8,
+    (15, 20, 30, 4920): 8,
+    (15, 23, 24, 4582): 8,
+    (15, 23, 30, 5602): 8,
+    (15, 24, 26, 5140): 8,
+    (15, 26, 30, 6286): 8,
+    (16, 18, 26, 4197): 72,
+    (16, 18, 28, 4477): 30,
+    (16, 18, 32, 5116): 60,
+    (16, 19, 24, 4143): 6,
+    (16, 20, 22, 4018): 60,
+    (16, 20, 23, 4179): 60,
+    (16, 20, 24, 4296): 24,
+    (16, 20, 26, 4688): 60,
+    (16, 20, 31, 5519): 60,
+    (16, 21, 23, 4392): 72,
+    (16, 21, 26, 4892): 144,
+    (16, 21, 32, 5880): 30,
+    (16, 23, 28, 5739): 60,
+    (16, 24, 29, 6060): 1,
+    (16, 24, 32, 6669): 2,
+    (16, 26, 32, 7272): 8,
+    (16, 28, 29, 7068): 2,
+    (16, 28, 31, 7548): 2,
+    (16, 29, 32, 8006): 8,
+    (16, 30, 32, 8212): 8,
+    (17, 21, 32, 6200): 6,
+    (17, 28, 30, 7797): 1,
+    (18, 19, 32, 5956): 60,
+    (18, 25, 28, 6883): 120,
+    (18, 26, 30, 7498): 8,
+    (19, 21, 32, 6840): 30,
+    (19, 24, 24, 5968): 8,
+    (19, 24, 28, 6914): 30,
+    (19, 27, 28, 7868): 12960,
+    (19, 28, 28, 8188): 60,
+    (19, 28, 32, 9080): 6,
+    (20, 24, 31, 7977): 60,
+    (20, 26, 30, 8433): 1,
+    (20, 26, 32, 8892): 60,
+    (20, 27, 32, 9180): 60,
+    (20, 29, 30, 9359): 1,
+    (20, 30, 31, 9909): 2,
+    (21, 28, 30, 9450): 60,
+    (22, 28, 32, 10360): 30,
+    (23, 28, 32, 10744): 30,
+}
+BEFORE_INTERSECTIONS = BOUNDS
+for _spec, _den in INTERSECTIONS.items():
+    _old = _CURRENT.get(_spec[:3])
+    if _old and _old[3] <= _spec[3]:
+        raise ValueError(f"non-improving replacement {_spec} for {_old}")
+    _CURRENT[_spec[:3]] = _spec
+    DENOMINATORS[_spec] = _den
+HISTORY += tuple(s for s in BEFORE_INTERSECTIONS if _CURRENT[s[:3]] != s)
+BOUNDS = tuple(sorted(_CURRENT.values()))
+COMPRESSED.update(INTERSECTIONS)
+
+
 def ring_variants():
     """Lowest published count in the other coefficient class for each active format."""
     integral = {s[:3]: DENOMINATORS[s] == 1 for s in BOUNDS}
@@ -6555,6 +6736,8 @@ def ring_coefficients(spec):
 
 def selected_name(spec, formatter):
     """Path within schemes/ or catalogue/maple/ for the selected coefficients."""
+    if spec in INTERSECTIONS:
+        return "intersections/" + formatter(*spec)
     if spec in SUBSPACES:
         return "subspaces/" + formatter(*spec)
     if spec in SECANTS:
@@ -6667,6 +6850,9 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--ring-variants", dest="group", action="store_const", const=RING_VARIANTS,
                        help="verify the alternative integer or fractional files in the catalogue tables")
+    group.add_argument("--intersections", dest="group", action="store_const", const=INTERSECTIONS,
+                       help="layer intersections, grouped proportional forms and their sums")
+    group.add_argument("--intersections-mmc", action="store_true", help="layer intersections in MMC JSON")
     group.add_argument("--subspaces", dest="group", action="store_const", const=SUBSPACES,
                        help="subspace layers with shared left forms and their sums")
     group.add_argument("--subspaces-mmc", action="store_true", help="subspace layers in MMC JSON")
@@ -6818,6 +7004,8 @@ def main():
             return 1
         print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
         return 0
+    if args.intersections_mmc:
+        args.group, args.mmc = INTERSECTIONS, True
     if args.subspaces_mmc:
         args.group, args.mmc = SUBSPACES, True
     if args.secants_mmc:
@@ -6932,10 +7120,12 @@ def main():
                 name = diagonal_name(spec, formatter)
             elif args.group is RING_VARIANTS:
                 name = ring_name(spec, formatter)
-            elif (args.group is None or args.group is SUBSPACES or args.group is SECANTS
+            elif (args.group is None or args.group is INTERSECTIONS
+                  or args.group is SUBSPACES or args.group is SECANTS
                   or args.group is BOUNDARY_GEOMETRY or args.group is DUAL_BLOCKS
                   or args.group is WINDOW_CUTS or args.group is ODD_WINDOWS
-                  or (args.group is HISTORY and (spec in SECANTS or spec in BOUNDARY_GEOMETRY or spec in DUAL_BLOCKS
+                  or (args.group is HISTORY and (spec in SUBSPACES or spec in SECANTS
+                                                or spec in BOUNDARY_GEOMETRY or spec in DUAL_BLOCKS
                                                 or spec in WINDOW_CUTS or spec in CYCLIC_CUT_PRIMARY
                                                 or spec in INTEGER_LAYER_PRIMARY))):
                 name = selected_name(spec, formatter)

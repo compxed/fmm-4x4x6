@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Layer intersections
+
+Bartosz Paprzycki's [layer construction](construction/intersections/PROOF.md) groups proportional occurrences within and across column layers. The [input list](construction/intersections/sources.csv) records the source path, SHA-256 digest and pinned URL of each block used in the constructions and comparisons. A classical block uses the individual entry products. The [recipes](construction/intersections/recipes.json.xz) include the layers after projection, elimination of linear dependencies and changes of coordinates, together with the smaller products. The [assembler](construction/intersections/assemble.py) uses the [rational operations](construction/boundary_geometry/proof.py) from the boundary construction. The two comparison libraries [overlaps](construction/intersections/overlaps.json.xz) and [repeat](construction/intersections/repeat.json.xz) add candidates for the finite enumerations. Original source and licence notices for all reused inputs continue to apply.
+
 ## Subspace layers
 
 Bartosz Paprzycki's [layer construction](construction/subspaces/PROOF.md) uses small blocks from this collection. The [manifest](construction/subspaces/sources.csv) records their original paths, pinned links and SHA-256 digests. A classical block uses the individual entry products directly. The [recipes](construction/subspaces/recipes.json.xz) include the coefficients needed for reconstruction. The [geometry certificates](construction/subspaces/GEOMETRY.md) use the [boundary operations](construction/boundary_geometry/proof.py) and [secant elimination routines](construction/secants/directions.py). The [survey](construction/subspaces/iterations.csv) records the inputs for each axis order. The original source and licence notices for the component schemes below still apply.

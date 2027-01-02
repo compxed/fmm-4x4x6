@@ -38,6 +38,28 @@ Omit `--kernel /tmp/fmm-check` to use Python alone with `verify.py`. Some family
 Expand a topic to see its commands. The integer layer and cyclic cut checkers compare all three encodings and can verify the pair ranks independently. Reconstruction reproduces the JSON from the input blocks.
 
 <details>
+<summary id="layer-intersections">Layer intersections</summary>
+
+Use `python3 verify.py --intersections --kernel /tmp/fmm-check --jobs 3` for JSON, TXT and Maple, or `python3 verify.py --intersections-mmc` for MMC JSON alone. The verifier uses the expanded files and its own list of dimensions, product counts and common denominators. It does not import the construction.
+
+[Reconstruction](construction/intersections/rebuild.py) compares the uncompressed JSON byte for byte. Omit the format arguments to rebuild every scheme in the group. The [family checker](construction/intersections/families.py) checks the block identities, the width-14 profile, the four omission patterns and both chains of nested supports. Run with Python assertions enabled.
+
+~~~sh
+python3 construction/intersections/rebuild.py 4x12x22 9x9x29 14x16x21
+python3 construction/intersections/families.py
+~~~
+
+To reproduce the [parametric formulas](construction/intersections/profiles.csv) and the [finite comparisons](construction/intersections/repeated.csv), run the following from the repository root.
+
+~~~sh
+python3 construction/intersections/profiles.py | diff - construction/intersections/profiles.csv
+python3 construction/intersections/overlaps.py
+python3 construction/intersections/repeated.py | diff - construction/intersections/repeated.csv
+~~~
+
+</details>
+
+<details>
 <summary id="subspace-layers">Subspace layers</summary>
 
 Use `python3 verify.py --subspaces --kernel /tmp/fmm-check --jobs 3` for JSON, TXT and Maple, or `python3 verify.py --subspaces-mmc` for MMC JSON alone. The verifier reads the expanded coefficients independently of the layer recipes.

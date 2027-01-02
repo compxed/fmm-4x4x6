@@ -17,6 +17,9 @@ import verify
 # Each row belongs to one family, including descendants filed with their parent.
 # The last two fields describe the method and link to its construction notes.
 FAMILIES = [
+    ("Layer intersections", {"layer intersections", "grouped proportional forms", "sum with layer intersections"},
+     "Match proportional left forms across layers and choose the overlaps that reduce the inner product costs",
+     "construction/intersections/README.md"),
     ("Subspace layers", {"shared left forms", "two subspace layers", "sum with subspace layers"},
      "Keep the left forms fixed while reducing column layers, then group products by their active layers",
      "construction/subspaces/README.md"),
@@ -265,7 +268,8 @@ def views():
     variants = {r["format"]: r for r in other_coefficients()}
     alternatives = defaultdict(list)
     for source in ("cyclic_cuts/denominators.csv", "window_cuts/alternatives.csv", "dual_blocks/alternatives.csv",
-                   "boundary_geometry/alternatives.csv", "secants/alternatives.csv", "subspaces/alternatives.csv"):
+                   "boundary_geometry/alternatives.csv", "secants/alternatives.csv", "subspaces/alternatives.csv",
+                   "intersections/alternatives.csv"):
         with (ROOT / "construction" / source).open(encoding="utf-8") as src:
             for alternative in csv.DictReader(src):
                 alternatives[alternative["format"]].append(alternative)

@@ -6,6 +6,12 @@ Each entry describes the schemes as published on that date. For the current choi
 
 ## 2 January 2027
 
+### Layer intersections
+
+Added 75 formats and reduced the product count in 90 others. The [results](construction/intersections/results.csv) include 160 direct constructions and five sums. Among them, [44 use at least three distinct profiles](construction/intersections/three_or_more.csv). The [proof](construction/intersections/PROOF.md) covers arbitrary repetitions, four ways to omit one direction and two nested chains of five layers. The [fixed-width comparisons](construction/intersections/repeated.csv) isolate the effect of mixing profiles.
+
+The [earlier selections](construction/intersections/earlier.csv) remain available. The catalogue displays [additional fractional schemes](construction/intersections/alternatives.csv) and [other coefficient classes](catalogue/ring_variants.csv). The [MMC subset](construction/intersections/matmulcatalog-index.json) links to the coefficient revision. See the [verification guide](VERIFICATION.md#layer-intersections) for the independent checks and reconstruction.
+
 ### Subspace layers
 
 Added 80 formats and lowered the product count in 75 others. The [schemes](construction/subspaces/results.csv) include 143 constructions using shared left forms and 12 sums. The [family proof](construction/subspaces/PROOF.md) covers arbitrary repetitions of the certified layers. The [geometric argument](construction/subspaces/GEOMETRY.md) classifies the maximising subspaces of the 40-term ⟨3,3,6⟩ block.
