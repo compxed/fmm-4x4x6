@@ -1,0 +1,250 @@
+{
+ "1x3x5": "standard",
+ "1x3x6": "standard",
+ "2x3x3": "inner/2x3x3",
+ "2x3x4": "inner/2x3x4",
+ "2x3x5": "inner/2x3x5",
+ "2x3x6": "inner/2x3x6",
+ "2x4x4": "inner/2x4x4",
+ "2x4x5": "inner/2x4x5",
+ "2x4x6": "inner/2x4x6",
+ "2x4x7": "inner/2x4x7",
+ "2x4x8": "inner/2x4x8",
+ "2x4x9": "inner/2x4x9",
+ "2x5x14": "inner/2x5x14",
+ "2x5x5": "inner/2x5x5",
+ "2x5x6": "inner/2x5x6",
+ "2x5x7": "inner/2x5x7",
+ "2x5x9": "inner/2x5x9",
+ "2x6x14": [
+  "sum",
+  2,
+  7,
+  [
+   "2x6x7",
+   "inner/2x6x7"
+  ],
+  [
+   "2x6x7",
+   "inner/2x6x7"
+  ]
+ ],
+ "2x6x16": [
+  "sum",
+  2,
+  6,
+  [
+   "2x6x6",
+   "inner/2x6x6"
+  ],
+  [
+   "2x6x10",
+   "inner/2x6x10"
+  ]
+ ],
+ "2x6x6": "inner/2x6x6",
+ "2x6x7": "inner/2x6x7",
+ "2x7x16": "inner/2x7x16",
+ "3x3x3": "inner/3x3x3",
+ "3x3x4": "inner/3x3x4",
+ "3x3x5": "inner/3x3x5",
+ "3x3x6": "inner/3x3x6",
+ "3x3x7": "inner/3x3x7",
+ "3x3x8": "inner/3x3x8",
+ "3x3x9": "inner/3x3x9",
+ "3x4x10": "inner/3x4x10",
+ "3x4x4": "inner/3x4x4",
+ "3x4x5": "inner/3x4x5",
+ "3x4x6": "inner/3x4x6",
+ "3x4x7": "inner/3x4x7",
+ "3x4x8": "inner/3x4x8",
+ "3x4x9": "inner/3x4x9",
+ "3x5x5": "inner/3x5x5",
+ "3x5x6": "inner/3x5x6",
+ "3x5x7": "inner/3x5x7",
+ "3x5x8": "inner/3x5x8",
+ "3x5x9": "inner/3x5x9",
+ "3x6x16": "inner/3x6x16",
+ "3x6x6": "inner/3x6x6",
+ "3x6x7": "inner/3x6x7",
+ "3x6x8": [
+  "sum",
+  2,
+  3,
+  [
+   "3x6x3",
+   "inner/3x3x6"
+  ],
+  [
+   "3x6x5",
+   "inner/3x5x6"
+  ]
+ ],
+ "3x7x16": "inner/3x7x16",
+ "3x7x7": "inner/3x7x7",
+ "3x7x9": "inner/3x7x9",
+ "4x10x14": [
+  "tensor",
+  [
+   "2x2x2",
+   "inner/2x2x2"
+  ],
+  [
+   "2x5x7",
+   "inner/2x5x7"
+  ]
+ ],
+ "4x14x15": "inner/4x14x15",
+ "4x14x16": "inner/4x14x16",
+ "4x4x10": "inner/4x4x10",
+ "4x4x11": "inner/4x4x11",
+ "4x4x12": "inner/4x4x12",
+ "4x4x14": "inner/4x4x14",
+ "4x4x4": "inner/4x4x4",
+ "4x4x5": "inner/4x4x5",
+ "4x4x6": "inner/4x4x6",
+ "4x4x7": "inner/4x4x7",
+ "4x4x8": "inner/4x4x8",
+ "4x4x9": "inner/4x4x9",
+ "4x5x10": "inner/4x5x10",
+ "4x5x12": "inner/4x5x12",
+ "4x5x13": "inner/4x5x13",
+ "4x5x14": "inner/4x5x14",
+ "4x5x15": "inner/4x5x15",
+ "4x5x16": "inner/4x5x16",
+ "4x5x5": "inner/4x5x5",
+ "4x5x6": "inner/4x5x6",
+ "4x5x7": "inner/4x5x7",
+ "4x5x8": "inner/4x5x8",
+ "4x5x9": "inner/4x5x9",
+ "4x6x10": [
+  "tensor",
+  [
+   "2x2x2",
+   "inner/2x2x2"
+  ],
+  [
+   "2x3x5",
+   "inner/2x3x5"
+  ]
+ ],
+ "4x6x14": "inner/4x6x14",
+ "4x6x16": "inner/4x6x16",
+ "4x6x6": "inner/4x6x6",
+ "4x6x7": "inner/4x6x7",
+ "4x6x8": "inner/4x6x8",
+ "4x6x9": [
+  "sum",
+  2,
+  3,
+  [
+   "4x6x3",
+   "inner/3x4x6"
+  ],
+  [
+   "4x6x6",
+   "inner/4x6x6"
+  ]
+ ],
+ "4x7x14": "inner/4x7x14",
+ "4x7x16": "inner/4x7x16",
+ "4x7x7": "inner/4x7x7",
+ "5x10x14": "inner/5x10x14",
+ "5x11x14": "inner/5x11x14",
+ "5x5x12": "inner/5x5x12",
+ "5x5x14": "inner/5x5x14",
+ "5x5x15": "inner/5x5x15",
+ "5x5x5": "inner/5x5x5",
+ "5x5x6": "inner/5x5x6",
+ "5x5x7": "inner/5x5x7",
+ "5x5x8": "inner/5x5x8",
+ "5x5x9": "inner/5x5x9",
+ "5x6x14": "inner/5x6x14",
+ "5x6x15": "inner/5x6x15",
+ "5x6x16": "inner/5x6x16",
+ "5x6x6": "inner/5x6x6",
+ "5x6x7": "inner/5x6x7",
+ "5x6x8": "inner/5x6x8",
+ "5x7x14": "inner/5x7x14",
+ "5x7x15": "inner/5x7x15",
+ "5x7x16": "inner/5x7x16",
+ "5x7x7": "inner/5x7x7",
+ "5x8x15": "inner/5x8x15",
+ "5x8x16": "inner/5x8x16",
+ "5x9x14": [
+  "sum",
+  1,
+  4,
+  [
+   "5x4x14",
+   "inner/4x5x14"
+  ],
+  [
+   "5x5x14",
+   "inner/5x5x14"
+  ]
+ ],
+ "6x10x14": [
+  "tensor",
+  [
+   "2x2x2",
+   "inner/2x2x2"
+  ],
+  [
+   "3x5x7",
+   "inner/3x5x7"
+  ]
+ ],
+ "6x11x14": "inner/6x11x14",
+ "6x11x16": "inner/6x11x16",
+ "6x12x14": "inner/6x12x14",
+ "6x12x15": [
+  "tensor",
+  [
+   "2x3x3",
+   "inner/2x3x3"
+  ],
+  [
+   "3x4x5",
+   "inner/3x4x5"
+  ]
+ ],
+ "6x12x16": "inner/6x12x16",
+ "6x6x14": "inner/6x6x14",
+ "6x6x16": "inner/6x6x16",
+ "6x7x14": [
+  "sum",
+  2,
+  2,
+  [
+   "6x7x2",
+   "inner/2x6x7"
+  ],
+  [
+   "6x7x12",
+   "inner/6x7x12"
+  ]
+ ],
+ "6x7x15": "inner/6x7x15",
+ "6x7x16": "inner/6x7x16",
+ "6x8x14": "inner/6x8x14",
+ "6x9x14": "inner/6x9x14",
+ "7x11x16": "inner/7x11x16",
+ "7x12x15": [
+  "sum",
+  1,
+  5,
+  [
+   "7x5x15",
+   "inner/5x7x15"
+  ],
+  [
+   "7x7x15",
+   "inner/7x7x15"
+  ]
+ ],
+ "7x12x16": "inner/7x12x16",
+ "7x13x16": "inner/7x13x16",
+ "7x7x15": "inner/7x7x15",
+ "7x7x16": "inner/7x7x16"
+}
