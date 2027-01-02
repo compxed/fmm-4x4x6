@@ -5925,6 +5925,31 @@ BOUNDS = tuple(sorted(_CURRENT.values()))
 COMPRESSED.update(BOUNDARY_GEOMETRY)
 
 
+# One shortened axis with directions read from the output factors.
+SECANTS = {
+    (8, 23, 28, 3038): 2,
+    (12, 16, 26, 2858): 4,
+    (12, 17, 24, 2796): 16,
+    (12, 18, 23, 2814): 288,
+    (13, 18, 27, 3650): 48,
+    (16, 21, 23, 4401): 144,
+    (16, 21, 26, 4915): 72,
+    (16, 23, 27, 5488): 12960,
+    (18, 27, 29, 7615): 504,
+    (20, 24, 31, 8000): 4,
+}
+BEFORE_SECANTS = BOUNDS
+for _spec, _den in SECANTS.items():
+    _old = _CURRENT.get(_spec[:3])
+    if _old and _old[3] <= _spec[3]:
+        raise ValueError(f"non-improving replacement {_spec} for {_old}")
+    _CURRENT[_spec[:3]] = _spec
+    DENOMINATORS[_spec] = _den
+HISTORY += tuple(s for s in BEFORE_SECANTS if _CURRENT[s[:3]] != s)
+BOUNDS = tuple(sorted(_CURRENT.values()))
+COMPRESSED.update(SECANTS)
+
+
 def ring_variants():
     """Lowest published count in the other coefficient class for each active format."""
     integral = {s[:3]: DENOMINATORS[s] == 1 for s in BOUNDS}
@@ -6359,6 +6384,8 @@ def ring_coefficients(spec):
 
 def selected_name(spec, formatter):
     """Path within schemes/ or catalogue/maple/ for the selected coefficients."""
+    if spec in SECANTS:
+        return "secants/" + formatter(*spec)
     if spec in BOUNDARY_GEOMETRY:
         return "boundary_geometry/" + formatter(*spec)
     if spec in DUAL_BLOCKS:
@@ -6467,6 +6494,9 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--ring-variants", dest="group", action="store_const", const=RING_VARIANTS,
                        help="verify the alternative integer or fractional files in the catalogue tables")
+    group.add_argument("--secants", dest="group", action="store_const", const=SECANTS,
+                       help="rank-one directions, secant intersections and boundary reductions")
+    group.add_argument("--secants-mmc", action="store_true", help="secant family in MMC JSON")
     group.add_argument("--boundary-geometry", dest="group", action="store_const", const=BOUNDARY_GEOMETRY,
                        help="grouped projections and boundary relations")
     group.add_argument("--boundary-geometry-mmc", action="store_true", help="boundary geometry in MMC JSON")
@@ -6612,6 +6642,8 @@ def main():
             return 1
         print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
         return 0
+    if args.secants_mmc:
+        args.group, args.mmc = SECANTS, True
     if args.boundary_geometry_mmc:
         args.group, args.mmc = BOUNDARY_GEOMETRY, True
     if args.dual_blocks_mmc:
@@ -6722,9 +6754,9 @@ def main():
                 name = diagonal_name(spec, formatter)
             elif args.group is RING_VARIANTS:
                 name = ring_name(spec, formatter)
-            elif (args.group is None or args.group is BOUNDARY_GEOMETRY or args.group is DUAL_BLOCKS
+            elif (args.group is None or args.group is SECANTS or args.group is BOUNDARY_GEOMETRY or args.group is DUAL_BLOCKS
                   or args.group is WINDOW_CUTS or args.group is ODD_WINDOWS
-                  or (args.group is HISTORY and (spec in DUAL_BLOCKS or spec in WINDOW_CUTS
+                  or (args.group is HISTORY and (spec in BOUNDARY_GEOMETRY or spec in DUAL_BLOCKS or spec in WINDOW_CUTS
                                                 or spec in CYCLIC_CUT_PRIMARY or spec in INTEGER_LAYER_PRIMARY))):
                 name = selected_name(spec, formatter)
             elif previous_release or (args.group is HISTORY and (

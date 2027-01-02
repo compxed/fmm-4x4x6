@@ -6,6 +6,12 @@ Each entry describes the schemes as published on that date. For the current choi
 
 ## 2 January 2027
 
+### Secant directions
+
+Added five formats and lowered the product count in five others. The [release](construction/secants/results.csv) includes ⟨8,23,28⟩ in 3,038 products and ⟨20,24,31⟩ in 8,000. The [earlier selections](construction/secants/earlier.csv) remain available, including [two alternatives](construction/secants/alternatives.csv) with useful denominators.
+
+The [direction proof](construction/secants/PROOF.md) explains how to recover all four body diagonals in an ⟨8,3,3⟩ block. The [verification guide](VERIFICATION.md#secant-directions) covers the coefficients, the geometric survey and the rational maxima.
+
 ### Boundary geometry
 
 Added [53 formats and lowered 90 existing product counts](construction/boundary_geometry/results.csv). The [earlier schemes](construction/boundary_geometry/earlier.csv) remain available. Both catalogue views retain useful integer and fractional alternatives.

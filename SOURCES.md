@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Secant directions
+
+The [input manifest](construction/secants/sources.csv) pins the three source blocks for each construction to their repository paths and SHA-256 digests. The [survey](construction/secants/scan.csv) identifies the files behind each axis order. The [one-column proof](construction/boundary_geometry/DIRECTIONS.md) and [boundary layer operations](construction/boundary_geometry/proof.py) supply the lifting argument and the reconstruction primitives. The [new proof](construction/secants/PROOF.md) describes the secant construction and its scope. The original source and licence notices for the input collections below still apply.
+
 ## Boundary geometry
 
 The [input manifest](construction/boundary_geometry/sources.csv) records the source links and SHA-256 digests of the local encodings. The [inner products](construction/boundary_geometry/inner_sources.json) and [recipes](construction/boundary_geometry/recipes.json.gz) record how these inputs were grouped, projected, composed and reduced. See [the input notes](construction/boundary_geometry/README.md#inputs-and-attribution) for the text block from Lille and the earlier grid construction.

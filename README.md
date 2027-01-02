@@ -48,6 +48,7 @@ The search is for triples of factors that make this identity hold for every A an
 28. **Group unequal blocks.** In [⟨20,28,32⟩](construction/dual_blocks/README.md#unequal-blocks), 24 pairs share an output direction. Combining inner widths 4 and 3 gives 24 products of size ⟨5,7,16⟩ and leaves three smaller products, for 9,456 in total.
 29. **Choose the small product that closes the window.** Four pairs of coordinates let a ⟨3,4,2⟩ product cover two outputs. This gives $R(3,9,2k+1)\le 38k+23$ for $k\ge 10$. The [family formulas and proof](construction/dual_blocks/PROOF.md) include a [generator](construction/dual_blocks/family.py) for arbitrary admissible widths.
 30. **Combine relations at the boundary.** A short last column can expose dependencies in both the outer and inner schemes. In [⟨7,24,27⟩](construction/boundary_geometry/README.md#how-84-terms-disappear), six outer relations combine with 14 inner ones to save 84 products, giving 2,764. The [classification for ⟨3,4,9⟩](construction/boundary_geometry/DIRECTIONS.md) recovers the 4×4 grid by looking for directions that maximise the number of relations.
+31. **Intersect lines through rank-one outputs.** [Secant intersections](construction/secants/README.md#a-choice-that-saves-four-products) in a 48-product ⟨4,4,4⟩ scheme give eight relations where individual row directions give seven. Combined with four outer relations, the extra relation saves four products in ⟨8,23,28⟩.
 
 ## Catalogue by construction
 
@@ -55,6 +56,7 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 
 | Construction family | Method |
 |---|---|
+| [Secant directions](catalogue/by_method.md#secant-directions) | Intersect lines through rank-one output directions and eliminate dependent pairs on a short layer · [Notes](construction/secants/README.md) |
 | [Boundary geometry](catalogue/by_method.md#boundary-geometry) | Project groups of terms together and combine relations across two block sizes · [Notes](construction/boundary_geometry/README.md) |
 | [Unequal blocks and shared column corrections](catalogue/by_method.md#unequal-blocks-and-shared-column-corrections) | Group terms on unequal blocks or share an odd column with an existing output · [Notes](construction/dual_blocks/README.md) |
 | [Shared sums for 3×5×n](catalogue/by_method.md#shared-sums-for-3×5×n) | Split the columns and reuse partial sums in the two input maps and the output map · [Notes](construction/linear_graphs/README.md) |

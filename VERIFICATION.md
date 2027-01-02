@@ -38,6 +38,23 @@ Omit `--kernel /tmp/fmm-check` to use Python alone with `verify.py`. Some family
 Expand a topic to see its commands. The integer layer and cyclic cut checkers compare all three encodings and can verify the pair ranks independently. Reconstruction reproduces the JSON from the input blocks.
 
 <details>
+<summary id="secant-directions">Secant directions</summary>
+
+Use `python3 verify.py --secants --kernel /tmp/fmm-check --jobs 3` for all three encodings or `python3 verify.py --secants-mmc` for MMC JSON alone.
+
+[Reconstruction](construction/secants/rebuild.py) checks the boundary nullities, replays the pair eliminations and compares the dense JSON byte for byte. It uses only the Python standard library. The [maximiser certificates](construction/secants/maxima.py) and [candidate survey](construction/secants/check_scan.py) also need g++ with C++17. Run these optional checks from the repository root with Python assertions enabled.
+
+~~~sh
+python3 construction/secants/rebuild.py
+python3 construction/secants/maxima.py | diff - construction/secants/maxima.txt
+python3 construction/secants/check_scan.py
+~~~
+
+The survey reads the [listed inputs](construction/secants/scan.csv) from the checkout and checks their hashes. For a sparse checkout, additional paths to full checkouts can be passed as arguments. The [proof](construction/secants/PROOF.md) distinguishes exhaustive rational results from the candidate survey.
+
+</details>
+
+<details>
 <summary id="boundary-geometry">Boundary geometry</summary>
 
 The [independent verifier](verify.py) checks TXT, JSON and Maple. Use `--boundary-geometry-mmc` for JSON alone. The following command uses the optional kernel compiled above.

@@ -38301,28 +38301,37 @@
       }
     },
     {
+      "path": "schemes/secants/8x23x28_m3038_Q.json.gz",
       "format": [
         8,
         23,
         28
       ],
-      "rank": 3050,
+      "rank": 3038,
       "class": "Q",
-      "path": "schemes/balanced/8x23x28_m3050_Q.json.gz",
-      "sha256": "dac7a30b3b195dd48a6d178981f151214093d20d656606258f5a5b1b634cdf66",
-      "json_sha256": "acfade9c86d93e2e31caf1587a75a56fdb679ac182d90ef1636358440ae9c68b",
-      "construction": "Apply pair transformations and term rescalings to the 3050-product scheme (unequal blocks).",
-      "claim": "unknown",
-      "note": "Ordered products. Least common denominator 8. 249618 nonzero coefficients.",
-      "contribution": {
-        "published": "2026-12-31",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/schemes/balanced/8x23x28_m3050_Q.json.gz"
-      },
+      "sha256": "43cadb4aa57e2474c889b0843eecd7a8337bb6ae2ae9f29d2033c790ca36f582",
+      "json_sha256": "5c8e7009dca16ecaaf64d5f876fd670063f81a7feb67b430d3330446f3c380ce",
+      "construction": "Use a secant intersection of rank-one output directions on the short layer. The expansion uses 5 blocks of cost 38 and 60 of cost 48. Elimination removes 32 dependent pairs.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/a2a2c75d87e7230f66d44634d4ad037ad9a61002/schemes/8x23x28_m3050_Q.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/construction/balanced/operations.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/construction/balanced/results.csv"
-      ]
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/reductions.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/recipes.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/directions.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/check_scan.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/maxima.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/planes.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/secants.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/boundary_geometry/proof.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 2. 187297 nonzero coefficients. 180997 direct additions before sharing partial sums.",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/schemes/secants/8x23x28_m3038_Q.json.gz"
+      }
     },
     {
       "path": "schemes/frames/8x24x25_m2826_Q.json.gz",
@@ -48833,27 +48842,36 @@
       ]
     },
     {
-      "path": "schemes/balanced/12x16x26_m2860_Q.json.gz",
+      "path": "schemes/secants/12x16x26_m2858_Q.json.gz",
       "format": [
         12,
         16,
         26
       ],
-      "rank": 2860,
+      "rank": 2858,
       "class": "Q",
-      "sha256": "e9fd5ba930a2bde33f3d5831e8beb94bddeaacdf7d6e0c72e0f0d0ea8af64384",
-      "json_sha256": "f1244b5ebac971bccadf1483a486bfe1425e01db37a56068b3aa1e13258d2c78",
-      "construction": "Apply term rescalings to the 2860-product scheme (block simplification).",
+      "sha256": "06d1b2979b1267b21399f18c32812737ad1d4e95ad8a8b18472309ca1ea76ffe",
+      "json_sha256": "f8615765b859d279ad269816493c4b0382f4b2956157321acec42ad169dffed3",
+      "construction": "Use a rank-one output direction on the short layer. The expansion uses 17 blocks of cost 54 and 31 of cost 63. Elimination removes 9 dependent pairs and 4 zero terms.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/a2a2c75d87e7230f66d44634d4ad037ad9a61002/schemes/12x16x26_m2860_Q.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/construction/balanced/operations.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/construction/balanced/results.csv"
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/reductions.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/recipes.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/directions.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/check_scan.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/maxima.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/planes.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/secants.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/boundary_geometry/proof.py"
       ],
       "claim": "unknown",
-      "note": "Ordered products. Least common denominator 2. 171137 nonzero coefficients.",
+      "note": "Ordered products. Least common denominator 4. 191149 nonzero coefficients. 185121 direct additions before sharing partial sums.",
       "contribution": {
-        "published": "2026-12-31",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/schemes/balanced/12x16x26_m2860_Q.json.gz"
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/schemes/secants/12x16x26_m2858_Q.json.gz"
       }
     },
     {
@@ -49031,35 +49049,36 @@
       }
     },
     {
-      "path": "schemes/boundary_geometry/12x17x24_m2801_Q.json.gz",
+      "path": "schemes/secants/12x17x24_m2796_Q.json.gz",
       "format": [
         12,
         17,
         24
       ],
-      "rank": 2801,
+      "rank": 2796,
       "class": "Q",
-      "sha256": "48bf81629316e6a9de24ce716e10ec39f622ee3ddf2be532b870b8e317559696",
-      "json_sha256": "b239ae95a554e8094cd16882a5edc17b8f86c32b67b4b4750d6d68ba0bdb40f3",
-      "construction": "Group the terms of a 3x6x3 outer scheme by output direction and factor each projected group over the rationals. Boundary relations guarantee a saving of 35 products. The expansion starts at 2836 products and removes 35 dependent pairs and 0 zero terms.",
+      "sha256": "7c482dc55987ed19f03e2b70154d8094af323610710c360e5f2ad08eb8d8ae5f",
+      "json_sha256": "35dd98414098123796595197643ccd58bd7fa4c43bb10a315693c3739b79ccba",
+      "construction": "Use a secant intersection of rank-one output directions on the short layer. The expansion uses 4 blocks of cost 61 and 36 of cost 72. Elimination removes 40 dependent pairs.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/b73dbba03f7f10a0ab73092a45bf6c8619e32fb9/construction/boundary_geometry/README.md",
-        "https://github.com/compxed/fmm-4x4x6/blob/b73dbba03f7f10a0ab73092a45bf6c8619e32fb9/construction/boundary_geometry/PROOF.md",
-        "https://github.com/compxed/fmm-4x4x6/blob/b73dbba03f7f10a0ab73092a45bf6c8619e32fb9/construction/boundary_geometry/families.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/b73dbba03f7f10a0ab73092a45bf6c8619e32fb9/construction/boundary_geometry/reductions.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/b73dbba03f7f10a0ab73092a45bf6c8619e32fb9/construction/boundary_geometry/recipes.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/b73dbba03f7f10a0ab73092a45bf6c8619e32fb9/construction/boundary_geometry/sources.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/b73dbba03f7f10a0ab73092a45bf6c8619e32fb9/construction/boundary_geometry/inner_sources.json",
-        "https://github.com/compxed/fmm-4x4x6/blob/b73dbba03f7f10a0ab73092a45bf6c8619e32fb9/construction/boundary_geometry/proof.py",
-        "https://github.com/compxed/fmm-4x4x6/blob/b73dbba03f7f10a0ab73092a45bf6c8619e32fb9/construction/boundary_geometry/rebuild.py",
-        "https://github.com/compxed/fmm-4x4x6/blob/b73dbba03f7f10a0ab73092a45bf6c8619e32fb9/construction/boundary_geometry/boundary.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/b73dbba03f7f10a0ab73092a45bf6c8619e32fb9/construction/boundary_geometry/boundary.py"
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/reductions.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/recipes.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/directions.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/check_scan.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/maxima.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/planes.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/secants.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/boundary_geometry/proof.py"
       ],
       "claim": "unknown",
-      "note": "Ordered products. Least common denominator 16. 364496 nonzero coefficients. 358606 direct additions before sharing partial sums.",
+      "note": "Ordered products. Least common denominator 16. 291887 nonzero coefficients. 286007 direct additions before sharing partial sums.",
       "contribution": {
         "published": "2027-01-02",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/b73dbba03f7f10a0ab73092a45bf6c8619e32fb9/schemes/boundary_geometry/12x17x24_m2801_Q.json.gz"
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/schemes/secants/12x17x24_m2796_Q.json.gz"
       }
     },
     {
@@ -49183,27 +49202,36 @@
       ]
     },
     {
-      "path": "schemes/paired_blocks/12x18x23_m2820_Q.json.gz",
+      "path": "schemes/secants/12x18x23_m2814_Q.json.gz",
       "format": [
         12,
         18,
         23
       ],
-      "rank": 2820,
+      "rank": 2814,
       "class": "Q",
-      "sha256": "6729e732f58740aa2eba693be6662ed99c0bdedc36d33639eb5f437705a6e36c",
-      "json_sha256": "58a4e8a6e5308eb0f7ec1d5a818202c42c9958561a889b986b7fec7439643f39",
-      "construction": "Shortened 3x4x8. Simplify the coefficients using exact transformations.",
+      "sha256": "ccf229c317b0a31b490c8d22054ac1ca2c5b7fe26cd7033c2495c2b277f36d6f",
+      "json_sha256": "17df471bb4faba8bddd8fe070b399d14f9ea58cb19c78217ed266eff1c420767",
+      "construction": "Use a rank-one output direction on the short layer. The expansion uses 4 blocks of cost 63 and 36 of cost 72. Elimination removes 30 dependent pairs.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/d35fff499e299080ee70788529d11439ebeba0df/construction/paired_blocks/SOURCES.md",
-        "https://github.com/compxed/fmm-4x4x6/blob/d35fff499e299080ee70788529d11439ebeba0df/construction/paired_blocks/dependencies.csv",
-        "https://github.com/compxed/fmm-4x4x6/blob/d35fff499e299080ee70788529d11439ebeba0df/construction/paired_blocks/initial_plans.json"
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/reductions.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/recipes.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/directions.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/check_scan.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/maxima.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/planes.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/secants.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/boundary_geometry/proof.py"
       ],
       "claim": "unknown",
-      "note": "Ordered products. Least common denominator 288. 612012 nonzero coefficients.",
+      "note": "Ordered products. Least common denominator 288. 659280 nonzero coefficients. 653376 direct additions before sharing partial sums.",
       "contribution": {
-        "published": "2026-12-31",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/d35fff499e299080ee70788529d11439ebeba0df/schemes/paired_blocks/12x18x23_m2820_Q.json.gz"
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/schemes/secants/12x18x23_m2814_Q.json.gz"
       }
     },
     {
@@ -51346,28 +51374,37 @@
       }
     },
     {
+      "path": "schemes/secants/13x18x27_m3650_Q.json.gz",
       "format": [
         13,
         18,
         27
       ],
-      "rank": 3653,
+      "rank": 3650,
       "class": "Q",
-      "path": "schemes/balanced/13x18x27_m3653_Q.json.gz",
-      "sha256": "4727f115cb95402b98175140d6844ef3538513f6b2ca376775f50f97fa04a8c6",
-      "json_sha256": "88640184706bdb717863dc97b0cef0a7247992a18574e896de2aea9bf14ad092",
-      "construction": "Apply basis changes and term rescalings to the 3653-product scheme (unequal blocks).",
-      "claim": "unknown",
-      "note": "Ordered products. Least common denominator 320. 643422 nonzero coefficients.",
-      "contribution": {
-        "published": "2026-12-31",
-        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/schemes/balanced/13x18x27_m3653_Q.json.gz"
-      },
+      "sha256": "a724c85f098a63c13bc8f350af94484258e6979abaa2ab6fcc6b83f5e51d1eab",
+      "json_sha256": "88f939b2e802bfb7c01fef322dbf40ef7571ae6666dbec78770c4c9aec7bd07a",
+      "construction": "Use a rank-one output direction on the short layer. The expansion uses 16 blocks of cost 80 and 24 of cost 102. Elimination removes 72 dependent pairs and 6 zero terms.",
       "built_from": [
-        "https://github.com/compxed/fmm-4x4x6/blob/a2a2c75d87e7230f66d44634d4ad037ad9a61002/schemes/13x18x27_m3653_Q.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/construction/balanced/operations.json.gz",
-        "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/construction/balanced/results.csv"
-      ]
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/reductions.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/recipes.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/directions.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/check_scan.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/maxima.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/planes.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/secants.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/boundary_geometry/proof.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 48. 326676 nonzero coefficients. 319025 direct additions before sharing partial sums.",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/schemes/secants/13x18x27_m3650_Q.json.gz"
+      }
     },
     {
       "path": "schemes/boundary_geometry/13x19x28_m4026_Q.json.gz",
@@ -54376,6 +54413,72 @@
       }
     },
     {
+      "path": "schemes/secants/16x21x23_m4401_Q.json.gz",
+      "format": [
+        16,
+        21,
+        23
+      ],
+      "rank": 4401,
+      "class": "Q",
+      "sha256": "d3f1895e10cc3e692bc348e729182f7c2a68300181f0d6ece9045c786533e727",
+      "json_sha256": "010b0a7e30ddc29da69599f4faccfee99c845ecff17cf32c2a2d33a97d4301b3",
+      "construction": "Use a rank-one output direction on the short layer. The expansion uses 13 blocks of cost 63 and 50 of cost 72. Elimination removes 18 dependent pairs.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/reductions.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/recipes.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/directions.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/check_scan.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/maxima.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/planes.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/secants.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/boundary_geometry/proof.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 144. 437097 nonzero coefficients. 427927 direct additions before sharing partial sums.",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/schemes/secants/16x21x23_m4401_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/secants/16x21x26_m4915_Q.json.gz",
+      "format": [
+        16,
+        21,
+        26
+      ],
+      "rank": 4915,
+      "class": "Q",
+      "sha256": "1128db4feb59e28bb6c1da1feed9f8590fd463724b8b2717d15ad95332db1254",
+      "json_sha256": "56655aa1d319ef33f2aed1f465a108ae5b080768a265289c1f827d65dd978e59",
+      "construction": "Use a rank-one output direction on the short layer. The expansion uses 13 blocks of cost 72 and 50 of cost 80. Elimination removes 18 dependent pairs and 3 zero terms.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/reductions.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/recipes.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/directions.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/check_scan.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/maxima.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/planes.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/secants.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/boundary_geometry/proof.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 72. 338437 nonzero coefficients. 328191 direct additions before sharing partial sums.",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/schemes/secants/16x21x26_m4915_Q.json.gz"
+      }
+    },
+    {
       "path": "schemes/balanced/16x21x27_m5034_Q.json.gz",
       "format": [
         16,
@@ -54663,6 +54766,39 @@
       "contribution": {
         "published": "2026-12-31",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/a10f9305c603c5de9f568bfdbf840d5c3ee451b9/schemes/balanced/16x23x25_m5144_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/secants/16x23x27_m5488_Q.json.gz",
+      "format": [
+        16,
+        23,
+        27
+      ],
+      "rank": 5488,
+      "class": "Q",
+      "sha256": "b43d2b3b9a16aff128679fbe3afe001b3620a6114e358961889315b03b203027",
+      "json_sha256": "02639f977e3e33a486e18b3e7fd2692ddab40605043921df690eb7333473a569",
+      "construction": "Use a rank-one output direction on the short layer. The expansion uses 4 blocks of cost 80 and 50 of cost 104. Elimination removes 30 dependent pairs and 2 zero terms.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/reductions.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/recipes.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/directions.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/check_scan.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/maxima.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/planes.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/secants.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/boundary_geometry/proof.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 12960. 452030 nonzero coefficients. 440622 direct additions before sharing partial sums.",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/schemes/secants/16x23x27_m5488_Q.json.gz"
       }
     },
     {
@@ -56646,6 +56782,39 @@
       }
     },
     {
+      "path": "schemes/secants/18x27x29_m7615_Q.json.gz",
+      "format": [
+        18,
+        27,
+        29
+      ],
+      "rank": 7615,
+      "class": "Q",
+      "sha256": "c78d3b7b32d2827ff9f42e2f48622323c29757c02709b63ba9c9e25a4aea8064",
+      "json_sha256": "05d31761293068b0847e362f55e114e92d7bc8da704e08df79bdcd72ae95a20d",
+      "construction": "Use the sum of two coordinate vectors on the short layer. The expansion uses 21 blocks of cost 36 and 172 of cost 40. Elimination removes 21 dependent pairs.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/reductions.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/recipes.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/directions.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/check_scan.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/maxima.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/planes.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/secants.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/boundary_geometry/proof.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 504. 986417 nonzero coefficients. 970665 direct additions before sharing partial sums.",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/schemes/secants/18x27x29_m7615_Q.json.gz"
+      }
+    },
+    {
       "path": "schemes/boundary_geometry/18x28x28_m7648_Q.json.gz",
       "format": [
         18,
@@ -58262,6 +58431,39 @@
       "contribution": {
         "published": "2026-12-31",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/4f6a3b23ee7df3ef582101ecc146a455c6ad0f4e/schemes/frames/20x24x24_m6079_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/secants/20x24x31_m8000_Q.json.gz",
+      "format": [
+        20,
+        24,
+        31
+      ],
+      "rank": 8000,
+      "class": "Q",
+      "sha256": "aa37e0fef77bf559763b66cc97696a88f9445ac8453694d0361aafac420bd5a0",
+      "json_sha256": "7be176ca769b3bda62909536b6fe90e8c41e0d9939445d2a3fb550317517e86a",
+      "construction": "Use a secant intersection of rank-one output directions on the short layer. The expansion uses 12 blocks of cost 38 and 158 of cost 48. Elimination removes 32 dependent pairs and 8 zero terms.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/PROOF.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/reductions.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/sources.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/recipes.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/directions.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/check_scan.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/maxima.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/planes.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/secants/secants.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/construction/boundary_geometry/proof.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 4. 659998 nonzero coefficients. 643378 direct additions before sharing partial sums.",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/56dff4aa188d668641a8920aca9829973a8bfd68/schemes/secants/20x24x31_m8000_Q.json.gz"
       }
     },
     {

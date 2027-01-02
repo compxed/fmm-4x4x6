@@ -93,7 +93,10 @@ class MMCTests(unittest.TestCase):
                                       and s not in verify.DIAGONAL_PRIMARY and s not in verify.CYCLIC_CUT_PRIMARY
                                       and s not in verify.INTEGER_LAYER_PRIMARY and s not in verify.LINEAR_GRAPHS
                                       and s not in verify.DUAL_BLOCKS and s not in verify.BOUNDARY_GEOMETRY
+                                      and s not in verify.SECANTS
                                       and (s not in verify.ODD_WINDOWS or s in verify.WINDOW_REFINEMENTS)})
+            secants = {p.name for p in (verify.ROOT / folder / "secants").glob(ext+".gz")}
+            self.assertEqual(secants, {name(*s) for s in verify.SECANTS})
             border = {p.name for p in (verify.ROOT / folder / "boundary_geometry").glob(ext+".gz")}
             self.assertEqual(border, {name(*s) for s in verify.BOUNDARY_GEOMETRY})
             dual = {p.name for p in (verify.ROOT / folder / "dual_blocks").glob(ext+".gz")}
@@ -298,8 +301,12 @@ class EncodingTests(unittest.TestCase):
         self.assertEqual(derivatives - collect("--history"), {verify.ROOT / r[k] for r in rows if "/window_derivatives/" in r["json"]
                                        for k in ("txt", "json", "maple")})
         self.assertEqual(collect("--window-derivatives-mmc"), {p for p in derivatives if ".json" in p.suffixes})
+        secants = collect("--secants")
+        self.assertEqual(secants, {verify.ROOT / r[k] for r in rows if "/secants/" in r["json"]
+                                   for k in ("txt", "json", "maple")})
+        self.assertEqual(collect("--secants-mmc"), {p for p in secants if ".json" in p.suffixes})
         border = collect("--boundary-geometry")
-        self.assertEqual(border, {verify.ROOT / r[k] for r in rows if "/boundary_geometry/" in r["json"]
+        self.assertEqual(border - collect("--history"), {verify.ROOT / r[k] for r in rows if "/boundary_geometry/" in r["json"]
                                   for k in ("txt", "json", "maple")})
         self.assertEqual(collect("--boundary-geometry-mmc"), {p for p in border if ".json" in p.suffixes})
         dual = collect("--dual-blocks")
@@ -417,6 +424,23 @@ class EncodingTests(unittest.TestCase):
             self.assertEqual((before["path"], before["sha256"]), (row["source"], row["source_sha256"]))
             self.assertEqual((after["sha256"], after["json_sha256"]), (row["sha256"], row["json_sha256"]))
 
+    def test_secants(self):
+        self.check_release("secants", verify.SECANTS)
+        earlier = {s[:3]: s for s in verify.BEFORE_SECANTS}
+        with (verify.ROOT / "construction/secants/reductions.csv").open() as f:
+            costs = {tuple(map(int, r["format"].split("x"))): r for r in csv.DictReader(f)}
+        for spec in verify.SECANTS:
+            r = costs[spec[:3]]
+            n, h, r0, r1, d, e = (int(r[k]) for k in ("n", "h", "r0", "r1", "D", "e"))
+            raw = (n - h) * r0 + h * r1
+            self.assertEqual(raw, int(r["before_expansion"]))
+            self.assertEqual(raw - d * e, int(r["bound_by_pairs"]))
+            self.assertLessEqual(spec[3], raw - d * e)
+            self.assertEqual(spec[3], raw - int(r["pair_pivots"]) - int(r["vanished"]))
+            if old := earlier.get(spec[:3]):
+                self.assertLess(spec[3], old[3])
+                self.assertIn(old, verify.HISTORY)
+
     def test_boundary_geometry(self):
         self.check_release("boundary_geometry", verify.BOUNDARY_GEOMETRY)
         earlier = {s[:3]: s for s in verify.BEFORE_BOUNDARY_GEOMETRY}
@@ -461,7 +485,7 @@ class EncodingTests(unittest.TestCase):
         selected = {s[:3]: s for s in verify.BOUNDS}
         for spec in verify.INTEGER_LAYER_PRIMARY:
             current = selected[spec[:3]]
-            if current in verify.DUAL_BLOCKS or current in verify.BOUNDARY_GEOMETRY:
+            if current in verify.DUAL_BLOCKS or current in verify.BOUNDARY_GEOMETRY or current in verify.SECANTS:
                 self.assertIn(spec, verify.HISTORY)
                 self.assertLess(current[3], spec[3])
             else:
@@ -493,7 +517,7 @@ class EncodingTests(unittest.TestCase):
         selected = {s[:3]: s for s in verify.BOUNDS}
         for spec in verify.CYCLIC_CUT_PRIMARY:
             current = selected[spec[:3]]
-            if current in verify.DUAL_BLOCKS or current in verify.BOUNDARY_GEOMETRY:
+            if current in verify.DUAL_BLOCKS or current in verify.BOUNDARY_GEOMETRY or current in verify.SECANTS:
                 self.assertIn(spec, verify.HISTORY)
                 self.assertLess(current[3], spec[3])
             else:
