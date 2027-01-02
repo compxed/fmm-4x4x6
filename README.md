@@ -108,6 +108,8 @@ The [archive](archive/README.md) keeps retired schemes at their original ranks. 
 
 The [equal-count variants](construction/coordinates/SCHEMES.md#same-count) use fewer nonzero coefficients or a smaller common denominator. For ⟨3,17,23⟩, the [842-product scheme](schemes/balanced/3x17x23_m842_Q.json.gz) has common denominator 60. The [843-product scheme](schemes/3x17x23_m843_ZT.json.gz) uses integer coefficients.
 
+[Rectangular windows with fewer additions](construction/rectangular_windows/README.md#fewer-additions-at-fixed-product-counts) give 1,664 products for ⟨9,12,26⟩, 2,220 for ⟨9,14,30⟩ and 2,310 for ⟨11,12,30⟩. In the first scheme, changes of basis and cancellations reduce direct additions from 86,910 to 50,719. All three schemes require 2, 3 and 5 to be invertible.
+
 [Shared sums for ⟨3,5,n⟩](construction/linear_graphs/README.md) give several ways to evaluate the same product count. At width 21, one graph uses 1,193 additions and another uses 1,349 with lower measured FP32 error. A [bound on extending smaller schemes](construction/linear_graphs/BOUND.md) shows how many old forms or complete terms a larger scheme can retain.
 
 For ⟨13,16,29⟩ the 3,549-product scheme requires 3 to be invertible in addition to 2. For ⟨17,23,32⟩ the 6,835-product scheme requires 5 in addition to 2 and 3. The [3,552-product](schemes/13x16x29_m3552_Q.json.gz) and [6,842-product](schemes/17x23x32_m6842_Q.json.gz) schemes remain available. See also the [two scalings of the earlier ⟨7,8,30⟩ and ⟨7,8,31⟩ schemes](construction/interpolation_pairs/README.md#two-scalings).

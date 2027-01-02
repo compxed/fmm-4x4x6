@@ -4,6 +4,12 @@
 
 Each entry describes the schemes as published on that date. For the current choice of coefficients, follow the catalogue.
 
+## 2 January 2027
+
+### Rectangular windows with fewer additions
+
+Added [⟨9,12,26⟩, ⟨9,14,30⟩ and ⟨11,12,30⟩](construction/rectangular_windows/README.md#fewer-additions-at-fixed-product-counts) at existing product counts. The simplified coefficients use 50,719, 82,860 and 127,717 direct additions, respectively. The [reconstruction plans](construction/rectangular_windows/plans.json.gz) include both frames and every change of basis and two-term cancellation.
+
 ## 1 January 2027
 
 ### Shared sums for 3×5×n

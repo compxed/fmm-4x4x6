@@ -96,6 +96,10 @@ python3 verify.py --odd-windows --jobs 3
 python3 construction/window_derivatives/verify.py --encodings --pairs 4x7x15 13x14x28
 python3 construction/window_derivatives/rebuild.py 4x7x15 13x14x28
 
+# Rebuild the three even windows and check all equations and pair ranks
+python3 construction/rectangular_windows/rebuild.py 9x12x26 9x14x30 11x12x30
+python3 construction/rectangular_windows/verify.py --pairs 9x12x26 9x14x30 11x12x30
+
 python3 construction/rectangular_windows/verify.py --families
 
 python3 construction/cyclic_windows/verify.py --family

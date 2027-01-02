@@ -13159,6 +13159,33 @@
       }
     },
     {
+      "path": "schemes/rectangular_windows/9x12x26_m1664_Q.json.gz",
+      "format": [
+        9,
+        12,
+        26
+      ],
+      "rank": 1664,
+      "class": "Q",
+      "sha256": "9d64e27b33a8488cde3f23de4b4a8851e7ce317eae913aa7ccd943f16c80f7ad",
+      "json_sha256": "c8582bbd3f87f5952bd0f098599ef00ef6ff6572f558dbc96139a71a3ea11f03",
+      "construction": "13 cyclic stages of 128 products with window sizes 9 and 12. Apply 82 basis changes and 30 two-term cancellations.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/plans.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/replay.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 30. 54281 nonzero coefficients. 50719 direct additions before sharing partial sums.",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/schemes/rectangular_windows/9x12x26_m1664_Q.json.gz"
+      }
+    },
+    {
       "path": "schemes/rectangular_windows/9x13x28_m1932_Q.json.gz",
       "format": [
         9,
@@ -13264,6 +13291,33 @@
       "contribution": {
         "published": "2027-01-01",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/47b4552b11aaec30545937fc7ae61d17ea776402/schemes/rectangular_windows/9x13x32_m2208_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/rectangular_windows/9x14x30_m2220_Q.json.gz",
+      "format": [
+        9,
+        14,
+        30
+      ],
+      "rank": 2220,
+      "class": "Q",
+      "sha256": "6369cc1f052d5a077d9c65035247254a7fce068a237c5651ed7d0b899a71b777",
+      "json_sha256": "b32c0c411b845aebe41e050155d3f4708f8a821cd7418fdeae08811d41da5d2f",
+      "construction": "15 cyclic stages of 148 products with window sizes 9 and 14. Apply 74 basis changes and 37 two-term cancellations.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/plans.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/replay.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 30. 87570 nonzero coefficients. 82860 direct additions before sharing partial sums.",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/schemes/rectangular_windows/9x14x30_m2220_Q.json.gz"
       }
     },
     {
@@ -14344,6 +14398,33 @@
       "contribution": {
         "published": "2027-01-01",
         "evidence": "https://github.com/compxed/fmm-4x4x6/blob/47b4552b11aaec30545937fc7ae61d17ea776402/schemes/rectangular_windows/11x12x29_m2262_Q.json.gz"
+      }
+    },
+    {
+      "path": "schemes/rectangular_windows/11x12x30_m2310_Q.json.gz",
+      "format": [
+        11,
+        12,
+        30
+      ],
+      "rank": 2310,
+      "class": "Q",
+      "sha256": "a4e3f7de1c326676db5728e4cc95de5e2da225a4e3268ada9fd1bcf8377314a0",
+      "json_sha256": "55918d5df4b9157a2116504e42fb014c9d8870cd30d6f200d77d056c6f208c3c",
+      "construction": "15 cyclic stages of 154 products with window sizes 11 and 12. Apply 54 basis changes and 35 two-term cancellations.",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/README.md",
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/plans.json.gz",
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/rebuild.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/inputs.csv",
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/build.py",
+        "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/construction/rectangular_windows/replay.py"
+      ],
+      "claim": "unknown",
+      "note": "Ordered products. Least common denominator 60. 132667 nonzero coefficients. 127717 direct additions before sharing partial sums.",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/14e05bd976559a3e6c8e5c559799fe310f6f9dd3/schemes/rectangular_windows/11x12x30_m2310_Q.json.gz"
       }
     },
     {
