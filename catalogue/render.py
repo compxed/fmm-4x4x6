@@ -17,6 +17,9 @@ import verify
 # Each row belongs to one family, including descendants filed with their parent.
 # The last two fields describe the method and link to its construction notes.
 FAMILIES = [
+    ("Subspace layers", {"shared left forms", "two subspace layers", "sum with subspace layers"},
+     "Keep the left forms fixed while reducing column layers, then group products by their active layers",
+     "construction/subspaces/README.md"),
     ("Secant directions", {"secant directions"},
      "Intersect lines through rank-one output directions and eliminate dependent pairs on a short layer",
      "construction/secants/README.md"),
@@ -262,7 +265,7 @@ def views():
     variants = {r["format"]: r for r in other_coefficients()}
     alternatives = defaultdict(list)
     for source in ("cyclic_cuts/denominators.csv", "window_cuts/alternatives.csv", "dual_blocks/alternatives.csv",
-                   "boundary_geometry/alternatives.csv", "secants/alternatives.csv"):
+                   "boundary_geometry/alternatives.csv", "secants/alternatives.csv", "subspaces/alternatives.csv"):
         with (ROOT / "construction" / source).open(encoding="utf-8") as src:
             for alternative in csv.DictReader(src):
                 alternatives[alternative["format"]].append(alternative)

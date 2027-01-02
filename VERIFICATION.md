@@ -38,6 +38,27 @@ Omit `--kernel /tmp/fmm-check` to use Python alone with `verify.py`. Some family
 Expand a topic to see its commands. The integer layer and cyclic cut checkers compare all three encodings and can verify the pair ranks independently. Reconstruction reproduces the JSON from the input blocks.
 
 <details>
+<summary id="subspace-layers">Subspace layers</summary>
+
+Use `python3 verify.py --subspaces --kernel /tmp/fmm-check --jobs 3` for JSON, TXT and Maple, or `python3 verify.py --subspaces-mmc` for MMC JSON alone. The verifier reads the expanded coefficients independently of the layer recipes.
+
+The [family checker](construction/subspaces/families.py) checks the full and short block identities, active sets and costs. The [projection check](construction/subspaces/edge.py) repeats the reductions for the width-four and width-five layers of ⟨3,3,6⟩. [Reconstruction](construction/subspaces/rebuild.py) compares the uncompressed JSON byte for byte. Run with Python assertions enabled. Omit the format arguments to rebuild every scheme in the family.
+
+~~~sh
+python3 construction/subspaces/families.py
+python3 construction/subspaces/edge.py
+python3 construction/subspaces/rebuild.py 4x15x26 12x12x22
+~~~
+
+For the [geometric classification](construction/subspaces/GEOMETRY.md), the following optional check also requires g++ with C++17.
+
+~~~sh
+python3 construction/subspaces/geometry.py | diff - construction/subspaces/geometry.txt
+~~~
+
+</details>
+
+<details>
 <summary id="secant-directions">Secant directions</summary>
 
 Use `python3 verify.py --secants --kernel /tmp/fmm-check --jobs 3` for all three encodings or `python3 verify.py --secants-mmc` for MMC JSON alone.

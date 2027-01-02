@@ -5950,6 +5950,177 @@ BOUNDS = tuple(sorted(_CURRENT.values()))
 COMPRESSED.update(SECANTS)
 
 
+# Column layers using subspaces with shared left forms.
+SUBSPACES = {
+    (4, 15, 26, 1020): 1,
+    (4, 16, 22, 916): 4,
+    (6, 12, 29, 1256): 16,
+    (6, 15, 23, 1252): 16,
+    (6, 17, 24, 1476): 16,
+    (6, 18, 20, 1335): 8,
+    (6, 18, 22, 1455): 8,
+    (6, 18, 23, 1524): 8,
+    (6, 18, 26, 1680): 8,
+    (6, 20, 21, 1550): 8,
+    (6, 20, 23, 1679): 2,
+    (6, 21, 32, 2370): 8,
+    (6, 24, 28, 2399): 8,
+    (6, 26, 27, 2540): 8,
+    (6, 26, 30, 2768): 8,
+    (6, 27, 27, 2632): 8,
+    (6, 27, 28, 2708): 8,
+    (6, 28, 29, 2900): 1,
+    (6, 29, 30, 3088): 8,
+    (6, 30, 32, 3380): 24,
+    (7, 24, 24, 2418): 288,
+    (7, 24, 27, 2716): 48,
+    (7, 25, 27, 2905): 48,
+    (7, 26, 27, 3004): 48,
+    (7, 27, 30, 3398): 8,
+    (8, 15, 23, 1679): 2,
+    (8, 20, 26, 2480): 2,
+    (8, 22, 28, 2920): 2,
+    (8, 23, 28, 3030): 2,
+    (8, 24, 27, 3002): 48,
+    (9, 9, 32, 1500): 64,
+    (9, 12, 29, 1844): 8,
+    (9, 15, 23, 1836): 8,
+    (9, 17, 18, 1560): 64,
+    (9, 17, 24, 2090): 8,
+    (9, 18, 22, 2034): 64,
+    (9, 18, 23, 2104): 64,
+    (9, 18, 28, 2594): 8,
+    (9, 18, 29, 2664): 8,
+    (9, 21, 23, 2464): 16,
+    (9, 22, 24, 2682): 288,
+    (9, 22, 26, 2976): 288,
+    (9, 22, 27, 3035): 576,
+    (9, 23, 24, 2799): 288,
+    (9, 23, 27, 3132): 48,
+    (9, 23, 28, 3304): 2,
+    (9, 23, 32, 3769): 72,
+    (9, 24, 25, 3024): 288,
+    (9, 24, 26, 3120): 1093055040,
+    (9, 24, 29, 3508): 3749760,
+    (9, 24, 31, 3760): 48,
+    (9, 26, 26, 3472): 1093055040,
+    (9, 28, 29, 4154): 2,
+    (9, 28, 31, 4428): 72,
+    (9, 29, 32, 4734): 36,
+    (9, 31, 32, 5067): 1296,
+    (10, 18, 24, 2484): 16,
+    (10, 18, 27, 2826): 48,
+    (10, 24, 24, 3294): 1440,
+    (10, 24, 27, 3632): 103680,
+    (10, 24, 30, 4050): 96,
+    (10, 26, 27, 4045): 103680,
+    (10, 27, 27, 4204): 103680,
+    (11, 16, 32, 3288): 72,
+    (11, 18, 24, 2718): 16,
+    (11, 18, 26, 3012): 16,
+    (11, 18, 27, 3047): 48,
+    (11, 24, 24, 3593): 1440,
+    (11, 24, 27, 3944): 103680,
+    (11, 24, 30, 4375): 96,
+    (11, 26, 27, 4385): 103680,
+    (11, 26, 30, 4871): 96,
+    (11, 27, 27, 4570): 7983360,
+    (11, 27, 28, 4734): 7983360,
+    (11, 27, 29, 4910): 103680,
+    (11, 27, 32, 5408): 103680,
+    (12, 12, 22, 1830): 16,
+    (12, 12, 23, 1880): 16,
+    (12, 12, 29, 2388): 16,
+    (12, 12, 32, 2627): 16,
+    (12, 14, 24, 2312): 16,
+    (12, 15, 20, 2115): 8,
+    (12, 15, 23, 2384): 8,
+    (12, 15, 29, 2980): 8,
+    (12, 15, 32, 3275): 8,
+    (12, 16, 23, 2522): 2,
+    (12, 16, 26, 2844): 4,
+    (12, 16, 27, 2952): 4,
+    (12, 16, 31, 3384): 72,
+    (12, 17, 18, 2090): 8,
+    (12, 17, 21, 2448): 16,
+    (12, 17, 24, 2781): 8,
+    (12, 17, 27, 3112): 48,
+    (12, 17, 28, 3276): 2,
+    (12, 18, 22, 2682): 288,
+    (12, 18, 23, 2799): 288,
+    (12, 18, 25, 3024): 288,
+    (12, 18, 26, 3120): 546527520,
+    (12, 18, 29, 3508): 1874880,
+    (12, 20, 26, 3572): 2,
+    (12, 20, 27, 3608): 51840,
+    (12, 20, 30, 4025): 96,
+    (12, 21, 27, 3776): 51840,
+    (12, 21, 29, 4084): 8,
+    (12, 22, 27, 3944): 51840,
+    (12, 22, 30, 4375): 96,
+    (12, 23, 27, 4064): 51840,
+    (12, 23, 30, 4500): 96,
+    (12, 27, 29, 5168): 51840,
+    (12, 30, 32, 6236): 48,
+    (13, 18, 24, 3204): 16,
+    (13, 18, 27, 3596): 48,
+    (14, 16, 24, 3096): 4,
+    (14, 16, 32, 4100): 360,
+    (14, 18, 24, 3438): 16,
+    (14, 18, 27, 3858): 1874880,
+    (14, 20, 28, 4492): 2,
+    (14, 27, 28, 5952): 25920,
+    (15, 15, 22, 2878): 8,
+    (15, 15, 23, 2968): 8,
+    (15, 15, 29, 3652): 8,
+    (15, 16, 23, 3196): 1,
+    (15, 17, 21, 3064): 8,
+    (15, 18, 29, 4320): 8,
+    (15, 21, 22, 3935): 8,
+    (15, 21, 23, 4060): 8,
+    (15, 21, 29, 4988): 8,
+    (15, 23, 27, 5160): 8,
+    (15, 24, 28, 5526): 8,
+    (15, 24, 29, 5656): 8,
+    (15, 27, 28, 6179): 8,
+    (15, 27, 29, 6324): 8,
+    (16, 17, 27, 4166): 6,
+    (16, 18, 26, 4200): 273263760,
+    (16, 21, 26, 4896): 273263760,
+    (16, 22, 32, 6280): 2,
+    (16, 23, 27, 5448): 12960,
+    (16, 23, 28, 5744): 2,
+    (16, 23, 30, 6035): 12,
+    (16, 27, 29, 6876): 25920,
+    (17, 20, 28, 5348): 60,
+    (18, 21, 23, 4804): 64,
+    (18, 21, 28, 5757): 8,
+    (18, 21, 29, 5892): 8,
+    (18, 24, 29, 6680): 8,
+    (18, 26, 30, 7510): 8,
+    (18, 27, 29, 7584): 8,
+    (18, 28, 29, 7911): 1,
+    (18, 29, 30, 8396): 8,
+    (19, 25, 28, 7364): 120,
+    (19, 28, 28, 8192): 2,
+    (19, 28, 30, 8666): 60,
+    (20, 24, 31, 7990): 2,
+    (20, 27, 29, 8491): 1,
+    (20, 30, 31, 9966): 1,
+}
+BEFORE_SUBSPACES = BOUNDS
+for _spec, _den in SUBSPACES.items():
+    _old = _CURRENT.get(_spec[:3])
+    if _old and _old[3] <= _spec[3]:
+        raise ValueError(f"non-improving replacement {_spec} for {_old}")
+    _CURRENT[_spec[:3]] = _spec
+    DENOMINATORS[_spec] = _den
+HISTORY += tuple(s for s in BEFORE_SUBSPACES if _CURRENT[s[:3]] != s)
+BOUNDS = tuple(sorted(_CURRENT.values()))
+COMPRESSED.update(SUBSPACES)
+TERNARY |= frozenset(s for s, d in SUBSPACES.items() if d == 1)
+
+
 def ring_variants():
     """Lowest published count in the other coefficient class for each active format."""
     integral = {s[:3]: DENOMINATORS[s] == 1 for s in BOUNDS}
@@ -6384,6 +6555,8 @@ def ring_coefficients(spec):
 
 def selected_name(spec, formatter):
     """Path within schemes/ or catalogue/maple/ for the selected coefficients."""
+    if spec in SUBSPACES:
+        return "subspaces/" + formatter(*spec)
     if spec in SECANTS:
         return "secants/" + formatter(*spec)
     if spec in BOUNDARY_GEOMETRY:
@@ -6494,6 +6667,9 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--ring-variants", dest="group", action="store_const", const=RING_VARIANTS,
                        help="verify the alternative integer or fractional files in the catalogue tables")
+    group.add_argument("--subspaces", dest="group", action="store_const", const=SUBSPACES,
+                       help="subspace layers with shared left forms and their sums")
+    group.add_argument("--subspaces-mmc", action="store_true", help="subspace layers in MMC JSON")
     group.add_argument("--secants", dest="group", action="store_const", const=SECANTS,
                        help="rank-one directions, secant intersections and boundary reductions")
     group.add_argument("--secants-mmc", action="store_true", help="secant family in MMC JSON")
@@ -6642,6 +6818,8 @@ def main():
             return 1
         print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
         return 0
+    if args.subspaces_mmc:
+        args.group, args.mmc = SUBSPACES, True
     if args.secants_mmc:
         args.group, args.mmc = SECANTS, True
     if args.boundary_geometry_mmc:
@@ -6754,10 +6932,12 @@ def main():
                 name = diagonal_name(spec, formatter)
             elif args.group is RING_VARIANTS:
                 name = ring_name(spec, formatter)
-            elif (args.group is None or args.group is SECANTS or args.group is BOUNDARY_GEOMETRY or args.group is DUAL_BLOCKS
+            elif (args.group is None or args.group is SUBSPACES or args.group is SECANTS
+                  or args.group is BOUNDARY_GEOMETRY or args.group is DUAL_BLOCKS
                   or args.group is WINDOW_CUTS or args.group is ODD_WINDOWS
-                  or (args.group is HISTORY and (spec in BOUNDARY_GEOMETRY or spec in DUAL_BLOCKS or spec in WINDOW_CUTS
-                                                or spec in CYCLIC_CUT_PRIMARY or spec in INTEGER_LAYER_PRIMARY))):
+                  or (args.group is HISTORY and (spec in SECANTS or spec in BOUNDARY_GEOMETRY or spec in DUAL_BLOCKS
+                                                or spec in WINDOW_CUTS or spec in CYCLIC_CUT_PRIMARY
+                                                or spec in INTEGER_LAYER_PRIMARY))):
                 name = selected_name(spec, formatter)
             elif previous_release or (args.group is HISTORY and (
                     spec in FRAMES or spec in PAIRED_BLOCKS or spec in CYCLIC_WINDOWS

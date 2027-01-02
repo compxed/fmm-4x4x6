@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Subspace layers
+
+Bartosz Paprzycki's [layer construction](construction/subspaces/PROOF.md) uses small blocks from this collection. The [manifest](construction/subspaces/sources.csv) records their original paths, pinned links and SHA-256 digests. A classical block uses the individual entry products directly. The [recipes](construction/subspaces/recipes.json.xz) include the coefficients needed for reconstruction. The [geometry certificates](construction/subspaces/GEOMETRY.md) use the [boundary operations](construction/boundary_geometry/proof.py) and [secant elimination routines](construction/secants/directions.py). The [survey](construction/subspaces/iterations.csv) records the inputs for each axis order. The original source and licence notices for the component schemes below still apply.
+
 ## Secant directions
 
 The [input manifest](construction/secants/sources.csv) pins the three source blocks for each construction to their repository paths and SHA-256 digests. The [survey](construction/secants/scan.csv) identifies the files behind each axis order. The [one-column proof](construction/boundary_geometry/DIRECTIONS.md) and [boundary layer operations](construction/boundary_geometry/proof.py) supply the lifting argument and the reconstruction primitives. The [new proof](construction/secants/PROOF.md) describes the secant construction and its scope. The original source and licence notices for the input collections below still apply.

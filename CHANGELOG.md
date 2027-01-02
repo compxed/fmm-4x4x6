@@ -6,6 +6,12 @@ Each entry describes the schemes as published on that date. For the current choi
 
 ## 2 January 2027
 
+### Subspace layers
+
+Added 80 formats and lowered the product count in 75 others. The [schemes](construction/subspaces/results.csv) include 143 constructions using shared left forms and 12 sums. The [family proof](construction/subspaces/PROOF.md) covers arbitrary repetitions of the certified layers. The [geometric argument](construction/subspaces/GEOMETRY.md) classifies the maximising subspaces of the 40-term ⟨3,3,6⟩ block.
+
+The [previous selections](construction/subspaces/earlier.csv) remain available. Both catalogue views retain [fractional alternatives](construction/subspaces/alternatives.csv) with useful denominators and [integer alternatives](catalogue/ring_variants.csv) where available. The [MMC subset](construction/subspaces/matmulcatalog-index.json) links to the exact coefficient revision.
+
 ### Secant directions
 
 Added five formats and lowered the product count in five others. The [release](construction/secants/results.csv) includes ⟨8,23,28⟩ in 3,038 products and ⟨20,24,31⟩ in 8,000. The [earlier selections](construction/secants/earlier.csv) remain available, including [two alternatives](construction/secants/alternatives.csv) with useful denominators.
