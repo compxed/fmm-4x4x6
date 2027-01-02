@@ -1,0 +1,61 @@
+{
+  "spec": "matmulcatalog-index/1",
+  "name": "Shared sums for square matrix products",
+  "authors": [
+    "Bartosz Paprzycki"
+  ],
+  "licence": "CC-BY-4.0",
+  "citation": "Bartosz Paprzycki, Shared sums for square matrix products, 2027, https://github.com/compxed/fmm-4x4x6/tree/main/construction/additions",
+  "c_order": "column-major",
+  "layout": "sparse-rows",
+  "schemes": [
+    {
+      "path": "construction/additions/4x4x4_m48_Q_cr225_cn671_reduced.json.gz",
+      "format": [
+        4,
+        4,
+        4
+      ],
+      "rank": 48,
+      "class": "Q",
+      "sha256": "6425cc6bc5708d0f8a519622502c8a232497629d588b7f27acbb04362a3b874a",
+      "json_sha256": "703705e3e56603b1e9cf3f32ff4e2785257a7d6fde6bfc95c6aa488afdbdc794",
+      "layout": "sparse-rows",
+      "c_order": "column-major",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/schemes/4x4x4_m48_Q.json.gz"
+      ],
+      "construction": "Addition schedule for the unmodified coefficient matrices of schemes/4x4x4_m48_Q.json.gz. Dyadic linear relations and helper elimination.",
+      "note": "Shared sums use 225 additions. Evaluating each form separately uses 671. Ordered products and dense coefficients are unchanged.",
+      "claim": "unknown",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/1a6b2eb6cd72007bcf8b96fa84ba86194fd8a4ef/construction/additions/4x4x4_m48_Q_cr225_cn671_reduced.json.gz"
+      }
+    },
+    {
+      "path": "construction/additions/12x12x12_m1038_Q_cr7617_cn65492_reduced.json.gz",
+      "format": [
+        12,
+        12,
+        12
+      ],
+      "rank": 1038,
+      "class": "Q",
+      "sha256": "6bf09ec4775e9800840ee544259880f84acdb5ca4ea4d64bc2a66a396745db21",
+      "json_sha256": "6e5ab640eb831fd6e261dd75170d21671eb1d12f375979abd5186ba34025ee5f",
+      "layout": "sparse-rows",
+      "c_order": "column-major",
+      "built_from": [
+        "https://github.com/compxed/fmm-4x4x6/blob/cfed40082a8a8c0436da636193571c1258d77f7b/schemes/dual_blocks/12x12x12_m1038_Q.json.gz"
+      ],
+      "construction": "Addition schedule for the unmodified coefficient matrices of schemes/dual_blocks/12x12x12_m1038_Q.json.gz. Bidirectional sharing, reversible basis change, and elimination of redundant intermediate linear forms. Output sums are parenthesized using covariance, then zero and proportional expressions are eliminated exactly.",
+      "note": "Shared sums use 7,617 additions. Evaluating each form separately uses 65,492. Ordered products and dense coefficients are unchanged.",
+      "claim": "unknown",
+      "contribution": {
+        "published": "2027-01-02",
+        "evidence": "https://github.com/compxed/fmm-4x4x6/blob/1a6b2eb6cd72007bcf8b96fa84ba86194fd8a4ef/construction/additions/12x12x12_m1038_Q_cr7617_cn65492_reduced.json.gz"
+      }
+    }
+  ]
+}

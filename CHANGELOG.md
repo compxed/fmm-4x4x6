@@ -6,6 +6,10 @@ Each entry describes the schemes as published on that date. For the current choi
 
 ## 2 January 2027
 
+### Shared sums for square products
+
+Added [addition schedules](construction/additions/README.md) for ⟨4,4,4⟩ and ⟨12,12,12⟩. They use 225 and 7,617 additions with the original 48 and 1,038 products. Both catalogue views link to the schedules. The [separate MMC index](construction/additions/matmulcatalog-index.json) and [independent verifier](construction/additions/check.py) accompany the programs.
+
 ### Layer intersections
 
 Added 75 formats and reduced the product count in 90 others. The [results](construction/intersections/results.csv) include 160 direct constructions and five sums. Among them, [44 use at least three distinct profiles](construction/intersections/three_or_more.csv). The [proof](construction/intersections/PROOF.md) covers arbitrary repetitions, four ways to omit one direction and two nested chains of five layers. The [fixed-width comparisons](construction/intersections/repeated.csv) isolate the effect of mixing profiles.

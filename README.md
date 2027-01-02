@@ -1,6 +1,6 @@
 # Exact matrix multiplication schemes
 
-Bartosz Paprzycki · **[Browse by dimension](catalogue/README.md)** · **[Browse by construction](catalogue/by_method.md)** · [CSV](catalogue/results.csv) · [JSON index](matmulcatalog-index.json) · [Verify a scheme](#verification) · [Changelog](CHANGELOG.md) · [Archive](archive/README.md)
+Bartosz Paprzycki · **[Browse by dimension](catalogue/README.md)** · **[Browse by construction](catalogue/by_method.md)** · [CSV](catalogue/results.csv) · [JSON index](matmulcatalog-index.json) · [Addition schedules](construction/additions/README.md) · [Verify a scheme](#verification) · [Changelog](CHANGELOG.md) · [Archive](archive/README.md)
 
 A format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Each scheme gives an explicit upper bound on the number of ordered bilinear products. Every format has a full set of coefficients in JSON, TXT and Maple.
 
@@ -120,6 +120,8 @@ The [equal-count variants](construction/coordinates/SCHEMES.md#same-count) use f
 
 [Rectangular windows with fewer additions](construction/rectangular_windows/README.md#fewer-additions-at-fixed-product-counts) give 1,664 products for ⟨9,12,26⟩, 2,220 for ⟨9,14,30⟩ and 2,310 for ⟨11,12,30⟩. In the first scheme, changes of basis and cancellations reduce direct additions from 86,910 to 50,719. These window schemes require 2, 3 and 5 to be invertible. For ⟨11,12,30⟩ the [2,308-product scheme](schemes/intersections/11x12x30_m2308_Q.json.gz) requires only 2 to be invertible. It uses 156,297 direct additions, compared with 127,717 for the window scheme.
 
+[Sharing intermediate sums](construction/additions/README.md) reduces additions from 671 to **225** for ⟨4,4,4⟩ and from 65,492 to **7,617** for ⟨12,12,12⟩. Both schedules retain the original coefficients and product counts of 48 and 1,038 respectively. The [MMC schedule index](construction/additions/matmulcatalog-index.json) lists both programs separately from the dense factors.
+
 [Shared sums for ⟨3,5,n⟩](construction/linear_graphs/README.md) give several ways to evaluate the same product count. At width 21, one graph uses 1,193 additions and another uses 1,349 with lower measured FP32 error. A [bound on extending smaller schemes](construction/linear_graphs/BOUND.md) shows how many old forms or complete terms a larger scheme can retain.
 
 For ⟨13,16,29⟩ the 3,549-product scheme requires 3 to be invertible in addition to 2. For ⟨17,23,32⟩ the 6,835-product scheme requires 5 in addition to 2 and 3. The [3,552-product](schemes/13x16x29_m3552_Q.json.gz) and [6,842-product](schemes/17x23x32_m6842_Q.json.gz) schemes remain available. See also the [two scalings of the earlier ⟨7,8,30⟩ and ⟨7,8,31⟩ schemes](construction/interpolation_pairs/README.md#two-scalings).
@@ -128,7 +130,7 @@ The [15 revised formats](construction/derived/README.md#earlier-coefficients) re
 
 ## Verification
 
-Run the [independent verifier](verify.py) from the repository root with Python 3.10 or later. Replace the example path with any JSON, TXT or Maple file from the catalogue.
+Run the [independent verifier](verify.py) from the repository root with Python 3.10 or later. Replace the example path with any dense JSON, TXT or Maple coefficient file from the catalogue. The [addition schedules](construction/additions/README.md#counting-and-checking) have their own verifier.
 
 ~~~sh
 python3 verify.py schemes/cyclic_cuts/4x7x13_m262_Q.json.gz
@@ -140,7 +142,7 @@ The verifier checks every coefficient of the ordered matrix product exactly. See
 
 The index distinguishes ternary coefficients (**ZT**, −1, 0, 1), other integer coefficients (**Z**) and rational coefficients with nontrivial denominators (**Q**). For Q, the least common denominator in the [CSV](catalogue/results.csv) must be invertible. Scalar coefficients act centrally.
 
-The [MMC format](https://github.com/solven-eu/matmulcatalog/blob/89514bcbd31d706e2e5df185ba8dbf8b131cb302/PUBLISHING_SCHEMES.md) stores the three dimensions in `n` and the product count in `m`. Each product has one row in each of `u`, `v` and `w`. Integers are JSON numbers and fractions are strings such as `"-1/8"`.
+The [MMC format](https://github.com/solven-eu/matmulcatalog/blob/89514bcbd31d706e2e5df185ba8dbf8b131cb302/PUBLISHING_SCHEMES.md) stores the three dimensions in `n` and the product count in `m`. In the dense files each product has one row in each of `u`, `v` and `w`. Integers are JSON numbers and fractions are strings such as `"-1/8"`. The [sparse addition schedules](construction/additions/README.md#how-to-read-a-schedule) use numeric weights and one `w` row per output.
 
 | Factor | Shape | MMC JSON | TXT |
 |---|---|---|---|

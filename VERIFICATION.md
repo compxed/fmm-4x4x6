@@ -17,6 +17,7 @@ A successful check reports the file name and the number of exact equations check
 | Main selections in MMC JSON | `python3 verify.py --mmc` |
 | Main selections in all three encodings | `python3 verify.py` |
 | Additional coefficient classes | `python3 verify.py --ring-variants` |
+| [Shared sums for 4×4×4 and 12×12×12](construction/additions/README.md) including both operation counts | `python3 construction/additions/check.py` |
 | Shared sums for 3×5×n, including graphs and basis changes | `python3 construction/linear_graphs/check.py` |
 | Earlier files, including alternate scalings | `python3 verify.py --history` |
 | File integrity | `sha256sum --quiet -c SHA256SUMS` |
