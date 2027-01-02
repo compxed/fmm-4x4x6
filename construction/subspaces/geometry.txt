@@ -1,0 +1,29 @@
+3x3x6_40:012 prime 3 by kernel dimension [(1, (4, 16)), (2, (8, 120)), (3, (13, 64)), (4, (20, 12)), (5, (29, 6))]
+  Intersections 122 exceptional 16
+  k 1 maximum 4 rational maximisers 16 full differential rank 5
+  k 2 maximum 8 rational maximisers 120 full differential rank 8
+  k 3 maximum 13 rational maximisers 64 full differential rank 9
+  Maximum among the 440 spans of four exceptional lines 18
+  k 4 maximum 20 rational maximisers 12 full differential rank 8
+  k 5 maximum 29 rational maximisers 6 full differential rank 5
+3x3x6_40:102 prime 3 by kernel dimension [(1, (4, 16)), (2, (8, 120)), (3, (13, 64)), (4, (20, 12)), (5, (29, 6))]
+  Intersections 122 exceptional 16
+  k 1 maximum 4 rational maximisers 16 full differential rank 5
+  k 2 maximum 8 rational maximisers 120 full differential rank 8
+  k 3 maximum 13 rational maximisers 64 full differential rank 9
+  Maximum among the 440 spans of four exceptional lines 18
+  k 4 maximum 20 rational maximisers 12 full differential rank 8
+  k 5 maximum 29 rational maximisers 6 full differential rank 5
+j4x4x4_m48_Q:012 prime 5 by kernel dimension [(1, (8, 2)), (2, (18, 8)), (3, (32, 2))]
+  k 1 attained over Q 8
+  k 2 attained over Q 18
+  k 3 attained over Q 32
+j4x4x6_m72_Q:012 prime 3 by kernel dimension [(1, (8, 3)), (2, (18, 12)), (3, (32, 3)), (4, (42, 12)), (5, (56, 3))]
+  k 1 attained over Q 8
+  k 2 attained over Q 18
+  k 3 attained over Q 32
+  k 4 attained over Q 42
+  k 5 attained over Q 56
+add162_3x3x8_55:201 prime 5 by kernel dimension [(1, (9, 4)), (2, (20, 3))]
+  k 1 attained over Q 9
+  k 2 attained over Q 20
