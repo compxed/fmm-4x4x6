@@ -68,7 +68,7 @@ def main():
         for name,raw in export(read(path)):
             if path.parent.name in ('variants', 'rebuilt', 'reduced', 'balanced', 'paired_blocks', 'frames', 'cyclic_windows',
                                     'rectangular_windows', 'window_derivatives', 'odd_windows', 'window_cuts', 'diagonal',
-                                    'cyclic_cuts', 'integer_layers', 'linear_graphs', 'dual_blocks'):
+                                    'cyclic_cuts', 'integer_layers', 'linear_graphs', 'dual_blocks', 'boundary_geometry'):
                 name = str(Path(name).parent / path.parent.name / Path(name).name)
             if args.out:
                 p=args.out/name

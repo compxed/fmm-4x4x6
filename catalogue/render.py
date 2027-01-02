@@ -17,6 +17,9 @@ import verify
 # Each row belongs to one family, including descendants filed with their parent.
 # The last two fields describe the method and link to its construction notes.
 FAMILIES = [
+    ("Boundary geometry", {"boundary geometry"},
+     "Project groups of terms together and combine relations across two block sizes",
+     "construction/boundary_geometry/README.md"),
     ("Unequal blocks and shared column corrections",
      {"unequal block grouping", "shared column correction", "sum of blocks", "layers",
       "groups and layers", "second-pass block sum", "2x3x4 grouping", "3x4x8 grouping"},
@@ -255,7 +258,8 @@ def views():
         rows = list(csv.DictReader(src))
     variants = {r["format"]: r for r in other_coefficients()}
     alternatives = defaultdict(list)
-    for source in ("cyclic_cuts/denominators.csv", "window_cuts/alternatives.csv", "dual_blocks/alternatives.csv"):
+    for source in ("cyclic_cuts/denominators.csv", "window_cuts/alternatives.csv", "dual_blocks/alternatives.csv",
+                   "boundary_geometry/alternatives.csv"):
         with (ROOT / "construction" / source).open(encoding="utf-8") as src:
             for alternative in csv.DictReader(src):
                 alternatives[alternative["format"]].append(alternative)

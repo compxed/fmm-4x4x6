@@ -5766,6 +5766,165 @@ COMPRESSED.update(DUAL_BLOCKS)
 TERNARY |= frozenset(((15, 16, 22, 3084), (19, 28, 30, 8724)))
 
 
+# Grouped projections and boundary relations. These costs and denominators
+# are deliberately independent of the exported files and catalogue.
+BOUNDARY_GEOMETRY = {
+    (4, 16, 21, 870): 2,
+    (4, 16, 29, 1194): 6,
+    (4, 20, 25, 1264): 2,
+    (4, 20, 28, 1408): 2,
+    (5, 14, 19, 885): 8,
+    (5, 20, 30, 1908): 8,
+    (5, 22, 30, 2095): 8,
+    (6, 12, 25, 1092): 8,
+    (6, 13, 13, 672): 12,
+    (6, 14, 19, 1004): 8,
+    (6, 14, 20, 1059): 8,
+    (6, 17, 21, 1344): 2,
+    (6, 17, 23, 1450): 8,
+    (6, 17, 24, 1486): 8,
+    (6, 19, 23, 1606): 8,
+    (6, 19, 24, 1656): 8,
+    (6, 20, 30, 2122): 8,
+    (6, 25, 31, 2789): 2,
+    (7, 9, 13, 557): 8,
+    (7, 10, 13, 611): 2,
+    (7, 13, 23, 1341): 8,
+    (7, 16, 17, 1220): 2,
+    (7, 16, 25, 1753): 4,
+    (7, 24, 27, 2764): 48,
+    (8, 14, 18, 1248): 4,
+    (8, 14, 19, 1336): 4,
+    (8, 14, 28, 1909): 12960,
+    (8, 15, 17, 1274): 6,
+    (8, 15, 19, 1417): 4,
+    (8, 16, 17, 1331): 2,
+    (8, 16, 25, 1930): 2,
+    (8, 16, 27, 2068): 6,
+    (8, 17, 32, 2611): 180,
+    (8, 20, 25, 2381): 12960,
+    (8, 20, 27, 2563): 60,
+    (8, 20, 29, 2751): 12960,
+    (8, 20, 31, 2945): 2,
+    (8, 20, 32, 3003): 60,
+    (8, 23, 27, 2968): 6,
+    (8, 24, 27, 3042): 48,
+    (9, 11, 15, 942): 8,
+    (9, 13, 15, 1098): 48,
+    (9, 13, 17, 1223): 8,
+    (9, 13, 18, 1268): 8,
+    (9, 13, 27, 1906): 8,
+    (9, 16, 24, 2006): 8,
+    (9, 22, 27, 3087): 8,
+    (9, 23, 24, 2814): 1152,
+    (9, 24, 25, 3030): 288,
+    (9, 24, 26, 3133): 288,
+    (9, 25, 25, 3210): 288,
+    (9, 29, 29, 4356): 144,
+    (9, 29, 32, 4752): 144,
+    (10, 12, 22, 1609): 72,
+    (10, 13, 20, 1620): 1,
+    (10, 14, 19, 1652): 1,
+    (10, 14, 25, 2132): 1,
+    (10, 15, 29, 2578): 60,
+    (10, 16, 23, 2218): 12960,
+    (10, 16, 29, 2760): 60,
+    (10, 16, 30, 2834): 60,
+    (10, 16, 31, 2951): 60,
+    (10, 17, 29, 2919): 30,
+    (10, 17, 30, 2996): 30,
+    (10, 18, 29, 3040): 30,
+    (10, 19, 27, 3052): 6,
+    (10, 19, 28, 3140): 60,
+    (10, 23, 28, 3730): 60,
+    (10, 23, 31, 4130): 60,
+    (10, 24, 27, 3692): 103680,
+    (10, 28, 28, 4510): 1,
+    (11, 12, 17, 1357): 32,
+    (11, 13, 21, 1828): 2,
+    (11, 14, 17, 1624): 32,
+    (11, 16, 17, 1806): 4,
+    (11, 16, 25, 2593): 12960,
+    (11, 16, 26, 2678): 12960,
+    (11, 17, 27, 2972): 12960,
+    (11, 18, 27, 3087): 192,
+    (12, 12, 13, 1134): 8,
+    (12, 14, 16, 1613): 12,
+    (12, 15, 16, 1724): 4,
+    (12, 16, 29, 3168): 144,
+    (12, 17, 24, 2801): 16,
+    (12, 18, 25, 3036): 288,
+    (12, 19, 24, 3087): 1440,
+    (12, 19, 25, 3255): 51840,
+    (12, 19, 28, 3630): 51840,
+    (13, 14, 16, 1779): 2,
+    (13, 16, 17, 2133): 12,
+    (13, 16, 19, 2365): 24,
+    (13, 16, 22, 2719): 360,
+    (13, 16, 26, 3171): 12960,
+    (13, 16, 29, 3528): 12960,
+    (13, 17, 26, 3400): 8,
+    (13, 19, 28, 4026): 48,
+    (13, 20, 20, 3061): 6,
+    (13, 20, 22, 3347): 12,
+    (13, 20, 31, 4598): 36,
+    (13, 22, 23, 3864): 8,
+    (13, 22, 28, 4620): 60,
+    (14, 15, 20, 2499): 2,
+    (14, 15, 28, 3386): 120,
+    (14, 16, 28, 3624): 120,
+    (14, 17, 28, 3827): 60,
+    (14, 18, 28, 3987): 12,
+    (14, 19, 28, 4323): 24,
+    (14, 19, 32, 4828): 120,
+    (14, 20, 27, 4334): 2,
+    (14, 20, 28, 4510): 1,
+    (14, 20, 31, 4902): 36,
+    (14, 21, 32, 5240): 60,
+    (15, 17, 22, 3274): 8,
+    (15, 22, 28, 5180): 60,
+    (15, 23, 28, 5390): 60,
+    (16, 19, 20, 3518): 6,
+    (16, 21, 22, 4221): 72,
+    (16, 21, 28, 5286): 120,
+    (16, 28, 31, 7549): 2,
+    (17, 19, 32, 5720): 120,
+    (17, 21, 32, 6208): 12,
+    (17, 22, 28, 5831): 60,
+    (17, 23, 28, 6069): 960,
+    (18, 23, 28, 6307): 960,
+    (18, 28, 28, 7648): 8,
+    (19, 24, 28, 6952): 120,
+    (19, 24, 30, 7354): 8,
+    (19, 25, 30, 7794): 8,
+    (19, 25, 32, 8220): 960,
+    (19, 26, 31, 8421): 960,
+    (19, 26, 32, 8524): 960,
+    (19, 28, 30, 8722): 8,
+    (19, 28, 31, 9012): 12,
+    (19, 28, 32, 9130): 6,
+    (20, 25, 28, 7603): 60,
+    (20, 28, 29, 8750): 240,
+    (20, 28, 31, 9345): 60,
+    (20, 29, 31, 9767): 60,
+    (20, 29, 32, 9906): 30,
+    (20, 31, 32, 10624): 480,
+    (21, 26, 32, 9280): 6,
+    (21, 27, 32, 9600): 30,
+    (22, 28, 32, 10384): 30,
+}
+BEFORE_BOUNDARY_GEOMETRY = BOUNDS
+for _spec, _den in BOUNDARY_GEOMETRY.items():
+    _old = _CURRENT.get(_spec[:3])
+    if _old and _old[3] <= _spec[3]:
+        raise ValueError(f"non-improving replacement {_spec} for {_old}")
+    _CURRENT[_spec[:3]] = _spec
+    DENOMINATORS[_spec] = _den
+HISTORY += tuple(s for s in BEFORE_BOUNDARY_GEOMETRY if _CURRENT[s[:3]] != s)
+BOUNDS = tuple(sorted(_CURRENT.values()))
+COMPRESSED.update(BOUNDARY_GEOMETRY)
+
+
 def ring_variants():
     """Lowest published count in the other coefficient class for each active format."""
     integral = {s[:3]: DENOMINATORS[s] == 1 for s in BOUNDS}
@@ -6200,6 +6359,8 @@ def ring_coefficients(spec):
 
 def selected_name(spec, formatter):
     """Path within schemes/ or catalogue/maple/ for the selected coefficients."""
+    if spec in BOUNDARY_GEOMETRY:
+        return "boundary_geometry/" + formatter(*spec)
     if spec in DUAL_BLOCKS:
         return "dual_blocks/" + formatter(*spec)
     if spec in LINEAR_GRAPHS:
@@ -6306,6 +6467,9 @@ def main():
     group.add_argument("--mmc", action="store_true", help="check the current JSON index files only")
     group.add_argument("--ring-variants", dest="group", action="store_const", const=RING_VARIANTS,
                        help="verify the alternative integer or fractional files in the catalogue tables")
+    group.add_argument("--boundary-geometry", dest="group", action="store_const", const=BOUNDARY_GEOMETRY,
+                       help="grouped projections and boundary relations")
+    group.add_argument("--boundary-geometry-mmc", action="store_true", help="boundary geometry in MMC JSON")
     group.add_argument("--dual-blocks", dest="group", action="store_const", const=DUAL_BLOCKS,
                        help="unequal blocks, shared column corrections, layers and sums")
     group.add_argument("--dual-blocks-mmc", action="store_true", help="dual blocks in MMC JSON")
@@ -6448,6 +6612,8 @@ def main():
             return 1
         print(f"PASS 3x12x{n} in {rank} products, {count:,} exact equations.")
         return 0
+    if args.boundary_geometry_mmc:
+        args.group, args.mmc = BOUNDARY_GEOMETRY, True
     if args.dual_blocks_mmc:
         args.group, args.mmc = DUAL_BLOCKS, True
     if args.integer_layers_mmc:
@@ -6556,9 +6722,9 @@ def main():
                 name = diagonal_name(spec, formatter)
             elif args.group is RING_VARIANTS:
                 name = ring_name(spec, formatter)
-            elif (args.group is None or args.group is DUAL_BLOCKS
+            elif (args.group is None or args.group is BOUNDARY_GEOMETRY or args.group is DUAL_BLOCKS
                   or args.group is WINDOW_CUTS or args.group is ODD_WINDOWS
-                  or (args.group is HISTORY and (spec in WINDOW_CUTS
+                  or (args.group is HISTORY and (spec in DUAL_BLOCKS or spec in WINDOW_CUTS
                                                 or spec in CYCLIC_CUT_PRIMARY or spec in INTEGER_LAYER_PRIMARY))):
                 name = selected_name(spec, formatter)
             elif previous_release or (args.group is HISTORY and (

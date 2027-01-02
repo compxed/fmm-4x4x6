@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Boundary geometry
+
+The [input manifest](construction/boundary_geometry/sources.csv) records the source links and SHA-256 digests of the local encodings. The [inner products](construction/boundary_geometry/inner_sources.json) and [recipes](construction/boundary_geometry/recipes.json.gz) record how these inputs were grouped, projected, composed and reduced. See [the input notes](construction/boundary_geometry/README.md#inputs-and-attribution) for the text block from Lille and the earlier grid construction.
+
 ## Unequal blocks and shared column corrections
 
 The [input notes](construction/dual_blocks/README.md#inputs-and-attribution) link to the original collections and licences. The [source manifest](construction/dual_blocks/sources.csv) records the inputs to the search, including earlier block encodings. The [recipes](construction/dual_blocks/recipes.csv) and [plans](construction/dual_blocks/plans.json.gz) record the changes to each selected scheme. The [family witnesses](construction/dual_blocks/families.csv) use existing schemes to certify the costs of the small products.

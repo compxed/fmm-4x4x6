@@ -38,6 +38,43 @@ Omit `--kernel /tmp/fmm-check` to use Python alone with `verify.py`. Some family
 Expand a topic to see its commands. The integer layer and cyclic cut checkers compare all three encodings and can verify the pair ranks independently. Reconstruction reproduces the JSON from the input blocks.
 
 <details>
+<summary id="boundary-geometry">Boundary geometry</summary>
+
+The [independent verifier](verify.py) checks TXT, JSON and Maple. Use `--boundary-geometry-mmc` for JSON alone. The following command uses the optional kernel compiled above.
+
+~~~sh
+python3 verify.py --boundary-geometry --kernel /tmp/fmm-check --jobs 3
+~~~
+
+The [generator](construction/boundary_geometry/rebuild.py) reconstructs all the JSON files and checks their uncompressed SHA-256 digests. It needs Python 3.10 or later, the standard library and assertions enabled. Give one or more formats to select a subset. Add `--out DIR` to keep the files. The [family calculator](construction/boundary_geometry/families.py) accepts a format followed by the number of complete layers on each axis in the plan's orientation.
+
+~~~sh
+cd construction/boundary_geometry
+python3 rebuild.py 7x9x13 9x24x25
+python3 families.py 4x16x21 2 2 4
+python3 families.py | diff - families.csv
+python3 boundary.py | diff - boundary.csv
+~~~
+
+From the same directory, the [integer checker](construction/frames/exact.cpp) uses C++17 and GMP to verify all the input tensors and, optionally, all rebuilt products.
+
+~~~sh
+g++ -O3 -std=c++17 ../frames/exact.cpp -lgmpxx -lgmp -o /tmp/fmm-inputs
+python3 check_inputs.py /tmp/fmm-inputs
+python3 rebuild.py --check /tmp/fmm-inputs
+~~~
+
+The [direction proof](construction/boundary_geometry/DIRECTIONS.md) has a separate finite enumeration and rational lift check. These commands also test the grid and the projections through spans of its nodes.
+
+~~~sh
+g++ -O3 -std=c++17 prime.cpp -o /tmp/fmm-directions
+python3 directions.py /tmp/fmm-directions | diff - directions.txt
+python3 grid_cuts.py /tmp/fmm-directions | diff - grid_cuts.csv
+~~~
+
+</details>
+
+<details>
 <summary>Unequal blocks and shared column corrections</summary>
 
 The [root verifier](verify.py) checks TXT, MMC JSON and Maple independently of the generator. Use `--dual-blocks-mmc` for the JSON files alone.

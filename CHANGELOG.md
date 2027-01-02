@@ -6,6 +6,12 @@ Each entry describes the schemes as published on that date. For the current choi
 
 ## 2 January 2027
 
+### Boundary geometry
+
+Added [53 formats and lowered 90 existing product counts](construction/boundary_geometry/results.csv). The [earlier schemes](construction/boundary_geometry/earlier.csv) remain available. Both catalogue views retain useful integer and fractional alternatives.
+
+The [family bounds](construction/boundary_geometry/PROOF.md) combine projected groups and relations on two levels. The [classification of rational directions](construction/boundary_geometry/DIRECTIONS.md) recovers the grid in the denominator-six variant of ⟨3,4,9⟩. The [verification guide](VERIFICATION.md#boundary-geometry) covers reconstruction, exact coefficient checks and the finite enumeration.
+
 ### Unequal blocks and shared column corrections
 
 Added [35 new bounds, 128 reductions and 21 equal-count schemes with lower direct addition costs](construction/dual_blocks/results.csv). The [simplifications](construction/dual_blocks/coefficients.csv) save 3,895,384 direct additions across 178 files at fixed product counts. The [earlier selections](construction/dual_blocks/earlier.csv) remain available. Both catalogue views show useful integer and fractional alternatives.
