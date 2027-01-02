@@ -166,9 +166,12 @@ format,products,coefficient_class,denominator_lcm,json,txt,maple
 4x9x21,516,ZT,1,schemes/balanced/4x9x21_m516_ZT.json.gz,schemes/balanced/4x9x21_516.txt.gz,catalogue/maple/balanced/4x9x21_rank516_tensor.mpl.gz
 4x10x25,685,ZT,1,schemes/balanced/4x10x25_m685_ZT.json.gz,schemes/balanced/4x10x25_685.txt.gz,catalogue/maple/balanced/4x10x25_rank685_tensor.mpl.gz
 4x10x30,820,ZT,1,schemes/balanced/4x10x30_m820_ZT.json.gz,schemes/balanced/4x10x30_820.txt.gz,catalogue/maple/balanced/4x10x30_rank820_tensor.mpl.gz
+4x12x27,861,Z,1,schemes/paired_blocks/4x12x27_m861_Z.json.gz,schemes/paired_blocks/4x12x27_861.txt.gz,catalogue/maple/paired_blocks/4x12x27_rank861_tensor.mpl.gz
 4x12x30,952,Z,1,schemes/paired_blocks/4x12x30_m952_Z.json.gz,schemes/paired_blocks/4x12x30_952.txt.gz,catalogue/maple/paired_blocks/4x12x30_rank952_tensor.mpl.gz
 4x13x29,1004,ZT,1,schemes/balanced/4x13x29_m1004_ZT.json.gz,schemes/balanced/4x13x29_1004.txt.gz,catalogue/maple/balanced/4x13x29_rank1004_tensor.mpl.gz
 4x15x23,902,Q,6,schemes/balanced/4x15x23_m902_Q.json.gz,schemes/balanced/4x15x23_902.txt.gz,catalogue/maple/balanced/4x15x23_rank902_tensor.mpl.gz
+4x16x21,879,Z,1,schemes/paired_blocks/4x16x21_m879_Z.json.gz,schemes/paired_blocks/4x16x21_879.txt.gz,catalogue/maple/paired_blocks/4x16x21_rank879_tensor.mpl.gz
+4x17x28,1240,Z,1,schemes/paired_blocks/4x17x28_m1240_Z.json.gz,schemes/paired_blocks/4x17x28_1240.txt.gz,catalogue/maple/paired_blocks/4x17x28_rank1240_tensor.mpl.gz
 5x7x13,324,Z,1,schemes/cyclic_cuts/5x7x13_m324_Z.json.gz,schemes/cyclic_cuts/5x7x13_324.txt.gz,catalogue/maple/cyclic_cuts/5x7x13_rank324_tensor.mpl.gz
 5x7x14,342,Q,6,schemes/window_cuts/5x7x14_m342_Q.json.gz,schemes/window_cuts/5x7x14_342.txt.gz,catalogue/maple/window_cuts/5x7x14_rank342_tensor.mpl.gz
 5x7x15,372,Z,1,schemes/cyclic_cuts/5x7x15_m372_Z.json.gz,schemes/cyclic_cuts/5x7x15_372.txt.gz,catalogue/maple/cyclic_cuts/5x7x15_rank372_tensor.mpl.gz
@@ -256,6 +259,7 @@ format,products,coefficient_class,denominator_lcm,json,txt,maple
 5x22x31,2223,Z,1,schemes/integer_layers/5x22x31_m2223_Z.json.gz,schemes/integer_layers/5x22x31_2223.txt.gz,catalogue/maple/integer_layers/5x22x31_rank2223_tensor.mpl.gz
 5x24x26,2020,Z,1,schemes/integer_layers/5x24x26_m2020_Z.json.gz,schemes/integer_layers/5x24x26_2020.txt.gz,catalogue/maple/integer_layers/5x24x26_rank2020_tensor.mpl.gz
 5x24x32,2433,Z,1,schemes/paired_blocks/5x24x32_m2433_Z.json.gz,schemes/paired_blocks/5x24x32_2433.txt.gz,catalogue/maple/paired_blocks/5x24x32_rank2433_tensor.mpl.gz
+5x25x25,2045,Z,1,schemes/integer_layers/5x25x25_m2045_Z.json.gz,schemes/integer_layers/5x25x25_2045.txt.gz,catalogue/maple/integer_layers/5x25x25_rank2045_tensor.mpl.gz
 5x25x27,2192,Z,1,schemes/integer_layers/5x25x27_m2192_Z.json.gz,schemes/integer_layers/5x25x27_2192.txt.gz,catalogue/maple/integer_layers/5x25x27_rank2192_tensor.mpl.gz
 5x26x26,2188,Z,1,schemes/integer_layers/5x26x26_m2188_Z.json.gz,schemes/integer_layers/5x26x26_2188.txt.gz,catalogue/maple/integer_layers/5x26x26_rank2188_tensor.mpl.gz
 5x27x28,2452,Z,1,schemes/integer_layers/5x27x28_m2452_Z.json.gz,schemes/integer_layers/5x27x28_2452.txt.gz,catalogue/maple/integer_layers/5x27x28_rank2452_tensor.mpl.gz
@@ -323,6 +327,8 @@ format,products,coefficient_class,denominator_lcm,json,txt,maple
 9x24x27,3350,ZT,1,schemes/integer_layers/9x24x27_m3350_ZT.json.gz,schemes/integer_layers/9x24x27_3350.txt.gz,catalogue/maple/integer_layers/9x24x27_rank3350_tensor.mpl.gz
 9x25x27,3552,ZT,1,schemes/integer_layers/9x25x27_m3552_ZT.json.gz,schemes/integer_layers/9x25x27_3552.txt.gz,catalogue/maple/integer_layers/9x25x27_rank3552_tensor.mpl.gz
 9x26x27,3691,ZT,1,schemes/integer_layers/9x26x27_m3691_ZT.json.gz,schemes/integer_layers/9x26x27_3691.txt.gz,catalogue/maple/integer_layers/9x26x27_rank3691_tensor.mpl.gz
+9x28x29,4159,ZT,1,schemes/paired_blocks/9x28x29_m4159_ZT.json.gz,schemes/paired_blocks/9x28x29_4159.txt.gz,catalogue/maple/paired_blocks/9x28x29_rank4159_tensor.mpl.gz
+10x13x20,1626,Z,1,schemes/paired_blocks/10x13x20_m1626_Z.json.gz,schemes/paired_blocks/10x13x20_1626.txt.gz,catalogue/maple/paired_blocks/10x13x20_rank1626_tensor.mpl.gz
 10x13x26,2068,ZT,1,schemes/frames/10x13x26_m2068_ZT.json.gz,schemes/frames/10x13x26_2068.txt.gz,catalogue/maple/frames/10x13x26_rank2068_tensor.mpl.gz
 10x13x28,2211,Z,1,schemes/frames/10x13x28_m2211_Z.json.gz,schemes/frames/10x13x28_2211.txt.gz,catalogue/maple/frames/10x13x28_rank2211_tensor.mpl.gz
 10x13x32,2517,Z,1,schemes/frames/10x13x32_m2517_Z.json.gz,schemes/frames/10x13x32_2517.txt.gz,catalogue/maple/frames/10x13x32_rank2517_tensor.mpl.gz
@@ -333,6 +339,7 @@ format,products,coefficient_class,denominator_lcm,json,txt,maple
 10x16x33,3124,Z,1,schemes/10x16x33_m3124_Z.json.gz,schemes/10x16x33_3124.txt.gz,catalogue/maple/10x16x33_rank3124_tensor.mpl.gz
 10x17x22,2263,ZT,1,schemes/paired_blocks/10x17x22_m2263_ZT.json.gz,schemes/paired_blocks/10x17x22_2263.txt.gz,catalogue/maple/paired_blocks/10x17x22_rank2263_tensor.mpl.gz
 10x18x27,2862,Q,8,schemes/balanced/10x18x27_m2862_Q.json.gz,schemes/balanced/10x18x27_2862.txt.gz,catalogue/maple/balanced/10x18x27_rank2862_tensor.mpl.gz
+10x18x29,3060,Z,1,schemes/paired_blocks/10x18x29_m3060_Z.json.gz,schemes/paired_blocks/10x18x29_3060.txt.gz,catalogue/maple/paired_blocks/10x18x29_rank3060_tensor.mpl.gz
 11x13x26,2229,Z,1,schemes/cyclic_cuts/11x13x26_m2229_Z.json.gz,schemes/cyclic_cuts/11x13x26_2229.txt.gz,catalogue/maple/cyclic_cuts/11x13x26_rank2229_tensor.mpl.gz
 11x13x27,2359,Z,1,schemes/cyclic_cuts/11x13x27_m2359_Z.json.gz,schemes/cyclic_cuts/11x13x27_2359.txt.gz,catalogue/maple/cyclic_cuts/11x13x27_rank2359_tensor.mpl.gz
 11x13x28,2442,Z,1,schemes/integer_layers/11x13x28_m2442_Z.json.gz,schemes/integer_layers/11x13x28_2442.txt.gz,catalogue/maple/integer_layers/11x13x28_rank2442_tensor.mpl.gz
@@ -353,5 +360,8 @@ format,products,coefficient_class,denominator_lcm,json,txt,maple
 13x14x30,3192,ZT,1,schemes/balanced/13x14x30_m3192_ZT.json.gz,schemes/balanced/13x14x30_3192.txt.gz,catalogue/maple/balanced/13x14x30_rank3192_tensor.mpl.gz
 13x14x32,3403,ZT,1,schemes/13x14x32_m3403_ZT.json,schemes/13x14x32_3403.txt,catalogue/maple/13x14x32_rank3403_tensor.mpl
 13x21x23,3744,Z,1,schemes/integer_layers/13x21x23_m3744_Z.json.gz,schemes/integer_layers/13x21x23_3744.txt.gz,catalogue/maple/integer_layers/13x21x23_rank3744_tensor.mpl.gz
+14x17x28,3888,Z,1,schemes/frames/14x17x28_m3888_Z.json.gz,schemes/frames/14x17x28_3888.txt.gz,catalogue/maple/frames/14x17x28_rank3888_tensor.mpl.gz
+14x18x28,4037,ZT,1,schemes/frames/14x18x28_m4037_ZT.json.gz,schemes/frames/14x18x28_4037.txt.gz,catalogue/maple/frames/14x18x28_rank4037_tensor.mpl.gz
 19x25x30,7842,Z,1,schemes/balanced/19x25x30_m7842_Z.json.gz,schemes/balanced/19x25x30_7842.txt.gz,catalogue/maple/balanced/19x25x30_rank7842_tensor.mpl.gz
 20x27x31,9078,ZT,1,schemes/balanced/20x27x31_m9078_ZT.json.gz,schemes/balanced/20x27x31_9078.txt.gz,catalogue/maple/balanced/20x27x31_rank9078_tensor.mpl.gz
+20x28x31,9368,Z,1,schemes/frames/20x28x31_m9368_Z.json.gz,schemes/frames/20x28x31_9368.txt.gz,catalogue/maple/frames/20x28x31_rank9368_tensor.mpl.gz

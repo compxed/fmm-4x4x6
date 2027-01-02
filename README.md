@@ -4,7 +4,7 @@ Bartosz Paprzycki · **[Browse by dimension](catalogue/README.md)** · **[Browse
 
 A format ⟨m,k,n⟩ means multiplying an m × k matrix by a k × n matrix. Each scheme gives an explicit upper bound on the number of ordered bilinear products. Every format has a full set of coefficients in JSON, TXT and Maple.
 
-Both catalogue views show **integer** and **fractional** schemes side by side when available. The [main CSV](catalogue/results.csv) and [MMC index](matmulcatalog-index.json) select one scheme per format. The [additional files](catalogue/ring_variants.csv) keep the other coefficient class accessible. Where several fractional versions are shown, D gives the least common denominator of each scheme.
+Both catalogue views show **integer** and **fractional** schemes side by side when available. The [main CSV](catalogue/results.csv) and [MMC index](matmulcatalog-index.json) select one scheme per format. The [additional files](catalogue/ring_variants.csv) keep the other coefficient class accessible. When several fractional versions are shown, D gives the least common denominator of each scheme. An alternative can avoid a prime required by the selected scheme even when its D is larger.
 
 [Licence and attribution](NOTICE.md) · [CC BY 4.0 for coefficients](LICENSE) · [MIT for code](LICENSE-CODE) · [Cite this collection](CITATION.cff)
 
@@ -24,7 +24,7 @@ The search is for triples of factors that make this identity hold for every A an
 4. **Project before completing the grid.** In the earlier [⟨3,8,20⟩ construction](construction/quotients/README.md#the-latin-cube), quotienting 27 columns by seven directions removes all 56 missing scalar directions. The original 192 vertex pairs and 144 line pairs suffice. Solve for V on the smaller space.
 5. **Reuse a scheme in other dimensions.** Split a matrix into blocks, restrict it to a subspace or use one scheme inside another. For example, splitting 25 columns into 16 and 9 gives 182 + 104 = 286 products for ⟨4,4,25⟩. Using the same 182-product scheme inside Strassen's seven products gives 1,274 for ⟨8,8,32⟩.
 6. **Adapt the inner products to the blocks.** In [⟨8,8,31⟩](construction/derived/README.md#strassen-on-blocks), split 31 columns into 16 and 15. Four products need the wider blocks and three can use the narrower ones. This gives 4 × 182 + 3 × 175 = 1,253.
-7. **Look for redundant products.** When several terms share a factor, a linear dependence among their other factors can let us remove a term and adjust the surviving weights. [The resulting scheme for ⟨20,28,32⟩](BLOCKS.md#reductions-by-linear-dependence) uses 9,615 products.
+7. **Look for redundant products.** A dependence among pairs of factors lets us remove a term and adjust the surviving weights. In [⟨19,28,32⟩](construction/dual_blocks/README.md#unequal-blocks), seven relations among V and W pairs reduce 9,144 products to 9,137.
 8. **Choose the grid for the target product.** In the [practical 80-product grid](construction/grid_variants/README.md#why-the-grid-matters), two pairs of terms share a left factor up to scaling. When the blocks are 6 × 4 × 3, each pair costs 105 products together or 108 separately. This gives 76 × 54 + 2 × 105 = 4,314.
 9. **Change coordinates before restricting a dimension.** For [⟨13,13,27⟩](construction/coordinates/README.md#projections-and-elimination), start with 2,716 terms on 28 columns. Removing one direction leaves 2,712 products. Linear relations among the remaining terms bring the count to 2,691.
 10. **Align the coordinates of adjacent blocks.** In [⟨12,32,35⟩](construction/grouped_234/README.md#twelve-eliminations), four pairs of the 20 outer terms share a left factor. Expanding the grouped terms gives 7,352 products. A permutation in the twelve single blocks makes twelve signed dependencies visible.
@@ -45,6 +45,8 @@ The search is for triples of factors that make this identity hold for every A an
 25. **Pair boundary corrections.** [Combine two off-diagonal entries](construction/diagonal/PROOF.md) into one output of a smaller matrix product.
 26. **Cut unequal cycles.** [Remove a shared prefix and one long label](construction/cyclic_cuts/PROOF.md), then use equal sums of pairs of factors to eliminate products. A third cut removes the remaining diagonal corrections.
 27. **Fit products to the surviving layers.** [Split each axis into layers](construction/integer_layers/PROOF.md). For each outer term, keep only the layers that contribute on both sides and choose a smaller product for the resulting dimensions.
+28. **Group unequal blocks.** In [⟨20,28,32⟩](construction/dual_blocks/README.md#unequal-blocks), 24 pairs share an output direction. Combining inner widths 4 and 3 gives 24 products of size ⟨5,7,16⟩ and leaves three smaller products, for 9,456 in total.
+29. **Choose the small product that closes the window.** Four pairs of coordinates let a ⟨3,4,2⟩ product cover two outputs. This gives $R(3,9,2k+1)\le 38k+23$ for $k\ge 10$. The [family formulas and proof](construction/dual_blocks/PROOF.md) include a [generator](construction/dual_blocks/family.py) for arbitrary admissible widths.
 
 ## Catalogue by construction
 
@@ -52,6 +54,7 @@ Choose a family to see its formats, costs and coefficients. Each format appears 
 
 | Construction family | Method |
 |---|---|
+| [Unequal blocks and shared column corrections](catalogue/by_method.md#unequal-blocks-and-shared-column-corrections) | Group terms on unequal blocks or share an odd column with an existing output · [Notes](construction/dual_blocks/README.md) |
 | [Shared sums for 3×5×n](catalogue/by_method.md#shared-sums-for-3×5×n) | Split the columns and reuse partial sums in the two input maps and the output map · [Notes](construction/linear_graphs/README.md) |
 | [Integer layers and block sums](catalogue/by_method.md#integer-layers-and-block-sums) | Fit a smaller product to the surviving layers of each outer term, then eliminate dependent pairs · [Notes](construction/integer_layers/README.md) |
 | [Cyclic cuts](catalogue/by_method.md#cyclic-cuts) | Project a shared prefix and use equal sums of pairs of factors to eliminate products · [Notes](construction/cyclic_cuts/README.md) |
@@ -106,7 +109,7 @@ The [balanced 3×4×9 scheme](schemes/balanced/3x4x9_m80_Q.json.gz) has 80 produ
 
 The [archive](archive/README.md) keeps retired schemes at their original ranks. A format can return to the active catalogue with fewer products. Earlier releases keep their file paths so that their constructions and citations remain reproducible.
 
-The [equal-count variants](construction/coordinates/SCHEMES.md#same-count) use fewer nonzero coefficients or a smaller common denominator. For ⟨3,17,23⟩, the [842-product scheme](schemes/balanced/3x17x23_m842_Q.json.gz) has common denominator 60. The [843-product scheme](schemes/3x17x23_m843_ZT.json.gz) uses integer coefficients.
+The [equal-count variants](construction/coordinates/SCHEMES.md#same-count) use fewer nonzero coefficients or a smaller common denominator. For ⟨3,17,23⟩, the [831-product scheme](schemes/dual_blocks/3x17x23_m831_Q.json.gz) has common denominator 420. The [842-product scheme](schemes/balanced/3x17x23_m842_Q.json.gz) has common denominator 60. The [843-product scheme](schemes/3x17x23_m843_ZT.json.gz) uses only 0 and ±1.
 
 [Rectangular windows with fewer additions](construction/rectangular_windows/README.md#fewer-additions-at-fixed-product-counts) give 1,664 products for ⟨9,12,26⟩, 2,220 for ⟨9,14,30⟩ and 2,310 for ⟨11,12,30⟩. In the first scheme, changes of basis and cancellations reduce direct additions from 86,910 to 50,719. All three schemes require 2, 3 and 5 to be invertible.
 

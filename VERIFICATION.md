@@ -38,6 +38,31 @@ Omit `--kernel /tmp/fmm-check` to use Python alone with `verify.py`. Some family
 Expand a topic to see its commands. The integer layer and cyclic cut checkers compare all three encodings and can verify the pair ranks independently. Reconstruction reproduces the JSON from the input blocks.
 
 <details>
+<summary>Unequal blocks and shared column corrections</summary>
+
+The [root verifier](verify.py) checks TXT, MMC JSON and Maple independently of the generator. Use `--dual-blocks-mmc` for the JSON files alone.
+
+~~~sh
+python3 verify.py --dual-blocks --kernel /tmp/fmm-check --jobs 3
+~~~
+
+The [family checker](construction/dual_blocks/check.py) verifies the small products and recomputes the constants in the [proof](construction/dual_blocks/PROOF.md). The following example generates an additional width and checks its entire tensor with Python integers. The generator writes to a new file.
+
+~~~sh
+python3 construction/dual_blocks/family.py 3 9 33 example-3x9x33.json
+python3 construction/dual_blocks/check.py example-3x9x33.json
+~~~
+
+For the published files, `--published` also checks the digests, coefficient classes, peaks, nonzero counts and direct additions using C++17 and GMP. The optional `--pairs` checks the three pair ranks modulo 1,000,000,007. Full rank modulo this prime implies full rank over the rationals. The [replay](construction/dual_blocks/replay.py) uses NumPy and accepts an optional list of formats.
+
+~~~sh
+python3 construction/dual_blocks/check.py --published --pairs --jobs 3
+python3 construction/dual_blocks/replay.py 3x9x21 20x28x32
+~~~
+
+</details>
+
+<details>
 <summary>Integer layers and block sums</summary>
 
 ~~~sh

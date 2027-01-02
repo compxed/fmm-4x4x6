@@ -1,5 +1,9 @@
 # Sources and data provenance
 
+## Unequal blocks and shared column corrections
+
+The [input notes](construction/dual_blocks/README.md#inputs-and-attribution) link to the original collections and licences. The [source manifest](construction/dual_blocks/sources.csv) records the inputs to the search, including earlier block encodings. The [recipes](construction/dual_blocks/recipes.csv) and [plans](construction/dual_blocks/plans.json.gz) record the changes to each selected scheme. The [family witnesses](construction/dual_blocks/families.csv) use existing schemes to certify the costs of the small products.
+
 ## Shared sums for 3×5×n
 
 The [input list and construction](construction/linear_graphs/README.md#inputs-and-changes-of-basis) identify the earlier window schemes, the small blocks from the Lille collection, the existing reference coefficients and the [basis changes](construction/linear_graphs/basis.json). The published graphs share partial sums in the two input maps and the output map.

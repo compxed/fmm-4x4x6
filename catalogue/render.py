@@ -4,6 +4,7 @@ import csv
 import io
 import sys
 from collections import defaultdict
+from math import gcd
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -16,6 +17,11 @@ import verify
 # Each row belongs to one family, including descendants filed with their parent.
 # The last two fields describe the method and link to its construction notes.
 FAMILIES = [
+    ("Unequal blocks and shared column corrections",
+     {"unequal block grouping", "shared column correction", "sum of blocks", "layers",
+      "groups and layers", "second-pass block sum", "2x3x4 grouping", "3x4x8 grouping"},
+     "Group terms on unequal blocks or share an odd column with an existing output",
+     "construction/dual_blocks/README.md"),
     ("Shared sums for 3×5×n", {"linear graph"},
      "Split the columns and reuse partial sums in the two input maps and the output map",
      "construction/linear_graphs/README.md"),
@@ -189,6 +195,19 @@ def cell(row, selected):
             f"[Maple]({row['maple'].removeprefix('catalogue/')})")
 
 
+def denominator_tradeoff(current, alternative):
+    """Retain a smaller D or a scheme avoiding a prime required by the faster one."""
+    required = int(current["denominator_lcm"])
+    other = int(alternative["denominator_lcm"])
+    if min(required, other) < 1:
+        raise ValueError("Invalid denominator")
+    if other < required:
+        return True
+    while (common := gcd(required, other)) > 1:
+        required //= common
+    return required > 1
+
+
 def table(entries, variants, alternatives):
     lines = ["| Format | Integer | Fractional | Method |", "|---|---|---|---|"]
     for row in entries:
@@ -201,14 +220,16 @@ def table(entries, variants, alternatives):
         fractional = row["coefficient_class"] == "Q"
         columns = ["", ""]
         columns[fractional] = cell(row, True)
-        earlier = alternatives.get(row["format"], [])
+        earlier = []
+        for option in alternatives.get(row["format"], []):
+            if all(denominator_tradeoff(x, option) for x in [row, *earlier]):
+                earlier.append(option)
         if earlier:
             columns[1] += f" (D={row['denominator_lcm']})"
         previous = row
         for alternate in earlier:
             if (not fractional or alternate["coefficient_class"] != "Q"
-                    or int(alternate["products"]) <= int(previous["products"])
-                    or int(alternate["denominator_lcm"]) >= int(previous["denominator_lcm"])):
+                    or int(alternate["products"]) <= int(previous["products"])):
                 raise ValueError(f"Invalid fractional alternative for {fmt}")
             columns[1] += "<br>" + cell(alternate, False) + f" (D={alternate['denominator_lcm']})"
             previous = alternate
@@ -234,7 +255,7 @@ def views():
         rows = list(csv.DictReader(src))
     variants = {r["format"]: r for r in other_coefficients()}
     alternatives = defaultdict(list)
-    for source in ("cyclic_cuts/denominators.csv", "window_cuts/alternatives.csv"):
+    for source in ("cyclic_cuts/denominators.csv", "window_cuts/alternatives.csv", "dual_blocks/alternatives.csv"):
         with (ROOT / "construction" / source).open(encoding="utf-8") as src:
             for alternative in csv.DictReader(src):
                 alternatives[alternative["format"]].append(alternative)

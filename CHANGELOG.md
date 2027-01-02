@@ -6,6 +6,12 @@ Each entry describes the schemes as published on that date. For the current choi
 
 ## 2 January 2027
 
+### Unequal blocks and shared column corrections
+
+Added [35 new bounds, 128 reductions and 21 equal-count schemes with lower direct addition costs](construction/dual_blocks/results.csv). The [simplifications](construction/dual_blocks/coefficients.csv) save 3,895,384 direct additions across 178 files at fixed product counts. The [earlier selections](construction/dual_blocks/earlier.csv) remain available. Both catalogue views show useful integer and fractional alternatives.
+
+The [proof and generator](construction/dual_blocks/PROOF.md) cover 18 families at all admissible odd widths. The [verification guide](VERIFICATION.md#construction-and-reconstruction) explains how to check the small products, generate further widths and replay coefficient changes.
+
 ### Rectangular windows with fewer additions
 
 Added [⟨9,12,26⟩, ⟨9,14,30⟩ and ⟨11,12,30⟩](construction/rectangular_windows/README.md#fewer-additions-at-fixed-product-counts) at existing product counts. The simplified coefficients use 50,719, 82,860 and 127,717 direct additions, respectively. The [reconstruction plans](construction/rectangular_windows/plans.json.gz) include both frames and every change of basis and two-term cancellation.
